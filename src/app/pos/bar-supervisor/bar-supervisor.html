@@ -22,6 +22,12 @@
       [attr.aria-label]="(sound ? 'SUPERVISOR_PAGE.SOUND_OFF' : 'SUPERVISOR_PAGE.SOUND_ON') | translate">
       <mat-icon>{{ sound ? 'volume_up' : 'volume_off' }}</mat-icon>
     </button>
+    @if (canCut) {
+      <button type="button" class="bar-btn" (click)="toCut()">
+        <mat-icon>content_cut</mat-icon>
+        <span>{{ 'MENU.STOCK_CUT' | translate }}</span>
+      </button>
+    }
     @if (canSellHere) {
       <button type="button" class="bar-btn" [disabled]="openingMine" (click)="myBills()">
         <mat-icon>receipt_long</mat-icon>

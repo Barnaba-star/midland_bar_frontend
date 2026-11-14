@@ -5,7 +5,7 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { Inject, Optional } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { BranchCatalogItem, CatalogPickResult, CatalogService } from '../../settings/catalog-setting/catalog-service';
+import { BranchCatalogItem, CatalogPickResult, CatalogService, kipimoBuyUnit, kipimoSummary } from '../../settings/catalog-setting/catalog-service';
 
 interface Row extends BranchCatalogItem {
   ticked: boolean;
@@ -17,6 +17,9 @@ interface Row extends BranchCatalogItem {
  * POS > Setting > Huduma (owner, 2026-11-14): the main office's drinks, ticked
  * for this branch, then this branch's own selling and buying price for each.
  * Ticking one the branch already has only changes its prices.
+ *
+ * kind KIPIMO (owner, 2026-11-14): the main office's vipimo (meat, rice)
+ * instead - only a buying price, since a kipimo is not sold itself.
  */
 @Component({
   selector: 'app-catalog-pick',
@@ -46,14 +49,18 @@ export class CatalogPick implements OnInit {
     private catalog: CatalogService,
     private ref: MatDialogRef<CatalogPick, number | 'manual'>,
     private translate: TranslateService,
-    @Optional() @Inject(MAT_DIALOG_DATA) data: { offerManual?: boolean; preselected?: string[] } | null,
+    @Optional() @Inject(MAT_DIALOG_DATA) data: { offerManual?: boolean; preselected?: string[]; kind?: 'SERVICE' | 'KIPIMO' } | null,
   ) {
+    this.kind = data?.kind || 'SERVICE';
     this.offerManual = !!data?.offerManual;
     this.preselected = new Set(data?.preselected || []);
   }
 
   /** Ticked already on the Huduma page: open straight at their prices. */
   private readonly preselected: Set<string>;
+
+  /** SERVICE: drinks and juice; KIPIMO: the stock items (owner, 2026-11-14). */
+  readonly kind: 'SERVICE' | 'KIPIMO';
 
   /** Opened from Ongeza Huduma: a way out to type one not in the catalog (owner, 2026-11-14). */
   readonly offerManual: boolean;
@@ -65,7 +72,8 @@ export class CatalogPick implements OnInit {
   ngOnInit(): void {
     this.catalog.forBranch().subscribe({
       next: (r) => {
-        this.rows.set((r.data || []).map((c) => ({ ...c, ticked: this.preselected.has(c.uid), sell: c.price ?? null, buy: c.buyingPrice ?? null })));
+        const isKipimo = this.kind === 'KIPIMO';
+        this.rows.set((r.data || []).filter((c) => (c.category === 'KIPIMO') === isKipimo).map((c) => ({ ...c, ticked: this.preselected.has(c.uid), sell: c.price ?? null, buy: c.buyingPrice ?? null })));
         if (this.preselected.size && this.ticked().length) this.step.set(2);
         this.loading.set(false);
       },
@@ -89,7 +97,13 @@ export class CatalogPick implements OnInit {
   }
 
   pack(r: Row): string {
+    if (r.category === 'KIPIMO') return kipimoSummary(r, this.translate.instant('CATALOG.CUT_WORD'));
     return r.packUnit ? `${r.unitsPerPack} ${r.unit || ''} / ${r.packUnit}` : (r.unit || '');
+  }
+
+  /** What a kipimo is bought by: Kilo, or its ladder's top rung. */
+  buyUnit(r: Row): string {
+    return kipimoBuyUnit(r);
   }
 
   next(): void {
@@ -103,13 +117,14 @@ export class CatalogPick implements OnInit {
 
   save(): void {
     const picks = this.ticked();
-    if (picks.some((r) => !r.sell || r.sell <= 0 || !r.buy || r.buy <= 0)) {
-      this.error.set(this.translate.instant('CATALOG.PRICES_REQUIRED'));
+    const isKipimo = this.kind === 'KIPIMO';
+    if (picks.some((r) => (!isKipimo && (!r.sell || r.sell <= 0)) || !r.buy || r.buy <= 0)) {
+      this.error.set(this.translate.instant(isKipimo ? 'CATALOG.BUY_PRICE_REQUIRED' : 'CATALOG.PRICES_REQUIRED'));
       return;
     }
     this.saving.set(true);
     this.error.set('');
-    this.catalog.addToBranch(picks.map((r) => ({ catalogUid: r.uid, price: r.sell!, buyingPrice: r.buy! }))).subscribe({
+    this.catalog.addToBranch(picks.map((r) => ({ catalogUid: r.uid, price: isKipimo ? null : r.sell!, buyingPrice: r.buy! }))).subscribe({
       next: (res) => {
         this.saving.set(false);
         const results = res.data || [];

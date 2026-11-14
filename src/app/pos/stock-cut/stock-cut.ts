@@ -1,0 +1,185 @@
+import { ChangeDetectionStrategy, Component, OnInit, computed, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { MatIconModule } from '@angular/material/icon';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { Title2 } from '../../Utils/component/title2/title2';
+import { Authentication } from '../../Utils/services/authentication';
+import { CutItem, StockCut, StockCutService } from './stock-cut-service';
+
+/** The open Gawanya form of one item: kilo cut, a count per piece, a note. */
+interface CutForm {
+  rawUid: string;
+  amount: number | null;
+  counts: Record<string, number | null>;
+  note: string;
+}
+
+/**
+ * POS > Kugawanya nyama (owner, 2026-11-14). Meat is bought by the kilo but
+ * sold as mishkaki, portions, pande - and no fixed "1 kilo = 50" ever matches
+ * the cook's knife. So the cook cuts some kilos, counts what came out, and
+ * those counts become the pieces' stock. The fixed ladder still works for
+ * items that are not cut.
+ */
+@Component({
+  selector: 'app-stock-cut',
+  imports: [CommonModule, FormsModule, MatIconModule, TranslatePipe, Title2],
+  templateUrl: './stock-cut.html',
+  styleUrl: './stock-cut.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class StockCutPage implements OnInit {
+  readonly items = signal<CutItem[]>([]);
+  readonly loading = signal(true);
+  readonly form = signal<CutForm | null>(null);
+  readonly saving = signal(false);
+  readonly error = signal('');
+  /** The cut just saved, shown on top until the next one. */
+  readonly last = signal<StockCut | null>(null);
+
+  readonly history = signal<StockCut[]>([]);
+  readonly historyLoading = signal(false);
+  readonly historyFilter = signal('');
+  private historyPage = 0;
+  readonly historyMore = signal(false);
+
+  /** The store keeper, the manager and the cook cut; VIEW_STORE only reads. */
+  readonly canCut: boolean;
+
+  readonly formItem = computed(() => {
+    const f = this.form();
+    return f ? this.items().find((i) => i.uid === f.rawUid) || null : null;
+  });
+
+  constructor(private cuts: StockCutService, private translate: TranslateService, auth: Authentication) {
+    this.canCut = auth.hasPermission('SAVE_STORE') || auth.hasPermission('CUT_STOCK');
+  }
+
+  ngOnInit(): void {
+    this.loadItems();
+    this.loadHistory(true);
+  }
+
+  loadItems(): void {
+    this.cuts.items().subscribe({
+      next: (r) => { this.items.set(r.data || []); this.loading.set(false); },
+      error: () => this.loading.set(false),
+    });
+  }
+
+  loadHistory(reset: boolean): void {
+    if (reset) this.historyPage = 0;
+    this.historyLoading.set(true);
+    this.cuts.history({ rawUid: this.historyFilter() || undefined, page: this.historyPage, size: 20 }).subscribe({
+      next: (r) => {
+        const rows = r.data || [];
+        this.history.set(reset ? rows : [...this.history(), ...rows]);
+        this.historyMore.set(!r.last && rows.length > 0);
+        this.historyLoading.set(false);
+      },
+      error: () => this.historyLoading.set(false),
+    });
+  }
+
+  moreHistory(): void {
+    this.historyPage++;
+    this.loadHistory(false);
+  }
+
+  filterHistory(uid: string): void {
+    this.historyFilter.set(uid);
+    this.loadHistory(true);
+  }
+
+  /** The buying unit the cook types: Kilo, or the ladder's top rung. */
+  unitOf(item: CutItem | null): string {
+    if (!item) return 'Kilo';
+    const ladder = item.ladder || [];
+    return (ladder.length ? ladder[ladder.length - 1].name : item.unit) || 'Kilo';
+  }
+
+  /** "20-25 kwa kilo 1" under a piece, when the office gave a range. */
+  rangeText(p: { min?: number | null; max?: number | null }, unit: string): string {
+    if (!p.min && !p.max) return '';
+    const span = p.min && p.max && p.min !== p.max ? `${p.min}-${p.max}` : `${p.min || p.max}`;
+    return this.translate.instant('CUT.RANGE_PER', { n: span, unit });
+  }
+
+  open(item: CutItem): void {
+    this.error.set('');
+    const counts: Record<string, number | null> = {};
+    item.pieces.forEach((p) => (counts[p.uid] = null));
+    this.form.set({ rawUid: item.uid, amount: null, counts, note: '' });
+  }
+
+  cancel(): void {
+    this.form.set(null);
+    this.error.set('');
+  }
+
+  setAmount(v: any): void {
+    const f = this.form();
+    if (f) this.form.set({ ...f, amount: v === '' || v === null ? null : Number(v) });
+  }
+
+  setCount(uid: string, v: any): void {
+    const f = this.form();
+    if (f) this.form.set({ ...f, counts: { ...f.counts, [uid]: v === '' || v === null ? null : Number(v) } });
+  }
+
+  setNote(v: string): void {
+    const f = this.form();
+    if (f) this.form.set({ ...f, note: v });
+  }
+
+  submit(): void {
+    const f = this.form();
+    const item = this.formItem();
+    if (!f || !item || this.saving()) return;
+    const unitsUsed = Math.round((f.amount || 0) * (item.unitsPerPack || 1));
+    if (unitsUsed <= 0) {
+      this.error.set(this.translate.instant('CUT.AMOUNT_REQUIRED', { unit: this.unitOf(item) }));
+      return;
+    }
+    const pieces = Object.entries(f.counts)
+      .map(([uid, count]) => ({ uid, count: Math.round(Number(count) || 0) }))
+      .filter((p) => p.count > 0);
+    if (!pieces.length) {
+      this.error.set(this.translate.instant('CUT.COUNT_REQUIRED'));
+      return;
+    }
+    this.error.set('');
+    this.saving.set(true);
+    this.cuts.cut({ rawUid: item.uid, unitsUsed, pieces, note: f.note?.trim() || undefined }).subscribe({
+      next: (r) => {
+        this.saving.set(false);
+        if (r.data) {
+          this.last.set(r.data);
+          this.form.set(null);
+          this.loadItems();
+          this.loadHistory(true);
+        } else {
+          this.error.set(r.message || '');
+        }
+      },
+      error: () => this.saving.set(false),
+    });
+  }
+
+  /** "Portion 30, Mshikaki 40, Pande 15". */
+  piecesText(c: StockCut): string {
+    return (c.pieces || []).map((p) => `${p.name} ${p.count}`).join(', ');
+  }
+
+  offRangeText(c: StockCut): string {
+    const item = this.items().find((i) => i.uid === c.rawUid) || null;
+    const fmt = (n?: number | null) => (n == null ? '-' : String(Math.round(n * 10) / 10));
+    return this.translate.instant('CUT.OFF_RANGE', {
+      low: fmt(c.usualLow),
+      high: fmt(c.usualHigh),
+      used: c.usedText,
+      unit: this.unitOf(item).toLowerCase(),
+    });
+  }
+}

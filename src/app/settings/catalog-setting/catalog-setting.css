@@ -208,3 +208,166 @@ td small {
     padding: 10px;
   }
 }
+
+/* Vinywaji | Vipimo tabs and the Kipimo form (owner, 2026-11-14) */
+.cat-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 12px;
+  border: 1px solid #e8dcc8;
+  border-radius: 12px;
+  background: #fffaf2;
+}
+
+.cat-tabs button {
+  height: 34px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #4a3f33;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cat-tabs button span {
+  margin-left: 4px;
+  color: #a89c8a;
+}
+
+.cat-tabs button.active {
+  background: #1d1812;
+  color: #ffffff;
+}
+
+.cat-tabs button.active span {
+  color: #d4a017;
+}
+
+.cat-hint {
+  margin: 0 0 12px;
+  color: #7a6f60;
+  font-size: 13px;
+}
+
+.method {
+  margin-top: 14px;
+}
+
+.method-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #4a3f33;
+}
+
+.method-choice {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.method-choice button {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid #e8dcc8;
+  border-radius: 10px;
+  background: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  color: #1d1812;
+}
+
+.method-choice button.on {
+  border-color: #d4a017;
+  background: #fff8e6;
+  box-shadow: 0 0 0 1px #d4a017;
+}
+
+.method-choice strong {
+  font-size: 13px;
+}
+
+.method-choice small {
+  font-size: 11px;
+  color: #7a6f60;
+}
+
+.sub-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.sub-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 10px;
+  align-items: end;
+  width: 100%;
+}
+
+.sub-row label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #4a3f33;
+}
+
+.sub-row label .muted {
+  font-weight: 400;
+  color: #a89c8a;
+  padding-bottom: 10px;
+}
+
+.sub-row input {
+  height: 38px;
+  border: 1px solid #e8dcc8;
+  border-radius: 8px;
+  padding: 0 10px;
+  font-size: 13px;
+  background: #ffffff;
+  color: #1d1812;
+  min-width: 0;
+}
+
+.ghost-btn.icon {
+  height: 38px;
+  padding: 0 8px;
+}
+
+.ghost-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.ghost-btn mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.sub-tip {
+  color: #7a6f60;
+  font-size: 11px;
+}
+
+@media (max-width: 600px) {
+  .sub-row {
+    grid-template-columns: 1fr 1fr auto;
+  }
+
+  .sub-row label.wide {
+    grid-column: 1 / -1;
+  }
+}

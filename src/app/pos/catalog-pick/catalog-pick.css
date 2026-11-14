@@ -122,6 +122,10 @@
   border-radius: 10px;
 }
 
+.price-row.kipimo {
+  grid-template-columns: 1.4fr 1fr;
+}
+
 .price-row input {
   flex: none;
   width: 100%;
@@ -189,7 +193,8 @@
 }
 
 @media (max-width: 600px) {
-  .price-row {
+  .price-row,
+  .price-row.kipimo {
     grid-template-columns: 1fr;
   }
 }

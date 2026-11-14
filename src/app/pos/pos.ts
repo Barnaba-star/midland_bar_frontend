@@ -11,7 +11,7 @@ import { MainSidenav2 } from '../Utils/component/main-sidenav2/main-sidenav2';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
-import { CASHIER_HOME, POS_FULL_ACCESS_ROLES, STOCK_COUNT_ROUTE, STORE_KEEPER_HOME, isCashierOnly, isStoreKeeperOnly } from './pos-role.guard';
+import { CASHIER_HOME, POS_FULL_ACCESS_ROLES, STOCK_COUNT_ROUTE, STOCK_CUT_PERMISSIONS, STOCK_CUT_ROUTE, STORE_KEEPER_HOME, isCashierOnly, isStoreKeeperOnly } from './pos-role.guard';
 import { ServiceBarMethod } from './service-bar-method';
 import { EmptyStateComponent } from '../Utils/component/empty-state/empty-state';
 import { TableCalls } from '../Utils/component/table-calls/table-calls';
@@ -137,6 +137,14 @@ menuItems: SidenavItem[] = [
     icon: 'stock',
     route: STOCK_COUNT_ROUTE,
     permissions: ['SAVE_STORE']
+  },
+  {
+    // Kugawanya nyama (owner, 2026-11-14): meat bought by the kilo, cut and
+    // counted into mishkaki, portions, pande - store keeper, manager, cook.
+    label: 'MENU.STOCK_CUT',
+    icon: 'stock',
+    route: STOCK_CUT_ROUTE,
+    permissions: STOCK_CUT_PERMISSIONS
   },
    {
     label: 'MENU.SALES',

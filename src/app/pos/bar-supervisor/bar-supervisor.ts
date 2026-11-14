@@ -393,6 +393,15 @@ export class BarSupervisor implements OnInit, OnDestroy {
     this.router.navigate(['/pos']);
   }
 
+  /** The cook (CUT_STOCK) has no POS menu: Kugawanya nyama opens from here (owner, 2026-11-14). */
+  get canCut(): boolean {
+    return this.onlySupervisor && this.auth.hasPermission('CUT_STOCK');
+  }
+
+  toCut(): void {
+    this.router.navigate(['/pos/cut']);
+  }
+
   /** The counter sells to customers sitting there: its own bills, handed to the cashier. */
   get canSellHere(): boolean {
     return this.auth.getPermissions().split(',').includes('COUNTER_SELL');

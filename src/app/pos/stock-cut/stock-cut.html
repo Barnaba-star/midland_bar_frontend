@@ -1,0 +1,155 @@
+<app-title2 titleHeader="MENU.STOCK_CUT" [actions]="[]"></app-title2>
+
+<div class="cut">
+  <section class="cut-card intro">
+    <div class="cut-head">
+      <div class="cut-head-icon"><mat-icon>content_cut</mat-icon></div>
+      <div>
+        <h3>{{ 'CUT.TITLE' | translate }}</h3>
+        <p>{{ 'CUT.SUBTITLE' | translate }}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- The cut just saved: what moved, and a warning when the counts are far from usual. -->
+  @if (last(); as c) {
+    <section class="cut-card result" [class.warn]="c.offRange">
+      <div class="result-head">
+        <mat-icon>{{ c.offRange ? 'warning_amber' : 'check_circle' }}</mat-icon>
+        <strong>{{ 'CUT.SAVED' | translate: { name: c.rawName } }}</strong>
+        <button type="button" class="icon-btn" (click)="last.set(null)" [attr.aria-label]="'COMMON.CLOSE' | translate"><mat-icon>close</mat-icon></button>
+      </div>
+      @if (c.offRange) {
+        <p class="warn-text">{{ offRangeText(c) }}</p>
+      }
+      <div class="moved">
+        <div class="moved-row out">
+          <span>{{ c.rawName }}</span>
+          <strong>- {{ c.usedText }}</strong>
+        </div>
+        @for (p of c.pieces; track p.uid) {
+          <div class="moved-row in">
+            <span>{{ p.name }}</span>
+            <strong>+ {{ p.count | number }}</strong>
+            <small>{{ p.before | number }} → {{ p.after | number }}</small>
+          </div>
+        }
+      </div>
+    </section>
+  }
+
+  @if (loading()) {
+    <p class="muted">...</p>
+  } @else if (items().length === 0) {
+    <section class="cut-card empty">
+      <mat-icon>restaurant</mat-icon>
+      <strong>{{ 'CUT.EMPTY_TITLE' | translate }}</strong>
+      <p>{{ 'CUT.EMPTY_TEXT' | translate }}</p>
+    </section>
+  } @else {
+    <div class="cut-grid">
+      @for (item of items(); track item.uid) {
+        <section class="cut-card item" [class.open]="form()?.rawUid === item.uid">
+          <div class="item-head">
+            <div>
+              <h4>{{ item.name }}</h4>
+              <span class="store-pill">{{ 'CUT.STORE' | translate }}: {{ item.stockText }}</span>
+            </div>
+            @if (canCut && form()?.rawUid !== item.uid) {
+              <button type="button" class="btn-main" (click)="open(item)">
+                <mat-icon>content_cut</mat-icon>{{ 'CUT.CUT_BTN' | translate }}
+              </button>
+            }
+          </div>
+
+          @if (form()?.rawUid !== item.uid) {
+            <div class="pieces">
+              @for (p of item.pieces; track p.uid) {
+                <div class="piece">
+                  <span>{{ p.name }}</span>
+                  <strong>{{ p.stock | number }}</strong>
+                  @if (rangeText(p, unitOf(item)); as r) { <small>{{ r }}</small> }
+                </div>
+              } @empty {
+                <p class="muted">{{ 'CUT.NO_PIECES' | translate }}</p>
+              }
+            </div>
+          } @else {
+            <!-- Gawanya: how much was cut, then the count of each piece. -->
+            @if (form(); as f) {
+              <div class="cut-form">
+                <label class="field amount">
+                  <span>{{ 'CUT.AMOUNT' | translate: { unit: unitOf(item) } }}</span>
+                  <input type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"
+                    [ngModel]="f.amount" (ngModelChange)="setAmount($event)" />
+                </label>
+                <span class="form-label">{{ 'CUT.COUNTED' | translate }}</span>
+                <div class="count-grid">
+                  @for (p of item.pieces; track p.uid) {
+                    <label class="field">
+                      <span>{{ p.name }}</span>
+                      <input type="number" inputmode="numeric" min="0" step="1" placeholder="0"
+                        [ngModel]="f.counts[p.uid]" (ngModelChange)="setCount(p.uid, $event)" />
+                      @if (rangeText(p, unitOf(item)); as r) { <small>{{ r }}</small> }
+                    </label>
+                  }
+                </div>
+                <label class="field">
+                  <span>{{ 'CUT.NOTE' | translate }}</span>
+                  <input type="text" [ngModel]="f.note" (ngModelChange)="setNote($event)" />
+                </label>
+                @if (error()) { <div class="err">{{ error() }}</div> }
+                <div class="form-actions">
+                  <button type="button" class="btn-ghost" (click)="cancel()">{{ 'COMMON.CANCEL' | translate }}</button>
+                  <button type="button" class="btn-main" [disabled]="saving()" (click)="submit()">
+                    <mat-icon>save</mat-icon>{{ 'CUT.SAVE' | translate }}
+                  </button>
+                </div>
+              </div>
+            }
+          }
+        </section>
+      }
+    </div>
+  }
+
+  <!-- Every cut, newest first (last 30 days). -->
+  <section class="cut-card">
+    <div class="hist-head">
+      <h3>{{ 'CUT.HISTORY' | translate }}</h3>
+      @if (items().length > 1) {
+        <select [ngModel]="historyFilter()" (ngModelChange)="filterHistory($event)">
+          <option value="">{{ 'CUT.ALL_ITEMS' | translate }}</option>
+          @for (item of items(); track item.uid) {
+            <option [value]="item.uid">{{ item.name }}</option>
+          }
+        </select>
+      }
+    </div>
+    @if (history().length === 0 && !historyLoading()) {
+      <p class="muted">{{ 'CUT.HISTORY_EMPTY' | translate }}</p>
+    }
+    <div class="hist-list">
+      @for (c of history(); track c.uid) {
+        <div class="hist-row" [class.warn]="c.offRange">
+          <div class="hist-when">
+            <strong>{{ c.cutAt | date: 'dd/MM HH:mm' }}</strong>
+            <small>{{ c.cutByName || '-' }}</small>
+          </div>
+          <div class="hist-what">
+            <span><strong>{{ c.rawName }}</strong> · {{ c.usedText }} → {{ piecesText(c) }}</span>
+            @if (c.note) { <small>{{ c.note }}</small> }
+            @if (c.offRange) {
+              <small class="warn-text" [title]="offRangeText(c)">
+                <mat-icon>warning_amber</mat-icon>{{ 'CUT.OFF_BADGE' | translate: { low: (c.usualLow | number: '1.0-1'), high: (c.usualHigh | number: '1.0-1') } }}
+              </small>
+            }
+          </div>
+        </div>
+      }
+    </div>
+    @if (historyMore()) {
+      <button type="button" class="btn-ghost more" [disabled]="historyLoading()" (click)="moreHistory()">{{ 'CUT.MORE' | translate }}</button>
+    }
+  </section>
+</div>

@@ -2607,6 +2607,17 @@ mat-paginator {
   font-weight: 700;
 }
 
+/* Cut items and their pieces (owner, 2026-11-14) */
+.kind-badge.cut {
+  background: #fff1d6;
+  color: #8a5a00;
+}
+
+.kind-badge.piece {
+  background: #f5ead6;
+  color: #2b2118;
+}
+
 .source-note {
   display: block;
   margin-top: 4px;

@@ -41,7 +41,7 @@ import { SystemSettingService } from '../../services/system-setting';
 import { AlertService } from '../../services/alert';
 
 import { SidenavItem } from '../main-sidenav-component/model';
-import { POS_FULL_ACCESS_ROLES, STOCK_COUNT_ROUTE, STORE_KEEPER_HOME, isCashierOnly, isStoreKeeperOnly } from '../../../pos/pos-role.guard';
+import { POS_FULL_ACCESS_ROLES, STOCK_COUNT_ROUTE, STOCK_CUT_ROUTE, STORE_KEEPER_HOME, isCashierOnly, isStoreKeeperOnly } from '../../../pos/pos-role.guard';
 
 
 @Component({
@@ -831,7 +831,7 @@ export class MainSidenav2 implements OnInit, OnDestroy {
   /** What search may offer: everything, or for the store keeper the store pages only. */
   private get searchIndex(): SearchItem[] {
     return this.isStoreKeeper
-      ? this.globalSearch.index.filter(item => item.route === STORE_KEEPER_HOME || item.route === STOCK_COUNT_ROUTE)
+      ? this.globalSearch.index.filter(item => item.route === STORE_KEEPER_HOME || item.route === STOCK_COUNT_ROUTE || item.route === STOCK_CUT_ROUTE)
       : this.globalSearch.index;
   }
 

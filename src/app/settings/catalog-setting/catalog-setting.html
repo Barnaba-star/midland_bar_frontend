@@ -6,14 +6,27 @@
     </div>
     @if (canEdit && !form()) {
       <button type="button" class="primary-btn" (click)="add()">
-        <mat-icon>add</mat-icon> {{ 'CATALOG.ADD' | translate }}
+        <mat-icon>add</mat-icon> {{ (view() === 'VIPIMO' ? 'CATALOG.ADD_KIPIMO' : 'CATALOG.ADD') | translate }}
       </button>
     }
   </div>
 
+  <!-- Vinywaji or Vipimo - the same list, one tab at a time (owner, 2026-11-14). -->
+  <div class="cat-tabs" role="group">
+    <button type="button" [class.active]="view() === 'DRINKS'" (click)="view.set('DRINKS')">
+      {{ 'CATALOG.TAB_DRINKS' | translate }} <span>{{ drinkCount() }}</span>
+    </button>
+    <button type="button" [class.active]="view() === 'VIPIMO'" (click)="view.set('VIPIMO')">
+      {{ 'CATALOG.TAB_VIPIMO' | translate }} <span>{{ kipimoCount() }}</span>
+    </button>
+  </div>
+  @if (view() === 'VIPIMO' && !form()) {
+    <p class="cat-hint">{{ 'CATALOG.KIPIMO_HINT' | translate }}</p>
+  }
+
   @if (form(); as f) {
     <div class="cat-form">
-      <h3>{{ (f.uid ? 'CATALOG.EDIT' : 'CATALOG.ADD') | translate }}</h3>
+      <h3>{{ (f.category === 'KIPIMO' ? (f.uid ? 'CATALOG.EDIT_KIPIMO' : 'CATALOG.ADD_KIPIMO') : (f.uid ? 'CATALOG.EDIT' : 'CATALOG.ADD')) | translate }}</h3>
       <div class="grid">
         <label>{{ 'CATALOG.NAME' | translate }} *
           <input [ngModel]="f.name" (ngModelChange)="patch('name', $event)" placeholder="Castle Lite" />
@@ -25,32 +38,106 @@
           <input [ngModel]="f.size" (ngModelChange)="patch('size', $event)" placeholder="375ml" />
         </label>
         <label>{{ 'CATALOG.CATEGORY' | translate }}
-          <select [ngModel]="f.category" (ngModelChange)="patch('category', $event)">
+          <select [ngModel]="f.category" (ngModelChange)="setCategory($event)">
             <option value="DRINK">{{ 'CATALOG.CAT_DRINK' | translate }}</option>
             <option value="JUICE">{{ 'CATALOG.CAT_JUICE' | translate }}</option>
+            <option value="KIPIMO">{{ 'CATALOG.CAT_KIPIMO' | translate }}</option>
           </select>
         </label>
-        <label>{{ 'CATALOG.UNIT' | translate }}
-          <input [ngModel]="f.unit" (ngModelChange)="patch('unit', $event)" placeholder="Chupa" />
-        </label>
-        <label>{{ 'CATALOG.PACK_UNIT' | translate }}
-          <input [ngModel]="f.packUnit" (ngModelChange)="patch('packUnit', $event)" placeholder="Kreti" />
-        </label>
-        @if (f.packUnit) {
-          <label>{{ 'CATALOG.UNITS_PER_PACK' | translate }}
-            <input type="number" min="2" [ngModel]="f.unitsPerPack" (ngModelChange)="patch('unitsPerPack', $event)" />
+        @if (f.category !== 'KIPIMO') {
+          <label>{{ 'CATALOG.UNIT' | translate }}
+            <input [ngModel]="f.unit" (ngModelChange)="patch('unit', $event)" placeholder="Chupa" />
           </label>
+          <label>{{ 'CATALOG.PACK_UNIT' | translate }}
+            <input [ngModel]="f.packUnit" (ngModelChange)="patch('packUnit', $event)" placeholder="Kreti" />
+          </label>
+          @if (f.packUnit) {
+            <label>{{ 'CATALOG.UNITS_PER_PACK' | translate }}
+              <input type="number" min="2" [ngModel]="f.unitsPerPack" (ngModelChange)="patch('unitsPerPack', $event)" />
+            </label>
+          }
         }
         <label>{{ 'CATALOG.BARCODE' | translate }}
           <input [ngModel]="f.barcode" (ngModelChange)="patch('barcode', $event)" />
         </label>
-        <label>{{ 'CATALOG.PACK_BARCODE' | translate }}
-          <input [ngModel]="f.packBarcode" (ngModelChange)="patch('packBarcode', $event)" />
-        </label>
+        @if (f.category !== 'KIPIMO') {
+          <label>{{ 'CATALOG.PACK_BARCODE' | translate }}
+            <input [ngModel]="f.packBarcode" (ngModelChange)="patch('packBarcode', $event)" />
+          </label>
+        }
         <label>{{ 'CATALOG.QR_CODE' | translate }}
           <input [ngModel]="f.qrCode" (ngModelChange)="patch('qrCode', $event)" />
         </label>
       </div>
+
+      <!-- A Kipimo: cut and counted, or a fixed ladder (owner, 2026-11-14). -->
+      @if (f.category === 'KIPIMO') {
+        <div class="method">
+          <span class="method-label">{{ 'CATALOG.METHOD' | translate }}</span>
+          <div class="method-choice">
+            <button type="button" [class.on]="f.method !== 'LADDER'" (click)="patch('method', 'CUT')">
+              <strong>{{ 'CATALOG.METHOD_CUT' | translate }}</strong>
+              <small>{{ 'CATALOG.METHOD_CUT_TIP' | translate }}</small>
+            </button>
+            <button type="button" [class.on]="f.method === 'LADDER'" (click)="patch('method', 'LADDER')">
+              <strong>{{ 'CATALOG.METHOD_LADDER' | translate }}</strong>
+              <small>{{ 'CATALOG.METHOD_LADDER_TIP' | translate }}</small>
+            </button>
+          </div>
+        </div>
+
+        @if (f.method !== 'LADDER') {
+          <div class="grid">
+            <label>{{ 'CATALOG.BUY_UNIT' | translate }}
+              <input [ngModel]="f.unit" (ngModelChange)="patch('unit', $event)" placeholder="Kilo" />
+            </label>
+          </div>
+          <div class="sub-list">
+            <span class="method-label">{{ 'CATALOG.PIECES' | translate }}</span>
+            @for (p of f.cutPieces || []; track $index; let i = $index) {
+              <div class="sub-row">
+                <label class="wide">{{ 'CATALOG.PIECE_NAME' | translate }}
+                  <input [ngModel]="p.name" (ngModelChange)="patchPiece(i, 'name', $event)" placeholder="Mshikaki" />
+                </label>
+                <label>{{ 'CATALOG.PIECE_MIN' | translate: { unit: f.unit || 'Kilo' } }}
+                  <input type="number" min="1" inputmode="numeric" [ngModel]="p.min" (ngModelChange)="patchPiece(i, 'min', $event)" />
+                </label>
+                <label>{{ 'CATALOG.PIECE_MAX' | translate }}
+                  <input type="number" min="1" inputmode="numeric" [ngModel]="p.max" (ngModelChange)="patchPiece(i, 'max', $event)" />
+                </label>
+                <button type="button" class="ghost-btn danger icon" [disabled]="(f.cutPieces || []).length < 2" (click)="removePiece(i)" [attr.aria-label]="'COMMON.DELETE' | translate">
+                  <mat-icon>close</mat-icon>
+                </button>
+              </div>
+            }
+            <button type="button" class="ghost-btn" (click)="addPiece()"><mat-icon>add</mat-icon> {{ 'CATALOG.ADD_PIECE' | translate }}</button>
+            <small class="sub-tip">{{ 'CATALOG.PIECES_TIP' | translate }}</small>
+          </div>
+        } @else {
+          <div class="sub-list">
+            <span class="method-label">{{ 'CATALOG.LADDER' | translate }}</span>
+            @for (r of f.ladder || []; track $index; let i = $index) {
+              <div class="sub-row">
+                <label class="wide">{{ 'CATALOG.RUNG_NAME' | translate }}
+                  <input [ngModel]="r.name" (ngModelChange)="patchRung(i, 'name', $event)" [placeholder]="i === 0 ? 'Sahani' : 'Kilo'" />
+                </label>
+                @if (i > 0) {
+                  <label>{{ 'CATALOG.RUNG_PER' | translate: { prev: (f.ladder || [])[i - 1].name || '-' } }}
+                    <input type="number" min="2" inputmode="numeric" [ngModel]="r.per" (ngModelChange)="patchRung(i, 'per', $event)" />
+                  </label>
+                } @else {
+                  <label><span class="muted">{{ 'CATALOG.RUNG_SMALLEST' | translate }}</span></label>
+                }
+                <button type="button" class="ghost-btn danger icon" [disabled]="(f.ladder || []).length < 2" (click)="removeRung(i)" [attr.aria-label]="'COMMON.DELETE' | translate">
+                  <mat-icon>close</mat-icon>
+                </button>
+              </div>
+            }
+            <button type="button" class="ghost-btn" (click)="addRung()"><mat-icon>add</mat-icon> {{ 'CATALOG.ADD_RUNG' | translate }}</button>
+            <small class="sub-tip">{{ 'CATALOG.LADDER_TIP' | translate }}</small>
+          </div>
+        }
+      }
       @if (error()) { <div class="err">{{ error() }}</div> }
       <div class="form-actions">
         <button type="button" class="ghost-btn" (click)="cancel()">{{ 'COMMON.CANCEL' | translate }}</button>
@@ -71,7 +158,7 @@
         <tr>
           <th>#</th>
           <th>{{ 'CATALOG.NAME' | translate }}</th>
-          <th>{{ 'CATALOG.PACK' | translate }}</th>
+          <th>{{ (view() === 'VIPIMO' ? 'CATALOG.METHOD' : 'CATALOG.PACK') | translate }}</th>
           <th>{{ 'CATALOG.BARCODE' | translate }}</th>
           @if (canEdit) { <th></th> }
         </tr>
@@ -81,7 +168,7 @@
           <tr>
             <td>{{ i + 1 }}</td>
             <td class="name">{{ label(c) }}
-              <small>{{ (c.category === 'JUICE' ? 'CATALOG.CAT_JUICE' : 'CATALOG.CAT_DRINK') | translate }}</small>
+              <small>{{ (c.category === 'KIPIMO' ? (c.method === 'LADDER' ? 'CATALOG.METHOD_LADDER' : 'CATALOG.METHOD_CUT') : c.category === 'JUICE' ? 'CATALOG.CAT_JUICE' : 'CATALOG.CAT_DRINK') | translate }}</small>
             </td>
             <td>{{ packText(c) }}</td>
             <td class="codes">{{ c.barcode || '-' }}@if (c.packBarcode) {<br /><small>{{ c.packUnit }}: {{ c.packBarcode }}</small>}@if (c.qrCode) {<br /><small>QR: {{ c.qrCode }}</small>}</td>
@@ -94,7 +181,7 @@
           </tr>
         }
         @if (!loading() && shown().length === 0) {
-          <tr><td [attr.colspan]="canEdit ? 5 : 4" class="empty">{{ 'CATALOG.EMPTY' | translate }}</td></tr>
+          <tr><td [attr.colspan]="canEdit ? 5 : 4" class="empty">{{ (view() === 'VIPIMO' ? 'CATALOG.EMPTY_KIPIMO' : 'CATALOG.EMPTY') | translate }}</td></tr>
         }
       </tbody>
     </table>

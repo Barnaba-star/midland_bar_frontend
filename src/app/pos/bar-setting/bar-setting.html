@@ -391,7 +391,7 @@
     type="button"
     (click)="openCatalogPick()">
     <mat-icon>playlist_add_check</mat-icon>
-    <span>{{ 'CATALOG.PICK_TITLE' | translate }}</span>
+    <span>{{ (serviceKindView === 'STOCK_ITEMS' ? 'CATALOG.PICK_KIPIMO_TITLE' : 'CATALOG.PICK_TITLE') | translate }}</span>
   </button>
 </div>
 
@@ -400,8 +400,8 @@
 
 
 
-    <!-- The system drinks this branch does not have yet, ticked right here (owner, 2026-11-14). -->
-    @if (serviceKindView === 'SERVICES' && catalogShown().length) {
+    <!-- The system drinks (Huduma) or vipimo (Kipimo) this branch does not have yet, ticked right here (owner, 2026-11-14). -->
+    @if (catalogShown().length) {
       <div class="catalog-strip">
         <div class="catalog-strip-head">
           <span></span>
@@ -417,7 +417,7 @@
               <input type="checkbox" [checked]="catalogTick.has(c.uid)" (change)="toggleCatalog(c.uid)" />
               <span>
                 <strong>{{ c.name }}</strong>
-                <small>{{ [c.flavour, c.size].join(' ').trim() }} · {{ c.packUnit ? (c.unitsPerPack + ' ' + c.unit + ' / ' + c.packUnit) : c.unit }}</small>
+                <small>{{ catalogChipText(c) }}</small>
               </span>
             </label>
           }
@@ -502,6 +502,12 @@
                 </span>
                 @if (service.kind === 'STOCK_ITEM') {
                   <span class="kind-badge">{{ 'PRODUCT_FORM.KIND_STOCK_ITEM' | translate }}</span>
+                  <!-- Cut and counted (owner, 2026-11-14): the raw item, and the pieces it gives. -->
+                  @if (service.cutSource) {
+                    <span class="kind-badge cut">{{ 'CUT.TAG_CUT' | translate }}</span>
+                  } @else if (service.cutFromUid) {
+                    <span class="kind-badge piece">{{ cutFromName(service) || ('CUT.TAG_PIECE' | translate) }}</span>
+                  }
                 } @else if (service.stockSourceName) {
                   <small class="source-note">
                     @if (service.saleUnitName) {
@@ -562,6 +568,13 @@
                     <mat-icon>edit</mat-icon>
                     <span>{{ 'COMMON.EDIT' | translate }}</span>
                   </button>
+
+                  @if (service.kind === 'STOCK_ITEM' && !service.cutFromUid) {
+                    <button type="button" class="row-action edit" (click)="openCutPieces(service)">
+                      <mat-icon>content_cut</mat-icon>
+                      <span>{{ 'CUT.PIECES_BTN' | translate }}</span>
+                    </button>
+                  }
 
                   <button type="button" class="row-action delete" (click)="onDeleteRecord(service)">
                     <mat-icon>delete_outline</mat-icon>

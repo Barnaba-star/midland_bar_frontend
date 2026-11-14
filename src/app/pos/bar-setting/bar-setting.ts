@@ -38,7 +38,8 @@ import { EmptyStateComponent } from '../../Utils/component/empty-state/empty-sta
 import { ComfirmDialogComponent } from '../../Utils/component/comfirm-dialog/comfirm-dialog';
 import { CategoryLabelPipe } from '../../Utils/pipes/product-category.pipe';
 import { CatalogPick } from '../catalog-pick/catalog-pick';
-import { BranchCatalogItem, CatalogService } from '../../settings/catalog-setting/catalog-service';
+import { BranchCatalogItem, CatalogService, kipimoSummary } from '../../settings/catalog-setting/catalog-service';
+import { CutPiecesDialog } from '../stock-cut/cut-pieces-dialog/cut-pieces-dialog';
 
 export interface BarServiceEntity {
   uid?: string;
@@ -70,6 +71,10 @@ export interface BarServiceEntity {
   price?: number;
   updatedAt?: string | null;
   usageType?:string;
+  /** Kugawanya (owner, 2026-11-14): true on a raw item that is cut and counted. */
+  cutSource?: boolean | null;
+  /** On a piece (Mshikaki): the raw item it is cut from. */
+  cutFromUid?: string | null;
 }
 
 /** Stored as DRINK / FOOD / SHISHA / POOL - the backend's ProductCategory. */
@@ -381,9 +386,24 @@ loadCatalogMissing(){
   });
 }
 
+/** Huduma shows the drinks and juice not taken yet; Kipimo the vipimo (owner, 2026-11-14). */
 catalogShown(): BranchCatalogItem[] {
+  const kipimo = this.serviceKindView === 'STOCK_ITEMS';
+  const list = this.catalogMissing.filter((c) => (c.category === 'KIPIMO') === kipimo);
   const q = (this.serviceSearch || '').trim().toLowerCase();
-  return q ? this.catalogMissing.filter((c) => (c.displayName + ' ' + (c.barcode || '')).toLowerCase().includes(q)) : this.catalogMissing;
+  return q ? list.filter((c) => (c.displayName + ' ' + (c.barcode || '')).toLowerCase().includes(q)) : list;
+}
+
+/** The line under a chip: crate size for a drink, its pieces or ladder for a kipimo. */
+catalogChipText(c: BranchCatalogItem): string {
+  if (c.category === 'KIPIMO') return kipimoSummary(c, this.translate.instant('CATALOG.CUT_WORD'));
+  const detail = [c.flavour, c.size].join(' ').trim();
+  const pack = c.packUnit ? (c.unitsPerPack + ' ' + c.unit + ' / ' + c.packUnit) : (c.unit || '');
+  return detail ? detail + ' · ' + pack : pack;
+}
+
+private catalogKind(): 'SERVICE' | 'KIPIMO' {
+  return this.serviceKindView === 'STOCK_ITEMS' ? 'KIPIMO' : 'SERVICE';
 }
 
 toggleCatalog(uid: string){
@@ -393,7 +413,7 @@ toggleCatalog(uid: string){
 }
 
 pricesForTicked(){
-  this.dialog.open(CatalogPick, { width: '760px', maxWidth: '96vw', autoFocus: false, data: { preselected: [...this.catalogTick] } })
+  this.dialog.open(CatalogPick, { width: '760px', maxWidth: '96vw', autoFocus: false, data: { preselected: [...this.catalogTick], kind: this.catalogKind() } })
     .afterClosed().subscribe((result?: number | 'manual') => {
       if (result && result !== 'manual') {
         this.catalogTick = new Set();
@@ -405,11 +425,33 @@ pricesForTicked(){
 /** The main office's drinks: tick the ones this branch has, then set its prices. */
 openCatalogPick(offerManual = false){
   this.barServiceInfo=false;
-  this.dialog.open(CatalogPick, { width: '760px', maxWidth: '96vw', autoFocus: false, data: { offerManual } })
+  // Ongeza Huduma (offerManual) is always drinks; the header button follows the Huduma/Kipimo filter.
+  const kind = offerManual ? 'SERVICE' : this.catalogKind();
+  this.dialog.open(CatalogPick, { width: '760px', maxWidth: '96vw', autoFocus: false, data: { offerManual, kind } })
     .afterClosed().subscribe((result?: number | 'manual') => {
       if (result === 'manual') this.loadStockItems(() => this.openServiceDialog('SERVICE'));
       else if (result) this.findBarServicePage();
     });
+}
+
+/**
+ * Kipimo > Vipande vya kukata (owner, 2026-11-14): the pieces this stock item
+ * is cut into (Mshikaki, Portion, Pande); counted at POS > Kugawanya nyama.
+ */
+openCutPieces(row: any){
+  this.dialog.open(CutPiecesDialog, {
+    width: '680px',
+    maxWidth: '96vw',
+    autoFocus: false,
+    data: { rawUid: row.uid, rawName: row.serviceName, cutSource: !!row.cutSource },
+  }).afterClosed().subscribe((changed?: boolean) => {
+    if (changed) this.findBarServicePage();
+  });
+}
+
+/** A piece's raw item, when it is on this page ("Nyama ya Ngombe"); otherwise just "Kipande". */
+cutFromName(row: any): string {
+  return this.serviceDataSource.data.find((s: any) => s.uid === row.cutFromUid)?.serviceName || '';
 }
 
 onAddStockItem(){
@@ -608,6 +650,8 @@ setServiceKindView(view: 'SERVICES' | 'STOCK_ITEMS') {
     return;
   }
   this.serviceKindView = view;
+  // Ticks belong to one list - drinks or vipimo - so they start again.
+  this.catalogTick = new Set();
   this.page = 0;
   this.findBarServicePage();
 }

@@ -1,0 +1,33 @@
+.price-row.piece-row {
+  grid-template-columns: 1.6fr 1fr 1fr 32px;
+}
+
+.price-row.piece-row input[readonly] {
+  background: #fffaf2;
+  color: #4a3f33;
+}
+
+.add-piece {
+  align-self: flex-start;
+  height: 34px;
+}
+
+.tip {
+  font-size: 11px;
+  color: #7a6f60;
+}
+
+.ghost-btn.danger {
+  color: #b42318;
+  border-color: #f3c9c4;
+}
+
+@media (max-width: 600px) {
+  .price-row.piece-row {
+    grid-template-columns: 1fr 1fr 32px;
+  }
+
+  .price-row.piece-row label:first-child {
+    grid-column: 1 / -1;
+  }
+}

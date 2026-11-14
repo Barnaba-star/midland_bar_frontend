@@ -1,8 +1,8 @@
 <div class="pick">
   <div class="pick-head">
     <div>
-      <h2>{{ 'CATALOG.PICK_TITLE' | translate }}</h2>
-      <p>{{ (step() === 1 ? 'CATALOG.PICK_STEP1' : 'CATALOG.PICK_STEP2') | translate }}</p>
+      <h2>{{ (kind === 'KIPIMO' ? 'CATALOG.PICK_KIPIMO_TITLE' : 'CATALOG.PICK_TITLE') | translate }}</h2>
+      <p>{{ (step() === 1 ? (kind === 'KIPIMO' ? 'CATALOG.PICK_KIPIMO_STEP1' : 'CATALOG.PICK_STEP1') : 'CATALOG.PICK_STEP2') | translate }}</p>
     </div>
  @if (offerManual && step() === 1) {
       <button type="button" class="ghost-btn" (click)="manual()">{{ 'CATALOG.TYPE_OTHER' | translate }}</button>
@@ -15,7 +15,7 @@
   @if (loading()) {
     <div class="empty">...</div>
   } @else if (rows().length === 0) {
-    <div class="empty">{{ 'CATALOG.NO_CATALOG' | translate }}</div>
+    <div class="empty">{{ (kind === 'KIPIMO' ? 'CATALOG.NO_KIPIMO_CATALOG' : 'CATALOG.NO_CATALOG') | translate }}</div>
   } @else if (step() === 1) {
     <div class="search">
       <mat-icon>search</mat-icon>
@@ -31,7 +31,7 @@
             <small>{{ pack(r) }}@if (r.barcode) { · {{ r.barcode }} }</small>
           </span>
           @if (r.added) {
-            <span class="badge">{{ 'CATALOG.IN_BRANCH' | translate }} · {{ r.price | number }}</span>
+            <span class="badge">{{ 'CATALOG.IN_BRANCH' | translate }}@if (kind !== 'KIPIMO') { · {{ r.price | number }} }</span>
           }
         </label>
       }
@@ -39,18 +39,25 @@
   } @else {
     <div class="list">
       @for (r of ticked(); track r.uid) {
-        <div class="price-row">
+        <div class="price-row" [class.kipimo]="kind === 'KIPIMO'">
           <div class="main">
             <strong>{{ r.name }}</strong>
             @if (detail(r)) { <span class="detail">{{ detail(r) }}</span> }
             <small>{{ pack(r) }}</small>
           </div>
-          <label>{{ 'CATALOG.SELL_PER' | translate: { unit: (r.unit || 'chupa').toLowerCase() } }}
-            <input type="number" min="1" placeholder="TSh" [ngModel]="r.sell" (ngModelChange)="setPrice(r, 'sell', $event)" />
-          </label>
-          <label>{{ 'CATALOG.BUY_PER_PACK' | translate: { pack: (r.packUnit || r.unit || '').toLowerCase() } }}
-            <input type="number" min="1" placeholder="TSh" [ngModel]="r.buy" (ngModelChange)="setPrice(r, 'buy', $event)" />
-          </label>
+          @if (kind === 'KIPIMO') {
+            <!-- A kipimo is not sold itself: only what one kilo (or top rung) costs. -->
+            <label>{{ 'CATALOG.BUY_PER_PACK' | translate: { pack: buyUnit(r).toLowerCase() } }}
+              <input type="number" min="1" placeholder="TSh" [ngModel]="r.buy" (ngModelChange)="setPrice(r, 'buy', $event)" />
+            </label>
+          } @else {
+            <label>{{ 'CATALOG.SELL_PER' | translate: { unit: (r.unit || 'chupa').toLowerCase() } }}
+              <input type="number" min="1" placeholder="TSh" [ngModel]="r.sell" (ngModelChange)="setPrice(r, 'sell', $event)" />
+            </label>
+            <label>{{ 'CATALOG.BUY_PER_PACK' | translate: { pack: (r.packUnit || r.unit || '').toLowerCase() } }}
+              <input type="number" min="1" placeholder="TSh" [ngModel]="r.buy" (ngModelChange)="setPrice(r, 'buy', $event)" />
+            </label>
+          }
         </div>
       }
     </div>

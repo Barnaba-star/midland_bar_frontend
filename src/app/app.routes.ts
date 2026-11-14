@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { posFullAccessGuard, posNoCashierGuard, posNoStoreKeeperGuard, stockCountGuard } from './pos/pos-role.guard';
+import { posFullAccessGuard, posNoCashierGuard, posNoStoreKeeperGuard, stockCountGuard, stockCutGuard } from './pos/pos-role.guard';
 import { settingsGuard, settingsManageGuard, settingsRootOnlyGuard } from './settings/settings-role.guard';
 import { adminGuard, adminManageGuard, adminRootOnlyGuard } from './admin/admin-role.guard';
 import { staffSellLockGuard } from './pos/bar-staff-sell/staff-sell-lock';
@@ -182,6 +182,12 @@ export const routes: Routes = [
         path: 'stockTake',
         canActivate: [stockCountGuard],
         loadComponent:()=>import('./pos/stock-take/stock-take-page').then(m=>m.StockTakePage)
+      },
+      {
+        // Kugawanya nyama: meat cut and the pieces counted into stock (owner, 2026-11-14).
+        path: 'cut',
+        canActivate: [stockCutGuard],
+        loadComponent:()=>import('./pos/stock-cut/stock-cut').then(m=>m.StockCutPage)
       },
       {
         // Suppliers, purchase orders and buying prices (VIEW_STORE on the backend).

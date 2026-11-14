@@ -67,3 +67,13 @@ export const stockCountGuard: CanActivateFn = () => {
   const router = inject(Router);
   return auth.hasPermission('SAVE_STORE') ? true : router.createUrlTree(['/pos']);
 };
+
+/** Kugawanya nyama (owner, 2026-11-14): the store keeper, the manager, the cook (CUT_STOCK), or a reader (VIEW_STORE). */
+export const STOCK_CUT_ROUTE = '/pos/cut';
+export const STOCK_CUT_PERMISSIONS = ['SAVE_STORE', 'CUT_STOCK', 'VIEW_STORE'];
+
+export const stockCutGuard: CanActivateFn = () => {
+  const auth = inject(Authentication);
+  const router = inject(Router);
+  return STOCK_CUT_PERMISSIONS.some((p) => auth.hasPermission(p)) ? true : router.createUrlTree(['/pos']);
+};

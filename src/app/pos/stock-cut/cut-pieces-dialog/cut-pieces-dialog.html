@@ -1,0 +1,49 @@
+<div class="pick">
+  <div class="pick-head">
+    <div>
+      <h2>{{ 'CUT.PIECES_TITLE' | translate }}</h2>
+      <p>{{ data.rawName }} · {{ 'CUT.PIECES_SUB' | translate: { unit: unit() } }}</p>
+    </div>
+    <button type="button" class="icon-btn" (click)="close()" [attr.aria-label]="'COMMON.CLOSE' | translate">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  @if (loading()) {
+    <div class="empty">...</div>
+  } @else {
+    <div class="list">
+      @for (r of rows(); track $index; let i = $index) {
+        <div class="price-row piece-row">
+          <label>{{ 'CATALOG.PIECE_NAME' | translate }}
+            <input [ngModel]="r.name" (ngModelChange)="patch(i, 'name', $event)" placeholder="Mshikaki" [readonly]="!!r.uid" />
+          </label>
+          <label>{{ 'CATALOG.PIECE_MIN' | translate: { unit: unit() } }}
+            <input type="number" min="1" inputmode="numeric" [ngModel]="r.min" (ngModelChange)="patch(i, 'min', $event)" />
+          </label>
+          <label>{{ 'CATALOG.PIECE_MAX' | translate }}
+            <input type="number" min="1" inputmode="numeric" [ngModel]="r.max" (ngModelChange)="patch(i, 'max', $event)" />
+          </label>
+          @if (!r.uid) {
+            <button type="button" class="icon-btn" (click)="remove(i)" [attr.aria-label]="'COMMON.DELETE' | translate"><mat-icon>close</mat-icon></button>
+          } @else {
+            <span></span>
+          }
+        </div>
+      }
+      <button type="button" class="ghost-btn add-piece" (click)="add()">+ {{ 'CATALOG.ADD_PIECE' | translate }}</button>
+      <small class="tip">{{ 'CUT.PIECES_TIP' | translate }}</small>
+    </div>
+  }
+
+  @if (error()) { <div class="err">{{ error() }}</div> }
+
+  <div class="pick-foot">
+    @if (data.cutSource) {
+      <button type="button" class="ghost-btn danger" [disabled]="saving()" (click)="stopCutting()">{{ 'CUT.STOP' | translate }}</button>
+    }
+    <span class="count"></span>
+    <button type="button" class="ghost-btn" (click)="close()">{{ 'COMMON.CANCEL' | translate }}</button>
+    <button type="button" class="primary-btn" [disabled]="saving() || loading()" (click)="save()">{{ 'COMMON.SAVE' | translate }}</button>
+  </div>
+</div>

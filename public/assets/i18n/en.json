@@ -1886,7 +1886,13 @@
     "SALE_UNIT_COUNT_PH": "Usually 1 - e.g. 1 Nusu",
     "SOURCE_NOTE_LEVEL": "From {{name}}: {{n}} × {{level}}",
     "DESCRIPTION_FLAVOUR": "Flavour and description",
-    "DESCRIPTION_FLAVOUR_PH": "Flavours and description: sweet, lime, bitter, cold… - staff search drinks by these words"
+    "DESCRIPTION_FLAVOUR_PH": "Flavours and description: sweet, lime, bitter, cold… - staff search drinks by these words",
+    "FOOD_SOURCE": "Its measure - where does this food come from?",
+    "FOOD_SOURCE_PH": "Choose its measure first",
+    "FOOD_SOURCE_NONE_YET": "No food measure yet - register one first in Setting > Services > Measure",
+    "SOURCE_SELF_ONE": "Counted on its own, one by one",
+    "BUYING_PRICE_ONE": "Buying price of one",
+    "MAKE_COST": "Cost to make one (optional)"
   },
   "STAFF_FORM": {
     "FIRST_NAME": "First name",

@@ -151,7 +151,10 @@ export class FormComponent implements OnInit, OnDestroy {
   }
 
   onSubmit() {
-    if (this.form.valid) {
+    // A field hidden by visibleWhen does not block saving (owner, 2026-11-14:
+    // the product form shows a food's kipimo, a drink's crate - never both).
+    const blocking = this.fields.some((f) => this.shouldShowField(f) && this.form.get(f.name)?.invalid);
+    if (!blocking) {
       const formValue = { ...this.form.value };
       this.fields.forEach((field) => {
         if (field.type === 'date' && formValue[field.name] instanceof Date) {

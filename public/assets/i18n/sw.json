@@ -1886,7 +1886,13 @@
     "SALE_UNIT_COUNT_PH": "Kawaida 1 - mfano Nusu 1",
     "SOURCE_NOTE_LEVEL": "Inatoka: {{name}}: {{n}} × {{level}}",
     "DESCRIPTION_FLAVOUR": "Ladha na maelezo",
-    "DESCRIPTION_FLAVOUR_PH": "Ladha na maelezo: tamu, ndimu, chungu, baridi… - wahudumu wanatafuta kinywaji kwa maneno haya"
+    "DESCRIPTION_FLAVOUR_PH": "Ladha na maelezo: tamu, ndimu, chungu, baridi… - wahudumu wanatafuta kinywaji kwa maneno haya",
+    "FOOD_SOURCE": "Kipimo chake - chakula hiki kinatoka wapi?",
+    "FOOD_SOURCE_PH": "Chagua kipimo kwanza",
+    "FOOD_SOURCE_NONE_YET": "Bado hakuna kipimo cha chakula - kisajili kwanza kwenye Setting > Huduma > Kipimo",
+    "SOURCE_SELF_ONE": "Inahesabiwa yenyewe, moja moja",
+    "BUYING_PRICE_ONE": "Bei ya kununua kimoja",
+    "MAKE_COST": "Gharama ya kutengeneza kimoja (hiari)"
   },
   "STAFF_FORM": {
     "FIRST_NAME": "Jina la kwanza",

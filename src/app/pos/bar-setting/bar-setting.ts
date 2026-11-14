@@ -273,10 +273,36 @@ private loadStockItems(then: () => void) {
  * a mshikaki takes 1 unit of beef, a robo takes 5.
  */
 private serviceFormFields(): FormField[] {
+  // Chakula (owner, 2026-11-14): its kipimo first - where it comes from -
+  // then only the prices that fit that choice; crates are for drinks.
+  const food = (v: any) => v?.category === 'FOOD';
+  const source = (v: any): string => (food(v) ? v?.foodSource : v?.stockSource) || '';
+  const linked = (v: any) => source(v).includes('|');
+  const bottled = (v: any) => source(v) === 'SELF' && (v?.category === 'DRINK' || v?.category === 'JUICE');
+  const levelOptions = (items: any[]) => items.flatMap((item) => this.ladderOf(item).map((level) => ({
+    value: `${item.uid}|${level}`,
+    label: this.translate.instant('PRODUCT_FORM.SOURCE_FROM_LEVEL', { name: item.serviceName, level }),
+  })));
+  const foodItems = this.stockItems.filter((i) => (i.category || 'FOOD') === 'FOOD');
   return [
     { name: 'serviceName', type: 'text', label: 'PRODUCT_FORM.NAME', placeholder: 'PRODUCT_FORM.NAME_PH', required: true },
     { name: 'category', type: 'select', label: 'PRODUCT_FORM.CATEGORY', placeholder: 'PRODUCT_FORM.CATEGORY', required: true, options: PRODUCT_CATEGORY_OPTIONS },
-    { name: 'price', type: 'number', label: 'PRODUCT_FORM.SELLING_PRICE', placeholder: 'PRODUCT_FORM.SELLING_PRICE_PH', required: true },
+    {
+      // Chakula: chosen, never assumed - the meat it is cut from, or not counted.
+      name: 'foodSource',
+      type: 'select',
+      searchable: true,
+      label: 'PRODUCT_FORM.FOOD_SOURCE',
+      placeholder: 'PRODUCT_FORM.FOOD_SOURCE_PH',
+      hint: foodItems.length ? undefined : 'PRODUCT_FORM.FOOD_SOURCE_NONE_YET',
+      required: true,
+      visibleWhen: food,
+      options: [
+        ...levelOptions(foodItems),
+        { value: 'NONE', label: 'PRODUCT_FORM.SOURCE_NONE' },
+        { value: 'SELF', label: 'PRODUCT_FORM.SOURCE_SELF_ONE' },
+      ],
+    },
     {
       name: 'stockSource',
       type: 'select',
@@ -284,20 +310,24 @@ private serviceFormFields(): FormField[] {
       label: 'PRODUCT_FORM.STOCK_SOURCE',
       placeholder: 'PRODUCT_FORM.STOCK_SOURCE',
       required: true,
+      visibleWhen: (v: any) => !food(v),
       options: [
         { value: 'SELF', label: 'PRODUCT_FORM.SOURCE_SELF' },
         { value: 'NONE', label: 'PRODUCT_FORM.SOURCE_NONE' },
         // One choice per measure of each stock item: "Beef › Nusu".
-        ...this.stockItems.flatMap((item) => this.ladderOf(item).map((level) => ({
-          value: `${item.uid}|${level}`,
-          label: this.translate.instant('PRODUCT_FORM.SOURCE_FROM_LEVEL', { name: item.serviceName, level }),
-        }))),
+        ...levelOptions(this.stockItems),
       ],
     },
-    { name: 'saleUnitCount', type: 'number', label: 'PRODUCT_FORM.SALE_UNIT_COUNT', placeholder: 'PRODUCT_FORM.SALE_UNIT_COUNT_PH' },
-    { name: 'packUnit', type: 'select', label: 'PRODUCT_FORM.PACK_UNIT', placeholder: 'PRODUCT_FORM.PACK_UNIT', options: PRODUCT_PACK_OPTIONS },
-    { name: 'unitsPerPack', type: 'number', label: 'PRODUCT_FORM.UNITS_PER_PACK', placeholder: 'PRODUCT_FORM.UNITS_PER_PACK_PH' },
-    { name: 'buyingPrice', type: 'number', label: 'PRODUCT_FORM.BUYING_PRICE', placeholder: 'PRODUCT_FORM.BUYING_PRICE_PH' },
+    { name: 'saleUnitCount', type: 'number', label: 'PRODUCT_FORM.SALE_UNIT_COUNT', placeholder: 'PRODUCT_FORM.SALE_UNIT_COUNT_PH', visibleWhen: linked },
+    { name: 'price', type: 'number', label: 'PRODUCT_FORM.SELLING_PRICE', placeholder: 'PRODUCT_FORM.SELLING_PRICE_PH', required: true },
+    // Bought by the crate / carton: drinks and juice counted on their own.
+    { name: 'packUnit', type: 'select', label: 'PRODUCT_FORM.PACK_UNIT', placeholder: 'PRODUCT_FORM.PACK_UNIT', options: PRODUCT_PACK_OPTIONS, visibleWhen: bottled },
+    { name: 'unitsPerPack', type: 'number', label: 'PRODUCT_FORM.UNITS_PER_PACK', placeholder: 'PRODUCT_FORM.UNITS_PER_PACK_PH', visibleWhen: bottled },
+    { name: 'buyingPrice', type: 'number', label: 'PRODUCT_FORM.BUYING_PRICE', placeholder: 'PRODUCT_FORM.BUYING_PRICE_PH', visibleWhen: bottled },
+    // Counted on its own but not a drink: one at a time, no crate.
+    { name: 'buyingOne', type: 'number', label: 'PRODUCT_FORM.BUYING_PRICE_ONE', placeholder: 'PRODUCT_FORM.BUYING_PRICE_PH', visibleWhen: (v: any) => source(v) === 'SELF' && !bottled(v) },
+    // Not counted (chips): what one costs to make, if they know.
+    { name: 'makeCost', type: 'number', label: 'PRODUCT_FORM.MAKE_COST', placeholder: 'PRODUCT_FORM.BUYING_PRICE_PH', visibleWhen: (v: any) => source(v) === 'NONE' },
     // Flavours go here: Staff Sell's drink search reads them ("tamu ndimu").
     { name: 'description', type: 'textarea', label: 'PRODUCT_FORM.DESCRIPTION_FLAVOUR', placeholder: 'PRODUCT_FORM.DESCRIPTION_FLAVOUR_PH' },
   ];
@@ -499,15 +529,19 @@ private openServiceDialog(kind: 'SERVICE' | 'STOCK_ITEM', row?: any) {
   const title = row
     ? (isStockItem ? 'PRODUCT_FORM.EDIT_STOCK_ITEM_TITLE' : 'PRODUCT_FORM.EDIT_TITLE')
     : (isStockItem ? 'PRODUCT_FORM.ADD_STOCK_ITEM_TITLE' : 'PRODUCT_FORM.ADD_TITLE');
+  const rowSource = row
+    ? (row.stockSourceUid ? `${row.stockSourceUid}|${row.saleUnitName ?? ''}` : (row.trackStock ? 'SELF' : 'NONE'))
+    : 'SELF';
   const formData = row
     ? {
         ...row,
-        stockSource: row.stockSourceUid
-          ? `${row.stockSourceUid}|${row.saleUnitName ?? ''}`
-          : (row.trackStock ? 'SELF' : 'NONE'),
+        stockSource: rowSource,
+        foodSource: row.category === 'FOOD' ? rowSource : '',
+        buyingOne: row.buyingPrice,
+        makeCost: row.buyingPrice,
         saleUnitCount: row.saleUnitCount ?? row.unitsPerSale ?? 1,
       }
-    : (isStockItem ? {} : { stockSource: 'SELF', saleUnitCount: 1 });
+    : (isStockItem ? {} : { stockSource: 'SELF', foodSource: '', saleUnitCount: 1 });
 
   const dialogRef = this.dialog.open(DialogComponent, {
     width: '720px',
@@ -537,6 +571,16 @@ private openServiceDialog(kind: 'SERVICE' | 'STOCK_ITEM', row?: any) {
     if (isStockItem) {
       dto.unit = data.unit;
     } else {
+      // The source and prices that were on show for this group (owner, 2026-11-14).
+      data.stockSource = (data.category === 'FOOD' ? data.foodSource : data.stockSource) || 'SELF';
+      const bottled = data.stockSource === 'SELF' && (data.category === 'DRINK' || data.category === 'JUICE');
+      const num = (v: any) => (v === '' || v === null || v === undefined ? undefined : v);
+      dto.packUnit = bottled ? (data.packUnit || undefined) : undefined;
+      dto.unitsPerPack = bottled ? num(data.unitsPerPack) : undefined;
+      dto.buyingPrice = data.stockSource.includes('|') ? undefined
+        : bottled ? num(data.buyingPrice)
+        : data.stockSource === 'SELF' ? num(data.buyingOne)
+        : num(data.makeCost);
       dto.price = data.price;
       const count = Number(data.saleUnitCount) || 1;
       if (typeof data.stockSource === 'string' && data.stockSource.includes('|')) {

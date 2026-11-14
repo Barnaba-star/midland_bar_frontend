@@ -30,6 +30,47 @@ app.get(/^\/downloads\/baronixtz-[\d.]+\.apk$/, (_req, res) => {
   res.redirect(302, 'https://api.baronixtz.com/public/app/latest/download');
 });
 
+/**
+ * A staff member's own app (owner, 2026-11-14): the manifest that makes their
+ * page (/m/<token>) install under their own name and initials - its own app
+ * on the phone beside BaronixTZ, opening straight on their page.
+ */
+const API_URL = process.env['API_URL'] || 'https://api.baronixtz.com';
+app.get('/m/:token/manifest.webmanifest', async (req, res) => {
+  const token = String(req.params['token'] || '');
+  if (!/^[a-z0-9]{20,48}$/.test(token)) {
+    res.status(404).end();
+    return;
+  }
+  let who: { name?: string; shortName?: string } = {};
+  try {
+    const r = await fetch(`${API_URL}/public/staffApp/${token}/who`);
+    who = ((await r.json()) as { data?: typeof who })?.data || {};
+  } catch {
+    // Offline backend: still a working manifest, with a plain name.
+  }
+  const icon = (size: number) => ({
+    src: `${API_URL}/public/staffApp/${token}/icon/${size}`,
+    sizes: `${size}x${size}`,
+    type: 'image/png',
+    purpose: 'any',
+  });
+  res.setHeader('Content-Type', 'application/manifest+json');
+  res.setHeader('Cache-Control', 'no-cache');
+  res.send(JSON.stringify({
+    id: `/m/${token}`,
+    name: who.name || 'Mhudumu',
+    short_name: who.shortName || who.name || 'Mhudumu',
+    description: 'Kamisheni na bili zako - BaronixTZ',
+    start_url: `/m/${token}`,
+    scope: `/m/${token}`,
+    display: 'standalone',
+    background_color: '#0e0c0a',
+    theme_color: '#2b2118',
+    icons: [icon(192), icon(512)],
+  }));
+});
+
 app.use(
   express.static(browserDistFolder, {
     maxAge: '1y',

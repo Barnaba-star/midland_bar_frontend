@@ -19,6 +19,7 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { StaffDetailsDialogComponent } from '../../Utils/component/dialogs/staff-details-dialog-component/staff-details-dialog-component';
 import { DeleteConfirmationComponent } from '../../Utils/component/dialogs/delete-confirmation-component/delete-confirmation-component';
 import { EmptyStateComponent } from '../../Utils/component/empty-state/empty-state';
+import { StaffQrDialog } from './staff-qr-dialog/staff-qr-dialog';
 import { StaffCodeIssuedDialog } from '../../Utils/component/dialogs/staff-code-issued-dialog/staff-code-issued-dialog';
 
 /** Stored as the backend's StaffCategory names. */
@@ -337,6 +338,16 @@ export class BarStaff implements OnInit{
    * a new one-time code + PIN is shown once; at their next sign-in they set
    * their own.
    */
+  get canSaveStaff(): boolean {
+    return this.visibility.hasPermission('SAVE_STAFF');
+  }
+
+  /** Their own app: the QR they scan with their phone (owner, 2026-11-14). */
+  onStaffQr(staff: any): void {
+    const name = [staff.firstName, staff.lastName].filter((v: string) => !!v).join(' ');
+    this.dialog.open(StaffQrDialog, { data: { staffUid: staff.uid, name }, autoFocus: false });
+  }
+
   onResetAccess(staff: any): void {
     const name = [staff.firstName, staff.middleName, staff.lastName].filter((x: string) => !!x && x.trim()).join(' ');
     this.dialog.open(DeleteConfirmationComponent, {

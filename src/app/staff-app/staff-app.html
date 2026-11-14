@@ -1,0 +1,82 @@
+<div class="sa">
+  @if (page(); as p) {
+    <header class="sa-top">
+      <div class="sa-avatar">
+        @if (photoUrl()) { <img [src]="photoUrl()" alt="" /> } @else { <span>{{ p.initials }}</span> }
+      </div>
+      <div class="sa-who">
+        <h1>{{ p.name }}</h1>
+        @if (p.branchName) { <p>{{ p.branchName }}</p> }
+      </div>
+      <button type="button" class="sa-refresh" (click)="load()" aria-label="Onyesha upya">⟳</button>
+    </header>
+
+    @if (!installed()) {
+      <div class="sa-install">
+        <div>
+          <strong>Weka kwenye simu yako</strong>
+          <p>Itakaa kama app yenye jina lako ({{ p.shortName }}), ufungue moja kwa moja bila login.</p>
+        </div>
+        @if (canInstall() || ios()) {
+          <button type="button" (click)="install()">Weka</button>
+        } @else {
+          <p class="sa-hint">Kwenye Chrome: menyu ⋮ › "Add to Home screen" / "Install app".</p>
+        }
+      </div>
+      @if (showIosHelp()) {
+        <p class="sa-hint">iPhone: bonyeza kitufe cha Share (□↑) chini, kisha "Add to Home Screen".</p>
+      }
+    }
+
+    <section class="sa-owed">
+      <span>Unadai</span>
+      <strong>TSh {{ p.owed | number }}</strong>
+      <small>Kamisheni ambayo bado hujalipwa</small>
+    </section>
+
+    <section class="sa-cards">
+      <div class="sa-card"><span>Leo</span><strong>{{ p.today | number }}</strong></div>
+      <div class="sa-card"><span>Mwezi huu</span><strong>{{ p.month.earned | number }}</strong></div>
+      <div class="sa-card"><span>Umelipwa mwezi huu</span><strong>{{ p.month.paid | number }}</strong></div>
+      @if (p.month.loss) { <div class="sa-card bad"><span>Upungufu mwezi huu</span><strong>{{ p.month.loss | number }}</strong></div> }
+      @if (p.month.bonus) { <div class="sa-card good"><span>Bonasi mwezi huu</span><strong>{{ p.month.bonus | number }}</strong></div> }
+    </section>
+
+    <section class="sa-block">
+      <h2>Bili zako zilizo wazi <em>{{ p.openBills.length }}</em></h2>
+      @if (p.openBills.length) {
+        @for (b of p.openBills; track b.code) {
+          <div class="sa-row"><span>{{ b.code }}</span><strong>TSh {{ b.amount - b.paid | number }}</strong></div>
+        }
+        <div class="sa-row total"><span>Jumla</span><strong>TSh {{ p.openBillsTotal | number }}</strong></div>
+      } @else {
+        <p class="sa-empty">Huna bili iliyo wazi.</p>
+      }
+    </section>
+
+    <section class="sa-block">
+      <h2>Kamisheni kwa siku</h2>
+      @for (d of p.days; track d.date) {
+        <div class="sa-day">
+          <div>
+            <strong>{{ d.date | date: 'EEE d MMM' }}</strong>
+            <small>
+              Umepata {{ d.earned | number }}
+              @if (d.paid) { · umelipwa {{ d.paid | number }} }
+              @if (d.loss) { · upungufu {{ d.loss | number }} }
+              @if (d.bonus) { · bonasi {{ d.bonus | number }} }
+            </small>
+          </div>
+          @if (d.remaining > 0) { <em class="due">{{ d.remaining | number }}</em> } @else { <em class="paid">Imelipwa</em> }
+        </div>
+      } @empty {
+        <p class="sa-empty">Bado hakuna kamisheni siku 60 zilizopita.</p>
+      }
+    </section>
+    <footer class="sa-foot">BaronixTZ</footer>
+  } @else if (error()) {
+    <div class="sa-msg"><strong>{{ error() }}</strong><button type="button" (click)="load()">Jaribu tena</button></div>
+  } @else {
+    <div class="sa-msg">Inafungua…</div>
+  }
+</div>

@@ -117,6 +117,11 @@ export const routes: Routes = [
   loadComponent: () => import('./customer-table/customer-table').then(m => m.CustomerTable)
 },
 {
+  // A staff member's own app behind their QR in POS > Watumishi - no login (owner, 2026-11-14).
+  path: 'm/:token',
+  loadComponent: () => import('./staff-app/staff-app').then(m => m.StaffApp)
+},
+{
   path: 'login',
   loadComponent: () => import('./login/login').then(m => m.Login)
 },

@@ -218,6 +218,14 @@
                           <span>{{ 'COMMON.EDIT' | translate }}</span>
                         </button>
 
+                        @if (canSaveStaff) {
+                        <!-- Their own app on their phone: commission and bills, no login (owner, 2026-11-14). -->
+                        <button type="button" class="row-action view" (click)="onStaffQr(staff)">
+                          <mat-icon>qr_code_2</mat-icon>
+                          <span>QR</span>
+                        </button>
+                        }
+
                         <!-- Forgot their code or PIN: a new one-time pair, the old one stops working. -->
                         <button type="button" class="row-action view" (click)="onResetAccess(staff)" [title]="'STAFF_PAGE.NEW_CODE_HINT' | translate">
                           <mat-icon>key</mat-icon>

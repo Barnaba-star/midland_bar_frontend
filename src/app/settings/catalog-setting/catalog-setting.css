@@ -330,7 +330,8 @@ td small {
   padding-bottom: 10px;
 }
 
-.sub-row input {
+.sub-row input,
+.sub-row select {
   height: 38px;
   border: 1px solid #e8dcc8;
   border-radius: 8px;

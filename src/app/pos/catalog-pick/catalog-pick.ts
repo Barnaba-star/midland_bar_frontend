@@ -20,6 +20,9 @@ interface Row extends BranchCatalogItem {
  *
  * kind KIPIMO (owner, 2026-11-14): the main office's vipimo (meat, rice)
  * instead - only a buying price, since a kipimo is not sold itself.
+ *
+ * MAPISHI (owner, 2026-11-15): a dish of the main office, made from vipimo -
+ * only a selling price; it waits until the branch has taken its vipimo.
  */
 @Component({
   selector: 'app-catalog-pick',
@@ -73,7 +76,7 @@ export class CatalogPick implements OnInit {
     this.catalog.forBranch().subscribe({
       next: (r) => {
         const isKipimo = this.kind === 'KIPIMO';
-        this.rows.set((r.data || []).filter((c) => (c.category === 'KIPIMO') === isKipimo).map((c) => ({ ...c, ticked: this.preselected.has(c.uid), sell: c.price ?? null, buy: c.buyingPrice ?? null })));
+        this.rows.set((r.data || []).filter((c) => (c.category === 'KIPIMO') === isKipimo).map((c) => ({ ...c, ticked: this.preselected.has(c.uid) && !(c.category === 'MAPISHI' && c.missing?.length), sell: c.price ?? null, buy: c.buyingPrice ?? null })));
         if (this.preselected.size && this.ticked().length) this.step.set(2);
         this.loading.set(false);
       },
@@ -81,7 +84,17 @@ export class CatalogPick implements OnInit {
     });
   }
 
+  isDish(r: Row): boolean {
+    return r.category === 'MAPISHI';
+  }
+
+  /** A dish whose vipimo the branch has not taken yet cannot be ticked. */
+  blocked(r: Row): boolean {
+    return this.isDish(r) && !!r.missing?.length;
+  }
+
   toggle(row: Row): void {
+    if (this.blocked(row)) return;
     this.rows.set(this.rows().map((r) => (r.uid === row.uid ? { ...r, ticked: !r.ticked } : r)));
     this.error.set('');
   }
@@ -98,6 +111,7 @@ export class CatalogPick implements OnInit {
 
   pack(r: Row): string {
     if (r.category === 'KIPIMO') return kipimoSummary(r, this.translate.instant('CATALOG.CUT_WORD'));
+    if (r.category === 'MAPISHI') return r.recipeText || '';
     return r.packUnit ? `${r.unitsPerPack} ${r.unit || ''} / ${r.packUnit}` : (r.unit || '');
   }
 
@@ -118,13 +132,13 @@ export class CatalogPick implements OnInit {
   save(): void {
     const picks = this.ticked();
     const isKipimo = this.kind === 'KIPIMO';
-    if (picks.some((r) => (!isKipimo && (!r.sell || r.sell <= 0)) || !r.buy || r.buy <= 0)) {
+    if (picks.some((r) => (!isKipimo && (!r.sell || r.sell <= 0)) || (!this.isDish(r) && (!r.buy || r.buy <= 0)))) {
       this.error.set(this.translate.instant(isKipimo ? 'CATALOG.BUY_PRICE_REQUIRED' : 'CATALOG.PRICES_REQUIRED'));
       return;
     }
     this.saving.set(true);
     this.error.set('');
-    this.catalog.addToBranch(picks.map((r) => ({ catalogUid: r.uid, price: isKipimo ? null : r.sell!, buyingPrice: r.buy! }))).subscribe({
+    this.catalog.addToBranch(picks.map((r) => ({ catalogUid: r.uid, price: isKipimo ? null : r.sell!, buyingPrice: this.isDish(r) ? 0 : r.buy! }))).subscribe({
       next: (res) => {
         this.saving.set(false);
         const results = res.data || [];

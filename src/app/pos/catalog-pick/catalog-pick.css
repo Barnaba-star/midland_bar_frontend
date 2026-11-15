@@ -198,3 +198,7 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* A dish waiting for its vipimo (owner, 2026-11-15). */
+.row.blocked { opacity: 0.6; cursor: not-allowed; }
+.row .missing { color: var(--warn, #d97706); font-weight: 600; }

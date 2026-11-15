@@ -19,6 +19,13 @@ export interface CatalogCutPiece {
   max?: number | null;
 }
 
+/** One kipimo a dish takes per sale: 3 x Mshikaki of Nyama (owner, 2026-11-15). */
+export interface RecipePart {
+  kipimoUid: string;
+  unit: string;
+  count: number | null;
+}
+
 /**
  * A drink the main office describes once for every branch (owner, 2026-11-14).
  * Category KIPIMO is a stock item (meat, rice) - cut and counted (CUT) or on
@@ -41,6 +48,8 @@ export interface CatalogItem {
   method?: 'CUT' | 'LADDER' | null;
   ladder?: CatalogRung[] | null;
   cutPieces?: CatalogCutPiece[] | null;
+  /** MAPISHI only: the vipimo one sale takes, the main one first. */
+  recipe?: RecipePart[] | null;
 }
 
 /** The same drink as one branch sees it, with its prices there if it sells it. */
@@ -51,6 +60,10 @@ export interface BranchCatalogItem extends CatalogItem {
   serviceUid?: string | null;
   price?: number | null;
   buyingPrice?: number | null;
+  /** MAPISHI: "3 x Mshikaki (Nyama) + 1 x Sahani (Mchele)". */
+  recipeText?: string | null;
+  /** MAPISHI: the vipimo this branch has not taken yet. */
+  missing?: string[] | null;
 }
 
 export interface CatalogPick {
@@ -67,6 +80,16 @@ export function kipimoSummary(c: CatalogItem, cutWord: string): string {
     return rungs.map((r, i) => (i === 0 ? r.name : `${r.name} (${r.per})`)).join(' → ');
   }
   return `${cutWord}: ${(c.cutPieces || []).map((p) => p.name).join(', ')}`;
+}
+
+/** What a dish may take of a Kipimo: its rungs, or its pieces and the raw weight. */
+export function kipimoMeasures(c: CatalogItem): string[] {
+  if (c.method === 'LADDER') return (c.ladder || []).map((r) => r.name);
+  const unit = (c.unit || 'Kilo').trim();
+  const l = unit.toLowerCase();
+  const raw = ['kilo', 'kg', 'kilogramu', 'kilogram'].includes(l) ? ['Gramu', unit]
+    : ['lita', 'litre', 'liter'].includes(l) ? ['Mililita', unit] : [unit];
+  return [...(c.cutPieces || []).map((p) => p.name), ...raw];
 }
 
 /** The unit a Kipimo is bought by: the cut unit, or the ladder's top rung. */

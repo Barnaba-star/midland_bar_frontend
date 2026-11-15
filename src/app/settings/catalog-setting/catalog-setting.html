@@ -6,7 +6,7 @@
     </div>
     @if (canEdit && !form()) {
       <button type="button" class="primary-btn" (click)="add()">
-        <mat-icon>add</mat-icon> {{ (view() === 'VIPIMO' ? 'CATALOG.ADD_KIPIMO' : 'CATALOG.ADD') | translate }}
+        <mat-icon>add</mat-icon> {{ (view() === 'VIPIMO' ? 'CATALOG.ADD_KIPIMO' : view() === 'MAPISHI' ? 'CATALOG.ADD_DISH' : 'CATALOG.ADD') | translate }}
       </button>
     }
   </div>
@@ -19,14 +19,20 @@
     <button type="button" [class.active]="view() === 'VIPIMO'" (click)="view.set('VIPIMO')">
       {{ 'CATALOG.TAB_VIPIMO' | translate }} <span>{{ kipimoCount() }}</span>
     </button>
+    <button type="button" [class.active]="view() === 'MAPISHI'" (click)="view.set('MAPISHI')">
+      {{ 'CATALOG.TAB_MAPISHI' | translate }} <span>{{ dishCount() }}</span>
+    </button>
   </div>
   @if (view() === 'VIPIMO' && !form()) {
     <p class="cat-hint">{{ 'CATALOG.KIPIMO_HINT' | translate }}</p>
   }
+  @if (view() === 'MAPISHI' && !form()) {
+    <p class="cat-hint">{{ 'CATALOG.DISH_HINT' | translate }}</p>
+  }
 
   @if (form(); as f) {
     <div class="cat-form">
-      <h3>{{ (f.category === 'KIPIMO' ? (f.uid ? 'CATALOG.EDIT_KIPIMO' : 'CATALOG.ADD_KIPIMO') : (f.uid ? 'CATALOG.EDIT' : 'CATALOG.ADD')) | translate }}</h3>
+      <h3>{{ (f.category === 'KIPIMO' ? (f.uid ? 'CATALOG.EDIT_KIPIMO' : 'CATALOG.ADD_KIPIMO') : f.category === 'MAPISHI' ? (f.uid ? 'CATALOG.EDIT_DISH' : 'CATALOG.ADD_DISH') : (f.uid ? 'CATALOG.EDIT' : 'CATALOG.ADD')) | translate }}</h3>
       <div class="grid">
         <label>{{ 'CATALOG.NAME' | translate }} *
           <input [ngModel]="f.name" (ngModelChange)="patch('name', $event)" placeholder="Castle Lite" />
@@ -42,9 +48,15 @@
             <option value="DRINK">{{ 'CATALOG.CAT_DRINK' | translate }}</option>
             <option value="JUICE">{{ 'CATALOG.CAT_JUICE' | translate }}</option>
             <option value="KIPIMO">{{ 'CATALOG.CAT_KIPIMO' | translate }}</option>
+            <option value="MAPISHI">{{ 'CATALOG.CAT_MAPISHI' | translate }}</option>
           </select>
         </label>
-        @if (f.category !== 'KIPIMO') {
+        @if (f.category === 'MAPISHI') {
+          <label>{{ 'CATALOG.DISH_UNIT' | translate }}
+            <input [ngModel]="f.unit" (ngModelChange)="patch('unit', $event)" placeholder="Sahani" />
+          </label>
+        }
+        @if (f.category !== 'KIPIMO' && f.category !== 'MAPISHI') {
           <label>{{ 'CATALOG.UNIT' | translate }}
             <input [ngModel]="f.unit" (ngModelChange)="patch('unit', $event)" placeholder="Chupa" />
           </label>
@@ -60,7 +72,7 @@
         <label>{{ 'CATALOG.BARCODE' | translate }}
           <input [ngModel]="f.barcode" (ngModelChange)="patch('barcode', $event)" />
         </label>
-        @if (f.category !== 'KIPIMO') {
+        @if (f.category !== 'KIPIMO' && f.category !== 'MAPISHI') {
           <label>{{ 'CATALOG.PACK_BARCODE' | translate }}
             <input [ngModel]="f.packBarcode" (ngModelChange)="patch('packBarcode', $event)" />
           </label>
@@ -138,6 +150,42 @@
           </div>
         }
       }
+      <!-- Mapishi: the vipimo one sale takes, the main one first (owner, 2026-11-15). -->
+      @if (f.category === 'MAPISHI') {
+        <div class="sub-list">
+          <span class="method-label">{{ 'CATALOG.RECIPE' | translate }}</span>
+          @if (!vipimo().length) {
+            <small class="sub-tip">{{ 'CATALOG.RECIPE_NO_VIPIMO' | translate }}</small>
+          }
+          @for (p of f.recipe || []; track $index; let i = $index) {
+            <div class="sub-row">
+              <label class="wide">{{ (i === 0 ? 'CATALOG.RECIPE_MAIN' : 'CATALOG.RECIPE_OTHER') | translate }}
+                <select [ngModel]="p.kipimoUid" (ngModelChange)="patchPart(i, 'kipimoUid', $event)">
+                  <option value="">{{ 'CATALOG.RECIPE_CHOOSE' | translate }}</option>
+                  @for (k of vipimo(); track k.uid) {
+                    <option [value]="k.uid">{{ label(k) }}</option>
+                  }
+                </select>
+              </label>
+              <label>{{ 'CATALOG.RECIPE_COUNT' | translate }}
+                <input type="number" min="1" inputmode="numeric" [ngModel]="p.count" (ngModelChange)="patchPart(i, 'count', $event)" />
+              </label>
+              <label>{{ 'CATALOG.RECIPE_UNIT' | translate }}
+                <select [ngModel]="p.unit" (ngModelChange)="patchPart(i, 'unit', $event)" [disabled]="!p.kipimoUid">
+                  @for (m of measures(p.kipimoUid); track m) {
+                    <option [value]="m">{{ m }}</option>
+                  }
+                </select>
+              </label>
+              <button type="button" class="ghost-btn danger icon" [disabled]="(f.recipe || []).length < 2" (click)="removePart(i)" [attr.aria-label]="'COMMON.DELETE' | translate">
+                <mat-icon>close</mat-icon>
+              </button>
+            </div>
+          }
+          <button type="button" class="ghost-btn" (click)="addPart()"><mat-icon>add</mat-icon> {{ 'CATALOG.ADD_PART' | translate }}</button>
+          <small class="sub-tip">{{ 'CATALOG.RECIPE_TIP' | translate }}</small>
+        </div>
+      }
       @if (error()) { <div class="err">{{ error() }}</div> }
       <div class="form-actions">
         <button type="button" class="ghost-btn" (click)="cancel()">{{ 'COMMON.CANCEL' | translate }}</button>
@@ -158,7 +206,7 @@
         <tr>
           <th>#</th>
           <th>{{ 'CATALOG.NAME' | translate }}</th>
-          <th>{{ (view() === 'VIPIMO' ? 'CATALOG.METHOD' : 'CATALOG.PACK') | translate }}</th>
+          <th>{{ (view() === 'VIPIMO' ? 'CATALOG.METHOD' : view() === 'MAPISHI' ? 'CATALOG.RECIPE' : 'CATALOG.PACK') | translate }}</th>
           <th>{{ 'CATALOG.BARCODE' | translate }}</th>
           @if (canEdit) { <th></th> }
         </tr>
@@ -168,7 +216,7 @@
           <tr>
             <td>{{ i + 1 }}</td>
             <td class="name">{{ label(c) }}
-              <small>{{ (c.category === 'KIPIMO' ? (c.method === 'LADDER' ? 'CATALOG.METHOD_LADDER' : 'CATALOG.METHOD_CUT') : c.category === 'JUICE' ? 'CATALOG.CAT_JUICE' : 'CATALOG.CAT_DRINK') | translate }}</small>
+              <small>{{ (c.category === 'KIPIMO' ? (c.method === 'LADDER' ? 'CATALOG.METHOD_LADDER' : 'CATALOG.METHOD_CUT') : c.category === 'MAPISHI' ? 'CATALOG.CAT_MAPISHI' : c.category === 'JUICE' ? 'CATALOG.CAT_JUICE' : 'CATALOG.CAT_DRINK') | translate }}</small>
             </td>
             <td>{{ packText(c) }}</td>
             <td class="codes">{{ c.barcode || '-' }}@if (c.packBarcode) {<br /><small>{{ c.packUnit }}: {{ c.packBarcode }}</small>}@if (c.qrCode) {<br /><small>QR: {{ c.qrCode }}</small>}</td>
@@ -181,7 +229,7 @@
           </tr>
         }
         @if (!loading() && shown().length === 0) {
-          <tr><td [attr.colspan]="canEdit ? 5 : 4" class="empty">{{ (view() === 'VIPIMO' ? 'CATALOG.EMPTY_KIPIMO' : 'CATALOG.EMPTY') | translate }}</td></tr>
+          <tr><td [attr.colspan]="canEdit ? 5 : 4" class="empty">{{ (view() === 'VIPIMO' ? 'CATALOG.EMPTY_KIPIMO' : view() === 'MAPISHI' ? 'CATALOG.EMPTY_DISH' : 'CATALOG.EMPTY') | translate }}</td></tr>
         }
       </tbody>
     </table>

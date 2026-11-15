@@ -23,12 +23,13 @@
     </div>
     <div class="list">
       @for (r of shown(); track r.uid) {
-        <label class="row" [class.on]="r.ticked">
-          <input type="checkbox" [checked]="r.ticked" (change)="toggle(r)" />
+        <label class="row" [class.on]="r.ticked" [class.blocked]="blocked(r)">
+          <input type="checkbox" [checked]="r.ticked" [disabled]="blocked(r)" (change)="toggle(r)" />
           <span class="main">
             <strong>{{ r.name }}</strong>
             @if (detail(r)) { <span class="detail">{{ detail(r) }}</span> }
             <small>{{ pack(r) }}@if (r.barcode) { · {{ r.barcode }} }</small>
+            @if (blocked(r)) { <small class="missing">{{ 'CATALOG.DISH_MISSING' | translate: { names: r.missing!.join(', ') } }}</small> }
           </span>
           @if (r.added) {
             <span class="badge">{{ 'CATALOG.IN_BRANCH' | translate }}@if (kind !== 'KIPIMO') { · {{ r.price | number }} }</span>
@@ -54,9 +55,11 @@
             <label>{{ 'CATALOG.SELL_PER' | translate: { unit: (r.unit || 'chupa').toLowerCase() } }}
               <input type="number" min="1" placeholder="TSh" [ngModel]="r.sell" (ngModelChange)="setPrice(r, 'sell', $event)" />
             </label>
-            <label>{{ 'CATALOG.BUY_PER_PACK' | translate: { pack: (r.packUnit || r.unit || '').toLowerCase() } }}
-              <input type="number" min="1" placeholder="TSh" [ngModel]="r.buy" (ngModelChange)="setPrice(r, 'buy', $event)" />
-            </label>
+            @if (!isDish(r)) {
+              <label>{{ 'CATALOG.BUY_PER_PACK' | translate: { pack: (r.packUnit || r.unit || '').toLowerCase() } }}
+                <input type="number" min="1" placeholder="TSh" [ngModel]="r.buy" (ngModelChange)="setPrice(r, 'buy', $event)" />
+              </label>
+            }
           }
         </div>
       }

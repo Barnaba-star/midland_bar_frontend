@@ -6,7 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Authentication } from '../../Utils/services/authentication';
 import { ConfirmDeleteDialogComponent } from '../../Utils/component/dialogs/confirm-delete-dialog-component/confirm-delete-dialog-component';
-import { CatalogCutPiece, CatalogItem, CatalogRung, CatalogService, kipimoSummary } from './catalog-service';
+import { CatalogCutPiece, CatalogItem, CatalogRung, CatalogService, RecipePart, kipimoMeasures, kipimoSummary } from './catalog-service';
 
 /**
  * Settings > Vinywaji (owner, 2026-11-14): the main office describes each
@@ -17,6 +17,9 @@ import { CatalogCutPiece, CatalogItem, CatalogRung, CatalogService, kipimoSummar
  * Vipimo too (owner, 2026-11-14): meat, rice - bought by the kilo and either
  * cut and counted (Mshikaki, Portion, Pande) or on a fixed ladder. Same list,
  * own tab.
+ *
+ * Mapishi (owner, 2026-11-15): a dish made from vipimo - which ones and how
+ * much of each per sale - written once here; a branch only adds its price.
  */
 @Component({
   selector: 'app-catalog-setting',
@@ -33,18 +36,20 @@ export class CatalogSetting implements OnInit {
   readonly saving = signal(false);
   readonly error = signal('');
   /** Vinywaji (drinks and juice) or Vipimo (stock items) - one tab at a time. */
-  readonly view = signal<'DRINKS' | 'VIPIMO'>('DRINKS');
+  readonly view = signal<'DRINKS' | 'VIPIMO' | 'MAPISHI'>('DRINKS');
 
   /** ROOT, DIRECTOR and ADMIN keep the list; STAFF only reads it. */
   readonly canEdit: boolean;
 
-  readonly drinkCount = computed(() => this.items().filter((c) => c.category !== 'KIPIMO').length);
+  readonly drinkCount = computed(() => this.items().filter((c) => this.tab(c) === 'DRINKS').length);
   readonly kipimoCount = computed(() => this.items().filter((c) => c.category === 'KIPIMO').length);
+  readonly dishCount = computed(() => this.items().filter((c) => c.category === 'MAPISHI').length);
+  /** The vipimo a dish can be made from. */
+  readonly vipimo = computed(() => this.items().filter((c) => c.category === 'KIPIMO'));
 
   readonly shown = computed(() => {
     const q = this.search().trim().toLowerCase();
-    const kipimo = this.view() === 'VIPIMO';
-    const list = this.items().filter((c) => (c.category === 'KIPIMO') === kipimo);
+    const list = this.items().filter((c) => this.tab(c) === this.view());
     if (!q) return list;
     return list.filter((c) =>
       [c.name, c.flavour, c.size, c.barcode, c.packBarcode, c.qrCode].some((v) => (v || '').toLowerCase().includes(q)));
@@ -71,12 +76,17 @@ export class CatalogSetting implements OnInit {
     });
   }
 
+  private tab(c: CatalogItem): 'DRINKS' | 'VIPIMO' | 'MAPISHI' {
+    return c.category === 'KIPIMO' ? 'VIPIMO' : c.category === 'MAPISHI' ? 'MAPISHI' : 'DRINKS';
+  }
+
   label(c: CatalogItem): string {
     return [c.name, c.flavour, c.size].filter((v) => !!v).join(' ');
   }
 
   packText(c: CatalogItem): string {
     if (c.category === 'KIPIMO') return kipimoSummary(c, this.translate.instant('CATALOG.CUT_WORD'));
+    if (c.category === 'MAPISHI') return this.recipeText(c);
     return c.packUnit ? `${c.unitsPerPack} ${c.unit || ''} / ${c.packUnit}` : (c.unit || '');
   }
 
@@ -86,11 +96,19 @@ export class CatalogSetting implements OnInit {
       this.form.set(this.asKipimo({ name: '', flavour: '', size: '', barcode: '', packBarcode: '', qrCode: '' }));
       return;
     }
+    if (this.view() === 'MAPISHI') {
+      this.form.set(this.asDish({ name: '', flavour: '', size: '', barcode: '', packBarcode: '', qrCode: '' }));
+      return;
+    }
     this.form.set({ name: '', flavour: '', size: '', category: 'DRINK', unit: 'Chupa', packUnit: 'Kreti', unitsPerPack: 24, barcode: '', packBarcode: '', qrCode: '' });
   }
 
   edit(c: CatalogItem): void {
     this.error.set('');
+    if (c.category === 'MAPISHI') {
+      this.form.set(this.asDish({ ...c, recipe: (c.recipe || []).map((p) => ({ ...p })) }));
+      return;
+    }
     if (c.category !== 'KIPIMO') {
       this.form.set({ ...c });
       return;
@@ -112,11 +130,63 @@ export class CatalogSetting implements OnInit {
     };
   }
 
+  /** A dish starts sold by the plate, with one empty kipimo to choose. */
+  private asDish(f: CatalogItem): CatalogItem {
+    return {
+      ...f,
+      category: 'MAPISHI',
+      method: null,
+      unit: f.unit && f.unit !== 'Chupa' ? f.unit : 'Sahani',
+      packUnit: null,
+      unitsPerPack: 1,
+      packBarcode: null,
+      recipe: f.recipe?.length ? f.recipe : [{ kipimoUid: '', unit: '', count: 1 }],
+    };
+  }
+
+  /** "3 x Mshikaki (Nyama) + 1 x Sahani (Mchele)". */
+  recipeText(c: CatalogItem): string {
+    return (c.recipe || []).map((p) => {
+      const k = this.items().find((x) => x.uid === p.kipimoUid);
+      return `${p.count} x ${p.unit} (${k ? this.label(k) : '?'})`;
+    }).join(' + ');
+  }
+
+  measures(kipimoUid: string): string[] {
+    const k = this.items().find((x) => x.uid === kipimoUid);
+    return k ? kipimoMeasures(k) : [];
+  }
+
+  patchPart(i: number, field: keyof RecipePart, value: any): void {
+    const f = this.form();
+    if (!f) return;
+    const recipe = (f.recipe || []).map((p, j) => {
+      if (j !== i) return p;
+      if (field === 'kipimoUid') return { ...p, kipimoUid: value, unit: this.measures(value)[0] || '' };
+      return { ...p, [field]: field === 'count' ? this.num(value) : value };
+    });
+    this.form.set({ ...f, recipe });
+  }
+
+  addPart(): void {
+    const f = this.form();
+    if (f) this.form.set({ ...f, recipe: [...(f.recipe || []), { kipimoUid: '', unit: '', count: 1 }] });
+  }
+
+  removePart(i: number): void {
+    const f = this.form();
+    if (f) this.form.set({ ...f, recipe: (f.recipe || []).filter((_, j) => j !== i) });
+  }
+
   /** Changing the kundi: into Kipimo gets its fields; back to a drink gets bottle/crate again. */
   setCategory(value: string): void {
     const f = this.form();
     if (!f) return;
-    if (value === 'KIPIMO') {
+    if (value === 'MAPISHI') {
+      this.form.set(this.asDish({ ...f, unit: null }));
+    } else if (f.category === 'MAPISHI') {
+      this.form.set(value === 'KIPIMO' ? this.asKipimo({ ...f, recipe: null, unit: null }) : { ...f, category: value, recipe: null, unit: 'Chupa', packUnit: 'Kreti', unitsPerPack: 24 });
+    } else if (value === 'KIPIMO') {
       this.form.set(this.asKipimo({ ...f, unit: null }));
     } else if (f.category === 'KIPIMO') {
       this.form.set({ ...f, category: value, method: null, unit: 'Chupa', packUnit: 'Kreti', unitsPerPack: 24 });
@@ -202,6 +272,17 @@ export class CatalogSetting implements OnInit {
         return;
       }
       body = k;
+    } else if (f.category === 'MAPISHI') {
+      const recipe = (f.recipe || []).filter((p) => p.kipimoUid);
+      if (!recipe.length) {
+        this.error.set(this.translate.instant('CATALOG.RECIPE_REQUIRED'));
+        return;
+      }
+      if (recipe.some((p) => !p.unit || !p.count || p.count < 1)) {
+        this.error.set(this.translate.instant('CATALOG.RECIPE_AMOUNT'));
+        return;
+      }
+      body = { ...f, packUnit: null, unitsPerPack: 1, packBarcode: null, recipe };
     } else {
       body = {
         ...f,

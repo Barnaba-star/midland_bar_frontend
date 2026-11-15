@@ -427,6 +427,9 @@ catalogShown(): BranchCatalogItem[] {
 /** The line under a chip: crate size for a drink, its pieces or ladder for a kipimo. */
 catalogChipText(c: BranchCatalogItem): string {
   if (c.category === 'KIPIMO') return kipimoSummary(c, this.translate.instant('CATALOG.CUT_WORD'));
+  if (c.category === 'MAPISHI') return c.missing?.length
+    ? this.translate.instant('CATALOG.DISH_MISSING', { names: c.missing.join(', ') })
+    : (c.recipeText || '');
   const detail = [c.flavour, c.size].join(' ').trim();
   const pack = c.packUnit ? (c.unitsPerPack + ' ' + c.unit + ' / ' + c.packUnit) : (c.unit || '');
   return detail ? detail + ' · ' + pack : pack;

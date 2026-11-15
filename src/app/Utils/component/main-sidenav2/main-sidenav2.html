@@ -11,26 +11,17 @@
     <div class="quick-actions">
 
       <!-- SIDEBAR TOGGLE -->
+      <!-- In words, not a bare grid icon (owner, 2026-11-15). -->
       <button
         type="button"
-        class="icon-btn"
-        [matTooltip]="
-          'COMMON.SIDE_NAVIGATION' | translate
-        "
+        class="icon-btn menu-words"
         (click)="toggleSidenav()"
       >
         <mat-icon svgIcon="expand"></mat-icon>
+        <span>{{ 'COMMON.SEE_ALL_MENU' | translate }}</span>
       </button>
 
-      <!-- SEARCH -->
-      <button
-        type="button"
-        class="icon-btn"
-        [matTooltip]="'SEARCH.OPEN' | translate"
-        (click)="openSearch()"
-      >
-        <mat-icon>search</mat-icon>
-      </button>
+      <!-- Search, Settings and Help buttons taken off the bar (owner, 2026-11-15): fewer icons, less to puzzle over. -->
 
       @if (!hideAdminIcons) {
         <!-- NOTIFICATIONS -->
@@ -133,30 +124,6 @@
       >
         <mat-icon>{{ isDarkMode ? 'light_mode' : 'dark_mode' }}</mat-icon>
       </button>
-
-      @if (!hideAdminIcons) {
-        <!-- SETTINGS SHORTCUT -->
-        <button
-          type="button"
-          class="icon-btn"
-          [matTooltip]="'MENU.SETTING' | translate"
-          (click)="goToSettings()"
-        >
-          <mat-icon>settings</mat-icon>
-        </button>
-      }
-
-      @if (!isCashier) {
-        <!-- HELP -->
-        <button
-          type="button"
-          class="icon-btn"
-          [matTooltip]="'HELP.TITLE' | translate"
-          (click)="openHelp()"
-        >
-          <mat-icon>help_outline</mat-icon>
-        </button>
-      }
 
       <!-- ONLINE / OFFLINE, and sales waiting to reach the server -->
       <app-connectivity-badge></app-connectivity-badge>

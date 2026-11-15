@@ -3434,5 +3434,20 @@
     "STOP": "Acha kukata",
     "TAG_CUT": "Inakatwa",
     "TAG_PIECE": "Kipande"
+  },
+  "STICKERS": {
+    "TITLE": "Stika za barcode",
+    "SUBTITLE": "Bidhaa zisizo na barcode zinapewa mpya na mfumo, kisha unazichapisha na kuzibandika. Ukiziscan baadaye zinatambuliwa.",
+    "SEARCH": "Tafuta bidhaa",
+    "NO_BARCODE": "Bila barcode",
+    "ALL": "Zote",
+    "ALL_HAVE": "Bidhaa zote zina barcode tayari.",
+    "SELECT_ALL": "Chagua zote ({{n}})",
+    "WILL_GET": "itapewa barcode mpya",
+    "COPIES": "Nakala",
+    "ROLL": "Roli 50×30",
+    "MAKE": "Tengeneza na chapisha ({{n}})",
+    "POPUP_BLOCKED": "Kivinjari kimezuia dirisha la kuchapisha - ruhusu popups kisha jaribu tena.",
+    "BUTTON": "Stika za barcode"
   }
 }

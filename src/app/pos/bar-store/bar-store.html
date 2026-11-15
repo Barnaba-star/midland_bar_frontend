@@ -35,6 +35,13 @@
               }
             </div>
 
+            <!-- Stika za barcode for products with none (owner, 2026-11-15). -->
+            @if (canAddStock) {
+              <button type="button" class="sticker-btn" (click)="openStickers()">
+                <mat-icon>qr_code_2</mat-icon> {{ 'STICKERS.BUTTON' | translate }}
+              </button>
+            }
+
             <!-- Whole store at a glance; the products stay folded in their groups (owner, 2026-11-12). -->
             <div class="store-summary">
               <span class="summary-number">{{ allProducts.length }}</span>

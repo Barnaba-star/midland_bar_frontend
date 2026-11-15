@@ -1,0 +1,29 @@
+.stk { display: flex; flex-direction: column; gap: 10px; padding: 18px; max-height: 86vh; box-sizing: border-box; color: #1d1812; }
+.stk-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.stk-head h2 { margin: 0; font-size: 20px; font-weight: 700; }
+.stk-head p { margin: 4px 0 0; font-size: 12px; color: #7a6f60; }
+.icon-btn { border: none; background: transparent; cursor: pointer; color: #4a3f33; }
+.stk-tools { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.search { flex: 1; min-width: 180px; display: flex; align-items: center; gap: 6px; border: 1px solid #e8dcc8; border-radius: 10px; padding: 0 10px; }
+.search mat-icon { color: #7a6f60; }
+.search input { flex: 1; height: 38px; border: none; outline: none; font-size: 13px; background: transparent; }
+.seg { display: inline-flex; gap: 4px; padding: 3px; border: 1px solid #e8dcc8; border-radius: 10px; background: #fffaf2; }
+.seg button { height: 32px; padding: 0 12px; border: none; border-radius: 8px; background: transparent; font-size: 12px; font-weight: 600; color: #4a3f33; cursor: pointer; }
+.seg button.on { background: #1d1812; color: #fff; }
+.list { overflow-y: auto; min-height: 120px; max-height: 46vh; border: 1px solid #f0e6d6; border-radius: 10px; }
+.row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-bottom: 1px solid #f0e6d6; cursor: pointer; }
+.row.on { background: #fff8e6; }
+.row.all { border: none; padding: 4px 10px; }
+.row .main { display: flex; flex-direction: column; }
+.row strong { font-size: 13px; }
+.row small { font-size: 11px; color: #7a6f60; }
+.row em { color: #b86e00; font-style: normal; }
+.empty { text-align: center; color: #7a6f60; padding: 24px; }
+.err { color: #b42318; font-size: 13px; }
+.stk-foot { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: space-between; }
+.copies { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; }
+.copies button { width: 30px; height: 30px; border: 1px solid #e8dcc8; border-radius: 8px; background: #fff; cursor: pointer; font-size: 16px; }
+.copies strong { min-width: 20px; text-align: center; font-size: 16px; }
+.primary-btn { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px; border-radius: 10px; background: #1d1812; border: 1px solid #1d1812; color: #fff; font-size: 12px; font-weight: 600; cursor: pointer; }
+.primary-btn:disabled { opacity: 0.5; cursor: default; }
+@media (max-width: 600px) { .stk { padding: 12px; } .stk-foot .primary-btn { width: 100%; justify-content: center; } }

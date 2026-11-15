@@ -627,3 +627,26 @@
     width: 1%;
   }
 }
+
+/* Stika za barcode (owner, 2026-11-15) */
+.sticker-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid #e8dcc8;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #4a3f33;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sticker-btn mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}

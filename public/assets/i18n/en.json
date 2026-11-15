@@ -3434,5 +3434,20 @@
     "STOP": "Stop cutting",
     "TAG_CUT": "Cut item",
     "TAG_PIECE": "Piece"
+  },
+  "STICKERS": {
+    "TITLE": "Barcode stickers",
+    "SUBTITLE": "Products without a barcode get a new one from the system; print and stick them on. A scan later recognises them.",
+    "SEARCH": "Search products",
+    "NO_BARCODE": "No barcode",
+    "ALL": "All",
+    "ALL_HAVE": "Every product already has a barcode.",
+    "SELECT_ALL": "Select all ({{n}})",
+    "WILL_GET": "will get a new barcode",
+    "COPIES": "Copies",
+    "ROLL": "Roll 50×30",
+    "MAKE": "Make and print ({{n}})",
+    "POPUP_BLOCKED": "The browser blocked the print window - allow popups and try again.",
+    "BUTTON": "Barcode stickers"
   }
 }

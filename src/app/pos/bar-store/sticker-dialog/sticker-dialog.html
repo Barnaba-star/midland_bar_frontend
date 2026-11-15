@@ -1,0 +1,65 @@
+<div class="stk">
+  <div class="stk-head">
+    <div>
+      <h2>{{ 'STICKERS.TITLE' | translate }}</h2>
+      <p>{{ 'STICKERS.SUBTITLE' | translate }}</p>
+    </div>
+    <button type="button" class="icon-btn" (click)="close()" [attr.aria-label]="'COMMON.CLOSE' | translate">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <div class="stk-tools">
+    <div class="search">
+      <mat-icon>search</mat-icon>
+      <input type="search" [ngModel]="search()" (ngModelChange)="search.set($event)" [placeholder]="'STICKERS.SEARCH' | translate" />
+    </div>
+    <div class="seg">
+      <button type="button" [class.on]="filter() === 'NONE'" (click)="filter.set('NONE')">{{ 'STICKERS.NO_BARCODE' | translate }}</button>
+      <button type="button" [class.on]="filter() === 'ALL'" (click)="filter.set('ALL')">{{ 'STICKERS.ALL' | translate }}</button>
+    </div>
+  </div>
+
+  @if (loading()) {
+    <div class="empty">...</div>
+  } @else if (shown().length === 0) {
+    <div class="empty">{{ 'STICKERS.ALL_HAVE' | translate }}</div>
+  } @else {
+    <label class="row all">
+      <input type="checkbox" [checked]="allTicked()" (change)="toggleAll()" />
+      <strong>{{ 'STICKERS.SELECT_ALL' | translate: { n: shown().length } }}</strong>
+    </label>
+    <div class="list">
+      @for (p of shown(); track p.uid) {
+        <label class="row" [class.on]="ticked().has(p.uid)">
+          <input type="checkbox" [checked]="ticked().has(p.uid)" (change)="toggle(p.uid)" />
+          <span class="main">
+            <strong>{{ p.serviceName }}</strong>
+            <small>
+              @if (p.price) { TSh {{ p.price | number }} · }
+              @if (p.barcode) { {{ p.barcode }} } @else { <em>{{ 'STICKERS.WILL_GET' | translate }}</em> }
+            </small>
+          </span>
+        </label>
+      }
+    </div>
+  }
+
+  @if (error()) { <div class="err">{{ error() }}</div> }
+
+  <div class="stk-foot">
+    <div class="copies">
+      <span>{{ 'STICKERS.COPIES' | translate }}</span>
+      <button type="button" (click)="setCopies(copies() - 1)" [disabled]="copies() <= 1">−</button>
+      <strong>{{ copies() }}</strong>
+      <button type="button" (click)="setCopies(copies() + 1)" [disabled]="copies() >= 50">+</button>
+    </div>
+    <div class="seg">
+      <button type="button" [class.on]="paper() === 'A4'" (click)="paper.set('A4')">A4 (3×8)</button>
+      <button type="button" [class.on]="paper() === 'ROLL'" (click)="paper.set('ROLL')">{{ 'STICKERS.ROLL' | translate }}</button>
+    </div>
+    <button type="button" class="primary-btn" [disabled]="busy() || ticked().size === 0" (click)="make()">
+      <mat-icon>print</mat-icon> {{ 'STICKERS.MAKE' | translate: { n: ticked().size * copies() } }}
+    </button>
+  </div>
+</div>

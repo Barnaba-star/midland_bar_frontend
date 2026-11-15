@@ -5,6 +5,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { MatDialog } from '@angular/material/dialog';
+import { StickerDialog } from './sticker-dialog/sticker-dialog';
 import { DialogComponent } from '../../Utils/component/dialog/dialog';
 import { StockAdjustDialogComponent, StockAdjustResult } from '../../Utils/component/dialogs/stock-adjust-dialog-component/stock-adjust-dialog-component';
 import { StockHistoryDialogComponent } from '../../Utils/component/dialogs/stock-history-dialog-component/stock-history-dialog-component';
@@ -90,6 +91,12 @@ export class BarStore implements OnInit {
 
   getTitled(title: TitleAction[]): TitleAction[] {
     return this.visibility.filteredTitleActions(title);
+  }
+
+  /** Stika za barcode (owner, 2026-11-15); new codes show in the list after. */
+  openStickers(): void {
+    this.dialog.open(StickerDialog, { width: '640px', maxWidth: '96vw' })
+      .afterClosed().subscribe(() => this.loadStock());
   }
 
   onAction(action: string) {

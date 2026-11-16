@@ -650,3 +650,11 @@
   width: 18px;
   height: 18px;
 }
+
+/* What a raw item is cut into, under its own amount (owner, 2026-11-16). */
+.cut-pieces {
+  display: block;
+  margin-top: 2px;
+  color: var(--amber-dark, #b26b00);
+  font-weight: 600;
+}

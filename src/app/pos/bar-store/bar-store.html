@@ -44,7 +44,7 @@
 
             <!-- Whole store at a glance; the products stay folded in their groups (owner, 2026-11-12). -->
             <div class="store-summary">
-              <span class="summary-number">{{ allProducts.length }}</span>
+              <span class="summary-number">{{ mainProducts.length }}</span>
               <span class="summary-label">{{ 'STORE_PAGE.COUNTED_LABEL' | translate }}</span>
               @if (seesMoney) {
                 <span class="summary-value">Tshs {{ totalStockValue | number: '1.0-0' }}</span>
@@ -135,6 +135,9 @@
                             <span class="on-hand" [class.low]="state !== 'OK'">
                               @for (p of st.parts; track $index) { {{ p.count }} {{ p.label | translate }}@if (!$last) {, } }
                             </span>
+                            @if (piecesOf(product).length) {
+                              <small class="cut-pieces">{{ piecesText(product) }}</small>
+                            }
                           }
                         </td>
 

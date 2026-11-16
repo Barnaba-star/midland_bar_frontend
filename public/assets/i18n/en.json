@@ -1962,7 +1962,15 @@
     "COL_PRICE": "Price",
     "COL_COST": "Total cost",
     "COL_STOCK_AFTER": "Stock after",
-    "COL_BY": "By"
+    "COL_BY": "By",
+    "CUT_AMOUNT": "{{unit}} cut (already cut? optional)",
+    "CUT_AMOUNT_PH": "Empty: all that came in. The pieces go inside {{name}}",
+    "CUT_PIECE": "{{piece}} that came out",
+    "CUT_PIECE_PH": "Usually {{min}}-{{max}} per 1 {{unit}}",
+    "CUT_TOO_MUCH": "The amount cut is more than what is in store plus this delivery",
+    "CUT_NOTE": "Cut when the delivery was received",
+    "SAVED_CUT": "Delivery received into {{name}} and cut",
+    "CUT_FAILED": "The delivery is in, but the pieces were not {{msg}} - cut them in Cutting"
   },
   "COMMISSION_FORM": {
     "EDITOR_TITLE": "Commission split: {{name}}",
@@ -2208,6 +2216,7 @@
     "UNLOCK_TITLE": "Leave Staff Sell",
     "UNLOCK_HINT": "Enter a manager's login to leave. Staff cannot get back into POS without it.",
     "UNLOCK_BTN": "Leave",
+    "CHANGE_PIN": "Change PIN",
     "FORGOT_PIN": "Forgot your PIN?",
     "PIN_RESET_TITLE": "Set a new PIN",
     "PIN_RESET_HINT": "For a staff member who forgot their PIN. A manager approves with their login.",

@@ -22,6 +22,7 @@ import { ServiceBarMethod } from '../service-bar-method';
 import { isStoreKeeperOnly } from '../pos-role.guard';
 import { BarServiceEntity, StockReceiptDTO } from '../BarModel';
 import { CategoryIconPipe, CategoryLabelPipe } from '../../Utils/pipes/product-category.pipe';
+import { StockCutService } from '../stock-cut/stock-cut-service';
 
 /** Where a product's count stands, for the status badge. */
 export type StockState = 'OUT' | 'LOW' | 'OK' | 'NOT_COUNTED';
@@ -48,6 +49,7 @@ export class BarStore implements OnInit {
     private dialog: MatDialog,
     private alert: AlertService,
     private translate: TranslateService,
+    private stockCut: StockCutService,
   ) {}
 
   /**
@@ -234,12 +236,46 @@ export class BarStore implements OnInit {
     });
   }
 
+  /**
+   * Pieces cut from each raw item (Portion, Mshikaki of the Nyama), by the
+   * raw item's uid. A piece is not a line of its own: it shows inside its
+   * raw item - one Nyama, not three (owner, 2026-11-16).
+   */
+  piecesBy = new Map<string, BarServiceEntity[]>();
+
+  piecesOf(p: BarServiceEntity): BarServiceEntity[] {
+    return this.piecesBy.get(p.uid ?? '') ?? [];
+  }
+
+  /** "Portion" for "Portion (Nyama ya Ng'ombe)". */
+  pieceLabel(p: BarServiceEntity): string {
+    const u = (p.unit ?? '').trim();
+    if (u) return u;
+    const name = p.serviceName ?? '';
+    const i = name.indexOf(' (');
+    return i > 0 ? name.substring(0, i) : name;
+  }
+
+  piecesText(p: BarServiceEntity): string {
+    return this.piecesOf(p).map((x) => `${this.pieceLabel(x)} ${x.stockQuantity ?? 0}`).join(' · ');
+  }
+
+  /** The products shown as lines: every counted one except cut pieces. */
+  get mainProducts(): BarServiceEntity[] {
+    return this.allProducts.filter((p) => !p.cutFromUid);
+  }
+
   private regroup() {
+    this.piecesBy = new Map();
+    for (const p of this.allProducts) {
+      if (p.cutFromUid) this.piecesBy.set(p.cutFromUid, [...(this.piecesBy.get(p.cutFromUid) ?? []), p]);
+    }
     const words = this.searchTerm.toLowerCase().split(/\s+/).filter(Boolean);
-    const shown = this.allProducts.filter((p) => {
+    const matches = (p: BarServiceEntity) => {
       const hay = [p.serviceName, p.serviceCode, p.description].join(' ').toLowerCase();
       return words.every((w) => hay.includes(w));
-    });
+    };
+    const shown = this.mainProducts.filter((p) => matches(p) || this.piecesOf(p).some(matches));
     const by = new Map<string, BarServiceEntity[]>();
     for (const p of shown) {
       const key = p.kind === 'STOCK_ITEM' ? 'STOCK' : (p.category || 'DRINK');
@@ -254,7 +290,7 @@ export class BarStore implements OnInit {
         name: this.groupName(key),
         icon: GROUP_ICONS[key] ?? 'local_bar',
         items,
-        value: items.reduce((sum, p) => sum + this.stockValue(p), 0),
+        value: items.reduce((sum, p) => sum + this.stockValue(p) + this.piecesOf(p).reduce((a, x) => a + this.stockValue(x), 0), 0),
         out: items.filter((p) => this.stockState(p) === 'OUT').length,
         low: items.filter((p) => this.stockState(p) === 'LOW').length,
       }));
@@ -312,7 +348,8 @@ export class BarStore implements OnInit {
     if (!product.trackStock) {
       return 'NOT_COUNTED';
     }
-    if ((product.stockQuantity ?? 0) <= 0) {
+    const pieces = this.piecesOf(product).reduce((a, x) => a + Math.max(x.stockQuantity ?? 0, 0), 0);
+    if ((product.stockQuantity ?? 0) + pieces <= 0) {
       return 'OUT';
     }
     return product.lowStock ? 'LOW' : 'OK';
@@ -343,6 +380,9 @@ export class BarStore implements OnInit {
         label: hasPack ? 'STOCK_FORM.LOOSE' : 'STOCK_FORM.UNITS',
         placeholder: hasPack ? 'STOCK_FORM.LOOSE_PH' : 'STOCK_FORM.UNITS',
       },
+      // Imekatwa tayari (owner, 2026-11-16): a delivery already cut is counted
+      // into the raw item's pieces in the same step.
+      ...this.cutFields(product),
       {
         name: 'packPrice',
         type: 'number',
@@ -393,16 +433,69 @@ export class BarStore implements OnInit {
         this.alert.show('error', this.translate.instant('STOCK_FORM.NOTHING_ENTERED'));
         return;
       }
+      const received = (dto.packs ?? 0) * (hasPack ? product.unitsPerPack || 1 : 1) + (dto.looseUnits ?? 0);
+      const cutPieces = this.piecesOf(product)
+        .map((x) => ({ uid: x.uid!, count: Number(result['piece_' + x.uid]) || 0 }))
+        .filter((x) => x.count > 0);
+      const cutText = String(result.cutAmount ?? '').trim().replace(',', '.');
+      const cutUnits = cutText ? Math.round((Number(cutText) || 0) * (product.unitsPerPack || 1)) : received;
+      if (cutPieces.length && (cutUnits <= 0 || cutUnits > (product.stockQuantity ?? 0) + received)) {
+        this.alert.show('error', this.translate.instant('STOCK_FORM.CUT_TOO_MUCH'));
+        return;
+      }
       this.barService.addStock(dto).subscribe({
         next: (res) => {
-          if (res?.data) {
+          if (!res?.data) {
+            return;
+          }
+          if (!cutPieces.length) {
             this.alert.show('success', this.translate.instant('STOCK_FORM.SAVED', { name: product.serviceName }));
             this.loadStock();
+            return;
           }
+          this.stockCut.cut({ rawUid: product.uid!, unitsUsed: cutUnits, pieces: cutPieces, note: this.translate.instant('STOCK_FORM.CUT_NOTE') }).subscribe({
+            next: (cut) => {
+              if (cut?.data) {
+                this.alert.show('success', this.translate.instant('STOCK_FORM.SAVED_CUT', { name: product.serviceName }));
+              } else {
+                this.alert.show('error', this.translate.instant('STOCK_FORM.CUT_FAILED', { msg: cut?.message ?? '' }));
+              }
+              this.loadStock();
+            },
+            error: () => {
+              this.alert.show('error', this.translate.instant('STOCK_FORM.CUT_FAILED', { msg: '' }));
+              this.loadStock();
+            },
+          });
         },
         error: (err) => console.error('Error adding stock:', err),
       });
     });
+  }
+
+  /** Kilo cut + one count per piece; none for an item that is not cut. */
+  private cutFields(product: BarServiceEntity): FormField[] {
+    const pieces = this.piecesOf(product);
+    if (!product.cutSource || !pieces.length) {
+      return [];
+    }
+    const unit = product.packUnit ? this.translate.instant(unitKey(product.packUnit)) : (product.unit || 'Kilo');
+    return [
+      {
+        name: 'cutAmount',
+        type: 'number',
+        label: this.translate.instant('STOCK_FORM.CUT_AMOUNT', { unit }),
+        placeholder: this.translate.instant('STOCK_FORM.CUT_AMOUNT_PH', { name: product.serviceName, unit }),
+      },
+      ...pieces.map((x) => ({
+        name: 'piece_' + x.uid,
+        type: 'number',
+        label: this.translate.instant('STOCK_FORM.CUT_PIECE', { piece: this.pieceLabel(x) }),
+        placeholder: x.cutMin && x.cutMax
+          ? this.translate.instant('STOCK_FORM.CUT_PIECE_PH', { min: x.cutMin, max: x.cutMax, unit })
+          : 'STOCK_FORM.OPTIONAL',
+      } as FormField)),
+    ];
   }
 
   onAdjust(product: BarServiceEntity) {

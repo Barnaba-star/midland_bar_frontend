@@ -182,6 +182,11 @@ export interface BarServiceEntity{
   lowStock?: boolean;
   trackStock?: boolean;
   price?: number;
+  /** Kukata na kuhesabu: a raw item cut into pieces, and on a piece, the raw item it comes from. */
+  cutSource?: boolean | null;
+  cutFromUid?: string | null;
+  cutMin?: number | null;
+  cutMax?: number | null;
 }
 export interface SaleOpenedDTO {
      uid?: string;

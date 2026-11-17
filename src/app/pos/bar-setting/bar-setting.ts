@@ -179,13 +179,13 @@ private reloadPagedTab() {
       // Only the CEO decides what the Other commission pays for.
       icon: 'pay',
       title: 'SALON.OTHER_SPLIT',
-      roles: ['CEO']
+      roles: ['DIRECTOR', 'CEO']
     },
     {
       // The CEO's branch rules: TRA on receipts, cashier discount limit, theft alerts.
       icon: 'setting',
       title: 'SALON.BRANCH_RULES',
-      roles: ['CEO']
+      roles: ['DIRECTOR', 'CEO']
     },
     {
       icon: 'more',

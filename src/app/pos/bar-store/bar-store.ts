@@ -58,7 +58,7 @@ export class BarStore implements OnInit {
    * only spares them a refusal - the backend is what enforces it.
    */
   get canAddStock(): boolean {
-    return ['ROOT', 'CEO', 'MANAGER'].some(role => this.visibility.hasRole(role))
+    return ['ROOT', 'DIRECTOR', 'CEO', 'MANAGER'].some(role => this.visibility.hasRole(role))
       || this.visibility.hasPermission('SAVE_STORE');
   }
 

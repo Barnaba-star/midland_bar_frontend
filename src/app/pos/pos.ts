@@ -37,7 +37,7 @@ private destroyRef = inject(DestroyRef);
  * it: route -> count. Read on opening, every 30 s, and on every move.
  */
 posBadges: Record<string, number> = {};
-private readonly seesBadges = ['ROOT', 'CEO', 'MANAGER', 'ACCOUNTANT'].some(r => this.visibility.hasRole(r));
+private readonly seesBadges = ['ROOT', 'DIRECTOR', 'CEO', 'MANAGER', 'ACCOUNTANT'].some(r => this.visibility.hasRole(r));
 
 private loadBadges(): void {
   if (!this.seesBadges) {

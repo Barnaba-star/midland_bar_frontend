@@ -45,7 +45,7 @@ export class CashUp implements OnInit {
    * the cashier sells and cashes up; a manager's card shows only once they
    * have a shift of their own.
    */
-  private static readonly TAKES_PAYMENTS = ['ROOT', 'CEO', 'CASHIER'];
+  private static readonly TAKES_PAYMENTS = ['ROOT', 'DIRECTOR', 'CEO', 'CASHIER'];
 
   canClose = false;
   /** NONE / OPEN show the shift bar; CLOSED shows the count below it. */

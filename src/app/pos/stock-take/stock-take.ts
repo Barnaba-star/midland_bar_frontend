@@ -49,7 +49,7 @@ export class StockTake implements OnInit {
   @Input() area = 'bar';
 
   /** Who may count and correct the store: SAVE_STORE (CEO, MANAGER, STORE_KEEPER; ROOT passes). */
-  private static readonly COUNTERS = ['ROOT', 'CEO', 'MANAGER'];
+  private static readonly COUNTERS = ['ROOT', 'DIRECTOR', 'CEO', 'MANAGER'];
 
   canCount = false;
   /** The store keeper counts bottles, not money: values and losses in Tshs stay hidden from them. */

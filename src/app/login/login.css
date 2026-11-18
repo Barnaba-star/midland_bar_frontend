@@ -632,3 +632,8 @@ input.mat-input-element:-webkit-autofill {
   text-security: disc;
   letter-spacing: 2px;
 }
+
+/* "Andika code yangu" under "Baki na ..." (owner, 2026-11-18). */
+.keep-chip + .keep-chip { margin-top: 8px; }
+.own-code { margin-top: 12px; }
+.own-code input { font-size: 22px; letter-spacing: 6px; font-weight: 700; }

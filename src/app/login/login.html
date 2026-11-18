@@ -74,6 +74,21 @@
             <mat-icon>{{ chosenCode === '' ? 'radio_button_checked' : 'radio_button_unchecked' }}</mat-icon>
             <span>{{ 'LOGIN.SETUP_KEEP' | translate: { code: setup.currentCode } }}</span>
           </button>
+          <button type="button" class="keep-chip" role="radio"
+                  [class.on]="chosenCode === OWN_CODE" [attr.aria-checked]="chosenCode === OWN_CODE"
+                  (click)="chooseCode(OWN_CODE)">
+            <mat-icon>{{ chosenCode === OWN_CODE ? 'radio_button_checked' : 'radio_button_unchecked' }}</mat-icon>
+            <span>{{ 'LOGIN.SETUP_OWN' | translate }}</span>
+          </button>
+          @if (chosenCode === OWN_CODE) {
+            <mat-form-field appearance="outline" class="full-width own-code">
+              <mat-label>{{ 'LOGIN.SETUP_OWN_FIELD' | translate }}</mat-label>
+              <mat-icon matPrefix>badge</mat-icon>
+              <input matInput [value]="ownCode" inputmode="numeric" pattern="[0-9]*" maxlength="4"
+                     autocomplete="off" (input)="onOwnCodeInput($event)">
+              <mat-hint>{{ 'LOGIN.SETUP_OWN_HINT' | translate }}</mat-hint>
+            </mat-form-field>
+          }
         </div>
 
         <div class="setup-block">

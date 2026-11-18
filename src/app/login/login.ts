@@ -384,6 +384,9 @@ private staffErrorMessage(body: any): string {
 setup: { staffCode: string; pin: string; branchUID: string | null; currentCode: string; suggestions: string[] } | null = null;
 /** The code picked: one of the suggestions, or '' to keep the current one. */
 chosenCode = '';
+/** "Andika code yangu": chosenCode is OWN_CODE and the digits are in ownCode (owner, 2026-11-18). */
+readonly OWN_CODE = '__own__';
+ownCode = '';
 setupError = '';
 setupSubmitting = false;
 showSetupPin = false;
@@ -396,6 +399,7 @@ private openSetup(staffCode: string, pin: string, res: StaffLoginReply): void {
   this.loginError = '';
   this.setupError = '';
   this.chosenCode = '';
+  this.ownCode = '';
   this.setupForm.reset();
   this.setup = {
     staffCode,
@@ -434,7 +438,17 @@ get setupPinProblem(): string | null {
 
 get setupReady(): boolean {
   const { newPin, confirmPin } = this.setupForm.getRawValue();
-  return !this.setupSubmitting && !this.pinRuleKey(newPin) && newPin === confirmPin;
+  const ownOk = this.chosenCode !== this.OWN_CODE || /^\d{4}$/.test(this.ownCode);
+  return !this.setupSubmitting && ownOk && !this.pinRuleKey(newPin) && newPin === confirmPin;
+}
+
+/** Digits only in the own-code box. */
+onOwnCodeInput(event: Event): void {
+  const input = event.target as HTMLInputElement;
+  const digits = input.value.replace(/\D/g, '').slice(0, 4);
+  if (digits !== input.value) input.value = digits;
+  this.ownCode = digits;
+  this.setupError = '';
 }
 
 /** Digits only in the PIN boxes, whatever the keyboard sends. */
@@ -467,7 +481,9 @@ submitSetup(): void {
     pin: this.setup.pin,
     branchUID: this.setup.branchUID,
     // Empty: keep the code they have.
-    newCode: this.chosenCode,
+    newCode: this.chosenCode === this.OWN_CODE
+      ? (this.ownCode === this.setup.currentCode ? '' : this.ownCode)
+      : this.chosenCode,
     newPin,
   };
   this.http.post<StaffLoginReply>(`${this.api}/authentication/staffSetup`, body).subscribe({
@@ -486,7 +502,9 @@ submitSetup(): void {
       this.setupSubmitting = false;
       this.auth.removeToken();
       this.setupError = this.staffErrorMessage(err?.error);
-      if (code === 'CODE_TAKEN') {
+      if (code === 'CODE_TAKEN' && this.chosenCode === this.OWN_CODE) {
+        // Their own code is taken: stay on it so they type another.
+      } else if (code === 'CODE_TAKEN') {
         // Someone took it in the meantime: back to keeping theirs, pick again.
         this.setup = this.setup && {
           ...this.setup,

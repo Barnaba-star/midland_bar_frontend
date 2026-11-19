@@ -19,7 +19,11 @@ import { EmptyStateComponent } from '../../Utils/component/empty-state/empty-sta
 import { PageableParam } from '../../Utils/models/responces';
 import { StockPacksPipe } from '../../Utils/pipes/stock-packs.pipe';
 import { ServiceBarMethod } from '../service-bar-method';
-import { isStoreKeeperOnly } from '../pos-role.guard';
+import { isStoreKeeperOnly, STOCK_CUT_PERMISSIONS } from '../pos-role.guard';
+import { ActivatedRoute } from '@angular/router';
+import { StockCutPage } from '../stock-cut/stock-cut';
+import { StockTake } from '../stock-take/stock-take';
+import { Suppliers } from '../suppliers/suppliers';
 import { BarServiceEntity, StockReceiptDTO } from '../BarModel';
 import { CategoryIconPipe, CategoryLabelPipe } from '../../Utils/pipes/product-category.pipe';
 import { StockCutService } from '../stock-cut/stock-cut-service';
@@ -35,7 +39,7 @@ export type StockState = 'OUT' | 'LOW' | 'OK' | 'NOT_COUNTED';
  */
 @Component({
   selector: 'app-bar-store',
-  imports: [CategoryIconPipe, CategoryLabelPipe, EmptyStateComponent, Title2, MatIconModule, DecimalPipe, TranslatePipe, StockPacksPipe, MatTooltipModule],
+  imports: [StockCutPage, StockTake, Suppliers, CategoryIconPipe, CategoryLabelPipe, EmptyStateComponent, Title2, MatIconModule, DecimalPipe, TranslatePipe, StockPacksPipe, MatTooltipModule],
   templateUrl: './bar-store.html',
   styleUrl: './bar-store.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -50,6 +54,7 @@ export class BarStore implements OnInit {
     private alert: AlertService,
     private translate: TranslateService,
     private stockCut: StockCutService,
+    private route: ActivatedRoute,
   ) {}
 
   /**
@@ -67,9 +72,23 @@ export class BarStore implements OnInit {
     return !isStoreKeeperOnly(this.visibility);
   }
 
+  /** ?tab= on the link: the old pages (/pos/cut, /pos/stockTake, /pos/suppliers) land on their tab. */
+  private static readonly TABS: Record<string, string> = {
+    cut: 'MENU.STOCK_CUT', count: 'MENU.STOCK_COUNT', suppliers: 'MENU.SUPPLIERS',
+  };
+
   ngOnInit(): void {
-    this.selectedAction = 'STORE.MANAGE';
-    this.loadStock();
+    // Kugawanya malighafi, Hesabu Stock and Wasambazaji live inside Store now (owner, 2026-11-19).
+    const extra: TitleAction[] = [];
+    if (STOCK_CUT_PERMISSIONS.some((p) => this.visibility.hasPermission(p))) extra.push({ icon: 'stock', title: 'MENU.STOCK_CUT' });
+    if (this.visibility.hasPermission('SAVE_STORE')) extra.push({ icon: 'stock', title: 'MENU.STOCK_COUNT' });
+    extra.push({ icon: 'store', title: 'MENU.SUPPLIERS', roles: ['ROOT', 'STAFF', 'DIRECTOR', 'ADMIN', 'CEO', 'MANAGER', 'STORE_KEEPER'] });
+    this.titleActions = [...this.titleActions, ...extra];
+    const shown = this.getTitled(this.titleActions).map((a) => a.title);
+    const wanted = BarStore.TABS[this.route.snapshot.queryParamMap.get('tab') ?? ''];
+    this.selectedAction = wanted && shown.includes(wanted) ? wanted : (shown[0] ?? 'STORE.MANAGE');
+    // The cook sees only Kugawanya malighafi: no stock list to read for them.
+    if (shown.includes('STORE.MANAGE')) this.loadStock();
     // Group names are this page's own words: rename them when EN | SW flips.
     this.translate.onLangChange.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => this.regroup());
   }

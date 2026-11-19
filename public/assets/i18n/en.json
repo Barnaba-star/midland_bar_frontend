@@ -143,7 +143,8 @@
     "DEBTS": "Debts & Offers",
     "SUPPLIERS": "Suppliers",
     "JACK_POINT": "Jack Point",
-    "STOCK_CUT": "Cutting meat"
+    "STOCK_CUT": "Cutting raw materials",
+    "SUPPORT_HELP": "Messages & Help"
   },
   "SALON": {
     "OFFICE": "Office",
@@ -3440,7 +3441,7 @@
     "BUY_PRICE_REQUIRED": "Enter the buying price for every stock measure"
   },
   "CUT": {
-    "TITLE": "Cutting meat",
+    "TITLE": "Cutting raw materials",
     "SUBTITLE": "Cut part of the meat bought by the kilo and count the pieces that came out (mishkaki, portions, pande) - those counts become stock and sales take from them.",
     "STORE": "Store",
     "CUT_BTN": "Cut",

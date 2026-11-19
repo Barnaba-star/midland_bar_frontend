@@ -225,6 +225,15 @@
     </div>
   }
 
+  @case ('MENU.STOCK_CUT') {
+    <app-stock-cut [embedded]="true" />
+  }
+  @case ('MENU.STOCK_COUNT') {
+    <div class="store-tab-page"><app-stock-take area="bar" /></div>
+  }
+  @case ('MENU.SUPPLIERS') {
+    <app-suppliers />
+  }
   @case ('STORE.USED') {
     <div class="action-container">
       <div class="store-card">

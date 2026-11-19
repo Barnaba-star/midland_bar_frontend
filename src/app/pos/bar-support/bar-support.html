@@ -1,11 +1,14 @@
 <app-title2
-  [titleHeader]="'SUPPORT_PAGE.TITLE'"
+  [titleHeader]="'MENU.SUPPORT_HELP'"
   [actions]="getTitled(titleActions)"
   [activeAction]="tab"
   (customButtonClick)="onAction($event)"
 ></app-title2>
 
 @switch (tab) {
+  @case ('HELP_PAGE.MANAGE_TAB') {
+    <app-bar-help [embedded]="true" />
+  }
   @case ('SUPPORT_PAGE.MANAGE_TAB') {
 
     <div class="support-container">

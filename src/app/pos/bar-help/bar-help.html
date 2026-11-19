@@ -1,9 +1,11 @@
+@if (!embedded) {
 <app-title2
   [titleHeader]="'HELP_PAGE.TITLE'"
   [actions]="getTitled(titleActions)"
   [activeAction]="tab"
   (customButtonClick)="onAction($event)"
 ></app-title2>
+}
 
 @switch (tab) {
   @case ('HELP_PAGE.MANAGE_TAB') {

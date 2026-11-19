@@ -185,20 +185,17 @@ export const routes: Routes = [
         // The stock count on its own, for whoever may correct the store
         // (the store keeper included) - it also stays inside Reports.
         path: 'stockTake',
-        canActivate: [stockCountGuard],
-        loadComponent:()=>import('./pos/stock-take/stock-take-page').then(m=>m.StockTakePage)
+        redirectTo: '/pos/barStore?tab=count'
       },
       {
         // Kugawanya nyama: meat cut and the pieces counted into stock (owner, 2026-11-14).
         path: 'cut',
-        canActivate: [stockCutGuard],
-        loadComponent:()=>import('./pos/stock-cut/stock-cut').then(m=>m.StockCutPage)
+        redirectTo: '/pos/barStore?tab=cut'
       },
       {
         // Suppliers, purchase orders and buying prices (VIEW_STORE on the backend).
         path: 'suppliers',
-        canActivate: [posNoCashierGuard],
-        loadComponent:()=>import('./pos/suppliers/suppliers').then(m=>m.Suppliers)
+        redirectTo: '/pos/barStore?tab=suppliers'
       },
       {
         // Jack Point, the waiters' game: CEO, MANAGER, ACCOUNTANT (MANAGE_JACK_POINT on the backend).
@@ -220,8 +217,7 @@ export const routes: Routes = [
       },
       {
         path: 'barHelp',
-        canActivate: [posNoCashierGuard, posNoStoreKeeperGuard],
-        loadComponent:()=>import('./pos/bar-help/bar-help').then(m=>m.BarHelp)
+        redirectTo: '/pos/barSupport?tab=help'
       },
 
     ]

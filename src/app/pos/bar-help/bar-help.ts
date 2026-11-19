@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, Input } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Title2, TitleAction } from '../../Utils/component/title2/title2';
@@ -21,6 +21,8 @@ import { AdminService, Guidance } from '../../admin/admin-service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BarHelp implements OnInit {
+  /** Inside Ujumbe na Msaada as a tab (owner, 2026-11-19). */
+  @Input() embedded = false;
 
   constructor(
     private visibility: Authentication,

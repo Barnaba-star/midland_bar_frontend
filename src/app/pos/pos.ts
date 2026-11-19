@@ -128,36 +128,15 @@ menuItems: SidenavItem[] = [
     label: 'MENU.STORE',
     icon: 'store',
     route: '/pos/barStore',
-    roles: [...this.noCashierRoles, 'STORE_KEEPER']
-  },
-  {
-    // The stock count on its own page - whoever may correct the store
-    // (SAVE_STORE), the store keeper among them. It is in Reports as well.
-    label: 'MENU.STOCK_COUNT',
-    icon: 'stock',
-    route: STOCK_COUNT_ROUTE,
-    permissions: ['SAVE_STORE']
-  },
-  {
-    // Kugawanya nyama (owner, 2026-11-14): meat bought by the kilo, cut and
-    // counted into mishkaki, portions, pande - store keeper, manager, cook.
-    label: 'MENU.STOCK_CUT',
-    icon: 'stock',
-    route: STOCK_CUT_ROUTE,
-    permissions: STOCK_CUT_PERMISSIONS
+    // Kugawanya malighafi, Hesabu Stock and Wasambazaji are tabs inside
+    // Store (owner, 2026-11-19); the cook (CHEF) comes in for the cutting.
+    roles: [...this.noCashierRoles, 'STORE_KEEPER', 'CHEF']
   },
    {
     label: 'MENU.SALES',
     icon: 'payment2',
      route:'/pos/barSales',
     roles: this.allRoles,
-  },
-  {
-    // Who the bar buys from: orders, receiving, what is owed, buying prices.
-    label: 'MENU.SUPPLIERS',
-    icon: 'store',
-    route: '/pos/suppliers',
-    roles: [...this.noCashierRoles, 'STORE_KEEPER']
   },
   {
     // Customers who drink on credit - who owes what, and paying it back.
@@ -191,17 +170,12 @@ menuItems: SidenavItem[] = [
   {
     // Anyone at the till may need to ask something or report a problem, so
     // this one is not narrowed to the full-access roles.
-    label: 'MENU.SUPPORT',
+    // Ujumbe na Msaada: one menu, two tabs (owner, 2026-11-19).
+    label: 'MENU.SUPPORT_HELP',
     icon: 'announce',
     route: '/pos/barSupport',
     roles: this.noCashierRoles
   },
-  {
-    label: 'MENU.HELP',
-    icon: 'guidelines',
-    route: '/pos/barHelp',
-    roles: this.noCashierRoles
-  }
 ];
 
 getItems(menu: SidenavItem[]){

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, computed, signal, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
@@ -30,6 +30,8 @@ interface CutForm {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class StockCutPage implements OnInit {
+  /** Inside Store as a tab (owner, 2026-11-19): Store's title is enough. */
+  @Input() embedded = false;
   readonly items = signal<CutItem[]>([]);
   readonly loading = signal(true);
   readonly form = signal<CutForm | null>(null);

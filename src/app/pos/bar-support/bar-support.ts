@@ -1,4 +1,6 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { BarHelp } from '../bar-help/bar-help';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
@@ -19,7 +21,7 @@ import { AdminService, BranchMessage } from '../../admin/admin-service';
  */
 @Component({
   selector: 'app-bar-support',
-  imports: [Title2, EmptyStateComponent, FormsModule, MatIconModule, TranslatePipe, DatePipe],
+  imports: [BarHelp, Title2, EmptyStateComponent, FormsModule, MatIconModule, TranslatePipe, DatePipe],
   templateUrl: './bar-support.html',
   styleUrl: './bar-support.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -31,12 +33,15 @@ export class BarSupport implements OnInit {
     private adminService: AdminService,
     private cdr: ChangeDetectorRef,
     private dialog: MatDialog,
+    private route: ActivatedRoute,
   ) {}
 
   // No roles listed: raising a question is not a privilege, so every POS
   // role that reaches the page sees the tab.
   titleActions: TitleAction[] = [
-    { icon: 'announce', title: 'SUPPORT_PAGE.MANAGE_TAB' }
+    { icon: 'announce', title: 'SUPPORT_PAGE.MANAGE_TAB' },
+    // Ujumbe and Msaada are one menu now (owner, 2026-11-19).
+    { icon: 'guidelines', title: 'HELP_PAGE.MANAGE_TAB' },
   ];
 
   tab = '';
@@ -60,7 +65,7 @@ export class BarSupport implements OnInit {
   readonly categories = ['COMMENT', 'QUESTION', 'COMPLAINT'];
 
   ngOnInit(): void {
-    this.tab = 'SUPPORT_PAGE.MANAGE_TAB';
+    this.tab = this.route.snapshot.queryParamMap.get('tab') === 'help' ? 'HELP_PAGE.MANAGE_TAB' : 'SUPPORT_PAGE.MANAGE_TAB';
     this.load();
   }
 

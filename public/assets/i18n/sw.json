@@ -143,7 +143,8 @@
     "DEBTS": "Madeni na Ofa",
     "SUPPLIERS": "Wasambazaji",
     "JACK_POINT": "Jack Point",
-    "STOCK_CUT": "Kugawanya nyama"
+    "STOCK_CUT": "Kugawanya malighafi",
+    "SUPPORT_HELP": "Ujumbe na Msaada"
   },
   "SALON": {
     "OFFICE": "Ofisi",
@@ -3440,7 +3441,7 @@
     "BUY_PRICE_REQUIRED": "Weka bei ya kununua kwa kila kipimo"
   },
   "CUT": {
-    "TITLE": "Kugawanya nyama",
+    "TITLE": "Kugawanya malighafi",
     "SUBTITLE": "Kata sehemu ya nyama iliyonunuliwa kwa kilo, hesabu vipande vilivyotoka (mishkaki, portion, pande) - idadi hiyo inakuwa stock na mauzo yanatoa humo.",
     "STORE": "Store",
     "CUT_BTN": "Gawanya",

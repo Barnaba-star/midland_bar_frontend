@@ -666,3 +666,6 @@
   color: var(--success, #15803d);
   font-weight: 700;
 }
+
+/* Hesabu Stock inside Store (owner, 2026-11-19). */
+.store-tab-page { margin: 20px 0; }

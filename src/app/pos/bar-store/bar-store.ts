@@ -222,7 +222,55 @@ export class BarStore implements OnInit {
   searchTerm = '';
   private searchTimer?: ReturnType<typeof setTimeout>;
 
+  /**
+   * What each stock item can still make (owner, 2026-11-19): by stock item
+   * uid, the dishes drawing on it and how much one sale takes, in its
+   * smallest measure. Rice 10 kg feeds Wali and Pilau alike.
+   */
+  private uses = new Map<string, { name: string; per: number }[]>();
+
+  private loadUses() {
+    this.barService.findBarServiceList().subscribe({
+      next: (res) => {
+        const out = new Map<string, { name: string; per: number }[]>();
+        const add = (uid: string | null | undefined, name: string, per: number) => {
+          if (!uid || !(per > 0)) return;
+          out.set(uid, [...(out.get(uid) ?? []), { name, per }]);
+        };
+        for (const d of (res?.data ?? []) as any[]) {
+          if (d.kind === 'STOCK_ITEM' || !d.stockSourceUid) continue;
+          const name = d.serviceName ?? '';
+          add(d.stockSourceUid, name, Number(d.unitsPerSale ?? 1));
+          let extras: any[] = [];
+          try { extras = d.extraIngredients ? JSON.parse(d.extraIngredients) : []; } catch { extras = []; }
+          for (const i of Array.isArray(extras) ? extras : []) {
+            if (i?.uid && i.uid !== d.stockSourceUid) add(i.uid, name, Number(i.units ?? 0));
+          }
+        }
+        for (const l of out.values()) l.sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
+        this.uses = out;
+        this.cdr.markForCheck();
+      },
+      error: () => {
+        // The store still shows, without the counts.
+      },
+    });
+  }
+
+  /** "Wali 40 · Pilau 33": what this item (and pieces cut from it) can still make. */
+  canMakeText(p: BarServiceEntity): string {
+    const parts: string[] = [];
+    for (const x of [p, ...this.piecesOf(p)]) {
+      const have = x.stockQuantity ?? 0;
+      for (const u of this.uses.get(x.uid ?? '') ?? []) {
+        parts.push(`${u.name} ${have > 0 ? Math.floor(have / u.per) : 0}`);
+      }
+    }
+    return parts.join(' · ');
+  }
+
   loadStock() {
+    this.loadUses();
     const params: PageableParam = { page: 0, size: 1000, filter: 'COUNTED' };
     this.barService.findBarServicePage(params).subscribe({
       next: (res) => {

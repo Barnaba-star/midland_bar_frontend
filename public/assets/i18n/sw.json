@@ -366,6 +366,7 @@
     "NOT_COUNTED": "Haihesabiwi"
   },
   "STORE_PAGE": {
+    "CAN_MAKE": "Inatosha: {{list}}",
     "FORM_TITLE_ADD": "Ongeza Bidhaa ya Store",
     "MGMT_TITLE": "Stoo ya Bar",
     "ALL_STORES": "Zilizopo",

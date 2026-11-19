@@ -366,6 +366,7 @@
     "NOT_COUNTED": "Not counted"
   },
   "STORE_PAGE": {
+    "CAN_MAKE": "Enough for: {{list}}",
     "FORM_TITLE_ADD": "Add Store Item",
     "MGMT_TITLE": "Bar Store",
     "ALL_STORES": "Available",

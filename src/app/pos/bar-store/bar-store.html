@@ -138,6 +138,9 @@
                             @if (piecesOf(product).length) {
                               <small class="cut-pieces">{{ piecesText(product) }}</small>
                             }
+                            @if (canMakeText(product); as canMake) {
+                              <small class="can-make">{{ 'STORE_PAGE.CAN_MAKE' | translate: { list: canMake } }}</small>
+                            }
                           }
                         </td>
 

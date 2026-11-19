@@ -658,3 +658,11 @@
   color: var(--amber-dark, #b26b00);
   font-weight: 600;
 }
+
+/* What a raw item can still make: Wali 40 · Pilau 33 (owner, 2026-11-19). */
+.can-make {
+  display: block;
+  margin-top: 2px;
+  color: var(--success, #15803d);
+  font-weight: 700;
+}

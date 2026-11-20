@@ -22,9 +22,11 @@
             {{ 'REGION_SETTING_PAGE.REFRESH_BTN' | translate }}
           </button>
 
+          @if (can('SAVE_REGION')) {
           <button type="button" class="add-btn" (click)="addRegion()">
             {{ 'REGION_SETTING_PAGE.ADD_BTN' | translate }}
           </button>
+          }
         </div>
 
       </div>
@@ -84,13 +86,17 @@
 
                 <td>
                   <div class="row-actions">
+                    @if (can('SAVE_REGION')) {
                     <button type="button" class="view-btn" (click)="editRegion(region)">
                       {{ 'REGION_SETTING_PAGE.EDIT' | translate }}
                     </button>
+                    }
 
+                    @if (can('DELETE_REGION')) {
                     <button type="button" class="view-btn delete-btn" (click)="deleteRegion(region)">
                       {{ 'REGION_SETTING_PAGE.DELETE' | translate }}
                     </button>
+                    }
                   </div>
                 </td>
 

@@ -88,12 +88,12 @@ export class BarStaff implements OnInit{
   titleActions: TitleAction[] = [
     {
       icon: 'add',
-      title: 'STAFF.ADD',
+      title: 'STAFF.ADD', ui: 'TAB_STAFF_ADD',
       roles: ['ROOT', 'STAFF', 'DIRECTOR', 'ADMIN', 'CEO', 'MANAGER', 'CASHIER'],
     },
     {
       icon: 'more',
-      title: 'STAFF.MANAGE',
+      title: 'STAFF.MANAGE', ui: 'TAB_STAFF_MANAGE',
       roles: ['ROOT', 'STAFF', 'DIRECTOR', 'ADMIN', 'CEO', 'MANAGER', 'CASHIER'],
     },
   ];

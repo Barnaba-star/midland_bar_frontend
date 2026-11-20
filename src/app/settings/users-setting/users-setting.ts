@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { TitleAction, TitleComponent } from '../../Utils/component/title/title.component';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
@@ -68,6 +68,12 @@ import { SearchBoxComponent } from '../../Utils/component/search-box/search-box.
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UsersSetting implements OnInit {
+  private readonly uiAuth = inject(Authentication);
+  /** Buttons follow the role's permissions (Settings > Role, owner 2026-11-20). */
+  can(permission: string): boolean {
+    return this.uiAuth.hasPermission(permission);
+  }
+
   @ViewChild('branchFormComponent') branchFormComponent!: FormTWO;
   @ViewChild('stepper')
   stepper!: MatStepper;

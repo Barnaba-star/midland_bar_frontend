@@ -5,7 +5,7 @@ import { filter } from 'rxjs/operators';
 import { SidenavItem } from '../Utils/component/main-sidenav-component/model';
 import { MainSidenav2 } from '../Utils/component/main-sidenav2/main-sidenav2';
 import { Authentication } from '../Utils/services/authentication';
-import { ADMIN_MANAGE_ROLES, ADMIN_ROLES, ADMIN_ROOT_ONLY_ROLES, adminLandingRoute } from './admin-role.guard';
+import { ADMIN_MANAGE_ROLES, ADMIN_ROLES, ADMIN_ROOT_ONLY_ROLES, adminLanding } from './admin-role.guard';
 
 /**
  * The third area, beside POS and Settings.
@@ -30,6 +30,8 @@ export class Admin implements OnInit {
     private visibility: Authentication,
     private cdr: ChangeDetectorRef,
   ) {
+    // A tick changed in Settings > Role: the menu shows it at once.
+    this.visibility.accessChanged.subscribe(() => this.cdr.markForCheck());
     this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe(() => {
@@ -39,7 +41,7 @@ export class Admin implements OnInit {
   }
 
   ngOnInit(): void {
-    this.router.navigate([adminLandingRoute]);
+    this.router.navigate([adminLanding(this.visibility)]);
   }
 
   isHome = true;
@@ -52,43 +54,43 @@ export class Admin implements OnInit {
     {
       label: 'ADMIN_MENU.MESSAGES',
       icon: 'announce',
-      route: '/admin/messages',
+      route: '/admin/messages', ui: 'TAB_ADMIN_MESSAGES',
       roles: this.adminRoles
     },
     {
       label: 'ADMIN_MENU.GUIDANCE',
       icon: 'guidelines',
-      route: '/admin/guidance',
+      route: '/admin/guidance', ui: 'TAB_ADMIN_GUIDANCE',
       roles: this.adminRoles
     },
     {
       label: 'SETTINGS_MENU.ERRORS',
       icon: 'warning',
-      route: '/admin/errors',
+      route: '/admin/errors', ui: 'TAB_ADMIN_ERRORS',
       roles: this.adminRoles
     },
     {
       label: 'SETTINGS_MENU.AUDIT',
       icon: 'history',
-      route: '/admin/audit',
+      route: '/admin/audit', ui: 'TAB_ADMIN_AUDIT',
       roles: this.adminRoles
     },
     {
       label: 'SETTINGS_MENU.EXPIRING',
       icon: 'calender',
-      route: '/admin/expiring',
+      route: '/admin/expiring', ui: 'TAB_ADMIN_EXPIRING',
       roles: this.adminRoles
     },
     {
       label: 'SETTINGS_MENU.PAYMENTS',
       icon: 'payment',
-      route: '/admin/payments',
+      route: '/admin/payments', ui: 'TAB_ADMIN_PAYMENTS',
       roles: this.manageRoles
     },
     {
       label: 'SETTINGS_MENU.PAYROLL',
       icon: 'pay',
-      route: '/admin/payroll',
+      route: '/admin/payroll', ui: 'TAB_ADMIN_PAYROLL',
       roles: this.manageRoles
     },
     {

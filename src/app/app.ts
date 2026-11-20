@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { Authentication } from './Utils/services/authentication';
 import { AlertComponent } from "./Utils/component/alert/alert";
 import { LoaderComponent } from "./Utils/component/loader/loader";
 import { IconRegistryService } from './Utils/services/icon-registry.service';
@@ -20,8 +21,17 @@ export class App {
     private iconRegistryService: IconRegistryService,
     tableLabels: TableLabelsService,
     appUpdates: AppUpdates,
+    auth: Authentication,
+    router: Router,
   ) {
     tableLabels.start();
     appUpdates.start();
+    // Settings > Role decides what each role sees (owner, 2026-11-20): the
+    // current list is read at start and again (at most once a minute) as
+    // people move between pages.
+    auth.refreshAccess(true);
+    router.events.subscribe(e => {
+      if (e instanceof NavigationEnd) auth.refreshAccess();
+    });
   }
 }

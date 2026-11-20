@@ -6,7 +6,7 @@ import { MainSidenavComponent } from '../component/main-sidenav-component/main-s
 import { SidenavItem } from '../component/main-sidenav-component/model';
 import { TitleAction } from '../component/title/title.component';
 import { environment } from '../enviroments/environment';
-import { Observable } from 'rxjs';
+import { Observable, Subject } from 'rxjs';
 import { Response, ResponseList, ResponsePage } from '../models/responces';
 import { silent } from '../inteceptor/silent-request';
 
@@ -35,6 +35,7 @@ setToken(token: string): void {
     // A different user means different roles, so anything filtered against
     // the old token has to go.
     this.clearRoleCaches();
+    this.refreshAccess(true);
   }
  getToken(): string {
   const rawToken = this.cookieService.get('bar_jwt_token');
@@ -58,6 +59,10 @@ removeToken(): void {
 }
 
 private clearRoleCaches(): void {
+  if (this.live && this.live.token !== this.getToken()) {
+    this.live = null;
+    this.liveAt = 0;
+  }
   this.filteredMenuCache = new WeakMap<SidenavItem[], SidenavItem[]>();
   this.filteredTitleCache = new WeakMap<TitleAction[], TitleAction[]>();
 }
@@ -236,12 +241,113 @@ hasPermission(permission: string): boolean {
     if (decoded?.isRoot === true || this.hasRole('ROOT')) {
       return true;
     }
+    const live = this.livePermissions(token);
+    if (live) {
+      return live.has(permission);
+    }
     const permissions = decoded?.permissions;
     return Array.isArray(permissions) && permissions.includes(permission);
   } catch {
     return false;
   }
 }
+
+/**
+ * True once the permissions in hand know about screens (MENU_/TAB_/BTN_ -
+ * owner, 2026-11-20): from then on Settings > Role alone decides what shows.
+ * Before that (an old token and no answer from the backend yet) the old
+ * role rules still apply, so nobody is left with an empty menu.
+ */
+uiStrict(): boolean {
+  const token = this.getToken();
+  if (!token) return false;
+  if (this.livePermissions(token)) return true;
+  try {
+    const p = this.jwtHelper.decodeToken(token)?.permissions;
+    return Array.isArray(p) && p.some((n: string) => /^(MENU|TAB|BTN)_/.test(n));
+  } catch {
+    return false;
+  }
+}
+
+/** A menu, tab or button with its own tick in Settings > Role; [legacy] is the old rule. */
+canSee(ui: string, legacy: boolean | (() => boolean) = false): boolean {
+  if (this.hasRole('ROOT')) return true;
+  if (this.uiStrict()) return this.hasPermission(ui);
+  return typeof legacy === 'function' ? legacy() : legacy;
+}
+
+/** Holds one of these (empty or missing list: everyone). */
+hasAnyPermission(permissions?: string[] | null): boolean {
+  return !permissions || permissions.length === 0 || permissions.some(p => this.hasPermission(p));
+}
+
+// What the backend says this user may do NOW (owner, 2026-11-20): Settings >
+// Role ticks a menu, tab or button on or off and it shows or hides without
+// signing in again. Read at start, then at most once a minute on navigation;
+// kept in localStorage against the token so a reload starts with it.
+private live: { token: string; set: Set<string> } | null = null;
+private liveAt = 0;
+private liveLoading = false;
+/** Bumped whenever the live list changes - pages that cache can watch it. */
+accessVersion = 0;
+private static readonly LIVE_KEY = 'bar_live_access';
+
+private livePermissions(token: string): Set<string> | null {
+  if (this.live && this.live.token === token) {
+    return this.live.set;
+  }
+  try {
+    const raw = localStorage.getItem(Authentication.LIVE_KEY);
+    if (raw) {
+      const saved = JSON.parse(raw);
+      if (saved?.token === token && Array.isArray(saved.permissions)) {
+        this.live = { token, set: new Set<string>(saved.permissions) };
+        return this.live.set;
+      }
+    }
+  } catch {
+    // Storage blocked: the token's list is used.
+  }
+  return null;
+}
+
+/** Asks the backend for the current list; force skips the one-minute wait. */
+refreshAccess(force = false): void {
+  const token = this.getToken();
+  if (!token || this.liveLoading) {
+    return;
+  }
+  if (!force && Date.now() - this.liveAt < 60_000) {
+    return;
+  }
+  this.liveLoading = true;
+  this.liveAt = Date.now();
+  this.http.get<any>(`${this.baseURL}/role/myAccess`, { headers: this.createHeaders(), context: silent() }).subscribe({
+    next: (res) => {
+      this.liveLoading = false;
+      const list: string[] = Array.isArray(res?.permissions) ? res.permissions : [];
+      const before = this.live && this.live.token === token ? [...this.live.set].sort().join() : '';
+      this.live = { token, set: new Set<string>(list) };
+      try {
+        localStorage.setItem(Authentication.LIVE_KEY, JSON.stringify({ token, permissions: list }));
+      } catch {
+        // Storage blocked: kept in memory only.
+      }
+      if ([...this.live.set].sort().join() !== before) {
+        this.accessVersion++;
+        this.clearRoleCaches();
+        this.accessChanged.next(this.accessVersion);
+      }
+    },
+    error: () => {
+      this.liveLoading = false;
+    }
+  });
+}
+
+/** Fires when the live list changed, so open pages can rebuild their menus and tabs. */
+readonly accessChanged = new Subject<number>();
 
 getTenantId(): string {
   const token = this.getToken();
@@ -311,8 +417,9 @@ filteredMenuItems(menuItems:SidenavItem[]): SidenavItem[] {
 
 /** An item shows when the user holds one of its roles (if it lists any) and one of its permissions (if it lists any). */
 private menuItemAllowed(item: SidenavItem): boolean {
-  return (!item.roles || item.roles.some(role => this.hasRole(role)))
+  const legacy = () => (!item.roles || item.roles.some(role => this.hasRole(role)))
     && (!item.permissions || item.permissions.some(p => this.hasPermission(p)));
+  return item.ui ? this.canSee(item.ui, legacy) : legacy();
 }
 
 filteredTitleActions(titles: TitleAction[]): TitleAction[] {
@@ -321,9 +428,12 @@ filteredTitleActions(titles: TitleAction[]): TitleAction[] {
     return cached;
   }
 
-  const filtered = titles.filter(title =>
-    !title.roles || title.roles.some(role => this.hasRole(role))
-  );
+  const filtered = titles.filter(title => {
+    const legacy = () => (!title.roles || title.roles.some(role => this.hasRole(role)))
+      && this.hasAnyPermission((title as any).permissions);
+    const ui = (title as any).ui as string | undefined;
+    return ui ? this.canSee(ui, legacy) : legacy();
+  });
 
   this.filteredTitleCache.set(titles, filtered);
   return filtered;

@@ -172,8 +172,8 @@
         class="permission-item"
         *ngFor="let permission of group.permissions">
 
-        <span class="permission-name">
-          {{ permission.name }}
+        <span class="permission-name" [title]="permission.name">
+          {{ permission.label || permission.name }}
         </span>
 
         <input

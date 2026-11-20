@@ -1,7 +1,7 @@
 import { TableCalls } from '../../Utils/component/table-calls/table-calls';
 import { ORDER_STATIONS } from './supervisor-role.guard';
 import { BrandWord } from '../../Utils/component/brand-word/brand-word';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
@@ -37,6 +37,12 @@ const REMIND_MS = 30000;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BarSupervisor implements OnInit, OnDestroy {
+  private readonly uiAuth = inject(Authentication);
+  /** Buttons follow the role's permissions (Settings > Role, owner 2026-11-20). */
+  can(permission: string): boolean {
+    return this.uiAuth.hasPermission(permission);
+  }
+
   constructor(
     private barService: ServiceBarMethod,
     private auth: Authentication,

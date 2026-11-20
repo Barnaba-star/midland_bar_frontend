@@ -113,69 +113,69 @@ export class BarReports implements OnInit{
   titleActions: TitleAction[] = [
          {
       icon: 'stock',
-      title: 'REPORTS.STOCK',
+      title: 'REPORTS.STOCK', ui: 'TAB_REPORT_STOCK',
       roles: [...this.fullAccessRoles, 'MANAGER', 'CASHIER', 'ACCOUNTANT']
     },
        {
       icon: 'payment2',
-      title: 'REPORTS.INCOME',
+      title: 'REPORTS.INCOME', ui: 'TAB_REPORT_INCOME',
       roles: [...this.fullAccessRoles, 'MANAGER', 'CASHIER', 'ACCOUNTANT']
     },
     {
       // What the Other commission collected for each of the CEO's items, and paying out of them.
       icon: 'pay',
-      title: 'REPORTS.OTHER',
+      title: 'REPORTS.OTHER', ui: 'TAB_REPORT_OTHER',
       roles: [...this.fullAccessRoles, 'MANAGER', 'CASHIER', 'ACCOUNTANT']
     },
       {
       icon: 'store',
-      title: 'REPORTS.STORE',
+      title: 'REPORTS.STORE', ui: 'TAB_REPORT_STORE',
       roles: this.fullAccessRoles
     },
     {
       icon: 'person2',
-      title: 'REPORTS.STAFF',
+      title: 'REPORTS.STAFF', ui: 'TAB_REPORT_STAFF',
       roles: [...this.fullAccessRoles, 'MANAGER', 'CASHIER', 'ACCOUNTANT']
     },
     {
       icon: 'service',
-      title: 'REPORTS.SERVICE',
+      title: 'REPORTS.SERVICE', ui: 'TAB_REPORT_SERVICE',
       roles: this.fullAccessRoles
     },
     {
       // Closing a shift: what the cashier took against what they counted.
       icon: 'pay',
-      title: 'REPORTS.CASHUP',
+      title: 'REPORTS.CASHUP', ui: 'TAB_REPORT_CASHUP',
       roles: [...this.fullAccessRoles, 'MANAGER', 'CASHIER', 'ACCOUNTANT']
     },
     {
       // Counting the store at one go, and what went missing.
       icon: 'stock',
-      title: 'REPORTS.VARIANCE',
+      title: 'REPORTS.VARIANCE', ui: 'TAB_REPORT_VARIANCE',
       roles: [...this.fullAccessRoles, 'MANAGER', 'ACCOUNTANT']
     },
     {
       // What each product earns over its cost, what sells, and when.
       icon: 'report',
-      title: 'REPORTS.PROFIT',
+      title: 'REPORTS.PROFIT', ui: 'TAB_REPORT_PROFIT',
       roles: this.fullAccessRoles
     },
     {
       // Every pot's balance since the start.
       icon: 'payment2',
-      title: 'REPORTS.LEDGER',
+      title: 'REPORTS.LEDGER', ui: 'TAB_REPORT_LEDGER',
       roles: this.fullAccessRoles
     },
     {
       // What was given away or taken off - offers, discounts, customers' offers, refunds - apart from sales.
       icon: 'pay',
-      title: 'REPORTS.GIVEAWAYS',
+      title: 'REPORTS.GIVEAWAYS', ui: 'TAB_REPORT_GIVEAWAYS',
       roles: [...this.fullAccessRoles, 'MANAGER', 'ACCOUNTANT']
     },
     {
       // The regular-customer offer: big bills, offers earned and spent, held now.
       icon: 'pay',
-      title: 'REPORTS.LOYALTY',
+      title: 'REPORTS.LOYALTY', ui: 'TAB_REPORT_LOYALTY',
       roles: [...this.fullAccessRoles, 'MANAGER', 'ACCOUNTANT']
     },
 
@@ -193,6 +193,7 @@ export class BarReports implements OnInit{
     ['REPORTS.STOCK', 'REPORTS.MGR_STOCK_PURCHASE'],
   ];
   private managerTabs?: TitleAction[];
+  private managerTabsFor?: TitleAction[];
 
   // Also names the page: "Expenses" for MANAGER/CASHIER, "Report" for CEO and above.
   get isManagerOnly(): boolean {
@@ -206,12 +207,17 @@ export class BarReports implements OnInit{
       return visible;
     }
     // Built once: the template asks on every change detection.
-    return this.managerTabs ??= BarReports.MANAGER_TABS
+    if (this.managerTabs && this.managerTabsFor === visible) return this.managerTabs;
+    this.managerTabsFor = visible;
+    const named = BarReports.MANAGER_TABS
       .map(([key, label]): TitleAction | null => {
         const action = visible.find(a => a.title === key);
         return action ? { ...action, label } : null;
       })
       .filter((action): action is TitleAction => action !== null);
+    // Any other report ticked for them in Settings > Role comes after.
+    const keys = BarReports.MANAGER_TABS.map(([key]) => key);
+    return this.managerTabs = [...named, ...visible.filter(a => !keys.includes(a.title))];
   }
 
 

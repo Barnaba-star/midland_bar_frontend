@@ -146,6 +146,7 @@
     {{ totalElements }} {{ 'USERS_SETTING_PAGE.USERS_SUFFIX' | translate }}
   </span>
 
+  @if (can('SAVE_USER')) {
   <button
     type="button"
     class="add-user-button"
@@ -155,6 +156,7 @@
     <mat-icon>add</mat-icon>
     <span>{{ 'USERS_SETTING_PAGE.ADD_USER_BTN' | translate }}</span>
   </button>
+  }
 
 </div>
 
@@ -360,6 +362,7 @@
             <div class="action-buttons">
 
               <!-- ASSIGN ROLE -->
+              @if (can('ASSIGN_USER_ROLE')) {
               <button
                 type="button"
                 class="action-button role-button"
@@ -369,10 +372,12 @@
                 <mat-icon>badge</mat-icon>
                 <span>{{ 'USERS_SETTING_PAGE.BTN_ASSIGN_ROLE' | translate }}</span>
               </button>
+              }
 
 
               <!-- BRANCHES THEY WORK IN -->
               @if (!user?.isRoot) {
+                @if (can('SAVE_BRANCH')) {
                 <button
                   type="button"
                   class="action-button role-button"
@@ -382,9 +387,11 @@
                   <mat-icon>storefront</mat-icon>
                   <span>{{ 'USER_BRANCHES.BUTTON' | translate }}</span>
                 </button>
+                }
               }
 
               <!-- RESEND ACTIVATION CODE -->
+              @if (can('SAVE_USER')) {
               <button
                 *ngIf="user?.mustChangePassword"
                 type="button"
@@ -396,6 +403,7 @@
                 <mat-icon>sms</mat-icon>
                 <span>{{ 'USERS_SETTING_PAGE.BTN_RESEND_CODE' | translate }}</span>
               </button>
+              }
 
 
               <!-- VIEW -->

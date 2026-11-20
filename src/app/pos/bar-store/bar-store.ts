@@ -63,8 +63,9 @@ export class BarStore implements OnInit {
    * only spares them a refusal - the backend is what enforces it.
    */
   get canAddStock(): boolean {
-    return ['ROOT', 'DIRECTOR', 'CEO', 'MANAGER'].some(role => this.visibility.hasRole(role))
-      || this.visibility.hasPermission('SAVE_STORE');
+    // Settings > Role decides once it knows (owner, 2026-11-20): SAVE_STORE alone.
+    return this.visibility.hasPermission('SAVE_STORE')
+      || (!this.visibility.uiStrict() && ['ROOT', 'DIRECTOR', 'CEO', 'MANAGER'].some(role => this.visibility.hasRole(role)));
   }
 
   /** The store keeper counts bottles, not money: buying price and stock value stay hidden from them. */
@@ -80,9 +81,10 @@ export class BarStore implements OnInit {
   ngOnInit(): void {
     // Kugawanya malighafi, Hesabu Stock and Wasambazaji live inside Store now (owner, 2026-11-19).
     const extra: TitleAction[] = [];
-    if (STOCK_CUT_PERMISSIONS.some((p) => this.visibility.hasPermission(p))) extra.push({ icon: 'stock', title: 'MENU.STOCK_CUT' });
-    if (this.visibility.hasPermission('SAVE_STORE')) extra.push({ icon: 'stock', title: 'MENU.STOCK_COUNT' });
-    extra.push({ icon: 'store', title: 'MENU.SUPPLIERS', roles: ['ROOT', 'STAFF', 'DIRECTOR', 'ADMIN', 'CEO', 'MANAGER', 'STORE_KEEPER'] });
+    // Each has its own tick in Settings > Role (owner, 2026-11-20); roles/permissions are the old rule.
+    extra.push({ icon: 'stock', title: 'MENU.STOCK_CUT', ui: 'TAB_STORE_CUT', permissions: STOCK_CUT_PERMISSIONS });
+    extra.push({ icon: 'stock', title: 'MENU.STOCK_COUNT', ui: 'TAB_STORE_COUNT', permissions: ['SAVE_STORE'] });
+    extra.push({ icon: 'store', title: 'MENU.SUPPLIERS', ui: 'TAB_STORE_SUPPLIERS', roles: ['ROOT', 'STAFF', 'DIRECTOR', 'ADMIN', 'CEO', 'MANAGER', 'STORE_KEEPER'] });
     this.titleActions = [...this.titleActions, ...extra];
     const shown = this.getTitled(this.titleActions).map((a) => a.title);
     const wanted = BarStore.TABS[this.route.snapshot.queryParamMap.get('tab') ?? ''];
@@ -98,14 +100,14 @@ export class BarStore implements OnInit {
   titleActions: TitleAction[] = [
     {
       icon: 'setting',
-      title: 'STORE.MANAGE',
+      title: 'STORE.MANAGE', ui: 'TAB_STORE_MANAGE',
       roles: ['ROOT', 'STAFF', 'DIRECTOR', 'ADMIN', 'CEO', 'MANAGER', 'CASHIER', 'STORE_KEEPER'],
     },
     {
       // Carries purchase costs, so it stays with those who see money -
       // not the cashier, as on the POS home.
       icon: 'more',
-      title: 'STORE.USED',
+      title: 'STORE.USED', ui: 'TAB_STORE_USED',
       roles: ['ROOT', 'STAFF', 'DIRECTOR', 'ADMIN', 'CEO', 'MANAGER'],
     },
   ];

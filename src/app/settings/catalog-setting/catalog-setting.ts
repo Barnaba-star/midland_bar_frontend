@@ -61,7 +61,8 @@ export class CatalogSetting implements OnInit {
     private translate: TranslateService,
     auth: Authentication,
   ) {
-    this.canEdit = ['ROOT', 'DIRECTOR', 'ADMIN'].some((r) => auth.hasRole(r));
+    // Its own tick in Settings > Role (owner, 2026-11-20).
+    this.canEdit = auth.canSee('BTN_CATALOG_EDIT', () => ['ROOT', 'DIRECTOR', 'ADMIN'].some((r) => auth.hasRole(r)));
   }
 
   ngOnInit(): void {

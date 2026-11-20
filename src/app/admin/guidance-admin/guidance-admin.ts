@@ -1,5 +1,5 @@
 import { ADMIN_ROLES } from '../admin-role.guard';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
@@ -26,6 +26,12 @@ import { AdminService, Guidance } from '../admin-service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GuidanceAdmin implements OnInit {
+  private readonly uiAuth = inject(Authentication);
+  /** Buttons follow the role's permissions (Settings > Role, owner 2026-11-20). */
+  can(permission: string): boolean {
+    return this.uiAuth.hasPermission(permission);
+  }
+
 
   constructor(
     private visibility: Authentication,

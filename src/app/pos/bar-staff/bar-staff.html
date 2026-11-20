@@ -13,7 +13,7 @@
         <app-recordtable
           [columns]="staffColumns"
           [data]="barStaff"
-          [showEdit]="true"
+          [showEdit]="canSaveStaff"
           [showDelete]="canDeleteStaff"
           (editRecord)="onEditBarStaff($event)"
           (deleteRecord)="onDeleteBarStaff($event)"
@@ -213,10 +213,12 @@
                           <span>{{ 'COMMON.VIEW' | translate }}</span>
                         </button>
 
+                        @if (canSaveStaff) {
                         <button type="button" class="row-action edit" (click)="onEditBarStaffPage(staff)">
                           <mat-icon>edit</mat-icon>
                           <span>{{ 'COMMON.EDIT' | translate }}</span>
                         </button>
+                        }
 
                         @if (canSaveStaff) {
                         <!-- Their own app on their phone: commission and bills, no login (owner, 2026-11-14). -->

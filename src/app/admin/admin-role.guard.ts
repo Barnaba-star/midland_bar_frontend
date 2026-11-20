@@ -2,6 +2,7 @@ import { landingFor } from '../login/landing-for';
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
 import { Authentication } from '../Utils/services/authentication';
+import { firstSeen } from '../Utils/services/ui-gate';
 
 /**
  * Who reaches Admin. It holds what branches are asking and what we publish
@@ -18,6 +19,16 @@ const hasAnyRole = (auth: Authentication, roles: string[]): boolean =>
 
 /** Where Admin opens - the thing most likely to be waiting. */
 export const adminLandingRoute = '/admin/messages';
+
+export const ADMIN_PAGES: [string, string][] = [
+  ['TAB_ADMIN_MESSAGES', '/admin/messages'], ['TAB_ADMIN_GUIDANCE', '/admin/guidance'], ['TAB_ADMIN_ERRORS', '/admin/errors'],
+  ['TAB_ADMIN_AUDIT', '/admin/audit'], ['TAB_ADMIN_EXPIRING', '/admin/expiring'], ['TAB_ADMIN_PAYMENTS', '/admin/payments'],
+  ['TAB_ADMIN_PAYROLL', '/admin/payroll'],
+];
+
+/** Where Admin opens for this user: their first ticked page (Settings > Role, owner 2026-11-20). */
+export const adminLanding = (auth: Authentication): string =>
+  auth.uiStrict() && !auth.hasRole('ROOT') ? firstSeen(auth, ADMIN_PAGES, '/pos') : adminLandingRoute;
 
 /*
  * Hiding a menu item is not enough on its own: the page could still be

@@ -132,6 +132,11 @@ export class SaleDetailsDialogComponent {
   refundReason = '';
   refunding = false;
 
+  /** Punguzo has its own tick in Settings > Role (owner, 2026-11-20). */
+  get canDiscount(): boolean {
+    return this.auth.canSee('BTN_BILL_DISCOUNT', true);
+  }
+
   get canRefund(): boolean {
     return !!this.data.canRefund && this.data.sale?.paymentStatus === 'PAID'
       && this.auth.hasPermission('SAVE_SALES') && this.offline.online();

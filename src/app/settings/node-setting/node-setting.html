@@ -34,6 +34,7 @@
     ></app-search-box>
 
     <!-- ADD BRANCH -->
+    @if (can('SAVE_BRANCH')) {
     <button
       type="button"
       class="add-branch-btn"
@@ -43,6 +44,7 @@
       <mat-icon>add</mat-icon>
       <span>{{ 'NODE_SETTING_PAGE.FORM_TITLE_REGISTER' | translate }}</span>
     </button>
+    }
 
     <div class="branch-count">
       <mat-icon>account_tree</mat-icon>
@@ -223,6 +225,7 @@
          deleted - same guard the row buttons used to carry. -->
     <mat-menu #branchMenu="matMenu" class="branch-action-menu">
 
+      @if (can('SAVE_BRANCH')) {
       <button
         mat-menu-item
         type="button"
@@ -231,21 +234,26 @@
         <mat-icon>edit</mat-icon>
         <span>{{ 'NODE_SETTING_PAGE.TOOLTIP_EDIT' | translate }}</span>
       </button>
+      }
 
       <button mat-menu-item type="button" (click)="openSubscriptionDialog(item)">
         <mat-icon>payments</mat-icon>
         <span>{{ 'NODE_SETTING_PAGE.TOOLTIP_SUBSCRIPTION' | translate }}</span>
       </button>
 
+      @if (can('SAVE_USER')) {
       <button mat-menu-item type="button" (click)="addUserToBranch(item)">
         <mat-icon>person_add</mat-icon>
         <span>{{ 'NODE_SETTING_PAGE.TOOLTIP_ADD_USER' | translate }}</span>
       </button>
+      }
 
+      @if (can('ASSIGN_USER_ROLE')) {
       <button mat-menu-item type="button" (click)="assignRoleToBranchUser(item)">
         <mat-icon>admin_panel_settings</mat-icon>
         <span>{{ 'NODE_SETTING_PAGE.TOOLTIP_ASSIGN_ROLE' | translate }}</span>
       </button>
+      }
 
       <button mat-menu-item type="button" (click)="moreActions(item)">
         <mat-icon>visibility</mat-icon>
@@ -266,6 +274,7 @@
       }
 
       <!-- Destructive, so it sits apart from the rest. -->
+      @if (can('DELETE_BRANCH')) {
       <button
         mat-menu-item
         type="button"
@@ -275,6 +284,7 @@
         <mat-icon>delete</mat-icon>
         <span>{{ 'NODE_SETTING_PAGE.TOOLTIP_DELETE' | translate }}</span>
       </button>
+      }
 
     </mat-menu>
 

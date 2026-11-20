@@ -17,10 +17,12 @@
           <p>{{ 'GUIDANCE_ADMIN_PAGE.MGMT_SUBTITLE' | translate }}</p>
         </div>
 
+        @if (can('MANAGE_GUIDANCE')) {
         <button type="button" class="add-btn" (click)="add()">
           <mat-icon svgIcon="add"></mat-icon>
           <span>{{ 'GUIDANCE_ADMIN_PAGE.ADD' | translate }}</span>
         </button>
+        }
 
       </div>
 
@@ -75,20 +77,26 @@
 
               <div class="note-actions">
 
+                @if (can('MANAGE_GUIDANCE')) {
                 <button type="button" class="action" (click)="togglePublished(note)">
                   <mat-icon [svgIcon]="note.published ? 'hide' : 'open'"></mat-icon>
                   <span>{{ (note.published ? 'GUIDANCE_ADMIN_PAGE.UNPUBLISH' : 'GUIDANCE_ADMIN_PAGE.PUBLISH') | translate }}</span>
                 </button>
+                }
 
+                @if (can('MANAGE_GUIDANCE')) {
                 <button type="button" class="action" (click)="edit(note)">
                   <mat-icon svgIcon="edit"></mat-icon>
                   <span>{{ 'COMMON.EDIT' | translate }}</span>
                 </button>
+                }
 
+                @if (can('MANAGE_GUIDANCE')) {
                 <button type="button" class="action danger" (click)="remove(note)">
                   <mat-icon svgIcon="delete"></mat-icon>
                   <span>{{ 'COMMON.DELETE' | translate }}</span>
                 </button>
+                }
 
               </div>
 

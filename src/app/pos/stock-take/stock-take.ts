@@ -86,7 +86,7 @@ export class StockTake implements OnInit {
   }
 
   ngOnInit(): void {
-    this.canCount = StockTake.COUNTERS.some((r) => this.auth.hasRole(r)) || this.auth.hasPermission('SAVE_STORE');
+    this.canCount = this.auth.hasPermission('SAVE_STORE') || (!this.auth.uiStrict() && StockTake.COUNTERS.some((r) => this.auth.hasRole(r)));
     this.showMoney = !isStoreKeeperOnly(this.auth);
     this.loadHistory(this.filter);
   }

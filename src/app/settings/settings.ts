@@ -19,6 +19,8 @@ import { SETTINGS_MANAGE_ROLES, SETTINGS_ROLES, SETTINGS_ROOT_ONLY_ROLES, settin
 export class Settings implements OnInit{
 constructor(private router: Router, private route: ActivatedRoute, private visibility:Authentication,
   private cdr: ChangeDetectorRef) {
+    // A tick changed in Settings > Role: the menu shows it at once.
+    this.visibility.accessChanged.subscribe(() => this.cdr.markForCheck());
     this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe(() => {
@@ -43,31 +45,31 @@ menuItems: SidenavItem[] = [
       {
         label: 'SETTINGS_MENU.ROLE',
         icon: 'role',
-        route: '/settings/role',
+        route: '/settings/role', ui: 'TAB_SYS_ROLE',
         roles: this.manageRoles
       },
       {
         label: 'SETTINGS_MENU.BRANCH',
         icon: 'office',
-        route: '/settings/node',
+        route: '/settings/node', ui: 'TAB_SYS_BRANCH',
         roles: this.settingsRoles
       },
       {
         label: 'SETTINGS_MENU.USERS',
         icon: 'user',
-        route: '/settings/users',
+        route: '/settings/users', ui: 'TAB_SYS_USERS',
         roles: this.manageRoles
       },
       {
         label: 'SETTINGS_MENU.CATALOG',
         icon: 'bar',
-        route: '/settings/catalog',
+        route: '/settings/catalog', ui: 'TAB_SYS_CATALOG',
         roles: this.settingsRoles
       },
       {
         label: 'SETTINGS_MENU.COMMISSION',
         icon: 'commission',
-        route: '/settings/commission',
+        route: '/settings/commission', ui: 'TAB_SYS_COMMISSION',
         // STAFF see it too, but the backend narrows it to their own earnings
         roles: this.settingsRoles
       },

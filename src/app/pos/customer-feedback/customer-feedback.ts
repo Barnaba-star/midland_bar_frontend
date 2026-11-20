@@ -1,3 +1,4 @@
+import { Authentication } from '../../Utils/services/authentication';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { DatePipe } from '@angular/common';
@@ -30,7 +31,9 @@ const KIND: Record<string, string> = { PRAISE: 'Pongezi', COMPLAINT: 'Malalamiko
             <button type="button" [class.on]="filter() === f.key" (click)="load(f.key)">{{ f.label }}</button>
           }
           <!-- Keeps the database small (owner, 2026-11-13): unread ones stay. -->
+          @if (canDelete) {
           <button type="button" class="cf-sweep" (click)="deleteRead()"><mat-icon>delete_sweep</mat-icon>Futa yaliyosomwa</button>
+          }
         </div>
       </header>
       @if (!items().length && loaded()) {
@@ -53,7 +56,9 @@ const KIND: Record<string, string> = { PRAISE: 'Pongezi', COMPLAINT: 'Malalamiko
               @if (!f.readAt) {
                 <button type="button" class="cf-read" (click)="read(f)"><mat-icon>done</mat-icon>Nimesoma</button>
               }
+              @if (canDelete) {
               <button type="button" class="cf-read cf-del" (click)="remove(f)"><mat-icon>delete</mat-icon>Futa</button>
+              }
             </div>
           </article>
         }
@@ -90,6 +95,8 @@ const KIND: Record<string, string> = { PRAISE: 'Pongezi', COMPLAINT: 'Malalamiko
   `],
 })
 export class CustomerFeedback {
+  /** Its own tick in Settings > Role (owner, 2026-11-20). */
+  readonly canDelete = inject(Authentication).canSee('BTN_FEEDBACK_DELETE', true);
   private readonly http = inject(HttpClient);
   private readonly dialog = inject(MatDialog);
   private readonly url = `${environment.baseApiUrl}/bar/tables/feedback`;

@@ -50,6 +50,7 @@
             }
           </div>
 
+          @if (can('SAVE_USER')) {
           <button
             type="button"
             class="add-user-btn"
@@ -59,6 +60,7 @@
             <mat-icon>person_add</mat-icon>
             {{ 'SETTING_PAGE.ADD_USER_BTN' | translate }}
           </button>
+          }
         </div>
 
         <!-- Table -->
@@ -130,6 +132,7 @@
                   <td class="actions-column">
                     <div class="user-actions">
 
+                      @if (can('ASSIGN_USER_ROLE')) {
                       <button
                         type="button"
                         class="user-action"
@@ -139,10 +142,12 @@
                         <mat-icon>badge</mat-icon>
                         <span>{{ 'SETTING_PAGE.BTN_ASSIGN_ROLE' | translate }}</span>
                       </button>
+                      }
 
                       <!-- Revoked, not removed: their uid is what the
                            commission report and every payment record point
                            at, so the row stays and the login stops. -->
+                      @if (can('ENABLE_OR_DISABLE_USER')) {
                       <button
                         type="button"
                         class="user-action"
@@ -154,6 +159,7 @@
                         <mat-icon>{{ user.isBlocked ? 'lock_open' : 'block' }}</mat-icon>
                         <span>{{ (user.isBlocked ? 'SETTING_PAGE.BTN_RESTORE_USER' : 'SETTING_PAGE.BTN_REVOKE_USER') | translate }}</span>
                       </button>
+                      }
 
                     </div>
                   </td>
@@ -305,9 +311,15 @@
           </div>
 
           <div class="button-section">
+            @if (can('SAVE_SERVICE')) {
             <button class="btn btn-primary" (click)="openCatalogPick(true)">{{ 'SERVICE.ADD' | translate }}</button>
+            }
+            @if (can('SAVE_SERVICE')) {
             <button class="btn btn-primary" (click)="onAddStockItem()">{{ 'PRODUCT_FORM.ADD_STOCK_ITEM_TITLE' | translate }}</button>
+            }
+            @if (can('SAVE_SERVICE')) {
             <button class="btn btn-primary" (click)="openCatalogPick()">{{ 'CATALOG.PICK_BTN' | translate }}</button>
+            }
 
             <button class="btn btn-primary" (click)="findBarServicePage()">
               {{ 'SERVICE.MANAGE' | translate }}
@@ -365,6 +377,7 @@
  </div>
 
  <div class="header-right">
+  @if (can('SAVE_SERVICE')) {
   <button
     mat-flat-button
     class="add-service-btn"
@@ -376,6 +389,8 @@
     <span>{{ 'SERVICE.ADD' | translate }}</span>
 
   </button>
+  }
+  @if (can('SAVE_SERVICE')) {
   <button
     mat-stroked-button
     class="add-service-btn secondary"
@@ -384,7 +399,9 @@
     <mat-icon>inventory_2</mat-icon>
     <span>{{ 'PRODUCT_FORM.ADD_STOCK_ITEM_TITLE' | translate }}</span>
   </button>
+  }
   <!-- The main office's drinks, ticked for this branch (owner, 2026-11-14). -->
+  @if (can('SAVE_SERVICE')) {
   <button
     mat-stroked-button
     class="add-service-btn secondary"
@@ -393,6 +410,7 @@
     <mat-icon>playlist_add_check</mat-icon>
     <span>{{ (serviceKindView === 'STOCK_ITEMS' ? 'CATALOG.PICK_KIPIMO_TITLE' : 'CATALOG.PICK_TITLE') | translate }}</span>
   </button>
+  }
 </div>
 
 
@@ -564,22 +582,28 @@
                     <span>{{ 'COMMON.VIEW' | translate }}</span>
                   </button>
 
+                  @if (can('SAVE_SERVICE')) {
                   <button type="button" class="row-action edit" (click)="onEditRecord(service)">
                     <mat-icon>edit</mat-icon>
                     <span>{{ 'COMMON.EDIT' | translate }}</span>
                   </button>
+                  }
 
                   @if (service.kind === 'STOCK_ITEM' && !service.cutFromUid) {
+                    @if (can('SAVE_SERVICE')) {
                     <button type="button" class="row-action edit" (click)="openCutPieces(service)">
                       <mat-icon>content_cut</mat-icon>
                       <span>{{ 'CUT.PIECES_BTN' | translate }}</span>
                     </button>
+                    }
                   }
 
+                  @if (can('DELETE_SERVICE')) {
                   <button type="button" class="row-action delete" (click)="onDeleteRecord(service)">
                     <mat-icon>delete_outline</mat-icon>
                     <span>{{ 'COMMON.DELETE' | translate }}</span>
                   </button>
+                  }
                 </div>
 
               </td>
@@ -691,6 +715,7 @@
           title="SETTING_PAGE.EMPTY_SERVICES_TITLE"
           text="SETTING_PAGE.EMPTY_SERVICES_TEXT"
         >
+          @if (can('SAVE_SERVICE')) {
           <button
             mat-flat-button
             type="button"
@@ -699,6 +724,8 @@
             <mat-icon>add</mat-icon>
             <span>{{ 'SERVICE.ADD' | translate }}</span>
           </button>
+          }
+          @if (can('SAVE_SERVICE')) {
           <button
             mat-stroked-button
             type="button"
@@ -707,6 +734,7 @@
             <mat-icon>inventory_2</mat-icon>
             <span>{{ 'PRODUCT_FORM.ADD_STOCK_ITEM_TITLE' | translate }}</span>
           </button>
+          }
         </app-empty-state>
       }
 
@@ -793,10 +821,12 @@
                 <span class="muted">({{ 'COMMISSION_FORM.UNASSIGNED' | translate: { pct: 100 - draftTotal } }})</span>
               }
             </div>
+            @if (can('SAVE_COMMISSION')) {
             <button type="button" class="row-action edit" [disabled]="savingCommission || draftTotal > 100" (click)="saveCommission()">
               <mat-icon>save</mat-icon>
               <span>{{ 'SETTING_PAGE.SAVE_COMMISSION_BTN' | translate }}</span>
             </button>
+            }
           </div>
         </div>
       }
@@ -879,19 +909,25 @@
                   <td>
                     <div class="row-actions">
                       @if (row.commissionUid) {
+                        @if (can('SAVE_COMMISSION')) {
                         <button type="button" class="row-action edit" (click)="openSplitEditor(row)">
                           <mat-icon>edit</mat-icon>
                           <span>{{ 'COMMON.EDIT' | translate }}</span>
                         </button>
+                        }
+                        @if (can('DELETE_COMMISSION')) {
                         <button type="button" class="row-action delete" (click)="deleteCommission(row)">
                           <mat-icon>delete_outline</mat-icon>
                           <span>{{ 'COMMON.DELETE' | translate }}</span>
                         </button>
+                        }
                       } @else {
+                        @if (can('SAVE_COMMISSION')) {
                         <button type="button" class="row-action edit" (click)="openSplitEditor(row)">
                           <mat-icon>add</mat-icon>
                           <span>{{ 'COMMISSION_FORM.SET_BTN' | translate }}</span>
                         </button>
+                        }
                       }
                     </div>
                   </td>
@@ -940,10 +976,12 @@
               [(ngModel)]="newBillCode"
               [placeholder]="'BILL_CODES.PLACEHOLDER' | translate"
             />
+            @if (see('BTN_BILL_CODES')) {
             <button type="submit" class="row-action edit" [disabled]="!newBillCode.trim() || savingBillCode">
               <mat-icon>add</mat-icon>
               <span>{{ 'BILL_CODES.ADD_BTN' | translate }}</span>
             </button>
+            }
           </form>
 
           <div class="commission-count">
@@ -975,11 +1013,13 @@
                   </td>
                   <td>
                     <div class="row-actions">
+                      @if (see('BTN_BILL_CODES')) {
                       <button type="button" class="row-action delete" [disabled]="row.inUse" (click)="removeBillCode(row)"
                               [title]="row.inUse ? ('BILL_CODES.IN_USE_HINT' | translate) : ''">
                         <mat-icon>delete_outline</mat-icon>
                         <span>{{ 'COMMON.DELETE' | translate }}</span>
                       </button>
+                      }
                     </div>
                   </td>
                 </tr>

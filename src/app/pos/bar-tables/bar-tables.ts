@@ -1,3 +1,4 @@
+import { Authentication } from '../../Utils/services/authentication';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
@@ -23,6 +24,8 @@ interface BarTable { uid: string; number: number; name: string; token: string; }
   styleUrl: './bar-tables.css',
 })
 export class BarTables {
+  /** Its own tick in Settings > Role (owner, 2026-11-20). */
+  readonly canEdit = inject(Authentication).canSee('BTN_TABLES', true);
   private readonly http = inject(HttpClient);
   private readonly alerts = inject(AlertService);
   private readonly url = `${environment.baseApiUrl}/bar/tables`;

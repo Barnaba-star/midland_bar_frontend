@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { TitleAction } from "../../Utils/component/title/title.component";
 import { DialogComponent } from '../../Utils/component/dialog/dialog';
 import { FormField } from '../../Utils/models/form-field';
@@ -30,6 +30,12 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RoleSetting implements OnInit{
+  private readonly uiAuth = inject(Authentication);
+  /** Buttons follow the role's permissions (Settings > Role, owner 2026-11-20). */
+  can(permission: string): boolean {
+    return this.uiAuth.hasPermission(permission);
+  }
+
 constructor(private dialog:MatDialog, private visibility:Authentication, private branchService:NodeService, private roleService:RoleService,
   private alertService:AlertService,
 private cdr:ChangeDetectorRef,  private loaderService: LoaderService, private translate: TranslateService) {

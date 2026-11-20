@@ -153,14 +153,18 @@
             </div>
 
             <div class="ticket-actions">
+              @if (can('RECEIVE_ORDERS')) {
               <button type="button" class="btn-reject" [disabled]="busy[order.uid]" (click)="reject(order)">
                 <mat-icon>block</mat-icon>
                 {{ 'SUPERVISOR_PAGE.REJECT' | translate }}
               </button>
+              }
+              @if (can('RECEIVE_ORDERS')) {
               <button type="button" class="btn-receive" [disabled]="busy[order.uid]" (click)="receive(order)">
                 <mat-icon>{{ order.exchange ? 'swap_horiz' : 'check' }}</mat-icon>
                 {{ (order.exchange ? 'SUPERVISOR_PAGE.RECEIVE_EXCHANGE' : 'SUPERVISOR_PAGE.RECEIVE') | translate }}
               </button>
+              }
             </div>
           </article>
         }

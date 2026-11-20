@@ -39,10 +39,12 @@
         <h3>{{ 'DEBTS.TITLE' | translate }}</h3>
         <p>{{ 'DEBTS.SUBTITLE' | translate }}</p>
       </div>
+      @if (canCustomer) {
       <button type="button" class="row-action edit" (click)="startAdd()">
         <mat-icon>person_add</mat-icon>
         <span>{{ 'DEBTS.ADD' | translate }}</span>
       </button>
+      }
     </div>
 
     <!-- What is owed now, and this month's movement -->
@@ -153,9 +155,11 @@
               <button type="button" class="row-action view" (click)="open(c, 'HISTORY')">
                 <mat-icon>history</mat-icon><span>{{ 'DEBTS.HISTORY' | translate }}</span>
               </button>
+              @if (canCustomer) {
               <button type="button" class="row-action view" (click)="startEdit(c)" [attr.aria-label]="'DEBTS.EDIT' | translate">
                 <mat-icon>edit</mat-icon>
               </button>
+              }
             </div>
 
             @if (openUid === c.uid && panel === 'PAY') {

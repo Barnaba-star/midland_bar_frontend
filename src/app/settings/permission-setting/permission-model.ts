@@ -3,6 +3,7 @@ export interface PermissionDTO {
   name?: string;
   module?: string;
   group?: string;
+  label?: string;
 }
 
 export interface Permission {
@@ -10,6 +11,7 @@ export interface Permission {
   name?: string;
   module?: string;
   group?: string;
+  label?: string;
 }
 export interface AssignPermissionToRoleDto {
    roleUID?:string;

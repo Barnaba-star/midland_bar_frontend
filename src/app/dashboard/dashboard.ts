@@ -91,10 +91,17 @@ goTo(route: string) {
   this.route.navigate([route]);
 }
 
+/** Each module card has its own tick in Settings > Role (owner, 2026-11-20); POS is the branch's own work. */
+private static readonly CARD_UI: Record<string, string> = {
+  '/staff-sell': 'MENU_STAFF_SELL', '/supervisor': 'MENU_ORDERS', '/settings': 'MENU_SETTINGS', '/admin': 'MENU_ADMIN',
+};
+
 get filteredCards() {
-  return this.cards.filter(card =>
-    card.roles.some(role => this.visibility.hasRole(role))
-  );
+  return this.cards.filter(card => {
+    const legacy = () => card.roles.some(role => this.visibility.hasRole(role));
+    const ui = Dashboard.CARD_UI[card.route];
+    return ui ? this.visibility.canSee(ui, legacy) : legacy();
+  });
 }
 
 }

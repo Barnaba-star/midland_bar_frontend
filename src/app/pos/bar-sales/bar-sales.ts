@@ -140,29 +140,32 @@ export class BarSales implements OnInit{
     if (k.includes('benki') || k.includes('bank')) return 'bank';
     return undefined;
   }
+  /** Own ticks in Settings > Role (owner, 2026-11-20). */
+  get canDeleteBill(): boolean { return this.visibility.canSee('BTN_BILL_DELETE', true); }
+  get canTransferBill(): boolean { return this.visibility.canSee('BTN_BILL_TRANSFER', true); }
   selectedSales = '';
   saleOpenedUID: string = '';
   titleActions: TitleAction[] = [
     {
       icon: 'add',
-      title: 'SALES.ADD',
+      title: 'SALES.ADD', ui: 'TAB_SALES_NEW',
       roles: ['ROOT', 'STAFF', 'DIRECTOR', 'ADMIN', 'CEO', 'MANAGER', 'CASHIER'],
     },
     {
       icon: 'history',
-      title: 'SALES.MANAGE',
+      title: 'SALES.MANAGE', ui: 'TAB_SALES_HISTORY',
       roles: ['ROOT', 'STAFF', 'DIRECTOR', 'ADMIN', 'CEO', 'MANAGER', 'CASHIER'],
     },
     {
       // The names bills were noted as paid from (M-Pesa, Tigo Pesa...) - for the manager to check.
       icon: 'payment2',
-      title: 'SALES.PHONE_PAYMENTS',
+      title: 'SALES.PHONE_PAYMENTS', ui: 'TAB_SALES_PHONE',
       roles: ['ROOT', 'STAFF', 'DIRECTOR', 'ADMIN', 'CEO', 'MANAGER', 'CASHIER'],
     },
     {
       // Money back on paid bills: asked for on the bill, approved here by a CEO or manager.
       icon: 'history',
-      title: 'SALES.REFUNDS',
+      title: 'SALES.REFUNDS', ui: 'TAB_SALES_REFUNDS',
       roles: ['ROOT', 'STAFF', 'DIRECTOR', 'ADMIN', 'CEO', 'MANAGER', 'CASHIER'],
     },
   ];

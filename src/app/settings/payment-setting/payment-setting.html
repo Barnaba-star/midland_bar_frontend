@@ -226,6 +226,7 @@
                 </td>
 
                 <td>
+                  @if (can('RECONCILE_PAYMENTS')) {
                   <button
                     type="button"
                     class="reconcile-btn"
@@ -233,6 +234,7 @@
                     (click)="reconcile(branch.uid)">
                     {{ 'PAYMENT_SETTING_PAGE.RECONCILE_BTN' | translate }}
                   </button>
+                  }
                 </td>
 
               </tr>

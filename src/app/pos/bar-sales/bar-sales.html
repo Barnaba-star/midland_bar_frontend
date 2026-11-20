@@ -84,7 +84,7 @@
                   </div>
 
                   <!-- Only while the bill reads zero; once a service is on it there is nothing to delete. -->
-                  @if (!((sale.bill || 0) > 0) && sale.paymentStatus !== 'PAID') {
+                  @if (canDeleteBill && !((sale.bill || 0) > 0) && sale.paymentStatus !== 'PAID') {
                     <button type="button" class="bill-delete-btn" (click)="deleteEmptyBill(sale)" [disabled]="deletingBill === sale.uid"
                             [attr.aria-label]="'SALES_PAGE.DELETE_BILL' | translate" [title]="'SALES_PAGE.DELETE_BILL' | translate">
                       <mat-icon>delete</mat-icon>
@@ -127,7 +127,7 @@
                 }
 
                 <!-- A staff member's bill: the cashier can hand it to a colleague when its staff member went off. -->
-                @if (sale.staffUid && !sale.handoverSentAt) {
+                @if (canTransferBill && sale.staffUid && !sale.handoverSentAt) {
                   <button type="button" class="pay-note" (click)="transferBill(sale)">
                     <mat-icon>swap_horiz</mat-icon>
                     <span class="pay-note-text">{{ 'BILL_TRANSFER.BUTTON' | translate }}</span>

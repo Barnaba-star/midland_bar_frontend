@@ -18,6 +18,10 @@ export interface TitleAction {
   title: string;
   disabled?: boolean;
   roles?:string[];
+  /** Shown only to holders of one of these (Settings > Role). */
+  permissions?: string[];
+  /** Its own tick in Settings > Role (TAB_...), owner 2026-11-20. */
+  ui?: string;
 }
 
 @Component({

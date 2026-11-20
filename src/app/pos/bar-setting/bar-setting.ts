@@ -157,51 +157,59 @@ private reloadPagedTab() {
   this.findBarServicePage();
   this.addCommission=false;
   }
+  /** Buttons follow the role's permissions (Settings > Role, owner 2026-11-20). */
+  can(permission: string): boolean {
+    return this.visibility.hasPermission(permission);
+  }
+  /** A button with its own tick (BTN_...). */
+  see(ui: string): boolean {
+    return this.visibility.canSee(ui, true);
+  }
   selectedSetting = '';
   titleActions: TitleAction[] = [
     {
       icon: 'person2',
-      title: 'SALON.STAFF',
+      title: 'SALON.STAFF', ui: 'TAB_SET_USERS',
       roles: ['ROOT', 'STAFF', 'DIRECTOR', 'ADMIN', 'CEO', 'MANAGER', 'CASHIER']
     },
     {
       icon: 'service',
-      title: 'SALON.SERVICE',
+      title: 'SALON.SERVICE', ui: 'TAB_SET_SERVICE',
       roles: ['ROOT', 'STAFF', 'DIRECTOR', 'ADMIN', 'CEO', 'MANAGER', 'CASHIER']
     },
 
     {
       icon: 'commission',
-      title: 'SALON.COMMISSION',
+      title: 'SALON.COMMISSION', ui: 'TAB_SET_COMMISSION',
       roles: ['ROOT', 'STAFF', 'DIRECTOR', 'ADMIN', 'CEO', 'MANAGER', 'CASHIER']
     },
     {
       // Only the CEO decides what the Other commission pays for.
       icon: 'pay',
-      title: 'SALON.OTHER_SPLIT',
+      title: 'SALON.OTHER_SPLIT', ui: 'TAB_SET_OTHER_SPLIT',
       roles: ['DIRECTOR', 'CEO']
     },
     {
       // The CEO's branch rules: TRA on receipts, cashier discount limit, theft alerts.
       icon: 'setting',
-      title: 'SALON.BRANCH_RULES',
+      title: 'SALON.BRANCH_RULES', ui: 'TAB_SET_BRANCH_RULES',
       roles: ['DIRECTOR', 'CEO']
     },
     {
       icon: 'more',
-      title: 'SALON.BILL_CODES',
+      title: 'SALON.BILL_CODES', ui: 'TAB_SET_BILL_CODES',
       roles: ['ROOT', 'STAFF', 'DIRECTOR', 'ADMIN', 'CEO', 'MANAGER', 'CASHIER']
     },
     {
       // Tables and their QR cards for the customers' window (owner, 2026-11-09).
       icon: 'more',
-      title: 'SALON.TABLES',
+      title: 'SALON.TABLES', ui: 'TAB_SET_TABLES',
       roles: ['ROOT', 'STAFF', 'DIRECTOR', 'ADMIN', 'CEO', 'MANAGER', 'CASHIER']
     },
     {
       // What customers wrote from the tables' QR window - the boss and the manager.
       icon: 'support',
-      title: 'SALON.FEEDBACK',
+      title: 'SALON.FEEDBACK', ui: 'TAB_SET_FEEDBACK',
       roles: ['ROOT', 'DIRECTOR', 'CEO', 'MANAGER']
     }
   ];

@@ -1,3 +1,4 @@
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../Utils/enviroments/environment';
@@ -70,6 +71,8 @@ constructor(private router: Router, private route: ActivatedRoute, private cdr: 
         this.cdr.markForCheck();
       });
     this.loadBadges();
+    // A tick changed in Settings > Role: the menu shows it at once.
+    this.visibility.accessChanged.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => this.cdr.markForCheck());
     const timer = setInterval(() => this.loadBadges(), 30000);
     this.destroyRef.onDestroy(() => clearInterval(timer));
 }
@@ -110,24 +113,25 @@ menuItems: SidenavItem[] = [
     // but did nothing, so there was no way back to it once you had opened a
     // section.
     route: '/pos',
+    ui: 'MENU_HOME',
     roles: this.noCashierRoles
   },
   {
     label: 'MENU.STAFF',
     icon: 'person',
-    route: '/pos/barStaff',
+    route: '/pos/barStaff', ui: 'MENU_STAFF',
     roles: this.noCashierRoles
   },
   {
     label: 'MENU.SERVICE',
     icon: 'service',
-    route:'/pos/barService',
+    route:'/pos/barService', ui: 'MENU_SERVICE',
     roles: this.allRoles
   },
   {
     label: 'MENU.STORE',
     icon: 'store',
-    route: '/pos/barStore',
+    route: '/pos/barStore', ui: 'MENU_STORE',
     // Kugawanya malighafi, Hesabu Stock and Wasambazaji are tabs inside
     // Store (owner, 2026-11-19); the cook (CHEF) comes in for the cutting.
     roles: [...this.noCashierRoles, 'STORE_KEEPER', 'CHEF']
@@ -135,14 +139,14 @@ menuItems: SidenavItem[] = [
    {
     label: 'MENU.SALES',
     icon: 'payment2',
-     route:'/pos/barSales',
+     route:'/pos/barSales', ui: 'MENU_SALES',
     roles: this.allRoles,
   },
   {
     // Customers who drink on credit - who owes what, and paying it back.
     label: 'MENU.DEBTS',
     icon: 'pay',
-    route: '/pos/madeni',
+    route: '/pos/madeni', ui: 'MENU_DEBTS',
     permissions: ['VIEW_DEBT']
   },
   // Jack Point (the waiters' game) is a tab inside Madeni na Ofa now (owner, 2026-11-12);
@@ -151,20 +155,20 @@ menuItems: SidenavItem[] = [
     // The accountant (no Madeni) still has it in the menu - their landing page.
     label: 'MENU.JACK_POINT',
     icon: 'commission',
-    route: '/pos/jackPoint',
+    route: '/pos/jackPoint', ui: 'MENU_JACK_POINT',
     roles: ['ACCOUNTANT']
   },
   {
     label: this.reportLabel,
     icon: 'report',
-    route: '/pos/barReports',
+    route: '/pos/barReports', ui: 'MENU_REPORT',
     // The accountant reads the money side.
     roles: [...this.allRoles, 'ACCOUNTANT']
   },
   {
     label: 'MENU.SETTING',
     icon: 'setting',
-    route: '/pos/barSetting',
+    route: '/pos/barSetting', ui: 'MENU_POS_SETTING',
     roles: this.fullAccessRoles
   },
   {
@@ -173,7 +177,7 @@ menuItems: SidenavItem[] = [
     // Ujumbe na Msaada: one menu, two tabs (owner, 2026-11-19).
     label: 'MENU.SUPPORT_HELP',
     icon: 'announce',
-    route: '/pos/barSupport',
+    route: '/pos/barSupport', ui: 'MENU_SUPPORT',
     roles: this.noCashierRoles
   },
 ];
@@ -186,15 +190,23 @@ return this.visibility.filteredMenuItems(menu);
     const wasHome = this.isHome;
     this.isHome = this.route.firstChild === null;
 
+    // Settings > Role decides (owner, 2026-11-20): without the Home tick,
+    // bare /pos goes to the first menu item they do have.
+    if (this.isHome && this.visibility.uiStrict() && !this.visibility.canSee('MENU_HOME')) {
+      this.isHome = false;
+      const first = this.menuItems.find(i => i.route && i.route !== '/pos' && i.ui && this.visibility.canSee(i.ui));
+      this.router.navigateByUrl(first?.route ?? '/staff-sell', { replaceUrl: true });
+      return;
+    }
     // CASHIER has no POS home: bare /pos (the dashboard card, "go home",
     // a guard bouncing them back) goes straight to the till.
-    if (this.isHome && isCashierOnly(this.visibility)) {
+    if (this.isHome && !this.visibility.uiStrict() && isCashierOnly(this.visibility)) {
       this.isHome = false;
       this.router.navigateByUrl(CASHIER_HOME, { replaceUrl: true });
       return;
     }
     // Nor the store keeper: their home is the Store.
-    if (this.isHome && isStoreKeeperOnly(this.visibility)) {
+    if (this.isHome && !this.visibility.uiStrict() && isStoreKeeperOnly(this.visibility)) {
       this.isHome = false;
       this.router.navigateByUrl(STORE_KEEPER_HOME, { replaceUrl: true });
       return;

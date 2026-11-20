@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { TitleAction } from "../../Utils/component/title/title.component";
 import { FormField } from '../../Utils/models/form-field';
 import { MatDialog } from '@angular/material/dialog';
@@ -46,6 +46,12 @@ import { ActivationCodeDialogComponent } from '../../Utils/component/dialogs/act
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NodeSetting implements OnInit{
+  private readonly uiAuth = inject(Authentication);
+  /** Buttons follow the role's permissions (Settings > Role, owner 2026-11-20). */
+  can(permission: string): boolean {
+    return this.uiAuth.hasPermission(permission);
+  }
+
 constructor(private dialog:MatDialog, private visibility:Authentication, private nodeService:NodeService, private alertService:AlertService, private cdr: ChangeDetectorRef, private translate: TranslateService, private userService: UserService) {
   // Resolved once: each call decodes the JWT. The backend checks it again.
   this.canBlock = visibility.hasRole('ROOT')

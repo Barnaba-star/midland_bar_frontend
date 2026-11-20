@@ -325,7 +325,7 @@
 
 
   <!-- An open bill: a discount, with the reason (cashier up to the CEO's limit). -->
-  @if (canEdit && data.services.length > 0) {
+  @if (canEdit && canDiscount && data.services.length > 0) {
     @if (!discounting) {
       <button type="button" class="line-swap-btn" (click)="discounting = true">
         <mat-icon>percent</mat-icon><span>{{ 'DISCOUNT.BTN' | translate }}</span>

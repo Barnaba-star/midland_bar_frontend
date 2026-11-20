@@ -38,12 +38,14 @@ export class Debts implements OnInit {
   readonly canWriteOff = this.auth.hasPermission('WRITE_OFF_DEBT');
   readonly canTakePayment = this.auth.hasPermission('SAVE_SALES');
   /** By role too: a login from before MANAGE_LOYALTY existed carries an old token. */
-  readonly canLoyalty = this.auth.hasPermission('MANAGE_LOYALTY') || ['DIRECTOR', 'CEO', 'MANAGER', 'CASHIER'].some((r) => this.auth.hasRole(r));
+  readonly canLoyalty = this.auth.hasPermission('MANAGE_LOYALTY') || (!this.auth.uiStrict() && ['DIRECTOR', 'CEO', 'MANAGER', 'CASHIER'].some((r) => this.auth.hasRole(r)));
   /** Ofa / Happy hour sits on this page as a second tab (owner, 2026-10-22): CEO, manager and root. */
   /** Happy hour / offers: by permission (root passes it even without a ROOT role row), or by role. */
-  readonly canOffers = this.auth.hasPermission('MANAGE_PRICE_RULES') || ['ROOT', 'DIRECTOR', 'CEO', 'MANAGER'].some((r) => this.auth.hasRole(r));
+  readonly canOffers = this.auth.canSee('TAB_DEBTS_OFFERS', () => this.auth.hasPermission('MANAGE_PRICE_RULES') || ['ROOT', 'DIRECTOR', 'CEO', 'MANAGER'].some((r) => this.auth.hasRole(r)));
   /** Jack Point is a tab here, not a menu item of its own (owner, 2026-11-12). */
-  readonly canJack = this.auth.hasPermission('MANAGE_JACK_POINT');
+  readonly canJack = this.auth.canSee('TAB_DEBTS_JACK', () => this.auth.hasPermission('MANAGE_JACK_POINT'));
+  /** Sajili / Hariri mteja (owner, 2026-11-20: its own tick in Settings > Role). */
+  readonly canCustomer = this.auth.canSee('BTN_DEBT_CUSTOMER', true);
   tab: 'DEBTS' | 'OFFERS' | 'JACK' = 'DEBTS';
 
   customers: DebtCustomer[] = [];

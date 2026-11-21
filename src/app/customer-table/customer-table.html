@@ -119,6 +119,7 @@
           }
         </div>
 
+        @if (!pickingGroup()) { <p class="ct-hint">{{ t('tapToChoose') }}</p> }
         @if (pickingGroup()) {
           <p class="ct-sub">{{ t('pickGroup') }}</p>
           <div class="ct-tiles">
@@ -137,44 +138,24 @@
             <ul>
               @for (m of g.items; track m.uid) {
                 <li [class.out]="m.available === false">
-                  <div class="ct-item">
-                    <strong>{{ m.name }}</strong>
-                    @if (m.description) { <small>{{ m.description }}</small> }
-                    @if (m.offerPrice != null && m.available !== false) { <span class="ct-offer">{{ m.offerName || t('offer') }}</span> }
+                  <button type="button" class="ct-row" [disabled]="!canOrder(m)" (click)="openItem(m)">
+                    <span class="ct-item">
+                      <strong>{{ m.name }}</strong>
+                      @if (m.offerPrice != null && m.available !== false) { <span class="ct-offer">{{ m.offerName || t('offer') }}</span> }
+                    </span>
                     @if (m.available === false) {
                       <span class="ct-out">{{ t('soldOut') }}</span>
-                    } @else if (m.offerPrice != null) {
-                      <span class="ct-price"><s>{{ m.price | number: '1.0-0' }}</s> Tsh {{ m.offerPrice | number: '1.0-0' }}</span>
                     } @else {
-                      <span class="ct-price">Tsh {{ m.price | number: '1.0-0' }}</span>
-                    }
-                  </div>
-                  @if (m.available !== false && (!billMode() || billOpen())) {
-                    @if (asksServing(m)) {
-                      <div class="ct-serve">
-                        @for (s of servings; track s) {
-                          @if (qty(key(m, s)) > 0) {
-                            <div class="ct-step" [class.warm]="s === 'WARM'">
-                              <em>{{ servingLabel(s) }}</em>
-                              <button type="button" (click)="change(key(m, s), -1)" aria-label="-">−</button>
-                              <b>{{ qty(key(m, s)) }}</b>
-                              <button type="button" (click)="change(key(m, s), 1)" aria-label="+">+</button>
-                            </div>
-                          } @else {
-                            <button type="button" class="ct-add" [class.warm]="s === 'WARM'" (click)="change(key(m, s), 1)">+ {{ servingLabel(s) }}</button>
-                          }
+                      <span class="ct-row-end">
+                        @if (m.offerPrice != null) {
+                          <span class="ct-price"><s>{{ m.price | number: '1.0-0' }}</s> {{ m.offerPrice | number: '1.0-0' }}</span>
+                        } @else {
+                          <span class="ct-price">{{ m.price | number: '1.0-0' }}</span>
                         }
-                      </div>
-                    } @else if (qty(key(m)) > 0) {
-                      <div class="ct-step">
-                        <button type="button" (click)="change(key(m), -1)" aria-label="-">−</button>
-                        <b>{{ qty(key(m)) }}</b>
-                        <button type="button" (click)="change(key(m), 1)" aria-label="+">+</button>
-                      </div>
-                    } @else {
-                      <button type="button" class="ct-add" (click)="change(key(m), 1)">+ {{ t('add') }}</button>
+                        @if (inCart(m) > 0) { <b class="ct-badge">{{ inCart(m) }}</b> }
+                      </span>
                     }
-                  }
+                  </button>
                 </li>
               }
             </ul>
@@ -187,7 +168,7 @@
 
       @if (cartCount() > 0 && sheet() === 'none' && (!billMode() || billOpen())) {
         <button type="button" class="ct-cartbar" (click)="openSheet('cart')">
-          <span>{{ t('cart') }} ({{ cartCount() }})</span><b>Tsh {{ cartTotal() | number: '1.0-0' }}</b>
+          <span class="ct-cart-count">{{ cartCount() }}</span><span class="ct-cart-text">{{ t('sendToWaiter') }}</span><b>{{ cartTotal() | number: '1.0-0' }}</b>
         </button>
       }
 
@@ -210,6 +191,29 @@
         <section class="ct-sheet" role="dialog" aria-modal="true">
           <button type="button" class="ct-close" (click)="sheet.set('none')" [attr.aria-label]="t('close')">✕</button>
           @switch (sheet()) {
+            @case ('item') {
+              @if (picked(); as m) {
+                <h2>{{ m.name }}</h2>
+                @if (m.description) { <p class="ct-sub">{{ m.description }}</p> }
+                <p class="ct-pick-price">Tsh {{ unit(m) | number: '1.0-0' }}</p>
+                @if (asksServing(m)) {
+                  <p class="ct-pick-q">{{ t('chooseServing') }}</p>
+                  <div class="ct-pick-serve">
+                    <button type="button" class="cold" [class.on]="pickServing() === 'COLD'" (click)="pickServing.set('COLD')">❄️ {{ t('cold') }}</button>
+                    <button type="button" class="warm" [class.on]="pickServing() === 'WARM'" (click)="pickServing.set('WARM')">🔥 {{ t('warm') }}</button>
+                  </div>
+                }
+                <p class="ct-pick-q">{{ t('howMany') }}</p>
+                <div class="ct-pick-qty">
+                  <button type="button" (click)="bumpQty(-1)" [disabled]="pickQty() <= 1" aria-label="-">−</button>
+                  <b>{{ pickQty() }}</b>
+                  <button type="button" (click)="bumpQty(1)" aria-label="+">+</button>
+                </div>
+                <button type="button" class="ct-send" [disabled]="!pickReady" (click)="addPicked()">
+                  {{ t('putOnBill') }} · Tsh {{ unit(m) * pickQty() | number: '1.0-0' }}
+                </button>
+              }
+            }
             @case ('waiter') {
               <h2>{{ t('pickWaiter') }}</h2>
               <p class="ct-sub">{{ t('pickWaiterText') }}</p>
@@ -246,7 +250,7 @@
                 <li><span>{{ t('total') }}</span><strong>Tsh {{ cartTotal() | number: '1.0-0' }}</strong></li>
               </ul>
               <input type="text" maxlength="200" [(ngModel)]="orderNote" [placeholder]="t('note')" />
-              <button type="button" class="ct-send" [disabled]="sending() || !cartCount()" (click)="sendOrder()">{{ sending() ? t('sending') : t('sendOrder') }}</button>
+              <button type="button" class="ct-send" [disabled]="sending() || !cartCount()" (click)="sendOrder()">{{ sending() ? t('sending') : t('sendToWaiter') }}</button>
             }
             @case ('bill') {
               <h2>{{ t('myBill') }}</h2>

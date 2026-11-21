@@ -83,6 +83,9 @@ const T: Record<string, [string, string]> = {
   hello: ['Karibu', 'Hello'], other: ['Angalia namba nyingine', 'Check another number'],
   badPin: ['Namba au PIN si sahihi.', 'Wrong number or PIN.'], locked: ['Umekosea mara nyingi - jaribu baada ya dakika 15.', 'Too many wrong tries - try again in 15 minutes.'],
   close: ['Funga', 'Close'],
+  chooseServing: ['Unataka baridi au moto?', 'Cold or warm?'], howMany: ['Ngapi?', 'How many?'],
+  putOnBill: ['Weka kwenye bill', 'Add to bill'], added: ['Imewekwa - endelea kuchagua, au tuma oda.', 'Added - keep choosing, or send the order.'],
+  sendToWaiter: ['Tuma oda kwa mhudumu wako', 'Send the order to your waiter'], tapToChoose: ['Gusa kinywaji au chakula kuchagua', 'Tap a drink or dish to choose'],
   myBill: ['Bill yangu', 'My bill'], myBillSub: ['Angalia ulichoagiza na kiasi', 'See what you ordered and the amount'],
   addSub: ['Vinywaji, chakula na zaidi', 'Drinks, food and more'],
   callWaiterShort: ['Mhudumu', 'Waiter'], feedbackShort: ['Maoni', 'Feedback'], pointsShort: ['Pointi', 'Points'],
@@ -117,7 +120,7 @@ export class CustomerTable {
   readonly search = signal('');
   readonly category = signal<string>('ALL');
   readonly called = signal<Record<string, boolean>>({});
-  readonly sheet = signal<'none' | 'feedback' | 'card' | 'cart' | 'pay' | 'bill' | 'waiter'>('none');
+  readonly sheet = signal<'none' | 'feedback' | 'card' | 'cart' | 'pay' | 'bill' | 'waiter' | 'item'>('none');
   /** The bill the customer looked up by its number (owner, 2026-11-10). */
   readonly bill = signal<BillCopy | null>(null);
   readonly billError = signal('');
@@ -339,6 +342,47 @@ export class CustomerTable {
     this.cart.set({ ...this.cart(), [key]: next });
   }
 
+  /** Tap an item: a sheet rises to pick baridi / moto and how many, then onto the bill (owner, 2026-11-21). */
+  readonly picked = signal<MenuItem | null>(null);
+  readonly pickServing = signal<Serving | null>(null);
+  readonly pickQty = signal(1);
+
+  canOrder(m: MenuItem): boolean {
+    return m.available !== false && (!this.billMode() || this.billOpen());
+  }
+
+  openItem(m: MenuItem): void {
+    if (!this.canOrder(m)) return;
+    this.picked.set(m);
+    this.pickServing.set(null);
+    this.pickQty.set(1);
+    this.sheet.set('item');
+  }
+
+  bumpQty(by: number): void {
+    this.pickQty.set(Math.max(1, Math.min(20, this.pickQty() + by)));
+  }
+
+  get pickReady(): boolean {
+    const m = this.picked();
+    return !!m && (!this.asksServing(m) || !!this.pickServing());
+  }
+
+  addPicked(): void {
+    const m = this.picked();
+    if (!m || !this.pickReady) return;
+    const k = this.key(m, this.asksServing(m) ? this.pickServing() : null);
+    this.cart.set({ ...this.cart(), [k]: Math.min(20, this.qty(k) + this.pickQty()) });
+    this.sheet.set('none');
+    this.picked.set(null);
+    this.flash('added');
+  }
+
+  /** How many of an item are in the order already (cold and warm together). */
+  inCart(m: MenuItem): number {
+    return Object.entries(this.cart()).filter(([k]) => k.startsWith(m.uid + '|')).reduce((n, [, q]) => n + q, 0);
+  }
+
   private flash(key: string): void {
     this.notice.set(this.t(key));
     setTimeout(() => this.notice.set(''), 4000);
@@ -412,6 +456,7 @@ export class CustomerTable {
       try { this.billCode = localStorage.getItem('meza.bill.' + this.token) ?? ''; } catch { /* private mode */ }
     }
     this.billError.set('');
+    this.notice.set('');
     this.sheet.set(which);
   }
 

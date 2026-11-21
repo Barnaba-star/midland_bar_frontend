@@ -24,57 +24,66 @@
       </section>
     }
     @case ('ready') {
+      @if (!showMenu()) {
       <section class="ct-hero">
         <p class="ct-eyebrow">{{ t('welcome') }}</p>
         @if (view()!.bill; as vb) {
           <h1>{{ t('yourBill') }} <span>{{ vb.code }}</span></h1>
-          <p class="ct-sub">{{ billOpen() ? t('billSub') : t('billClosed') }}</p>
+          @if (!billOpen()) { <p class="ct-sub">{{ t('billClosed') }}</p> }
           @if (vb.staffName) { <p class="ct-waiter">{{ t('yourWaiter') }}: <strong>{{ vb.staffName }}</strong></p> }
         } @else {
           <h1>{{ t('youAt') }} <span>{{ view()!.tableName }}</span></h1>
-          <p class="ct-sub">{{ t('sub') }}</p>
           @if (waiter()) { <p class="ct-waiter">{{ t('yourWaiter') }}: <strong>{{ waiter() }}</strong></p> }
         }
       </section>
-      @if (billMode() && bill(); as b) {
-        <button type="button" class="ct-billbar" (click)="openSheet('bill')">
-          <span>{{ b.status === 'PAID' ? t('billPaidAll') : t('billToPay') }}</span>
-          <b>@if (b.status !== 'PAID') { Tsh {{ b.toPay | number: '1.0-0' }} · }{{ t('seeMyBill') }} ›</b>
-        </button>
-      }
-
-      <div class="ct-actions">
-        <button type="button" class="primary" (click)="callWaiter()" [disabled]="called()['WAITER']">
-          <span class="ct-ico" aria-hidden="true">🙋</span>{{ called()['WAITER'] ? t('called') : t('callWaiter') }}
-        </button>
-        <!-- Kept simple, a table's window as a bill's (owner, 2026-11-10): services open the menu,
-             the bill is looked at (a table's by its number) - no Lipa. -->
-        @if (!billMode() || billOpen()) {
-          <button type="button" (click)="openMenu()"><span class="ct-ico" aria-hidden="true">🍽️</span>{{ t('services') }}</button>
-        }
-        @if (!billMode()) {
-          <button type="button" (click)="openSheet('bill')"><span class="ct-ico" aria-hidden="true">🧾</span>{{ t('seeMyBill') }}</button>
-        }
-        <button type="button" (click)="openSheet('feedback')"><span class="ct-ico" aria-hidden="true">💬</span>{{ t('feedback') }}</button>
-        <button type="button" [class.wide]="!billMode() || !billOpen()" (click)="openSheet('card')"><span class="ct-ico" aria-hidden="true">⭐</span>{{ t('points') }}</button>
-      </div>
-
-      @if (orders().length) {
-        <section class="ct-orders">
-          <h2>{{ t('myOrders') }}</h2>
-          @for (o of orders(); track o.uid) {
-            <div class="ct-order" [class]="'st-' + o.status">
-              <div class="ct-order-top">
-                <strong>{{ o.status === 'PENDING' ? t('stPending') : o.status === 'ACCEPTED' ? t('stAccepted') : t('stRejected') }}</strong>
-                <span>Tsh {{ o.total | number: '1.0-0' }}</span>
-              </div>
-              <small>@for (l of o.lines; track $index) { {{ l.qty }} × {{ l.name }}@if (l.serving) { ({{ servingLabel(l.serving) }})}@if (!$last) {, } }</small>
-              @if (o.status === 'ACCEPTED' && o.staffName) { <small class="ct-order-by">{{ t('by') }} {{ o.staffName }}</small> }
-              @if (o.status === 'REJECTED' && o.rejectReason) { <small class="ct-order-why">{{ o.rejectReason }}</small> }
-            </div>
+      <!-- Kept simple for customers (owner, 2026-11-21): two big doors - Ongeza huduma and Bill yangu;
+           the rest small underneath. The menu is its own screen, opened by group. -->
+        <div class="ct-main">
+          @if (!billMode() || billOpen()) {
+            <button type="button" class="ct-door primary" (click)="openMenu()">
+              <span class="ct-door-ico" aria-hidden="true">🍽️</span>
+              <span class="ct-door-text"><strong>{{ t('addServices') }}</strong><small>{{ t('addSub') }}</small></span>
+              <span class="ct-door-go" aria-hidden="true">›</span>
+            </button>
           }
-        </section>
-      }
+          <button type="button" class="ct-door" (click)="openSheet('bill')">
+            <span class="ct-door-ico" aria-hidden="true">🧾</span>
+            <span class="ct-door-text">
+              <strong>{{ t('myBill') }}@if (billMode()) { <em>{{ view()!.bill!.code }}</em> }</strong>
+              @if (billMode() && bill(); as b) {
+                <small>@if (b.status === 'PAID') { {{ t('billPaidAll') }} } @else { {{ t('billToPay') }}: <b>Tsh {{ b.toPay | number: '1.0-0' }}</b> }</small>
+              } @else {
+                <small>{{ t('myBillSub') }}</small>
+              }
+            </span>
+            <span class="ct-door-go" aria-hidden="true">›</span>
+          </button>
+        </div>
+
+        <div class="ct-actions">
+          <button type="button" (click)="callWaiter()" [disabled]="called()['WAITER']">
+            <span class="ct-ico" aria-hidden="true">🙋</span>{{ called()['WAITER'] ? t('called') : t('callWaiterShort') }}
+          </button>
+          <button type="button" (click)="openSheet('feedback')"><span class="ct-ico" aria-hidden="true">💬</span>{{ t('feedbackShort') }}</button>
+          <button type="button" (click)="openSheet('card')"><span class="ct-ico" aria-hidden="true">⭐</span>{{ t('pointsShort') }}</button>
+        </div>
+
+        @if (orders().length) {
+          <section class="ct-orders">
+            <h2>{{ t('myOrders') }}</h2>
+            @for (o of orders(); track o.uid) {
+              <div class="ct-order" [class]="'st-' + o.status">
+                <div class="ct-order-top">
+                  <strong>{{ o.status === 'PENDING' ? t('stPending') : o.status === 'ACCEPTED' ? t('stAccepted') : t('stRejected') }}</strong>
+                  <span>Tsh {{ o.total | number: '1.0-0' }}</span>
+                </div>
+                <small>@for (l of o.lines; track $index) { {{ l.qty }} × {{ l.name }}@if (l.serving) { ({{ servingLabel(l.serving) }})}@if (!$last) {, } }</small>
+                @if (o.status === 'ACCEPTED' && o.staffName) { <small class="ct-order-by">{{ t('by') }} {{ o.staffName }}</small> }
+                @if (o.status === 'REJECTED' && o.rejectReason) { <small class="ct-order-why">{{ o.rejectReason }}</small> }
+              </div>
+            }
+          </section>
+        }
 
       @if (view()!.info; as i) {
         @if (i.wifiName || i.hours || i.phone || i.note) {
@@ -89,24 +98,39 @@
         }
       }
 
-      <!-- The menu opens from "Huduma" (owner, 2026-11-10). -->
-      @if (showMenu()) {
-      <div id="ct-menu"></div>
+      } @else {
+        <!-- The menu screen: pick a group first, then only its items (owner, 2026-11-21). -->
+        <div id="ct-menu"></div>
         <div class="ct-tools">
+          <div class="ct-menu-head">
+            <button type="button" class="ct-back" (click)="closeMenu()">‹ {{ t('back') }}</button>
+            <h2>{{ category() === 'ALL' ? t('addServices') : label(category()) }}</h2>
+          </div>
           <label class="ct-search">
             <span class="ct-search-icon" aria-hidden="true">⌕</span>
             <input type="search" [placeholder]="t('search')" enterkeyhint="search" [value]="search()" (input)="onSearch($event)" />
           </label>
-          @if (categories().length > 1) {
+          @if (categories().length > 1 && (category() !== 'ALL' || search())) {
             <nav class="ct-cats">
-              <button type="button" [class.on]="category() === 'ALL'" (click)="category.set('ALL')">{{ t('all') }}</button>
               @for (c of categories(); track c) {
-                <button type="button" [class.on]="category() === c" (click)="category.set(c)">{{ label(c) }}</button>
+                <button type="button" [class.on]="category() === c" (click)="pickCategory(c)">{{ catIcon(c) }} {{ label(c) }}</button>
               }
             </nav>
           }
         </div>
 
+        @if (pickingGroup()) {
+          <p class="ct-sub">{{ t('pickGroup') }}</p>
+          <div class="ct-tiles">
+            @for (c of categories(); track c) {
+              <button type="button" class="ct-tile" (click)="pickCategory(c)">
+                <span class="ct-tile-ico" aria-hidden="true">{{ catIcon(c) }}</span>
+                <strong>{{ label(c) }}</strong>
+                <small>{{ countIn(c) }} {{ t('kinds') }}</small>
+              </button>
+            }
+          </div>
+        } @else {
         @for (g of groups(); track g.key) {
           <section class="ct-group">
             <h2>{{ label(g.key) }}</h2>
@@ -157,6 +181,7 @@
           </section>
         } @empty {
           <p class="ct-none">{{ search() ? t('noMatch') : t('none') }}</p>
+        }
         }
       }
 
@@ -224,15 +249,18 @@
               <button type="button" class="ct-send" [disabled]="sending() || !cartCount()" (click)="sendOrder()">{{ sending() ? t('sending') : t('sendOrder') }}</button>
             }
             @case ('bill') {
-              <h2>{{ t('billTitle') }}</h2>
+              <h2>{{ t('myBill') }}</h2>
               @if (bill(); as b) {
                 <div class="ct-bill-head">
                   <strong>{{ b.code }}</strong>
                   @if (b.staffName) { <span>{{ t('billWaiter') }}: {{ b.staffName }}</span> }
                 </div>
+                @if (b.status !== 'PAID') {
+                  <div class="ct-bill-due top"><span>{{ t('billToPay') }}</span><b>Tsh {{ b.toPay | number: '1.0-0' }}</b></div>
+                }
                 @if (b.lines.length) {
-                  <ul class="ct-card">
-                    @for (l of b.lines; track $index) {
+                  <ul class="ct-card ct-bill-lines">
+                    @for (l of billLines(); track $index) {
                       <li><span>{{ l.qty }} × {{ l.name }}@if (l.offer) { <small class="ct-free">{{ t('free') }} · {{ l.offer }}</small> }</span><strong>{{ l.total | number: '1.0-0' }}</strong></li>
                     }
                     <li><span>{{ t('total') }}</span><strong>Tsh {{ b.total | number: '1.0-0' }}</strong></li>
@@ -244,7 +272,6 @@
                 @if (b.status === 'PAID') {
                   <p class="ct-bill-done">{{ t('billPaidAll') }}</p>
                 } @else {
-                  <div class="ct-bill-due"><span>{{ t('billToPay') }}</span><b>Tsh {{ b.toPay | number: '1.0-0' }}</b></div>
                   @if (!billMode()) { <p class="ct-sub">{{ t('billWaiterTold') }}</p> }
                   <button type="button" class="ct-send" (click)="openMenu()">{{ t('addServices') }}</button>
                 }

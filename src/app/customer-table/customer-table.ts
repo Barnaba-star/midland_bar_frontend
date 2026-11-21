@@ -83,6 +83,10 @@ const T: Record<string, [string, string]> = {
   hello: ['Karibu', 'Hello'], other: ['Angalia namba nyingine', 'Check another number'],
   badPin: ['Namba au PIN si sahihi.', 'Wrong number or PIN.'], locked: ['Umekosea mara nyingi - jaribu baada ya dakika 15.', 'Too many wrong tries - try again in 15 minutes.'],
   close: ['Funga', 'Close'],
+  myBill: ['Bill yangu', 'My bill'], myBillSub: ['Angalia ulichoagiza na kiasi', 'See what you ordered and the amount'],
+  addSub: ['Vinywaji, chakula na zaidi', 'Drinks, food and more'],
+  callWaiterShort: ['Mhudumu', 'Waiter'], feedbackShort: ['Maoni', 'Feedback'], pointsShort: ['Pointi', 'Points'],
+  back: ['Rudi', 'Back'], pickGroup: ['Chagua unachotaka:', 'What would you like?'], kinds: ['aina', 'kinds'],
   pickWaiter: ['Mwite nani?', 'Call whom?'], pickWaiterText: ['Gusa picha ya mhudumu unayemtaka, au Yeyote.', "Tap the waiter you want, or Anyone."],
   anyone: ['Yeyote', 'Anyone'], waiterNamedOk: ['amejulishwa - anakuja.', 'has been told - on the way.'],
 };
@@ -195,6 +199,41 @@ export class CustomerTable {
     return pair ? pair[this.lang() === 'en' ? 1 : 0] : key;
   }
 
+  catIcon(c: string): string {
+    return ({ DRINK: '🍺', FOOD: '🍗', JUICE: '🧃', SHISHA: '💨', POOL: '🎱' } as Record<string, string>)[c] ?? '✨';
+  }
+
+  countIn(c: string): number {
+    return (this.view()?.menu ?? []).filter((m) => (m.category || 'OTHER') === c && m.available !== false).length;
+  }
+
+  /** The menu starts with its groups as big tiles, not every drink at once (owner, 2026-11-21). */
+  readonly pickingGroup = computed(() => this.category() === 'ALL' && !this.search().trim() && this.categories().length > 1);
+
+  pickCategory(c: string): void {
+    this.category.set(c);
+    this.search.set('');
+    setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 30);
+  }
+
+  closeMenu(): void {
+    this.showMenu.set(false);
+    this.category.set('ALL');
+    this.search.set('');
+    setTimeout(() => window.scrollTo({ top: 0 }), 30);
+  }
+
+  /** The bill's lines with the same item put together: 5 × Safari, not five rows (owner, 2026-11-21). */
+  readonly billLines = computed(() => {
+    const out = new Map<string, { name: string; qty: number; total: number; offer?: string | null }>();
+    for (const l of this.bill()?.lines ?? []) {
+      const k = l.name + '|' + l.price + '|' + (l.offer ?? '');
+      const g = out.get(k);
+      if (g) { g.qty += l.qty; g.total += l.total; } else out.set(k, { name: l.name, qty: l.qty, total: l.total, offer: l.offer });
+    }
+    return [...out.values()];
+  });
+
   label(c: string): string {
     const pair = CATEGORY[c];
     return pair ? pair[this.lang() === 'en' ? 1 : 0] : (this.lang() === 'en' ? 'Other' : 'Mengineyo');
@@ -246,7 +285,9 @@ export class CustomerTable {
   openMenu(): void {
     this.sheet.set('none');
     this.showMenu.set(true);
-    setTimeout(() => document.getElementById('ct-menu')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+    this.category.set('ALL');
+    this.search.set('');
+    setTimeout(() => window.scrollTo({ top: 0 }), 30);
   }
 
   /** The bill's copy; with ask, its waiter is told the customer wants it. */

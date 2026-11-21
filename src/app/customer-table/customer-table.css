@@ -449,3 +449,10 @@
 .ct-cart-text strong { min-width: 0; font-size: clamp(42px, 14vw, 66px); }
 .ct-cart-go { font-size: 30px; }
 .ct-cart-bell { width: clamp(60px, 19vw, 84px); height: clamp(60px, 19vw, 84px); font-size: clamp(32px, 10vw, 46px); }
+/* Hamisha bill (owner, 2026-11-21). */
+.ct-move { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; margin-top: 6px; border: 1px solid rgba(245,165,36,.5); border-radius: 999px; background: transparent; color: #f5a524; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; }
+.ct-move span { font-size: 20px; }
+.ct-move-ask { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.ct-move-ask p { margin: 0; font-size: 18px; }
+.ct-move-ask strong { color: #f5a524; }
+.ct-wface.big { width: 110px; height: 110px; font-size: 34px; }

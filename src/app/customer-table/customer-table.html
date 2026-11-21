@@ -198,6 +198,41 @@
         <section class="ct-sheet" role="dialog" aria-modal="true">
           <button type="button" class="ct-close" (click)="sheet.set('none')" [attr.aria-label]="t('close')">✕</button>
           @switch (sheet()) {
+            @case ('move') {
+              <h2>{{ t('moveTitle') }}</h2>
+              @if (moveTo(); as w) {
+                <div class="ct-move-ask">
+                  @if (photoUrl(w) && !brokenPhotos()[w.uid]) {
+                    <img class="ct-wface big" [src]="photoUrl(w)" [alt]="w.name" (error)="photoFailed(w.uid)" />
+                  } @else {
+                    <span class="ct-wface big" aria-hidden="true">{{ initials(w.name) }}</span>
+                  }
+                  <p>{{ t('moveAsk') }} <strong>{{ w.name }}</strong>?</p>
+                </div>
+                <button type="button" class="ct-send ct-send-go" [disabled]="sending()" (click)="confirmMove()">
+                  <span aria-hidden="true">🔁</span><span><strong>{{ sending() ? t('sending') : t('moveYes') }}</strong></span>
+                </button>
+                <button type="button" class="ct-link" (click)="moveTo.set(null)">{{ t('moveBack') }}</button>
+              } @else {
+                <p class="ct-sub">{{ t('moveText') }}</p>
+                @if (otherWaiters().length) {
+                  <div class="ct-waiters">
+                    @for (w of otherWaiters(); track w.uid) {
+                      <button type="button" class="ct-wtile" (click)="moveTo.set(w)">
+                        @if (photoUrl(w) && !brokenPhotos()[w.uid]) {
+                          <img class="ct-wface" [src]="photoUrl(w)" [alt]="w.name" loading="lazy" (error)="photoFailed(w.uid)" />
+                        } @else {
+                          <span class="ct-wface" aria-hidden="true">{{ initials(w.name) }}</span>
+                        }
+                        <span class="ct-wname">{{ w.name }}</span>
+                      </button>
+                    }
+                  </div>
+                } @else {
+                  <p class="ct-sub">{{ t('moveNone') }}</p>
+                }
+              }
+            }
             @case ('item') {
               @if (picked(); as m) {
                 <h2>{{ m.name }}</h2>
@@ -288,6 +323,9 @@
                 } @else {
                   @if (!billMode()) { <p class="ct-sub">{{ t('billWaiterTold') }}</p> }
                   <button type="button" class="ct-send" (click)="openMenu()">{{ t('addServices') }}</button>
+                }
+                @if (billMode() && b.status !== 'PAID') {
+                  <button type="button" class="ct-move" (click)="openMove()"><span aria-hidden="true">🔁</span>{{ t('moveBill') }}</button>
                 }
                 @if (!billMode()) { <button type="button" class="ct-link" (click)="bill.set(null)">{{ t('otherBill') }}</button> }
               } @else if (billMode()) {

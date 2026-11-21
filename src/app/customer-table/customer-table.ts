@@ -84,6 +84,12 @@ const T: Record<string, [string, string]> = {
   badPin: ['Namba au PIN si sahihi.', 'Wrong number or PIN.'], locked: ['Umekosea mara nyingi - jaribu baada ya dakika 15.', 'Too many wrong tries - try again in 15 minutes.'],
   close: ['Funga', 'Close'],
   sendBig: ['Tuma oda', 'Send order'], toYourWaiter: ['kwa mhudumu wako', 'to your waiter'],
+  moveBill: ['Hamisha bill kwa mhudumu mwingine', 'Move the bill to another waiter'],
+  moveTitle: ['Hamisha bill', 'Move the bill'], moveText: ['Gusa picha ya mhudumu unayemtaka ahudumie bill yako.', 'Tap the waiter you want to serve your bill.'],
+  moveAsk: ['Hamisha bill yako kwa', 'Move your bill to'], moveYes: ['Ndiyo, hamisha', 'Yes, move it'], moveBack: ['Chagua mwingine', 'Pick another'],
+  moveDone: ['Bill imehamishiwa kwa', 'The bill now goes to'], moveTooSoon: ['Umehamisha sasa hivi - subiri dakika 2.', 'Just moved - wait 2 minutes.'],
+  moveBusy: ['Mhudumu huyo hawezi kupokea bill sasa - chagua mwingine.', 'That waiter cannot take a bill now - pick another.'],
+  moveNone: ['Hakuna mhudumu mwingine kazini sasa hivi.', 'No other waiter on duty right now.'],
   notSentYet: ['Bado haijatumwa', 'Not sent yet'],
   chooseServing: ['Unataka baridi au moto?', 'Cold or warm?'], howMany: ['Ngapi?', 'How many?'],
   putOnBill: ['Weka kwenye bill', 'Add to bill'], added: ['Imewekwa - endelea kuchagua, au tuma oda.', 'Added - keep choosing, or send the order.'],
@@ -122,7 +128,7 @@ export class CustomerTable {
   readonly search = signal('');
   readonly category = signal<string>('ALL');
   readonly called = signal<Record<string, boolean>>({});
-  readonly sheet = signal<'none' | 'feedback' | 'card' | 'cart' | 'pay' | 'bill' | 'waiter' | 'item'>('none');
+  readonly sheet = signal<'none' | 'feedback' | 'card' | 'cart' | 'pay' | 'bill' | 'waiter' | 'item' | 'move'>('none');
   /** The bill the customer looked up by its number (owner, 2026-11-10). */
   readonly bill = signal<BillCopy | null>(null);
   readonly billError = signal('');
@@ -351,6 +357,40 @@ export class CustomerTable {
 
   /** The waiter the order goes to: the bill's own, or the table's. */
   readonly myWaiter = computed(() => this.view()?.bill?.staffName || this.waiter() || '');
+
+  /** Bill yangu → another waiter on duty, picked by photo (owner, 2026-11-21). */
+  readonly moveTo = signal<Waiter | null>(null);
+  readonly otherWaiters = computed(() => {
+    const mine = (this.view()?.bill?.staffName || '').trim().toLowerCase();
+    return this.waiters().filter((w) => w.name.trim().toLowerCase() !== mine);
+  });
+
+  openMove(): void {
+    this.moveTo.set(null);
+    this.notice.set('');
+    this.sheet.set('move');
+  }
+
+  confirmMove(): void {
+    const w = this.moveTo();
+    if (!w || this.sending()) return;
+    this.sending.set(true);
+    this.http.post<{ data?: { code: string; staffName: string }; message?: string }>(this.url('/moveBill'), { staffUid: w.uid }).subscribe({
+      next: (res) => {
+        this.sending.set(false);
+        if (res?.data) {
+          this.sheet.set('none');
+          this.notice.set(this.t('moveDone') + ' ' + res.data.staffName);
+          setTimeout(() => this.notice.set(''), 5000);
+          this.load();
+        } else {
+          this.moveTo.set(null);
+          this.flash(res?.message === 'TOO_SOON' ? 'moveTooSoon' : res?.message === 'WAITER_BUSY' || res?.message === 'WAITER_NOT_ON_DUTY' ? 'moveBusy' : 'failed');
+        }
+      },
+      error: () => { this.sending.set(false); this.flash('offline'); },
+    });
+  }
 
   canOrder(m: MenuItem): boolean {
     return m.available !== false && (!this.billMode() || this.billOpen());

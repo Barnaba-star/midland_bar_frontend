@@ -456,3 +456,6 @@
 .ct-move-ask p { margin: 0; font-size: 18px; }
 .ct-move-ask strong { color: #f5a524; }
 .ct-wface.big { width: 110px; height: 110px; font-size: 34px; }
+.ct-actions.four { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.ct-actions.four button { font-size: 12px; padding: 0 4px; text-align: center; }
+.ct-move { margin: 4px 0 6px; background: rgba(245,165,36,.08); }

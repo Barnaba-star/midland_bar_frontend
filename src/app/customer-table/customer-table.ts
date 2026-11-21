@@ -85,6 +85,7 @@ const T: Record<string, [string, string]> = {
   close: ['Funga', 'Close'],
   sendBig: ['Tuma oda', 'Send order'], toYourWaiter: ['kwa mhudumu wako', 'to your waiter'],
   moveBill: ['Hamisha bill kwa mhudumu mwingine', 'Move the bill to another waiter'],
+  moveShort: ['Hamisha bill', 'Move bill'],
   moveTitle: ['Hamisha bill', 'Move the bill'], moveText: ['Gusa picha ya mhudumu unayemtaka ahudumie bill yako.', 'Tap the waiter you want to serve your bill.'],
   moveAsk: ['Hamisha bill yako kwa', 'Move your bill to'], moveYes: ['Ndiyo, hamisha', 'Yes, move it'], moveBack: ['Chagua mwingine', 'Pick another'],
   moveDone: ['Bill imehamishiwa kwa', 'The bill now goes to'], moveTooSoon: ['Umehamisha sasa hivi - subiri dakika 2.', 'Just moved - wait 2 minutes.'],
@@ -364,6 +365,16 @@ export class CustomerTable {
     const mine = (this.view()?.bill?.staffName || '').trim().toLowerCase();
     return this.waiters().filter((w) => w.name.trim().toLowerCase() !== mine);
   });
+
+  /** Read-only until touched, so the browser does not fill saved logins into the points form. */
+  unlock(e: Event): void {
+    const el = e.target as HTMLInputElement;
+    if (!el.readOnly) return;
+    el.readOnly = false;
+    // Phones open the keyboard only for an editable box: focus it again now that it is.
+    el.blur();
+    setTimeout(() => el.focus(), 0);
+  }
 
   openMove(): void {
     this.moveTo.set(null);

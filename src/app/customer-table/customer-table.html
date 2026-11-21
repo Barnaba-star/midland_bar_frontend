@@ -60,12 +60,15 @@
           </button>
         </div>
 
-        <div class="ct-actions">
+        <div class="ct-actions" [class.four]="billMode() && billOpen()">
           <button type="button" (click)="callWaiter()" [disabled]="called()['WAITER']">
             <span class="ct-ico" aria-hidden="true">🙋</span>{{ called()['WAITER'] ? t('called') : t('callWaiterShort') }}
           </button>
           <button type="button" (click)="openSheet('feedback')"><span class="ct-ico" aria-hidden="true">💬</span>{{ t('feedbackShort') }}</button>
           <button type="button" (click)="openSheet('card')"><span class="ct-ico" aria-hidden="true">⭐</span>{{ t('pointsShort') }}</button>
+          @if (billMode() && billOpen()) {
+            <button type="button" (click)="openMove()"><span class="ct-ico" aria-hidden="true">🔁</span>{{ t('moveShort') }}</button>
+          }
         </div>
 
         @if (orders().length) {
@@ -307,6 +310,9 @@
                 @if (b.status !== 'PAID') {
                   <div class="ct-bill-due top"><span>{{ t('billToPay') }}</span><b>Tsh {{ b.toPay | number: '1.0-0' }}</b></div>
                 }
+                @if (billMode() && b.status !== 'PAID') {
+                  <button type="button" class="ct-move" (click)="openMove()"><span aria-hidden="true">🔁</span>{{ t('moveBill') }}</button>
+                }
                 @if (b.lines.length) {
                   <ul class="ct-card ct-bill-lines">
                     @for (l of billLines(); track $index) {
@@ -323,9 +329,6 @@
                 } @else {
                   @if (!billMode()) { <p class="ct-sub">{{ t('billWaiterTold') }}</p> }
                   <button type="button" class="ct-send" (click)="openMenu()">{{ t('addServices') }}</button>
-                }
-                @if (billMode() && b.status !== 'PAID') {
-                  <button type="button" class="ct-move" (click)="openMove()"><span aria-hidden="true">🔁</span>{{ t('moveBill') }}</button>
                 }
                 @if (!billMode()) { <button type="button" class="ct-link" (click)="bill.set(null)">{{ t('otherBill') }}</button> }
               } @else if (billMode()) {
@@ -386,8 +389,12 @@
                 <button type="button" class="ct-send" (click)="card.set(null)">{{ t('other') }}</button>
               } @else {
                 <p class="ct-sub">{{ t('cardText') }}</p>
-                <input type="tel" maxlength="20" [(ngModel)]="cardPhone" [placeholder]="t('phoneNo')" />
-                <input type="password" inputmode="numeric" maxlength="6" [(ngModel)]="cardPin" placeholder="PIN" name="password" />
+                <!-- Not a login: the browser must not fill saved usernames / passwords here (owner, 2026-11-21).
+                     Read-only until touched stops autofill. -->
+                <input type="tel" inputmode="tel" maxlength="20" name="loyalty-phone" autocomplete="off" readonly (focus)="unlock($event)"
+                  [(ngModel)]="cardPhone" [placeholder]="t('phoneNo')" />
+                <input type="password" inputmode="numeric" maxlength="6" name="loyalty-pin" autocomplete="new-password" readonly (focus)="unlock($event)"
+                  [(ngModel)]="cardPin" placeholder="PIN" />
                 @if (cardError()) { <p class="ct-err">{{ cardError() }}</p> }
                 <button type="button" class="ct-send" [disabled]="sending()" (click)="checkCard()">{{ sending() ? t('checking') : t('check') }}</button>
               }

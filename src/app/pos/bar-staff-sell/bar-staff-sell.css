@@ -1493,3 +1493,6 @@
   .big-text b { font-size: 15px; }
   .big-btn.open .big-text b { font-size: 19px; }
 }
+
+/* Nimesahau code | Umesahau PIN side by side (owner, 2026-11-21). */
+.forgot-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; }

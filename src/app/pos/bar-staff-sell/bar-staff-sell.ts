@@ -24,6 +24,7 @@ import { ServiceBarMethod } from '../service-bar-method';
 import { lockStaffSell, unlockStaffSell } from './staff-sell-lock';
 import { StaffSellUnlockDialog } from './unlock-dialog/unlock-dialog';
 import { StaffPinResetDialog } from './pin-reset-dialog/pin-reset-dialog';
+import { StaffCodeResetDialog } from './code-reset-dialog/code-reset-dialog';
 import { MyCommissionDialog } from './my-commission-dialog/my-commission-dialog';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../Utils/enviroments/environment';
@@ -714,6 +715,11 @@ export class BarStaffSell implements OnInit, OnDestroy {
       autoFocus: false,
       data: { staffUid: this.staff.uid, name: this.staff.name },
     });
+  }
+
+  /** Forgot the code itself: pick the name, a manager approves, a one-time code + PIN is shown (owner, 2026-11-21). */
+  forgotCode(): void {
+    this.dialog.open(StaffCodeResetDialog, { width: '440px', maxWidth: '95vw', autoFocus: false });
   }
 
   forgotPin(): void {

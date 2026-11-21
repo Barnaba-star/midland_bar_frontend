@@ -71,10 +71,16 @@
           </button>
 
           <!-- Forgot the PIN they sign in with on their phone: a new one here, a manager approving. -->
+<div class="forgot-row">
+          <button type="button" class="forgot-pin" (click)="forgotCode()">
+            <mat-icon>badge</mat-icon>
+            {{ 'STAFF_SELL_PAGE.FORGOT_CODE' | translate }}
+          </button>
           <button type="button" class="forgot-pin" (click)="forgotPin()">
             <mat-icon>lock_reset</mat-icon>
             {{ 'STAFF_SELL_PAGE.FORGOT_PIN' | translate }}
           </button>
+          </div>
         </form>
       } @else {
         <!-- ============ THE STAFF MEMBER AND THEIR BILLS (laid out as the app, owner 2026-11-13) ============ -->

@@ -2261,7 +2261,18 @@
     "ORDER_DRAFT_TO": "Not sent yet · goes to {{place}}",
     "ORDER_READY": "Your order is ready - received at {{place}}",
     "ORDER_SENT_TO": "Going to {{place}} · waiting",
-    "COUNTER_NEW_ORDER": "New waiter order ({{count}}) - waiting on the orders screen"
+    "COUNTER_NEW_ORDER": "New waiter order ({{count}}) - waiting on the orders screen",
+    "FORGOT_CODE": "Forgot my code",
+    "CODE_RESET_TITLE": "I forgot my code",
+    "CODE_RESET_HINT": "Pick your name. A manager approves, then you get a new one-time code and PIN to sign in.",
+    "CODE_RESET_WHO": "1. Your name",
+    "CODE_RESET_SEARCH": "Search a name",
+    "CODE_RESET_OTHER": "Change",
+    "CODE_RESET_BTN": "Give a new code",
+    "CODE_RESET_DONE": "New code issued",
+    "CODE_RESET_DONE_HINT": "Sign in with them now. You will set your own code and PIN when you sign in.",
+    "CODE_RESET_CODE": "Code",
+    "CODE_RESET_ONCE": "Shown once only - the old code and PIN no longer work."
   },
   "SUPERVISOR_PAGE": {
     "EXCHANGE": "Change",

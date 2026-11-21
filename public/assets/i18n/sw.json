@@ -2261,7 +2261,18 @@
     "ORDER_DRAFT_TO": "Haijatumwa bado · itaenda {{place}}",
     "ORDER_READY": "Oda yako iko tayari - imepokelewa {{place}}",
     "ORDER_SENT_TO": "Inaenda {{place}} · inasubiri",
-    "COUNTER_NEW_ORDER": "Oda mpya ya mhudumu ({{count}}) - iko kwenye Oda za Wahudumu"
+    "COUNTER_NEW_ORDER": "Oda mpya ya mhudumu ({{count}}) - iko kwenye Oda za Wahudumu",
+    "FORGOT_CODE": "Nimesahau code",
+    "CODE_RESET_TITLE": "Nimesahau code yangu",
+    "CODE_RESET_HINT": "Chagua jina lako. Meneja anaidhinisha, kisha unapata code na PIN mpya za kuingia mara moja.",
+    "CODE_RESET_WHO": "1. Jina lako",
+    "CODE_RESET_SEARCH": "Tafuta jina",
+    "CODE_RESET_OTHER": "Badilisha",
+    "CODE_RESET_BTN": "Toa code mpya",
+    "CODE_RESET_DONE": "Code mpya imetolewa",
+    "CODE_RESET_DONE_HINT": "Ingia nazo sasa. Utaandika code na PIN yako mwenyewe ukiingia.",
+    "CODE_RESET_CODE": "Code",
+    "CODE_RESET_ONCE": "Zinaonekana mara moja tu - code na PIN za zamani hazifanyi kazi tena."
   },
   "SUPERVISOR_PAGE": {
     "EXCHANGE": "Badilisho",

@@ -403,6 +403,11 @@ resetStaffPin(dto: { staffCode: string; newPin: string; username: string; passwo
   return this.http.post<Response<boolean>>(`${this.barURL}/staffSell/resetPin`, dto);
 }
 
+/** Staff Sell keypad: forgot the code - picked by name, a manager approving; a one-time code + PIN comes back to show once. */
+resetStaffCode(dto: { staffUid: string; username: string; password: string }): Observable<Response<{ name: string; staffCode: string; issuedPin: string }>> {
+  return this.http.post<Response<{ name: string; staffCode: string; issuedPin: string }>>(`${this.barURL}/staffSell/resetCode`, dto);
+}
+
 /** Sales page: each staff member's takings for a day (yyyy-MM-dd) by payment method, and their unpaid bills. */
 staffSalesSummary(date: string): Observable<Response<StaffSalesRow[]>> {
   return this.http.get<Response<StaffSalesRow[]>>(`${this.barURL}/staffSell/summary/${date}`);

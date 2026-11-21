@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Inject, Optional } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { MatDialogRef } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ServiceBarMethod } from '../../service-bar-method';
@@ -26,12 +26,21 @@ export class StaffPinResetDialog {
   showPassword = false;
   checking = false;
   done = false;
+  /** Opened from a staff member's own bills: their code is known, not asked. */
+  readonly knownCode: boolean;
 
   constructor(
     private dialogRef: MatDialogRef<StaffPinResetDialog, boolean>,
     private barService: ServiceBarMethod,
     private cdr: ChangeDetectorRef,
-  ) {}
+    @Optional() @Inject(MAT_DIALOG_DATA) data: { staffCode?: string; name?: string } | null,
+  ) {
+    this.staffCode = this.digits(data?.staffCode ?? '');
+    this.knownCode = this.staffCode.length >= 3;
+    this.staffName = data?.name ?? '';
+  }
+
+  staffName = '';
 
   digits(v: string): string {
     return (v || '').replace(/\D/g, '');

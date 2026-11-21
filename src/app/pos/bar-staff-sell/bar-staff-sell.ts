@@ -691,6 +691,17 @@ export class BarStaffSell implements OnInit, OnDestroy {
     });
   }
 
+  /** The open staff member's PIN: their code is known, a manager approves. */
+  changeMyPin(): void {
+    const staffCode = String(this.staff?.staffCode ?? '');
+    this.dialog.open(StaffPinResetDialog, {
+      width: '440px',
+      maxWidth: '95vw',
+      autoFocus: true,
+      data: { staffCode, name: this.staff?.name ?? '' },
+    });
+  }
+
   /** A staff member who forgot their PIN sets a new one, a manager approving. */
   /** The staff member's own commission (owner, 2026-11-11). */
   openMyCommission(): void {

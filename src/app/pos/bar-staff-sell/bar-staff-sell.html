@@ -427,6 +427,11 @@
           </button>
 
           <div class="small-tools">
+            <!-- Their PIN (forgot it, or wants another): a manager approves. -->
+            <button type="button" class="row-action view" (click)="changeMyPin()" [title]="'STAFF_SELL_PAGE.PIN_RESET_TITLE' | translate">
+              <mat-icon>lock_reset</mat-icon>
+              <span>{{ 'STAFF_SELL_PAGE.CHANGE_PIN' | translate }}</span>
+            </button>
             <button type="button" class="row-action view" (click)="refresh()">
               <mat-icon>refresh</mat-icon>
             </button>

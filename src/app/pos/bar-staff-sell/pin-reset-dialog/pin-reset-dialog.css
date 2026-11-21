@@ -30,3 +30,12 @@
   background: #1f6f3f;
   color: #fff;
 }
+
+.pin-who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-weight: 700;
+  font-size: 15px;
+}

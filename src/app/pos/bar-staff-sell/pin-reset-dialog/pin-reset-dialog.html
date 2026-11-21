@@ -25,11 +25,15 @@
     </div>
 
     <span class="step">{{ 'STAFF_SELL_PAGE.PIN_RESET_STAFF' | translate }}</span>
+    @if (knownCode) {
+      <p class="pin-who"><mat-icon>person</mat-icon>{{ staffName }}</p>
+    } @else {
     <label class="unlock-field">
       <span>{{ 'STAFF_SELL_PAGE.PIN_RESET_CODE' | translate }}</span>
       <input name="staffCode" type="password" inputmode="numeric" maxlength="6" [ngModel]="staffCode"
         (ngModelChange)="staffCode = digits($event)" autocomplete="off" placeholder="••••" />
     </label>
+    }
     <div class="pin-row">
       <label class="unlock-field">
         <span>{{ 'STAFF_SELL_PAGE.PIN_RESET_NEW' | translate }}</span>

@@ -76,7 +76,7 @@ menuItems: SidenavItem[] = [
       {
         label: 'SETTINGS_MENU.PERMISSIONS',
         icon: 'permission',
-        route: '/settings/permissions',
+        route: '/settings/permissions', ui: 'TAB_SYS_PERMISSIONS',
         roles: this.rootOnlyRoles
       },
 
@@ -84,13 +84,13 @@ menuItems: SidenavItem[] = [
    {
         label: 'SETTINGS_MENU.CONFIG',
         icon: 'setting',
-        route: '/settings/configuration',
+        route: '/settings/configuration', ui: 'TAB_SYS_CONFIG',
         roles: this.rootOnlyRoles
       },
        {
         label: 'SETTINGS_MENU.STORAGE',
         icon: 'save',
-        route: '/settings/storage',
+        route: '/settings/storage', ui: 'TAB_SYS_STORAGE',
         roles: this.rootOnlyRoles
       }
 ];

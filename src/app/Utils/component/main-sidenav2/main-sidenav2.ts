@@ -828,11 +828,12 @@ export class MainSidenav2 implements OnInit, OnDestroy {
     setTimeout(() => this.searchInputRef?.nativeElement.focus());
   }
 
-  /** What search may offer: everything, or for the store keeper the store pages only. */
+  /** What search may offer: everything, or for the store keeper the store pages only - and never a page the role's Settings > Role ticks hide. */
   private get searchIndex(): SearchItem[] {
-    return this.isStoreKeeper
+    const base = this.isStoreKeeper
       ? this.globalSearch.index.filter(item => item.route === STORE_KEEPER_HOME || item.route === STOCK_COUNT_ROUTE || item.route === STOCK_CUT_ROUTE)
       : this.globalSearch.index;
+    return base.filter(item => !item.ui || this.auth.canSee(item.ui, true));
   }
 
   closeSearch(): void {

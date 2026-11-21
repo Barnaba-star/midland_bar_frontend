@@ -42,17 +42,17 @@ export const routes: Routes = [
       },
       {
         path: 'permissions',
-        canActivate: [settingsRootOnlyGuard],
+        canActivate: [uiGate('TAB_SYS_PERMISSIONS', settingsLandingRoute, settingsRootOnlyGuard)],
         loadComponent: () => import('./settings/permission-setting/permission-setting').then(m => m.PermissionSetting)
       },
        {
         path: 'configuration',
-        canActivate: [settingsRootOnlyGuard],
+        canActivate: [uiGate('TAB_SYS_CONFIG', settingsLandingRoute, settingsRootOnlyGuard)],
         loadComponent: () => import('./settings/configuration/configuration').then(m => m.Configuration)
       },
        {
         path: 'storage',
-        canActivate: [settingsRootOnlyGuard],
+        canActivate: [uiGate('TAB_SYS_STORAGE', settingsLandingRoute, settingsRootOnlyGuard)],
         loadComponent: () => import('./settings/storage-setting/storage-setting').then(m => m.StorageSetting)
       },
     ]
@@ -91,9 +91,9 @@ export const routes: Routes = [
         loadComponent: () => import('./settings/expiring-setting/expiring-setting').then(m => m.ExpiringSetting)
       },
       {
-        // Regions are platform-wide - still ROOT only.
+        // Regions are platform-wide: ROOT, plus any role ticked for TAB_ADMIN_REGIONS.
         path: 'regions',
-        canActivate: [adminRootOnlyGuard],
+        canActivate: [uiGate('TAB_ADMIN_REGIONS', adminLanding, adminRootOnlyGuard)],
         loadComponent: () => import('./settings/region-setting/region-setting').then(m => m.RegionSetting)
       },
       {

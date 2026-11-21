@@ -96,7 +96,7 @@ export class Admin implements OnInit {
     {
       label: 'SETTINGS_MENU.REGIONS',
       icon: 'office',
-      route: '/admin/regions',
+      route: '/admin/regions', ui: 'TAB_ADMIN_REGIONS',
       roles: this.rootOnlyRoles
     }
   ];

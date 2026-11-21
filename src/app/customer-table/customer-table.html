@@ -167,8 +167,14 @@
       }
 
       @if (cartCount() > 0 && sheet() === 'none' && (!billMode() || billOpen())) {
+        <!-- Big, green and glowing so the customer knows the order still has to go (owner, 2026-11-21). -->
         <button type="button" class="ct-cartbar" (click)="openSheet('cart')">
-          <span class="ct-cart-count">{{ cartCount() }}</span><span class="ct-cart-text">{{ t('sendToWaiter') }}</span><b>{{ cartTotal() | number: '1.0-0' }}</b>
+          <span class="ct-cart-bell" aria-hidden="true">🛎️<i>{{ cartCount() }}</i></span>
+          <span class="ct-cart-text">
+            <strong>{{ t('sendToWaiter') }}</strong>
+            <small>{{ t('notSentYet') }} · Tsh {{ cartTotal() | number: '1.0-0' }}@if (myWaiter()) { · {{ myWaiter() }} }</small>
+          </span>
+          <span class="ct-cart-go" aria-hidden="true">➜</span>
         </button>
       }
 
@@ -250,7 +256,10 @@
                 <li><span>{{ t('total') }}</span><strong>Tsh {{ cartTotal() | number: '1.0-0' }}</strong></li>
               </ul>
               <input type="text" maxlength="200" [(ngModel)]="orderNote" [placeholder]="t('note')" />
-              <button type="button" class="ct-send" [disabled]="sending() || !cartCount()" (click)="sendOrder()">{{ sending() ? t('sending') : t('sendToWaiter') }}</button>
+              <button type="button" class="ct-send ct-send-go" [disabled]="sending() || !cartCount()" (click)="sendOrder()">
+                <span aria-hidden="true">🛎️</span>
+                <span>{{ sending() ? t('sending') : t('sendToWaiter') }}@if (myWaiter() && !sending()) { <small>{{ myWaiter() }}</small> }</span>
+              </button>
             }
             @case ('bill') {
               <h2>{{ t('myBill') }}</h2>

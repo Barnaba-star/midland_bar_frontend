@@ -83,6 +83,7 @@ const T: Record<string, [string, string]> = {
   hello: ['Karibu', 'Hello'], other: ['Angalia namba nyingine', 'Check another number'],
   badPin: ['Namba au PIN si sahihi.', 'Wrong number or PIN.'], locked: ['Umekosea mara nyingi - jaribu baada ya dakika 15.', 'Too many wrong tries - try again in 15 minutes.'],
   close: ['Funga', 'Close'],
+  notSentYet: ['Bado haijatumwa', 'Not sent yet'],
   chooseServing: ['Unataka baridi au moto?', 'Cold or warm?'], howMany: ['Ngapi?', 'How many?'],
   putOnBill: ['Weka kwenye bill', 'Add to bill'], added: ['Imewekwa - endelea kuchagua, au tuma oda.', 'Added - keep choosing, or send the order.'],
   sendToWaiter: ['Tuma oda kwa mhudumu wako', 'Send the order to your waiter'], tapToChoose: ['Gusa kinywaji au chakula kuchagua', 'Tap a drink or dish to choose'],
@@ -346,6 +347,9 @@ export class CustomerTable {
   readonly picked = signal<MenuItem | null>(null);
   readonly pickServing = signal<Serving | null>(null);
   readonly pickQty = signal(1);
+
+  /** The waiter the order goes to: the bill's own, or the table's. */
+  readonly myWaiter = computed(() => this.view()?.bill?.staffName || this.waiter() || '');
 
   canOrder(m: MenuItem): boolean {
     return m.available !== false && (!this.billMode() || this.billOpen());

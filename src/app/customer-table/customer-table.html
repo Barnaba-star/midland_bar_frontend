@@ -171,8 +171,9 @@
         <button type="button" class="ct-cartbar" (click)="openSheet('cart')">
           <span class="ct-cart-bell" aria-hidden="true">🛎️<i>{{ cartCount() }}</i></span>
           <span class="ct-cart-text">
-            <strong>{{ t('sendToWaiter') }}</strong>
-            <small>{{ t('notSentYet') }} · Tsh {{ cartTotal() | number: '1.0-0' }}@if (myWaiter()) { · {{ myWaiter() }} }</small>
+            <strong>{{ t('sendBig') }}</strong>
+            <em>{{ t('toYourWaiter') }}@if (myWaiter()) { · {{ myWaiter() }} }</em>
+            <small>{{ t('notSentYet') }} · Tsh {{ cartTotal() | number: '1.0-0' }}</small>
           </span>
           <span class="ct-cart-go" aria-hidden="true">➜</span>
         </button>
@@ -258,7 +259,7 @@
               <input type="text" maxlength="200" [(ngModel)]="orderNote" [placeholder]="t('note')" />
               <button type="button" class="ct-send ct-send-go" [disabled]="sending() || !cartCount()" (click)="sendOrder()">
                 <span aria-hidden="true">🛎️</span>
-                <span>{{ sending() ? t('sending') : t('sendToWaiter') }}@if (myWaiter() && !sending()) { <small>{{ myWaiter() }}</small> }</span>
+                <span>@if (sending()) { {{ t('sending') }} } @else { <strong>{{ t('sendBig') }}</strong><small>{{ t('toYourWaiter') }}@if (myWaiter()) { · {{ myWaiter() }} }</small> }</span>
               </button>
             }
             @case ('bill') {

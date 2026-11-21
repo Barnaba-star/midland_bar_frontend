@@ -83,6 +83,7 @@ const T: Record<string, [string, string]> = {
   hello: ['Karibu', 'Hello'], other: ['Angalia namba nyingine', 'Check another number'],
   badPin: ['Namba au PIN si sahihi.', 'Wrong number or PIN.'], locked: ['Umekosea mara nyingi - jaribu baada ya dakika 15.', 'Too many wrong tries - try again in 15 minutes.'],
   close: ['Funga', 'Close'],
+  sendBig: ['Tuma oda', 'Send order'], toYourWaiter: ['kwa mhudumu wako', 'to your waiter'],
   notSentYet: ['Bado haijatumwa', 'Not sent yet'],
   chooseServing: ['Unataka baridi au moto?', 'Cold or warm?'], howMany: ['Ngapi?', 'How many?'],
   putOnBill: ['Weka kwenye bill', 'Add to bill'], added: ['Imewekwa - endelea kuchagua, au tuma oda.', 'Added - keep choosing, or send the order.'],

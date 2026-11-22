@@ -85,6 +85,8 @@ const T: Record<string, [string, string]> = {
   close: ['Funga', 'Close'],
   sendBig: ['Tuma oda', 'Send order'], toYourWaiter: ['kwa mhudumu wako', 'to your waiter'],
   moveBill: ['Hamisha bill kwa mhudumu mwingine', 'Move the bill to another waiter'],
+  moveHandover: ['Bill hii iko kwenye makabidhiano - mwambie mhudumu wako aitoe kwanza.', 'This bill is in a handover - ask your waiter to take it back first.'],
+  moveSame: ['Huyo ndiye mhudumu wako tayari.', 'That is already your waiter.'], moveBusyTag: ['Amekabidhi', 'Handed over'],
   moveShort: ['Hamisha bill', 'Move bill'],
   moveTitle: ['Hamisha bill', 'Move the bill'], moveText: ['Gusa picha ya mhudumu unayemtaka ahudumie bill yako.', 'Tap the waiter you want to serve your bill.'],
   moveAsk: ['Hamisha bill yako kwa', 'Move your bill to'], moveYes: ['Ndiyo, hamisha', 'Yes, move it'], moveBack: ['Chagua mwingine', 'Pick another'],
@@ -361,10 +363,8 @@ export class CustomerTable {
 
   /** Bill yangu → another waiter on duty, picked by photo (owner, 2026-11-21). */
   readonly moveTo = signal<Waiter | null>(null);
-  readonly otherWaiters = computed(() => {
-    const mine = (this.view()?.bill?.staffName || '').trim().toLowerCase();
-    return this.waiters().filter((w) => w.name.trim().toLowerCase() !== mine);
-  });
+  /** Who the bill can go to, from the server: the branch's waiters, busy ones (handover sent) shown faint. */
+  readonly moveList = signal<(Waiter & { busy?: boolean })[] | null>(null);
 
   /** Read-only until touched, so the browser does not fill saved logins into the points form. */
   unlock(e: Event): void {
@@ -378,8 +378,24 @@ export class CustomerTable {
 
   openMove(): void {
     this.moveTo.set(null);
+    this.moveList.set(null);
     this.notice.set('');
     this.sheet.set('move');
+    this.http.get<{ data?: (Waiter & { busy?: boolean })[] }>(this.url('/moveTargets')).subscribe({
+      next: (res) => this.moveList.set(res?.data ?? []),
+      error: () => { this.moveList.set([]); this.flash('offline'); },
+    });
+  }
+
+  private moveMessage(code?: string): string {
+    switch (code) {
+      case 'TOO_SOON': return 'moveTooSoon';
+      case 'WAITER_BUSY': case 'NOT_A_WAITER': return 'moveBusy';
+      case 'BILL_IN_HANDOVER': return 'moveHandover';
+      case 'BILL_PAID': return 'billAlreadyPaid';
+      case 'SAME_WAITER': return 'moveSame';
+      default: return 'failed';
+    }
   }
 
   confirmMove(): void {
@@ -396,7 +412,8 @@ export class CustomerTable {
           this.load();
         } else {
           this.moveTo.set(null);
-          this.flash(res?.message === 'TOO_SOON' ? 'moveTooSoon' : res?.message === 'WAITER_BUSY' || res?.message === 'WAITER_NOT_ON_DUTY' ? 'moveBusy' : 'failed');
+          this.sheet.set('none');
+          this.flash(this.moveMessage(res?.message));
         }
       },
       error: () => { this.sending.set(false); this.flash('offline'); },

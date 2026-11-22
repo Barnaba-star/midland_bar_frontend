@@ -218,16 +218,19 @@
                 <button type="button" class="ct-link" (click)="moveTo.set(null)">{{ t('moveBack') }}</button>
               } @else {
                 <p class="ct-sub">{{ t('moveText') }}</p>
-                @if (otherWaiters().length) {
+                @if (moveList() === null) {
+                  <p class="ct-sub">{{ t('loading') }}</p>
+                } @else if (moveList()!.length) {
                   <div class="ct-waiters">
-                    @for (w of otherWaiters(); track w.uid) {
-                      <button type="button" class="ct-wtile" (click)="moveTo.set(w)">
+                    @for (w of moveList()!; track w.uid) {
+                      <button type="button" class="ct-wtile" [disabled]="w.busy" (click)="moveTo.set(w)">
                         @if (photoUrl(w) && !brokenPhotos()[w.uid]) {
                           <img class="ct-wface" [src]="photoUrl(w)" [alt]="w.name" loading="lazy" (error)="photoFailed(w.uid)" />
                         } @else {
                           <span class="ct-wface" aria-hidden="true">{{ initials(w.name) }}</span>
                         }
                         <span class="ct-wname">{{ w.name }}</span>
+                        @if (w.busy) { <small class="ct-wbusy">{{ t('moveBusyTag') }}</small> }
                       </button>
                     }
                   </div>

@@ -74,6 +74,9 @@
   line-height: 1;
   text-transform: uppercase;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
 }
 
 .sup-count {
@@ -356,8 +359,21 @@
 }
 
 @media (max-width: 600px) {
+  /* Phones: the title takes its own row and the buttons line up below it,
+     so the title never runs under the buttons. */
   .sup-bar {
     padding: 12px 16px;
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+
+  .sup-brand {
+    order: -1;
+    flex: 1 0 100%;
+  }
+
+  .sup-name {
+    font-size: 22px;
   }
 
   .sup-user {

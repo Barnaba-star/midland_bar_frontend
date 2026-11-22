@@ -10,7 +10,7 @@
       </div>
 
       <div class="sale-title-text">
-        <span>SELECTED SALE</span>
+        <span>{{ 'SALE_DLG.SELECTED' | translate }}</span>
 
         <h2>
           {{ data.sale?.salesCode || 'N/A' }}
@@ -23,7 +23,7 @@
       type="button"
       class="close-btn"
       (click)="close()"
-      aria-label="Close dialog"
+      [attr.aria-label]="'SALE_DLG.CLOSE' | translate"
     >
       <mat-icon>close</mat-icon>
     </button>
@@ -38,7 +38,7 @@
     <div class="summary-item">
 
       <span class="summary-label">
-        Payment Status
+        {{ 'SALE_DLG.STATUS' | translate }}
       </span>
 
       <strong
@@ -48,7 +48,7 @@
       >
         <span class="status-dot"></span>
 
-        {{ data.sale?.paymentStatus || 'PENDING' }}
+        {{ (data.sale?.paymentStatus === 'PAID' ? 'SALE_DLG.ST_PAID' : 'SALE_DLG.ST_PENDING') | translate }}
       </strong>
 
     </div>
@@ -58,11 +58,11 @@
     <div class="summary-item">
 
       <span class="summary-label">
-        Payment Method
+        {{ 'SALE_DLG.METHOD' | translate }}
       </span>
 
       <strong class="method-value">
-        {{ data.sale?.paymentMethod || 'Not selected' }}
+        {{ data.sale?.paymentMethod ? ('PAY_BILL.METHOD_' + data.sale?.paymentMethod | translate) : ('SALE_DLG.NOT_SELECTED' | translate) }}
       </strong>
 
     </div>
@@ -72,7 +72,7 @@
     <div class="summary-item">
 
       <span class="summary-label">
-        Bill Amount
+        {{ 'SALE_DLG.BILL' | translate }}
       </span>
 
       <strong class="amount-value">
@@ -86,7 +86,7 @@
     <div class="summary-item">
 
       <span class="summary-label">
-        Amount Paid
+        {{ 'SALE_DLG.PAID' | translate }}
       </span>
 
       <strong class="paid-value">
@@ -106,11 +106,11 @@
       <div class="section-heading">
 
         <span class="section-label">
-          SALE SERVICES
+          {{ 'SALE_DLG.SERVICES_LABEL' | translate }}
         </span>
 
         <h3>
-          Services
+          {{ 'SALE_DLG.SERVICES' | translate }}
         </h3>
 
       </div>
@@ -153,7 +153,7 @@
               <span class="staff-name">
                 <mat-icon>person</mat-icon>
 
-                {{ service.firstName || 'Not assigned' }}
+                {{ service.firstName || ('SALE_DLG.NOT_ASSIGNED' | translate) }}
               </span>
 
             </div>
@@ -163,7 +163,7 @@
             <div class="service-price">
 
               <span>
-                Price
+                {{ 'SALE_DLG.PRICE' | translate }}
               </span>
 
               <strong>
@@ -309,11 +309,11 @@
 
         <div>
           <h4>
-            No Services
+            {{ 'SALE_DLG.EMPTY_T' | translate }}
           </h4>
 
           <p>
-            There are no services attached to this sale.
+            {{ 'SALE_DLG.EMPTY_D' | translate }}
           </p>
         </div>
 
@@ -364,12 +364,12 @@
     <div class="total-label">
 
       <span>
-        SALE TOTAL
+        {{ 'SALE_DLG.TOTAL' | translate }}
       </span>
 
       <small>
         {{ data.services.length || 0 }}
-        {{ data.services.length === 1 ? 'service' : 'services' }}
+        {{ (data.services.length === 1 ? 'SALE_DLG.ONE' : 'SALE_DLG.MANY') | translate }}
       </small>
 
     </div>
@@ -390,11 +390,11 @@
 
         <div>
           <span class="payment-label">
-            PAYMENT
+            {{ 'SALE_DLG.PAYMENT' | translate }}
           </span>
 
           <h3>
-            Payment Method
+            {{ 'SALE_DLG.METHOD' | translate }}
           </h3>
         </div>
 
@@ -410,7 +410,7 @@
       <div class="payment-wrapper">
 
         <label for="paymentMethod">
-          Select Payment Method
+          {{ 'SALE_DLG.SELECT_METHOD' | translate }}
         </label>
 
         <select
@@ -423,11 +423,11 @@
             value=""
             disabled
           >
-            Select payment method
+            {{ 'SALE_DLG.SELECT_METHOD' | translate }}
           </option>
 
           <option value="cash">
-            💵 Cash
+            💵 {{ 'PAY_BILL.METHOD_cash' | translate }}
           </option>
 
           <option value="mpesa">
@@ -447,7 +447,7 @@
           </option>
 
           <option value="bank">
-            🏦 Bank
+            🏦 {{ 'PAY_BILL.METHOD_bank' | translate }}
           </option>
 
         </select>
@@ -488,7 +488,7 @@
           payments
         </mat-icon>
 
-        Proceed to Payment
+        {{ 'SALE_DLG.PROCEED' | translate }}
 
       </button>
 

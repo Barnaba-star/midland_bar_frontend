@@ -3517,5 +3517,28 @@
     "MAKE": "Make and print ({{n}})",
     "POPUP_BLOCKED": "The browser blocked the print window - allow popups and try again.",
     "BUTTON": "Barcode stickers"
+  },
+  "SALE_DLG": {
+    "SELECTED": "Selected bill",
+    "STATUS": "Payment status",
+    "ST_PAID": "Paid",
+    "ST_PENDING": "Not paid",
+    "METHOD": "Payment method",
+    "NOT_SELECTED": "Not selected",
+    "BILL": "Bill amount",
+    "PAID": "Amount paid",
+    "SERVICES_LABEL": "Bill items",
+    "SERVICES": "Items",
+    "NOT_ASSIGNED": "Not assigned",
+    "PRICE": "Price",
+    "EMPTY_T": "No items",
+    "EMPTY_D": "There are no items on this bill.",
+    "TOTAL": "Bill total",
+    "ONE": "item",
+    "MANY": "items",
+    "PAYMENT": "Payment",
+    "SELECT_METHOD": "Choose payment method",
+    "PROCEED": "Continue to payment",
+    "CLOSE": "Close"
   }
 }

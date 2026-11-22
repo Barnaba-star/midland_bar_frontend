@@ -22,6 +22,10 @@
       [attr.aria-label]="(sound ? 'SUPERVISOR_PAGE.SOUND_OFF' : 'SUPERVISOR_PAGE.SOUND_ON') | translate">
       <mat-icon>{{ sound ? 'volume_up' : 'volume_off' }}</mat-icon>
     </button>
+    <button type="button" class="bar-btn" (click)="showReport = true">
+      <mat-icon>bar_chart</mat-icon>
+      <span>{{ 'SUPERVISOR_PAGE.REPORT' | translate }}</span>
+    </button>
     @if (canCut) {
       <button type="button" class="bar-btn" (click)="toCut()">
         <mat-icon>content_cut</mat-icon>
@@ -172,3 +176,7 @@
     }
   </main>
 </div>
+
+@if (showReport) {
+  <app-station-report (closed)="showReport = false" />
+}

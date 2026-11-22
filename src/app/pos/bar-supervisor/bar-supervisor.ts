@@ -15,6 +15,7 @@ import { StaffOrder, StaffOrderLine } from '../BarModel';
 import { LiveChanges } from '../../Utils/services/live-changes';
 import { Subscription } from 'rxjs';
 import { borrowCounterSession } from '../bar-staff-sell/counter-session';
+import { StationReportView } from './station-report/station-report';
 
 /** A fallback only: the live stream brings new orders at once. */
 const POLL_MS = 15000;
@@ -31,7 +32,7 @@ const REMIND_MS = 30000;
  */
 @Component({
   selector: 'app-bar-supervisor',
-  imports: [BrandWord, MatIconModule, DecimalPipe, DatePipe, TranslatePipe, TableCalls],
+  imports: [BrandWord, MatIconModule, DecimalPipe, DatePipe, TranslatePipe, TableCalls, StationReportView],
   templateUrl: './bar-supervisor.html',
   styleUrl: './bar-supervisor.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -400,6 +401,9 @@ export class BarSupervisor implements OnInit, OnDestroy {
   }
 
   /** The cook (CUT_STOCK) has no POS menu: Kugawanya nyama opens from here (owner, 2026-11-14). */
+  /** Ripoti: what this station gave out and what of its items is left (owner, 2026-11-22). */
+  showReport = false;
+
   get canCut(): boolean {
     return this.onlySupervisor && this.auth.hasPermission('CUT_STOCK');
   }

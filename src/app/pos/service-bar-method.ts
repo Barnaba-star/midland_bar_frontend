@@ -403,6 +403,11 @@ resetStaffPin(dto: { staffCode: string; newPin: string; username: string; passwo
   return this.http.post<Response<boolean>>(`${this.barURL}/staffSell/resetPin`, dto);
 }
 
+/** Oda za wahudumu > Ripoti: what the station gave out in a period and what of its items is left in the store. */
+stationReport(filter: string, station: string): Observable<Response<StationReport>> {
+  return this.http.get<Response<StationReport>>(`${this.barURL}/staffOrders/report/${filter}`, { params: { station } });
+}
+
 /** Staff Sell keypad: forgot the code - picked by name, a manager approving; a one-time code + PIN comes back to show once. */
 resetStaffCode(dto: { staffUid: string; username: string; password: string }): Observable<Response<{ name: string; staffCode: string; issuedPin: string }>> {
   return this.http.post<Response<{ name: string; staffCode: string; issuedPin: string }>>(`${this.barURL}/staffSell/resetCode`, dto);
@@ -679,4 +684,13 @@ reviewStaffOrder(orderUid: string): Observable<Response<StaffOrder>> {
 counterSession(): Observable<{ token: string }> {
   return this.http.post<{ token: string }>(`${this.barURL}/staffSell/mySession`, {});
 }
+}
+
+export interface StationReport {
+  stations: string[];
+  shown: string[];
+  from: string;
+  to: string;
+  given: { orders: number; qty: number; value: number; lines: { name: string; qty: number; value: number }[] };
+  store: { qty: number; costValue: number; sellValue: number; lines: { name: string; qty: number; costValue: number; sellValue: number }[] };
 }

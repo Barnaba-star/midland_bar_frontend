@@ -1,0 +1,72 @@
+<div class="rp-backdrop">
+  <section class="rp" role="dialog" aria-modal="true">
+    <header class="rp-head">
+      <h2><mat-icon>bar_chart</mat-icon>{{ 'SUPERVISOR_PAGE.REPORT' | translate }}</h2>
+      <button type="button" class="rp-close" (click)="closed.emit()" [attr.aria-label]="'COMMON.CLOSE' | translate">
+        <mat-icon>close</mat-icon>
+      </button>
+    </header>
+
+    <nav class="rp-chips">
+      @for (p of periods; track p) {
+        <button type="button" [class.on]="period === p" (click)="pickPeriod(p)">{{ 'SUPERVISOR_PAGE.REPORT_' + p | translate }}</button>
+      }
+    </nav>
+    @if (data && data.stations.length > 1) {
+      <nav class="rp-chips small">
+        <button type="button" [class.on]="station === 'ALL'" (click)="pickStation('ALL')">{{ 'SUPERVISOR_PAGE.REPORT_ALL' | translate }}</button>
+        @for (s of data.stations; track s) {
+          <button type="button" [class.on]="station === s" (click)="pickStation(s)">{{ stationKey(s) | translate }}</button>
+        }
+      </nav>
+    }
+
+    @if (loading && !data) {
+      <p class="rp-empty">{{ 'COMMON.LOADING' | translate }}</p>
+    } @else if (data) {
+      <div class="rp-cards">
+        <button type="button" class="rp-card" [class.on]="tab === 'given'" (click)="tab = 'given'">
+          <span>{{ 'SUPERVISOR_PAGE.REPORT_GIVEN' | translate }}</span>
+          <b>Tsh {{ data.given.value | number: '1.0-0' }}</b>
+          <small>{{ data.given.qty | number }} {{ 'SUPERVISOR_PAGE.REPORT_PIECES' | translate }} · {{ data.given.orders | number }} {{ 'SUPERVISOR_PAGE.REPORT_ORDERS' | translate }}</small>
+        </button>
+        <button type="button" class="rp-card" [class.on]="tab === 'store'" (click)="tab = 'store'">
+          <span>{{ 'SUPERVISOR_PAGE.REPORT_STORE' | translate }}</span>
+          <b>Tsh {{ data.store.sellValue | number: '1.0-0' }}</b>
+          <small>{{ 'SUPERVISOR_PAGE.REPORT_COST' | translate }} Tsh {{ data.store.costValue | number: '1.0-0' }} · {{ data.store.qty | number }} {{ 'SUPERVISOR_PAGE.REPORT_PIECES' | translate }}</small>
+        </button>
+      </div>
+
+      @if (tab === 'given') {
+        @if (data.given.lines.length) {
+          <table class="rp-table">
+            <thead><tr><th>{{ 'SUPERVISOR_PAGE.REPORT_ITEM' | translate }}</th><th>{{ 'SUPERVISOR_PAGE.REPORT_QTY' | translate }}</th><th>Tsh</th></tr></thead>
+            <tbody>
+              @for (l of data.given.lines; track l.name) {
+                <tr><td>{{ l.name }}</td><td>{{ l.qty | number }}</td><td>{{ l.value | number: '1.0-0' }}</td></tr>
+              }
+            </tbody>
+            <tfoot><tr><td>{{ 'SUPERVISOR_PAGE.REPORT_TOTAL' | translate }}</td><td>{{ data.given.qty | number }}</td><td>{{ data.given.value | number: '1.0-0' }}</td></tr></tfoot>
+          </table>
+        } @else {
+          <p class="rp-empty">{{ 'SUPERVISOR_PAGE.REPORT_NONE' | translate }}</p>
+        }
+      } @else {
+        @if (data.store.lines.length) {
+          <table class="rp-table">
+            <thead><tr><th>{{ 'SUPERVISOR_PAGE.REPORT_ITEM' | translate }}</th><th>{{ 'SUPERVISOR_PAGE.REPORT_LEFT' | translate }}</th><th>{{ 'SUPERVISOR_PAGE.REPORT_COST' | translate }}</th><th>{{ 'SUPERVISOR_PAGE.REPORT_SELL' | translate }}</th></tr></thead>
+            <tbody>
+              @for (l of data.store.lines; track l.name) {
+                <tr [class.low]="l.qty <= 0"><td>{{ l.name }}</td><td>{{ l.qty | number }}</td><td>{{ l.costValue | number: '1.0-0' }}</td><td>{{ l.sellValue | number: '1.0-0' }}</td></tr>
+              }
+            </tbody>
+            <tfoot><tr><td>{{ 'SUPERVISOR_PAGE.REPORT_TOTAL' | translate }}</td><td>{{ data.store.qty | number }}</td><td>{{ data.store.costValue | number: '1.0-0' }}</td><td>{{ data.store.sellValue | number: '1.0-0' }}</td></tr></tfoot>
+          </table>
+          <p class="rp-note">{{ 'SUPERVISOR_PAGE.REPORT_STORE_NOTE' | translate }}</p>
+        } @else {
+          <p class="rp-empty">{{ 'SUPERVISOR_PAGE.REPORT_NONE' | translate }}</p>
+        }
+      }
+    }
+  </section>
+</div>

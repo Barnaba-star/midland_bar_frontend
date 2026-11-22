@@ -1,15 +1,16 @@
 <div class="rp-backdrop">
   <section class="rp" role="dialog" aria-modal="true">
     <header class="rp-head">
-      <h2><mat-icon>bar_chart</mat-icon>{{ 'SUPERVISOR_PAGE.REPORT' | translate }}</h2>
-      <button type="button" class="rp-close" (click)="closed.emit()" [attr.aria-label]="'COMMON.CLOSE' | translate">
-        <mat-icon>close</mat-icon>
+      <button type="button" class="rp-back" (click)="closed.emit()" [attr.aria-label]="'COMMON.CLOSE' | translate">
+        <mat-icon>arrow_back</mat-icon>
       </button>
+      <h2>{{ 'SUPERVISOR_PAGE.REPORT' | translate }}</h2>
     </header>
 
+    <div class="rp-body">
     <nav class="rp-chips">
       @for (p of periods; track p) {
-        <button type="button" [class.on]="period === p" (click)="pickPeriod(p)">{{ 'SUPERVISOR_PAGE.REPORT_' + p | translate }}</button>
+        <button type="button" [class.on]="period === p" (click)="pickPeriod(p)">@if (period === p) { <mat-icon>check</mat-icon> }{{ 'SUPERVISOR_PAGE.REPORT_' + p | translate }}</button>
       }
     </nav>
     @if (data && data.stations.length > 1) {
@@ -74,5 +75,6 @@
         }
       }
     }
+    </div>
   </section>
 </div>

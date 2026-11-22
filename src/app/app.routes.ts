@@ -3,7 +3,7 @@ import { posFullAccessGuard, posNoCashierGuard, posNoStoreKeeperGuard } from './
 import { settingsGuard, settingsLandingRoute, settingsManageGuard, settingsRootOnlyGuard } from './settings/settings-role.guard';
 import { adminGuard, adminLanding, adminManageGuard, adminRootOnlyGuard } from './admin/admin-role.guard';
 import { staffSellLockGuard } from './pos/bar-staff-sell/staff-sell-lock';
-import { supervisorGuard } from './pos/bar-supervisor/supervisor-role.guard';
+import { stationGuard, supervisorGuard } from './pos/bar-supervisor/supervisor-role.guard';
 import { uiGate } from './Utils/services/ui-gate';
 
 export const routes: Routes = [
@@ -144,7 +144,7 @@ export const routes: Routes = [
   // Where orders written at Staff Sell wait until the supervisor receives
   // them - the SUPERVISOR's whole app, and a screen managers can open.
   path: 'supervisor',
-  canActivate: [staffSellLockGuard, uiGate('MENU_ORDERS', '/pos', supervisorGuard)],
+  canActivate: [staffSellLockGuard, stationGuard(uiGate('MENU_ORDERS', '/pos', supervisorGuard))],
   loadComponent: () => import('./pos/bar-supervisor/bar-supervisor').then(m => m.BarSupervisor)
 },
 {

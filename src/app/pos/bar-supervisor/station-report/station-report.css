@@ -1,25 +1,31 @@
-.rp-backdrop { position: fixed; inset: 0; z-index: 900; background: rgba(0,0,0,.55); display: flex; justify-content: center; align-items: flex-start; overflow-y: auto; padding: 24px 12px; }
-.rp { width: min(860px, 100%); background: #fffaf0; color: #1a1206; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
-.rp-head { display: flex; align-items: center; justify-content: space-between; }
-.rp-head h2 { margin: 0; display: flex; align-items: center; gap: 8px; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 34px; letter-spacing: .02em; }
-.rp-close { width: 40px; height: 40px; border: 0; border-radius: 50%; background: #f1e6d1; cursor: pointer; display: grid; place-items: center; }
-.rp-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.rp-chips button { height: 38px; padding: 0 14px; border: 1px solid #e0cfa9; border-radius: 999px; background: #fff; font: inherit; font-weight: 700; cursor: pointer; }
-.rp-chips button.on { background: #f5a524; border-color: #f5a524; color: #1a1206; }
-.rp-chips.small button { height: 32px; font-size: 13px; }
-.rp-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.rp-card { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px; border: 2px solid #eadcbe; border-radius: 14px; background: #fff; font: inherit; text-align: left; cursor: pointer; }
-.rp-card.on { border-color: #f5a524; background: #fff4dc; }
-.rp-card span { font-weight: 800; font-size: 16px; }
-.rp-card b { font-size: 26px; font-weight: 900; }
-.rp-card small { color: #7a6f60; font-size: 13px; }
-.rp-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; }
-.rp-table th, .rp-table td { padding: 10px 12px; text-align: right; border-bottom: 1px solid #f0e6d2; font-size: 14px; }
+/* Full page like the app's Oda > Ripoti (owner, 2026-11-22): dark title bar with a back arrow, cream page, chips, two cards, plain table. */
+:host { --rp-bg: #f5efe6; --rp-ink: #1a1206; --rp-muted: #7a6f60; --rp-line: #e6dccb; --rp-amber: #f5a524; --rp-amber-bg: #f8e5c6; --rp-dark: #15110c; }
+.rp-backdrop { position: fixed; inset: 0; z-index: 900; background: var(--rp-bg); overflow-y: auto; }
+.rp { min-height: 100%; color: var(--rp-ink); display: flex; flex-direction: column; text-transform: uppercase; }
+.rp-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 18px; padding: 14px 20px; background: var(--rp-dark); color: #f7efe1; }
+.rp-head h2 { margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 38px; letter-spacing: .02em; line-height: 1; }
+.rp-back { width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; display: grid; place-items: center; }
+.rp-back mat-icon { font-size: 30px; width: 30px; height: 30px; }
+.rp-body { width: min(900px, 100%); margin: 0 auto; padding: 22px 18px 40px; display: flex; flex-direction: column; gap: 18px; box-sizing: border-box; }
+.rp-chips { display: flex; flex-wrap: wrap; gap: 12px; }
+.rp-chips button { display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 26px; border: 1px solid var(--rp-line); border-radius: 999px; background: #fffdf8; color: var(--rp-ink); font: inherit; font-size: 17px; font-weight: 500; text-transform: uppercase; cursor: pointer; }
+.rp-chips button.on { background: var(--rp-dark); border-color: var(--rp-dark); color: #f7efe1; }
+.rp-chips button mat-icon { font-size: 20px; width: 20px; height: 20px; }
+.rp-chips.small button { height: 38px; padding: 0 18px; font-size: 14px; }
+.rp-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.rp-card { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 18px; border: 2px solid var(--rp-line); border-radius: 18px; background: #fffdf8; color: var(--rp-ink); font: inherit; text-align: left; text-transform: uppercase; cursor: pointer; }
+.rp-card.on { border-color: var(--rp-amber); background: var(--rp-amber-bg); }
+.rp-card span { font-weight: 800; font-size: 21px; letter-spacing: .02em; }
+.rp-card b { font-size: 20px; font-weight: 900; }
+.rp-card small { color: var(--rp-muted); font-size: 14px; letter-spacing: .03em; }
+.rp-table { width: 100%; border-collapse: collapse; }
+.rp-table th, .rp-table td { padding: 14px 4px; text-align: right; border-bottom: 1px solid var(--rp-line); font-size: 16px; }
 .rp-table th:first-child, .rp-table td:first-child { text-align: left; }
-.rp-table th { background: #f7ecd6; font-size: 12px; letter-spacing: .04em; }
-.rp-table tfoot td { font-weight: 900; background: #fff4dc; }
+.rp-table th { font-size: 16px; font-weight: 800; border-bottom-width: 2px; }
+.rp-table tbody tr:last-child td { border-bottom: 2px solid var(--rp-line); }
+.rp-table tfoot td { font-weight: 900; font-size: 17px; border-bottom: 0; }
 .rp-table tr.low td { color: #b3261e; }
-.rp-empty, .rp-note { margin: 0; color: #7a6f60; }
+.rp-empty, .rp-note { margin: 0; color: var(--rp-muted); }
 .rp-note { font-size: 12px; }
-@media (max-width: 560px) { .rp-cards { grid-template-columns: 1fr; } .rp-table th, .rp-table td { padding: 8px 6px; font-size: 13px; } }
-.rp-make { display: block; margin-top: 2px; color: #7a6f60; font-size: 12px; font-weight: 600; }
+.rp-make { display: block; margin-top: 2px; color: var(--rp-muted); font-size: 12px; font-weight: 600; }
+@media (max-width: 560px) { .rp-head h2 { font-size: 32px; } .rp-chips button { height: 42px; padding: 0 20px; font-size: 15px; } .rp-card b { font-size: 22px; } .rp-table th, .rp-table td { font-size: 14px; } }

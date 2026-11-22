@@ -195,7 +195,9 @@ return this.visibility.filteredMenuItems(menu);
     if (this.isHome && this.visibility.uiStrict() && !this.visibility.canSee('MENU_HOME')) {
       this.isHome = false;
       const first = this.menuItems.find(i => i.route && i.route !== '/pos' && i.ui && this.visibility.canSee(i.ui));
-      this.router.navigateByUrl(first?.route ?? '/staff-sell', { replaceUrl: true });
+      // A station login with no POS menu belongs on its orders queue, not Staff Sell.
+      const station = ['COUNTER', 'CHEF', 'JUICE', 'BISS', 'SHISHER', 'POOL', 'SUPERVISOR'].some(r => this.visibility.hasRole(r));
+      this.router.navigateByUrl(first?.route ?? (station ? '/supervisor' : '/staff-sell'), { replaceUrl: true });
       return;
     }
     // CASHIER has no POS home: bare /pos (the dashboard card, "go home",

@@ -32,8 +32,8 @@
         </button>
         <button type="button" class="rp-card" [class.on]="tab === 'store'" (click)="tab = 'store'">
           <span>{{ 'SUPERVISOR_PAGE.REPORT_STORE' | translate }}</span>
-          <b>Tsh {{ data.store.sellValue | number: '1.0-0' }}</b>
-          <small>{{ 'SUPERVISOR_PAGE.REPORT_COST' | translate }} Tsh {{ data.store.costValue | number: '1.0-0' }} · {{ data.store.qty | number }} {{ 'SUPERVISOR_PAGE.REPORT_PIECES' | translate }}</small>
+          <b>Tsh {{ data.store.costValue | number: '1.0-0' }}</b>
+          <small>{{ 'SUPERVISOR_PAGE.REPORT_COST_NOTE' | translate }}@if (data.store.sellValue > 0) { · {{ 'SUPERVISOR_PAGE.REPORT_SELL' | translate }} Tsh {{ data.store.sellValue | number: '1.0-0' }} }</small>
         </button>
       </div>
 
@@ -54,13 +54,19 @@
       } @else {
         @if (data.store.lines.length) {
           <table class="rp-table">
-            <thead><tr><th>{{ 'SUPERVISOR_PAGE.REPORT_ITEM' | translate }}</th><th>{{ 'SUPERVISOR_PAGE.REPORT_LEFT' | translate }}</th><th>{{ 'SUPERVISOR_PAGE.REPORT_COST' | translate }}</th><th>{{ 'SUPERVISOR_PAGE.REPORT_SELL' | translate }}</th></tr></thead>
+            <thead><tr><th>{{ 'SUPERVISOR_PAGE.REPORT_ITEM' | translate }}</th><th>{{ 'SUPERVISOR_PAGE.REPORT_LEFT' | translate }}</th><th>{{ 'SUPERVISOR_PAGE.REPORT_VALUE' | translate }}</th></tr></thead>
             <tbody>
               @for (l of data.store.lines; track l.name) {
-                <tr [class.low]="l.qty <= 0"><td>{{ l.name }}</td><td>{{ l.qty | number }}</td><td>{{ l.costValue | number: '1.0-0' }}</td><td>{{ l.sellValue | number: '1.0-0' }}</td></tr>
+                <tr [class.low]="l.qty <= 0">
+                  <td>{{ l.name }}
+                    @if (l.canMake) { <small class="rp-make">{{ 'SUPERVISOR_PAGE.REPORT_CAN_MAKE' | translate }}: {{ l.canMake }}</small> }
+                    @else if (l.sellValue > 0) { <small class="rp-make">{{ 'SUPERVISOR_PAGE.REPORT_SELL' | translate }}: Tsh {{ l.sellValue | number: '1.0-0' }}</small> }
+                  </td>
+                  <td>{{ l.qty | number }}</td><td>{{ l.costValue | number: '1.0-0' }}</td>
+                </tr>
               }
             </tbody>
-            <tfoot><tr><td>{{ 'SUPERVISOR_PAGE.REPORT_TOTAL' | translate }}</td><td>{{ data.store.qty | number }}</td><td>{{ data.store.costValue | number: '1.0-0' }}</td><td>{{ data.store.sellValue | number: '1.0-0' }}</td></tr></tfoot>
+            <tfoot><tr><td>{{ 'SUPERVISOR_PAGE.REPORT_TOTAL' | translate }}</td><td></td><td>{{ data.store.costValue | number: '1.0-0' }}</td></tr></tfoot>
           </table>
           <p class="rp-note">{{ 'SUPERVISOR_PAGE.REPORT_STORE_NOTE' | translate }}</p>
         } @else {

@@ -2334,7 +2334,10 @@
     "REPORT_LEFT": "Kilichobaki",
     "REPORT_TOTAL": "Jumla",
     "REPORT_NONE": "Hakuna kitu katika kipindi hiki.",
-    "REPORT_STORE_NOTE": "Store ni moja kwa tawi zima: hapa ni bidhaa zinazotolewa na kituo hiki tu."
+    "REPORT_STORE_NOTE": "Store ni malighafi (mchele, unga, nyama, vinywaji): kilichobaki, thamani yake, na vyakula vinavyoweza kutoka bado.",
+    "REPORT_COST_NOTE": "Thamani kwa bei ya kununua",
+    "REPORT_VALUE": "Thamani",
+    "REPORT_CAN_MAKE": "Inatosha"
   },
   "BRANCH_CHOICE": {
     "DEFAULT": "Default",

@@ -22,3 +22,4 @@
 .rp-empty, .rp-note { margin: 0; color: #7a6f60; }
 .rp-note { font-size: 12px; }
 @media (max-width: 560px) { .rp-cards { grid-template-columns: 1fr; } .rp-table th, .rp-table td { padding: 8px 6px; font-size: 13px; } }
+.rp-make { display: block; margin-top: 2px; color: #7a6f60; font-size: 12px; font-weight: 600; }

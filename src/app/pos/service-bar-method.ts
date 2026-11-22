@@ -692,5 +692,5 @@ export interface StationReport {
   from: string;
   to: string;
   given: { orders: number; qty: number; value: number; lines: { name: string; qty: number; value: number }[] };
-  store: { qty: number; costValue: number; sellValue: number; lines: { name: string; qty: number; costValue: number; sellValue: number }[] };
+  store: { qty: number; costValue: number; sellValue: number; lines: { name: string; qty: number; costValue: number; sellValue: number; canMake?: string }[] };
 }

@@ -2334,7 +2334,10 @@
     "REPORT_LEFT": "Left",
     "REPORT_TOTAL": "Total",
     "REPORT_NONE": "Nothing in this period.",
-    "REPORT_STORE_NOTE": "The store is one for the whole branch: these are only the items this station gives out."
+    "REPORT_STORE_NOTE": "The store is raw stock (rice, flour, meat, drinks): what is left, its value, and the dishes it can still make.",
+    "REPORT_COST_NOTE": "Value at buying price",
+    "REPORT_VALUE": "Value",
+    "REPORT_CAN_MAKE": "Enough for"
   },
   "BRANCH_CHOICE": {
     "DEFAULT": "Default",

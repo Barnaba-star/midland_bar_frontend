@@ -2326,7 +2326,7 @@
     "REPORT_GIVEN": "Given out (sales)",
     "REPORT_STORE": "Store - what is left",
     "REPORT_PIECES": "pieces",
-    "REPORT_ORDERS": "orders",
+    "REPORT_ORDERS": "bills",
     "REPORT_COST": "Buying price",
     "REPORT_SELL": "Selling price",
     "REPORT_ITEM": "Item",

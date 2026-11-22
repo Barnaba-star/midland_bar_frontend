@@ -2052,6 +2052,7 @@
     "ADDED": "{{qty}} x {{name}} imeongezwa kwenye bill {{code}}"
   },
   "STOCK_REPORT": {
+    "NONE_SOLD": "Hakuna bidhaa iliyouzwa kipindi hiki.",
     "COUNT_LOSS": "Upotevu",
     "UNITS": "vipande",
     "TITLE": "Ripoti ya Stock",

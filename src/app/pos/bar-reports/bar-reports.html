@@ -1312,7 +1312,7 @@
               </tr>
             </thead>
             <tbody>
-              @for (m of stockReportRows; track m.uid; let i = $index) {
+              @for (m of stockReportSoldRows; track m.uid; let i = $index) {
                 @let bought = packsOf(m.purchasedUnits ?? 0, m);
                 @let sold = packsOf(m.usedUnits ?? 0, m);
                 @let now = packsOf(m.stockQuantity ?? 0, m);
@@ -1364,9 +1364,9 @@
                   @if (seesStockMoney) { <td>Tshs {{ onHandValue(m) | number: '1.0-0' }}</td> }
                 </tr>
               }
-              @if (stockReportRows.length === 0) {
+              @if (stockReportSoldRows.length === 0) {
                 <tr>
-                  <td colspan="11" class="sr-empty">{{ 'STORE_PAGE.USED_EMPTY' | translate }}</td>
+                  <td colspan="11" class="sr-empty">{{ 'STOCK_REPORT.NONE_SOLD' | translate }}</td>
                 </tr>
               }
             </tbody>

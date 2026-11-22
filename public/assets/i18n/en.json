@@ -2052,6 +2052,7 @@
     "ADDED": "{{qty}} x {{name}} added to bill {{code}}"
   },
   "STOCK_REPORT": {
+    "NONE_SOLD": "Nothing sold in this period.",
     "COUNT_LOSS": "Loss",
     "UNITS": "units",
     "TITLE": "Stock report",

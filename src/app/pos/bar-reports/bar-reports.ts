@@ -1984,6 +1984,13 @@ closeStockPaymentDialog(): void {
     return ((row.stockQuantity ?? 0) * (row.buyingPrice ?? 0)) / (row.unitsPerPack || 1);
   }
 
+  /** The table lists only what sold in the period, best seller first (owner, 2026-11-22); totals still cover the whole store. */
+  get stockReportSoldRows(): any[] {
+    return this.stockReportRows
+      .filter((r) => (r.usedUnits ?? 0) !== 0 || (r.soldValue ?? 0) !== 0)
+      .sort((a, b) => (b.soldValue ?? 0) - (a.soldValue ?? 0));
+  }
+
   get stockReportTotals() {
     return this.stockReportRows.reduce(
       (t, r) => {

@@ -396,7 +396,13 @@ export class BarSupervisor implements OnInit, OnDestroy {
     }
   }
 
+  /** Only ROOT, CEO, MANAGER and CASHIER may leave this queue for POS; COUNTER, CHEF, BISS and every other station stay here (owner, 2026-11-22). */
+  get canGoToPos(): boolean {
+    return ['ROOT', 'CEO', 'MANAGER', 'CASHIER'].some((r) => this.auth.hasRole(r));
+  }
+
   backToPos(): void {
+    if (!this.canGoToPos) return;
     this.router.navigate(['/pos']);
   }
 

@@ -25,6 +25,17 @@ interface Waiter { uid: string; name: string; }
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [DecimalPipe, FormsModule],
   template: `
+    @if (alarm().length) {
+      <!-- Full alarm (owner, 2026-11-26): sound again and again, shaking, torch, flashing screen - until touched. -->
+      <div class="tc-alarm" role="alertdialog" aria-live="assertive" (click)="stopAlarm()" (keydown)="stopAlarm()" tabindex="0">
+        <div class="tc-alarm-box">
+          <div class="tc-alarm-bell" aria-hidden="true">🔔</div>
+          <h2>MTEJA ANAKUHITAJI!</h2>
+          @for (l of alarm(); track $index) { <p>{{ l }}</p> }
+          <button type="button" (click)="stopAlarm(); $event.stopPropagation()">GUSA KUZIMA</button>
+        </div>
+      </div>
+    }
     @if (calls().length || orders().length) {
       <aside class="tc" role="status" aria-live="polite">
         @for (o of orders(); track o.uid) {
@@ -109,6 +120,14 @@ interface Waiter { uid: string; name: string; }
     .tc-pick { display: flex; gap: 6px; margin-top: 6px; }
     .tc-pick select, .tc-pick input { flex: 1; min-width: 0; height: 36px; padding: 0 8px; border: 1px solid #d8cdb9; border-radius: 8px; font: inherit; font-size: 14px; }
     .tc-err { color: #c0392b; font-weight: 700; }
+    .tc-alarm { position: fixed; inset: 0; z-index: 5000; display: flex; align-items: center; justify-content: center; padding: 20px; cursor: pointer; animation: tc-flash .5s steps(1) infinite; }
+    .tc-alarm-box { max-width: 560px; width: 100%; text-align: center; color: #fff; }
+    .tc-alarm-bell { font-size: 84px; animation: tc-shake .4s ease-in-out infinite; }
+    .tc-alarm h2 { margin: 8px 0 14px; font-size: clamp(30px, 7vw, 52px); font-weight: 900; letter-spacing: .02em; }
+    .tc-alarm p { margin: 6px 0; font-size: clamp(17px, 4vw, 24px); font-weight: 700; text-transform: none; }
+    .tc-alarm button { margin-top: 22px; height: 58px; padding: 0 34px; border: 0; border-radius: 999px; background: #fff; color: #b3261e; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+    @keyframes tc-flash { 0% { background: #c62828; } 50% { background: #e08a00; } }
+    @keyframes tc-shake { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-18deg); } 75% { transform: rotate(18deg); } }
     @keyframes tc-in { from { transform: translateY(12px); opacity: 0; } to { transform: none; opacity: 1; } }
   `],
 })
@@ -133,28 +152,155 @@ export class TableCalls {
   constructor() {
     const destroyRef = inject(DestroyRef);
     this.load();
-    interval(20_000).pipe(takeUntilDestroyed(destroyRef)).subscribe(() => this.load());
+    interval(10_000).pipe(takeUntilDestroyed(destroyRef)).subscribe(() => this.load());
     inject(LiveChanges).on('calls').pipe(takeUntilDestroyed(destroyRef)).subscribe(() => this.load());
+    destroyRef.onDestroy(() => this.stopAlarm());
+    // Browsers keep sound off until the page is touched once: unlock it on the first touch.
+    const unlock = () => {
+      document.removeEventListener('pointerdown', unlock);
+      try {
+        this.audio ??= new AudioContext();
+        void this.audio.resume();
+        this.sound ??= new Audio('/sounds/order_alarm.wav');
+        if (!this.alarm().length) {
+          this.sound.muted = true;
+          this.sound.play().then(() => { this.sound!.pause(); this.sound!.muted = false; }).catch(() => { this.sound!.muted = false; });
+        }
+      } catch { /* */ }
+    };
+    if (typeof document !== 'undefined') document.addEventListener('pointerdown', unlock);
   }
 
   private load(): void {
     this.http.get<{ data?: TableCall[] }>(`${this.base}/calls`, { context: silent() }).subscribe({
-      next: (res) => { this.calls.set(res?.data ?? []); this.ring(); },
-      error: () => {},
+      next: (res) => { this.calls.set(res?.data ?? []); this.ring('calls'); },
+      error: () => this.ring('calls'),
     });
     this.http.get<{ data?: TableOrder[] }>(`${this.base}/orders`, { context: silent() }).subscribe({
-      next: (res) => { this.orders.set(res?.data ?? []); this.ring(); },
-      error: () => {},
+      next: (res) => { this.orders.set(res?.data ?? []); this.ring('orders'); },
+      error: () => this.ring('orders'),
     });
   }
 
-  /** A chime when something new arrived since the last look. */
-  private ring(): void {
-    const ids = [...this.calls().map((c) => c.uid), ...this.orders().map((o) => o.uid)];
-    const fresh = ids.some((id) => !this.known.has(id));
-    ids.forEach((id) => this.known.add(id));
-    if (fresh && !this.first) this.chime();
-    this.first = false;
+  /**
+   * Something new since the last look: a customer calling, asking for the
+   * bill or adding to it (order) rings the full alarm; "Nimelipa" a chime.
+   * Each list arrives on its own, so the first look waits for both.
+   */
+  private ring(which: 'calls' | 'orders'): void {
+    this.loaded.add(which);
+    const fresh: string[] = [];
+    let chime = false;
+    for (const c of this.calls()) {
+      if (this.known.has(c.uid)) continue;
+      this.known.add(c.uid);
+      if (!this.first) {
+        if (c.kind !== 'PAID' && this.forMe(c.staffUid)) fresh.push(this.callLine(c));
+        else chime = true;
+      }
+    }
+    for (const o of this.orders()) {
+      if (this.known.has(o.uid)) continue;
+      this.known.add(o.uid);
+      if (!this.first) fresh.push(`${o.tableName} imeagiza: ${o.lines.map((l) => `${l.qty}× ${l.name}`).join(', ')}`);
+    }
+    if (fresh.length) this.startAlarm(fresh);
+    else if (chime) this.chime();
+    if (this.loaded.size === 2) this.first = false;
+  }
+
+  private readonly loaded = new Set<string>();
+  private readonly staffUid = inject(Authentication).getStaffUid();
+
+  /** A waiter signed in with code + PIN: only their own (or anyone's) calls ring. */
+  private forMe(whose?: string | null): boolean {
+    return !this.ownBill || !this.staffUid || !whose || whose === this.staffUid;
+  }
+
+  private callLine(c: TableCall): string {
+    if (c.kind === 'ORDER') return `${c.tableName} imeagiza: ${c.note || ''}`;
+    if (c.kind === 'BILL') return `${c.tableName} inaomba bill${c.note ? ': ' + c.note : ''}`;
+    return c.staffName ? `${c.tableName} inamwita ${c.staffName}` : `${c.tableName} inaita mhudumu`;
+  }
+
+  // ----------------------------------------------------------- the alarm
+
+  readonly alarm = signal<string[]>([]);
+  private alarmTimers: ReturnType<typeof setInterval>[] = [];
+  private alarmStop: ReturnType<typeof setTimeout> | null = null;
+  private sound: HTMLAudioElement | null = null;
+  private torchTrack: MediaStreamTrack | null = null;
+  private torchOn = false;
+  private oldTitle = '';
+
+  /** Sound on repeat, vibration, torch blinking (phones), flashing screen - till touched, at most 3 minutes. */
+  private startAlarm(lines: string[]): void {
+    const already = this.alarm().length > 0;
+    this.alarm.set([...this.alarm(), ...lines].slice(-6));
+    if (already) return;
+    this.playSound();
+    this.vibrate();
+    this.alarmTimers.push(setInterval(() => this.vibrate(), 3000));
+    this.oldTitle = document.title;
+    let t = false;
+    this.alarmTimers.push(setInterval(() => { t = !t; document.title = t ? '🔔 MTEJA ANAKUHITAJI!' : this.oldTitle; }, 900));
+    void this.startTorch();
+    this.alarmStop = setTimeout(() => this.stopAlarm(), 180_000);
+  }
+
+  stopAlarm(): void {
+    if (!this.alarm().length) return;
+    this.alarm.set([]);
+    this.alarmTimers.forEach((t) => clearInterval(t));
+    this.alarmTimers = [];
+    if (this.alarmStop) clearTimeout(this.alarmStop);
+    this.alarmStop = null;
+    try { navigator.vibrate?.(0); } catch { /* */ }
+    if (this.sound) { this.sound.pause(); this.sound.currentTime = 0; }
+    if (this.oldTitle) document.title = this.oldTitle;
+    this.stopTorch();
+  }
+
+  private playSound(): void {
+    try {
+      this.sound ??= new Audio('/sounds/order_alarm.wav');
+      this.sound.loop = true;
+      this.sound.volume = 1;
+      this.sound.currentTime = 0;
+      // The browser may refuse sound before the first touch on the page: then the beeps.
+      this.sound.play().catch(() => this.alarmTimers.push(setInterval(() => this.chime(), 1200)));
+    } catch {
+      this.alarmTimers.push(setInterval(() => this.chime(), 1200));
+    }
+  }
+
+  private vibrate(): void {
+    try { navigator.vibrate?.([900, 200, 900, 200, 900]); } catch { /* no vibration here */ }
+  }
+
+  /** The back camera's light, on phones and tablets (Chrome on Android): blinks fast. */
+  private async startTorch(): Promise<void> {
+    if (!matchMedia('(pointer: coarse)').matches || !navigator.mediaDevices?.getUserMedia) return;
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+      const track = stream.getVideoTracks()[0];
+      if (!this.alarm().length) { stream.getTracks().forEach((x) => x.stop()); return; }
+      const caps = (track.getCapabilities?.() ?? {}) as { torch?: boolean };
+      if (!caps.torch) { stream.getTracks().forEach((x) => x.stop()); return; }
+      this.torchTrack = track;
+      this.alarmTimers.push(setInterval(() => {
+        this.torchOn = !this.torchOn;
+        track.applyConstraints({ advanced: [{ torch: this.torchOn } as MediaTrackConstraintSet] }).catch(() => {});
+      }, 250));
+    } catch { /* no camera or not allowed: the screen flashes instead */ }
+  }
+
+  private stopTorch(): void {
+    const track = this.torchTrack;
+    this.torchTrack = null;
+    this.torchOn = false;
+    if (!track) return;
+    track.applyConstraints({ advanced: [{ torch: false } as MediaTrackConstraintSet] }).catch(() => {}).finally(() => track.stop());
   }
 
   private router = inject(Router);

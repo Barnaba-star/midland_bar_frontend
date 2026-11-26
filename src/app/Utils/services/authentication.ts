@@ -92,6 +92,19 @@ isStaffSession(): boolean {
   }
 }
 
+/** That staff member's uid (only in a staff session). */
+getStaffUid(): string {
+  const token = this.getToken();
+  if (!token) {
+    return '';
+  }
+  try {
+    return this.jwtHelper.decodeToken(token)?.staffUid ?? '';
+  } catch {
+    return '';
+  }
+}
+
 /** That staff member's code (only in a staff session). */
 getStaffCode(): string {
   const token = this.getToken();

@@ -126,6 +126,11 @@ export const routes: Routes = [
   loadComponent: () => import('./customer-table/customer-table').then(m => m.CustomerTable)
 },
 {
+  // Burudani TV: the bar's TV - football, offers, a message (owner, 2026-11-27). Public, no login.
+  path: 'tv/:token',
+  loadComponent: () => import('./burudani-tv/burudani-tv').then(m => m.BurudaniTv)
+},
+{
   // A staff member's own app behind their QR in POS > Watumishi - no login (owner, 2026-11-14).
   path: 'm/:token',
   loadComponent: () => import('./staff-app/staff-app').then(m => m.StaffApp)

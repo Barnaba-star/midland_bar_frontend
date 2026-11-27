@@ -1,5 +1,6 @@
 import { BranchRules } from '../branch-rules/branch-rules';
 import { BarTables } from '../bar-tables/bar-tables';
+import { BurudaniSetting } from '../burudani-setting/burudani-setting';
 import { CustomerFeedback } from '../customer-feedback/customer-feedback';
 import { OtherSplit } from '../other-split/other-split';
 import { UnitLabelPipe, unitKey } from '../../Utils/pipes/stock-packs.pipe';
@@ -108,7 +109,7 @@ const STOCK_UNIT_OPTIONS = [
 @Component({
   selector: 'app-bar-setting',
   imports: [CategoryLabelPipe, 
-    OtherSplit, BranchRules, BarTables, CustomerFeedback, EmptyStateComponent,Title2, MatIconModule, RecordtableComponent, DecimalPipe, UpperCasePipe, CommonModule, FormsModule, MatMenuModule, MatPaginator, MatButtonModule, TranslatePipe, MatTooltipModule, UnitLabelPipe],
+    OtherSplit, BranchRules, BarTables, BurudaniSetting, CustomerFeedback, EmptyStateComponent,Title2, MatIconModule, RecordtableComponent, DecimalPipe, UpperCasePipe, CommonModule, FormsModule, MatMenuModule, MatPaginator, MatButtonModule, TranslatePipe, MatTooltipModule, UnitLabelPipe],
   templateUrl: './bar-setting.html',
   styleUrl: './bar-setting.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -205,6 +206,12 @@ private reloadPagedTab() {
       icon: 'more',
       title: 'SALON.TABLES', ui: 'TAB_SET_TABLES',
       roles: ['ROOT', 'STAFF', 'DIRECTOR', 'ADMIN', 'CEO', 'MANAGER', 'CASHIER']
+    },
+    {
+      // Burudani TV: football, offers and a message on the bar's TV (owner, 2026-11-27).
+      icon: 'more',
+      title: 'SALON.BURUDANI', ui: 'TAB_SET_BURUDANI',
+      roles: ['ROOT', 'STAFF', 'DIRECTOR', 'ADMIN', 'CEO', 'MANAGER']
     },
     {
       // What customers wrote from the tables' QR window - the boss and the manager.

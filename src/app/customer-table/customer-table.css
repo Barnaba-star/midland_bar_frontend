@@ -460,3 +460,26 @@
 .ct-actions.four button { font-size: 12px; padding: 0 4px; text-align: center; }
 .ct-move { margin: 4px 0 6px; background: rgba(245,165,36,.08); }
 .ct-wtile:disabled { opacity: .45; cursor: default; } .ct-wbusy { color: #e57368; font-size: 11px; font-weight: 700; }
+
+/* Burudani - Chemsha Bongo (owner, 2026-11-28) */
+.ct-door.quiz { margin: 10px 0 12px; width: 100%; }
+.ct-door em.live { margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: #e53935; color: #fff; font-style: normal; font-size: 12px; vertical-align: 2px; }
+.qz-top { display: flex; justify-content: space-between; font-size: 14px; opacity: .85; }
+.qz-top b { color: #f5a524; font-size: 16px; }
+.qz-top b.out { color: #ff6b5e; }
+.qz-q { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.35; }
+.qz-opts { display: grid; gap: 8px; }
+.qz-opt { text-align: left; padding: 14px; border-radius: 12px; border: 1px solid rgba(246,236,220,.25); background: #0e0c0a; color: #f6ecdc; font: inherit; font-size: 16px; cursor: pointer; }
+.qz-opt b { color: #f5a524; margin-right: 6px; }
+.qz-opt.mine { border-color: #f5a524; background: rgba(245,165,36,.15); }
+.qz-opt.right { border-color: #1f9d55; background: rgba(31,157,85,.25); }
+.qz-opt.wrong { border-color: #e53935; background: rgba(229,57,53,.2); }
+.qz-opt:disabled { cursor: default; opacity: 1; }
+.qz-res { margin: 0; font-weight: 700; color: #f5a524; text-align: center; font-size: 16px; }
+.qz-me { margin: 0; text-align: center; font-size: 14px; }
+.qz-h { margin: 6px 0 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 26px; color: #f5a524; }
+.qz-board { margin: 0; padding-left: 22px; display: grid; gap: 4px; font-size: 15px; }
+.qz-board li span { display: inline-block; min-width: 70%; }
+.qz-board small { opacity: .6; }
+.qz-end { display: flex; flex-direction: column; gap: 4px; text-align: center; padding: 14px; border-radius: 12px; background: rgba(245,165,36,.12); border: 1px solid #f5a524; }
+.qz-end strong { font-size: 20px; }

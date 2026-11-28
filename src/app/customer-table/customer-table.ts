@@ -19,6 +19,13 @@ type Serving = 'COLD' | 'WARM';
 const NO_SERVING = ['FOOD', 'SHISHA', 'POOL', 'JUICE'];
 interface TableOrder { uid: string; status: 'PENDING' | 'ACCEPTED' | 'REJECTED'; total: number; lines: OrderLine[]; staffName?: string; rejectReason?: string; }
 
+interface QuizView {
+  game: { title: string; prize?: string | null; status: 'READY' | 'LIVE' | 'ENDED'; total: number; index: number; seconds: number; winnerName?: string | null; winnerTable?: string | null } | null;
+  question?: { uid: string; text: string; options: string[]; category?: string; endsInMs: number; open: boolean; correct?: number | null; answered: number; myChoice?: number; myPoints?: number };
+  leaders?: { name: string; table: string; points: number; right: number }[];
+  me?: { name?: string; points?: number; rank?: number };
+}
+
 type Lang = 'sw' | 'en';
 /** The window's own words in Swahili and English (owner, 2026-11-09: visitors and tourists). */
 const T: Record<string, [string, string]> = {
@@ -99,6 +106,14 @@ const T: Record<string, [string, string]> = {
   sendToWaiter: ['Tuma oda kwa mhudumu wako', 'Send the order to your waiter'], tapToChoose: ['Gusa kinywaji au chakula kuchagua', 'Tap a drink or dish to choose'],
   myBill: ['Bill yangu', 'My bill'], myBillSub: ['Angalia ulichoagiza na kiasi', 'See what you ordered and the amount'],
   addSub: ['Vinywaji, chakula na zaidi', 'Drinks, food and more'],
+  quizDoor: ['Burudani', 'Fun & games'], quizDoorSub: ['Chemsha bongo - jibu ushinde zawadi', 'Quiz - answer and win a prize'],
+  quizLive: ['LIVE', 'LIVE'], quizName: ['Jina lako (litaonekana kwenye TV)', 'Your name (shown on the TV)'],
+  quizJoin: ['Ingia kwenye mchezo', 'Join the game'], quizWait: ['Subiri swali linalofuata…', 'Wait for the next question…'],
+  quizQ: ['Swali', 'Question'], quizSent: ['Jibu limepokelewa - subiri muda uishe', 'Answer received - wait for the time to end'],
+  quizRight: ['Sahihi! +{p} pt', 'Correct! +{p} pt'], quizWrong: ['Si sahihi', 'Wrong'], quizNoAnswer: ['Hukujibu swali hili', 'You did not answer this one'],
+  quizTimeUp: ['Muda umekwisha', 'Time is up'], quizLeaders: ['Wanaoongoza', 'Leaderboard'], quizYou: ['Wewe', 'You'],
+  quizEnded: ['Mchezo umeisha', 'Game over'], quizWinner: ['Mshindi', 'Winner'], quizPrize: ['Zawadi', 'Prize'],
+  quizNotYet: ['Mchezo utaanza punde', 'The game starts soon'], quizNameErr: ['Andika jina la herufi 2 hadi 20', 'Type a name of 2 to 20 letters'],
   callWaiterShort: ['Mhudumu', 'Waiter'], feedbackShort: ['Maoni', 'Feedback'], pointsShort: ['Pointi', 'Points'],
   back: ['Rudi', 'Back'], pickGroup: ['Chagua unachotaka:', 'What would you like?'], kinds: ['aina', 'kinds'],
   pickWaiter: ['Mwite nani?', 'Call whom?'], pickWaiterText: ['Gusa picha ya mhudumu unayemtaka, au Yeyote.', "Tap the waiter you want, or Anyone."],
@@ -131,7 +146,7 @@ export class CustomerTable {
   readonly search = signal('');
   readonly category = signal<string>('ALL');
   readonly called = signal<Record<string, boolean>>({});
-  readonly sheet = signal<'none' | 'feedback' | 'card' | 'cart' | 'pay' | 'bill' | 'waiter' | 'item' | 'move'>('none');
+  readonly sheet = signal<'none' | 'feedback' | 'card' | 'cart' | 'pay' | 'bill' | 'waiter' | 'item' | 'move' | 'quiz'>('none');
   /** The bill the customer looked up by its number (owner, 2026-11-10). */
   readonly bill = signal<BillCopy | null>(null);
   readonly billError = signal('');
@@ -198,7 +213,18 @@ export class CustomerTable {
     this.load();
     this.loadOrders();
     this.ordersTimer = setInterval(() => this.loadOrders(), 20_000);
+    // Burudani: every 15 s on the home (the door shows a game is on), every 2 s while it is open.
+    this.loadQuiz();
+    let tick = 0;
+    this.quizTimer = setInterval(() => {
+      tick++;
+      if (this.sheet() === 'quiz' || tick % 8 === 0) this.loadQuiz();
+      this.quizLeft.set(Math.max(0, Math.ceil((this.quizDeadline - Date.now()) / 1000)));
+    }, 2000);
+    const countdown = setInterval(() => this.quizLeft.set(Math.max(0, Math.ceil((this.quizDeadline - Date.now()) / 1000))), 500);
     inject(DestroyRef).onDestroy(() => {
+      if (this.quizTimer) clearInterval(this.quizTimer);
+      clearInterval(countdown);
       if (this.ordersTimer) clearInterval(this.ordersTimer);
       if (this.claimTimer) clearInterval(this.claimTimer);
     });
@@ -516,7 +542,62 @@ export class CustomerTable {
     });
   }
 
-  openSheet(which: 'feedback' | 'card' | 'cart' | 'pay' | 'bill'): void {
+  // ------------------------------------------------ Burudani (owner, 2026-11-28)
+
+  readonly quiz = signal<QuizView | null>(null);
+  readonly quizLeft = signal(0);
+  readonly quizErr = signal('');
+  readonly quizBusy = signal(false);
+  quizName = '';
+  private quizDeadline = 0;
+  private quizTimer: ReturnType<typeof setInterval> | null = null;
+  readonly letters = ['A', 'B', 'C', 'D'];
+
+  private loadQuiz(): void {
+    this.http.get<{ data?: QuizView }>(this.url('/burudani')).subscribe({
+      next: (res) => res?.data && this.takeQuiz(res.data),
+      error: () => {},
+    });
+  }
+
+  private takeQuiz(q: QuizView): void {
+    this.quiz.set(q);
+    if (q.question) this.quizDeadline = Date.now() + q.question.endsInMs;
+    this.quizLeft.set(Math.max(0, Math.ceil((this.quizDeadline - Date.now()) / 1000)));
+    if (!this.quizName && q.me?.name) this.quizName = q.me.name;
+  }
+
+  joinQuiz(): void {
+    const name = this.quizName.trim();
+    if (name.length < 2 || name.length > 20) { this.quizErr.set(this.t('quizNameErr')); return; }
+    this.quizErr.set('');
+    this.quizBusy.set(true);
+    this.http.post<{ data?: QuizView; message?: string }>(this.url('/burudani/join'), { name }).subscribe({
+      next: (res) => { this.quizBusy.set(false); if (res?.data) this.takeQuiz(res.data); else this.quizErr.set(res?.message || ''); },
+      error: () => this.quizBusy.set(false),
+    });
+  }
+
+  answerQuiz(choice: number): void {
+    const q = this.quiz()?.question;
+    if (!q || this.quizBusy() || q.myChoice != null) return;
+    this.quizBusy.set(true);
+    this.http.post<{ data?: QuizView; message?: string }>(this.url('/burudani/answer'), { questionUid: q.uid, choice }).subscribe({
+      next: (res) => {
+        this.quizBusy.set(false);
+        if (res?.data) this.takeQuiz(res.data);
+        else { if (res?.message === 'TIME_UP') this.quizErr.set(this.t('quizTimeUp')); this.loadQuiz(); }
+      },
+      error: () => this.quizBusy.set(false),
+    });
+  }
+
+  quizRight(points: number): string {
+    return this.t('quizRight').replace('{p}', String(points));
+  }
+
+  openSheet(which: 'feedback' | 'card' | 'cart' | 'pay' | 'bill' | 'quiz'): void {
+    if (which === 'quiz') this.loadQuiz();
     if (which === 'pay' && !this.payMethod) this.payMethod = this.payNumbers()[0]?.method ?? 'M-Pesa';
     // The amount left on the bill the customer is looking at.
     if (which === 'pay' && !this.payAmount && this.bill()?.status === 'PENDING' && (this.bill()?.toPay ?? 0) > 0) {

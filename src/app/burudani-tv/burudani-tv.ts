@@ -10,8 +10,13 @@ interface Game {
   home: string; homeLogo: string; away: string; awayLogo: string; homeGoals: number | null; awayGoals: number | null;
 }
 interface Offer { name: string; deal: string; item: string; until: string | null; }
+interface Quiz {
+  game: { title: string; prize?: string | null; status: string; total: number; index: number; winnerName?: string | null; winnerTable?: string | null } | null;
+  question?: { text: string; options: string[]; endsInMs: number; open: boolean; correct?: number | null; answered: number; category?: string };
+  leaders?: { name: string; table: string; points: number; right: number }[];
+}
 interface Screen {
-  branchName?: string; message?: string | null;
+  branchName?: string; message?: string | null; quiz?: Quiz;
   football: { enabled: boolean; error?: string | null; games?: Game[] };
   offers: Offer[];
 }
@@ -44,7 +49,32 @@ const PAGE = 6;
       @if (missing()) {
         <div class="center"><h1>TV HII HAIJAUNGANISHWA</h1><p>Fungua link mpya kutoka POS Setting &gt; Burudani TV.</p></div>
       } @else {
-        <main [class.solo]="!offers().length">
+        <main [class.solo]="!offers().length && !board().length">
+          @if (quizGame(); as g) {
+            <section class="quiz">
+              <h2>🎮 CHEMSHA BONGO <small>{{ g.title }}</small></h2>
+              @if (g.status === 'ENDED') {
+                <div class="win">
+                  @if (g.winnerName) {
+                    <span class="w1">MSHINDI</span>
+                    <span class="w2">{{ g.winnerName }}</span>
+                    <span class="w3">{{ g.winnerTable }}@if (g.prize) { · ZAWADI: {{ g.prize }} }</span>
+                  } @else { <span class="w2">MCHEZO UMEISHA</span> }
+                </div>
+              } @else if (data()!.quiz!.question; as q) {
+                <div class="qmeta"><span>SWALI {{ g.index + 1 }} / {{ g.total }}</span><span class="cd" [class.out]="quizLeft() <= 0">{{ quizLeft() > 0 ? quizLeft() : 'MUDA UMEKWISHA' }}</span><span>WAMEJIBU {{ q.answered }}</span></div>
+                <p class="qtext">{{ q.text }}</p>
+                <div class="qopts">
+                  @for (o of q.options; track $index) {
+                    <div class="qopt" [class.right]="q.correct != null && q.correct === $index" [class.dim]="q.correct != null && q.correct !== $index"><b>{{ 'ABCD'[$index] }}</b>{{ o }}</div>
+                  }
+                </div>
+                <p class="howto">SCAN QR YA BILL YAKO › BURUDANI › JIBU@if (g.prize) { · ZAWADI: {{ g.prize }} }</p>
+              } @else {
+                <div class="win"><span class="w2">SWALI LINAKUJA…</span></div>
+              }
+            </section>
+          } @else {
           <section class="ball">
             @if (!data()) {
               <div class="center small"><p>Inapakia…</p></div>
@@ -108,9 +138,17 @@ const PAGE = 6;
               <div class="center small"><h1>KARIBU!</h1><p>Furahia vinywaji na chakula.</p></div>
             }
           </section>
+          }
 
-          @if (offers().length) {
+          @if (offers().length || board().length) {
             <aside>
+              @if (board().length) {
+                <h2>WANAOONGOZA</h2>
+                @for (l of board(); track $index) {
+                  <div class="lead"><b>{{ $index + 1 }}</b><span>{{ l.name }}<small>{{ l.table }}</small></span><b>{{ l.points }}</b></div>
+                }
+              }
+              @if (offers().length) {
               <h2>OFA ZA SASA</h2>
               @for (o of offerPage(); track $index) {
                 <div class="offer">
@@ -118,6 +156,7 @@ const PAGE = 6;
                   <span class="item">{{ o.item }}</span>
                   <span class="name">{{ o.name }}@if (o.until) { · hadi {{ o.until }} }</span>
                 </div>
+              }
               }
             </aside>
           }
@@ -182,6 +221,25 @@ const PAGE = 6;
     footer { height: 7vh; background: #f5a524; color: #1a1206; overflow: hidden; display: flex; align-items: center; }
     .ticker { display: flex; white-space: nowrap; animation: run 28s linear infinite; }
     .ticker span { font-size: 4.4vh; padding-right: 20vw; }
+    .quiz { display: flex; flex-direction: column; }
+    .quiz h2 small { font-size: 3.4vh; color: #f6ecdc; opacity: .7; margin-left: 1vw; }
+    .qmeta { display: flex; justify-content: space-between; font-size: 3.4vh; opacity: .9; }
+    .cd { color: #f5a524; font-size: 5.6vh; line-height: 1; }
+    .cd.out { color: #ff6b5e; font-size: 3.4vh; }
+    .qtext { font-family: Inter, sans-serif; font-weight: 700; font-size: 4.4vh; line-height: 1.25; margin: 2vh 0; text-transform: none; }
+    .qopts { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6vh 1.2vw; }
+    .qopt { display: flex; gap: 1vw; align-items: center; padding: 2vh 1.4vw; border-radius: 1.4vh; background: rgba(255,255,255,.07); border: .25vh solid rgba(245,165,36,.5); font-family: Inter, sans-serif; font-weight: 600; font-size: 3.4vh; text-transform: none; }
+    .qopt b { font-family: 'Bebas Neue', sans-serif; font-size: 4.4vh; color: #f5a524; }
+    .qopt.right { background: rgba(31,157,85,.35); border-color: #1f9d55; }
+    .qopt.dim { opacity: .35; }
+    .howto { margin-top: auto; font-size: 3vh; color: #f5a524; letter-spacing: .04em; }
+    .win { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1vh; text-align: center; }
+    .w1 { font-size: 5vh; color: #f5a524; letter-spacing: .1em; }
+    .w2 { font-size: 6.6vh; line-height: 1; }
+    .w3 { font-size: 3.4vh; opacity: .85; }
+    .lead { display: grid; grid-template-columns: 4vh 1fr auto; gap: 1vw; align-items: center; padding: 1vh 1vw; border-radius: 1vh; background: rgba(245,165,36,.12); font-size: 3.6vh; }
+    .lead span { display: flex; flex-direction: column; line-height: 1; }
+    .lead small { font-family: Inter, sans-serif; font-size: 1.6vh; opacity: .7; }
     @keyframes run { from { transform: translateX(0); } to { transform: translateX(-50%); } }
     @keyframes pulse { 50% { opacity: .2; } }
     @keyframes glow { 50% { filter: brightness(1.12); } }
@@ -203,6 +261,10 @@ export class BurudaniTv {
   readonly next = computed(() => this.games().filter((g) => g.state === 'NEXT').sort((a, b) => a.kickoff.localeCompare(b.kickoff)));
   readonly done = computed(() => this.games().filter((g) => g.state === 'DONE'));
   readonly offers = computed(() => this.data()?.offers ?? []);
+  readonly quizGame = computed(() => this.data()?.quiz?.game ?? null);
+  readonly board = computed(() => (this.data()?.quiz?.leaders ?? []).slice(0, 5));
+  readonly quizLeft = signal(0);
+  private quizDeadline = 0;
 
   // Room on the screen: live games take the most; the rest share what is left.
   readonly livePage = computed(() => this.slice(this.live(), 4));
@@ -218,7 +280,9 @@ export class BurudaniTv {
     this.tick();
     this.load();
     const t1 = setInterval(() => this.tick(), 1000);
-    const t2 = setInterval(() => this.load(), 30_000);
+    let n = 0;
+    // Every 30 s; every 3 s while a quiz is on (the question and the board move fast).
+    const t2 = setInterval(() => { n++; if (this.quizGame()?.status === 'LIVE' || n % 10 === 0) this.load(); }, 3000);
     const t3 = setInterval(() => this.page.update((p) => p + 1), 12_000);
     void this.keepAwake();
     const again = () => { if (document.visibilityState === 'visible') void this.keepAwake(); };
@@ -234,7 +298,12 @@ export class BurudaniTv {
     this.http.get<{ data?: Screen; message?: string }>(`${environment.baseApiUrl}/public/burudani/${encodeURIComponent(this.token)}`)
       .subscribe({
         next: (res) => {
-          if (res?.data) { this.data.set(res.data); this.missing.set(false); }
+          if (res?.data) {
+            this.data.set(res.data);
+            this.missing.set(false);
+            const q = res.data.quiz?.question;
+            if (q) this.quizDeadline = Date.now() + q.endsInMs;
+          }
           else if (res?.message === 'TV_NOT_FOUND') this.missing.set(true);
         },
         // No network for a moment: keep what is on the screen.
@@ -250,6 +319,7 @@ export class BurudaniTv {
   }
 
   private tick(): void {
+    this.quizLeft.set(Math.max(0, Math.ceil((this.quizDeadline - Date.now()) / 1000)));
     const now = new Date();
     const tz = { timeZone: 'Africa/Dar_es_Salaam' } as const;
     this.clock.set(now.toLocaleTimeString('sw-TZ', { ...tz, hour: '2-digit', minute: '2-digit', hour12: false }));

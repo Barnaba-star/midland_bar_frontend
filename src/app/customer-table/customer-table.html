@@ -60,6 +60,17 @@
           </button>
         </div>
 
+        @if (quiz()?.game; as g) {
+          <button type="button" class="ct-door quiz" (click)="openSheet('quiz')">
+            <span class="ct-door-ico" aria-hidden="true">🎮</span>
+            <span class="ct-door-text">
+              <strong>{{ t('quizDoor') }}@if (g.status === 'LIVE') { <em class="live">{{ t('quizLive') }}</em> }</strong>
+              <small>{{ g.title }} · {{ t('quizDoorSub') }}</small>
+            </span>
+            <span class="ct-door-go" aria-hidden="true">›</span>
+          </button>
+        }
+
         <div class="ct-actions" [class.four]="billMode() && billOpen()">
           <button type="button" (click)="callWaiter()" [disabled]="called()['WAITER']">
             <span class="ct-ico" aria-hidden="true">🙋</span>{{ called()['WAITER'] ? t('called') : t('callWaiterShort') }}
@@ -383,6 +394,50 @@
                 <input type="tel" maxlength="20" [(ngModel)]="fbPhone" [placeholder]="t('phoneOpt')" />
               </div>
               <button type="button" class="ct-send" [disabled]="sending() || fbMessage.trim().length < 2" (click)="sendFeedback()">{{ sending() ? t('sending') : t('send') }}</button>
+            }
+            @case ('quiz') {
+              <h2>{{ t('quizDoor') }}</h2>
+              @if (quiz()?.game; as g) {
+                <p class="ct-sub">{{ g.title }}@if (g.prize) { · {{ t('quizPrize') }}: <b>{{ g.prize }}</b> }</p>
+                @if (g.status === 'ENDED') {
+                  <div class="qz-end">
+                    <strong>{{ t('quizEnded') }}</strong>
+                    @if (g.winnerName) { <span>{{ t('quizWinner') }}: <b>{{ g.winnerName }}</b> · {{ g.winnerTable }}</span> }
+                  </div>
+                } @else if (!quiz()!.me?.name) {
+                  <input type="text" maxlength="20" name="quiz-name" autocomplete="off" [(ngModel)]="quizName" [placeholder]="t('quizName')" />
+                  @if (quizErr()) { <p class="ct-err">{{ quizErr() }}</p> }
+                  <button type="button" class="ct-send" [disabled]="quizBusy()" (click)="joinQuiz()">{{ t('quizJoin') }}</button>
+                } @else if (quiz()!.question; as q) {
+                  <div class="qz-top"><span>{{ t('quizQ') }} {{ g.index + 1 }} / {{ g.total }}</span>
+                    <b [class.out]="quizLeft() <= 0">{{ quizLeft() > 0 ? quizLeft() + 's' : t('quizTimeUp') }}</b></div>
+                  <p class="qz-q">{{ q.text }}</p>
+                  <div class="qz-opts">
+                    @for (o of q.options; track $index) {
+                      <button type="button" class="qz-opt"
+                        [class.mine]="q.myChoice === $index"
+                        [class.right]="q.correct != null && q.correct === $index"
+                        [class.wrong]="q.correct != null && q.myChoice === $index && q.correct !== $index"
+                        [disabled]="q.myChoice != null || quizLeft() <= 0 || quizBusy()"
+                        (click)="answerQuiz($index)"><b>{{ letters[$index] }}</b> {{ o }}</button>
+                    }
+                  </div>
+                  @if (q.correct != null) {
+                    <p class="qz-res">@if (q.myChoice == null) { {{ t('quizNoAnswer') }} } @else if (q.myChoice === q.correct) { {{ quizRight(q.myPoints ?? 0) }} } @else { {{ t('quizWrong') }} }</p>
+                  } @else if (q.myChoice != null) {
+                    <p class="qz-res">{{ t('quizSent') }}</p>
+                  }
+                } @else {
+                  <p class="ct-sub">{{ g.status === 'READY' ? t('quizNotYet') : t('quizWait') }}</p>
+                }
+                @if (quiz()!.me?.points != null) { <p class="qz-me">{{ t('quizYou') }}: <b>{{ quiz()!.me!.points }} pt</b> · #{{ quiz()!.me!.rank }}</p> }
+                @if (quiz()!.leaders?.length) {
+                  <h3 class="qz-h">{{ t('quizLeaders') }}</h3>
+                  <ol class="qz-board">
+                    @for (l of quiz()!.leaders!; track $index) { <li><span>{{ l.name }} <small>{{ l.table }}</small></span><b>{{ l.points }}</b></li> }
+                  </ol>
+                }
+              }
             }
             @case ('card') {
               <h2>{{ t('cardTitle') }}</h2>

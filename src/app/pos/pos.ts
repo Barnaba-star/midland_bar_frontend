@@ -149,15 +149,8 @@ menuItems: SidenavItem[] = [
     route: '/pos/madeni', ui: 'MENU_DEBTS',
     permissions: ['VIEW_DEBT']
   },
-  // Jack Point (the waiters' game) is a tab inside Madeni na Ofa now (owner, 2026-11-12);
-  // /pos/jackPoint still opens it on its own for old links.
-  {
-    // The accountant (no Madeni) still has it in the menu - their landing page.
-    label: 'MENU.JACK_POINT',
-    icon: 'commission',
-    route: '/pos/jackPoint', ui: 'MENU_JACK_POINT',
-    roles: ['ACCOUNTANT']
-  },
+  // Jack Point (the waiters' game) lives only inside Madeni na Ofa - no menu of its own
+  // (owner, 2026-11-12 and 2026-11-28); /pos/jackPoint still opens it for old links.
   {
     label: this.reportLabel,
     icon: 'report',

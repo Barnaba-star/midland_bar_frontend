@@ -71,15 +71,12 @@
           </button>
         }
 
-        <div class="ct-actions" [class.four]="billMode() && billOpen()">
+        <div class="ct-actions">
           <button type="button" (click)="callWaiter()" [disabled]="called()['WAITER']">
             <span class="ct-ico" aria-hidden="true">🙋</span>{{ called()['WAITER'] ? t('called') : t('callWaiterShort') }}
           </button>
           <button type="button" (click)="openSheet('feedback')"><span class="ct-ico" aria-hidden="true">💬</span>{{ t('feedbackShort') }}</button>
           <button type="button" (click)="openSheet('card')"><span class="ct-ico" aria-hidden="true">⭐</span>{{ t('pointsShort') }}</button>
-          @if (billMode() && billOpen()) {
-            <button type="button" (click)="openMove()"><span class="ct-ico" aria-hidden="true">🔁</span>{{ t('moveShort') }}</button>
-          }
         </div>
 
         @if (orders().length) {
@@ -323,9 +320,6 @@
                 </div>
                 @if (b.status !== 'PAID') {
                   <div class="ct-bill-due top"><span>{{ t('billToPay') }}</span><b>Tsh {{ b.toPay | number: '1.0-0' }}</b></div>
-                }
-                @if (billMode() && b.status !== 'PAID') {
-                  <button type="button" class="ct-move" (click)="openMove()"><span aria-hidden="true">🔁</span>{{ t('moveBill') }}</button>
                 }
                 @if (b.lines.length) {
                   <ul class="ct-card ct-bill-lines">

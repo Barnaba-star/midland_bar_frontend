@@ -6,7 +6,7 @@ import { AlertService } from '../../Utils/services/alert';
 import { silent } from '../../Utils/inteceptor/silent-request';
 
 interface Answer { name: string; table: string; choice: number; correct: boolean; points: number; seconds: number | null; }
-interface Question { uid: string; idx: number; text: string; options: string[]; correct: number; counts: number[]; answers: Answer[]; }
+interface Question { uid: string; idx: number; text: string; options: string[]; correct: number; counts: number[]; answers: Answer[]; winners?: string[]; }
 interface Leader { name: string; table: string; points: number; right: number; }
 interface Game {
   uid: string; title: string; prize: string | null; status: 'READY' | 'LIVE' | 'ENDED'; seconds: number; total: number; index: number;
@@ -58,6 +58,12 @@ const LETTERS = ['A', 'B', 'C', 'D'];
                 <button type="button" class="big" (click)="act('next')" [disabled]="busy()">{{ q.idx + 1 >= g.total ? 'Maliza na tangaza mshindi' : 'Swali linalofuata' }}</button>
                 <button type="button" class="ghost danger" (click)="act('end')" [disabled]="busy()">Maliza sasa</button>
               </div>
+              @if (left() <= 0) {
+                <div class="gotit">
+                  <b>Waliopata swali hili ({{ q.winners?.length ?? 0 }}):</b>
+                  {{ q.winners?.length ? q.winners!.join(', ') : 'Hakuna aliyepata' }}
+                </div>
+              }
               <h5>Majibu ({{ q.answers.length }})</h5>
               @if (!q.answers.length) { <p class="muted">Bado hakuna aliyejibu.</p> }
               <div class="answers">
@@ -73,6 +79,7 @@ const LETTERS = ['A', 'B', 'C', 'D'];
               @if (g.winnerName) {
                 <h3>Mshindi: {{ g.winnerName }}</h3>
                 <p>{{ g.winnerTable }}@if (g.prize) { · mpe zawadi: <b>{{ g.prize }}</b> }</p>
+                <p class="muted">Mshindi ametangazwa kwenye arifa za meza (POS, Mauzo ya Wahudumu, Oda) kwa kengele, na mhudumu wa bill yake amepigiwa.</p>
                 @if (!g.prizeGiven) { <button type="button" class="big" (click)="act('prizeGiven')" [disabled]="busy()">Zawadi imetolewa</button> }
                 @else { <p class="given">✓ Zawadi imetolewa</p> }
               } @else {
@@ -94,7 +101,7 @@ const LETTERS = ['A', 'B', 'C', 'D'];
             <details>
               <summary>Maswali yote na majibu sahihi</summary>
               @for (q of g.questions ?? []; track q.uid) {
-                <p class="rev"><b>{{ q.idx + 1 }}.</b> {{ q.text }} → <b>{{ q.options[q.correct] }}</b> ({{ q.answers.length }} walijibu)</p>
+                <p class="rev"><b>{{ q.idx + 1 }}.</b> {{ q.text }} → <b>{{ q.options[q.correct] }}</b> ({{ q.answers.length }} walijibu)@if (q.winners?.length) { · walipata: {{ q.winners!.join(', ') }} }</p>
               }
             </details>
           }
@@ -183,6 +190,7 @@ const LETTERS = ['A', 'B', 'C', 'D'];
     .winner { text-align: center; padding: 16px; border-radius: 12px; background: #fff6e3; border: 2px solid #f5a524; }
     .winner h3 { font-size: 22px; }
     .given { color: #1e7b3c; font-weight: 700; }
+    .gotit { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: #e6f4ea; border: 1px solid #1e7b3c; font-size: 14px; text-transform: none; }
     details { margin-top: 14px; font-size: 13px; }
     .rev { text-transform: none; margin: 6px 0; }
   `],

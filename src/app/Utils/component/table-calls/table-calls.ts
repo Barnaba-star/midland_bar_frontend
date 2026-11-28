@@ -10,7 +10,7 @@ import { LiveChanges } from '../../services/live-changes';
 import { Authentication } from '../../services/authentication';
 import { Router } from '@angular/router';
 
-interface TableCall { uid: string; tableName: string; kind: 'WAITER' | 'BILL' | 'PAID' | 'ORDER'; calledAt: string; note?: string; billUid?: string | null; billCode?: string | null; payMethod?: string | null; payRef?: string | null; payAmount?: number | null; staffUid?: string | null; staffName?: string | null; }
+interface TableCall { uid: string; tableName: string; kind: 'WAITER' | 'BILL' | 'PAID' | 'ORDER' | 'WIN'; calledAt: string; note?: string; billUid?: string | null; billCode?: string | null; payMethod?: string | null; payRef?: string | null; payAmount?: number | null; staffUid?: string | null; staffName?: string | null; }
 interface OrderLine { name: string; qty: number; price: number; serving?: 'COLD' | 'WARM' | null; }
 interface TableOrder { uid: string; tableName: string; total: number; note?: string; placedAt: string; lines: OrderLine[]; billUid?: string | null; billCode?: string | null; staffName?: string | null; }
 interface Waiter { uid: string; name: string; }
@@ -69,12 +69,12 @@ interface Waiter { uid: string; name: string; }
           </div>
         }
         @for (c of calls(); track c.uid) {
-          <div class="tc-item" [class.bill]="c.kind === 'BILL'" [class.paid]="c.kind === 'PAID'">
-            <span class="tc-ico" aria-hidden="true">{{ c.kind === 'BILL' ? '🧾' : c.kind === 'PAID' ? '💳' : c.kind === 'ORDER' ? '🛎️' : '🙋' }}</span>
+          <div class="tc-item" [class.bill]="c.kind === 'BILL'" [class.paid]="c.kind === 'PAID'" [class.win]="c.kind === 'WIN'">
+            <span class="tc-ico" aria-hidden="true">{{ c.kind === 'BILL' ? '🧾' : c.kind === 'PAID' ? '💳' : c.kind === 'ORDER' ? '🛎️' : c.kind === 'WIN' ? '🏆' : '🙋' }}</span>
             <div class="tc-text">
               <strong>{{ c.tableName }}</strong>
               <!-- ORDER: from the bill's own QR, already sent to the counter / kitchen - the waiter takes it over. -->
-              <span>{{ c.kind === 'BILL' ? 'inaomba bill' + (c.note ? ': ' + c.note : '') : c.kind === 'PAID' ? 'imelipa: ' + (c.note || '') : c.kind === 'ORDER' ? 'imeagiza (imeenda counter/jikoni): ' + (c.note || '') : c.staffName ? 'inamwita ' + c.staffName : 'inaita mhudumu' }} · {{ ago(c.calledAt) }}</span>
+              <span>{{ c.kind === 'BILL' ? 'inaomba bill' + (c.note ? ': ' + c.note : '') : c.kind === 'PAID' ? 'imelipa: ' + (c.note || '') : c.kind === 'ORDER' ? 'imeagiza (imeenda counter/jikoni): ' + (c.note || '') : c.kind === 'WIN' ? (c.note || 'mshindi wa Chemsha Bongo') : c.staffName ? 'inamwita ' + c.staffName : 'inaita mhudumu' }} · {{ ago(c.calledAt) }}</span>
             </div>
             @if (c.kind === 'PAID' && canPay) {
               <!-- Lipa kwa simu (owner, 2026-11-11): check the ref on the bar's phone, then pay the bill or say why not. -->
@@ -87,7 +87,7 @@ interface Waiter { uid: string; name: string; }
                 <button type="button" class="ghost" (click)="startRejectPaid(c)">Kataa</button>
               </div>
             } @else {
-              <button type="button" (click)="done(c)">{{ c.kind === 'PAID' ? 'Nimehakiki' : c.kind === 'ORDER' ? 'Sawa' : 'Nimeenda' }}</button>
+              <button type="button" (click)="done(c)">{{ c.kind === 'PAID' ? 'Nimehakiki' : c.kind === 'ORDER' ? 'Sawa' : c.kind === 'WIN' ? 'Nimemwita' : 'Nimeenda' }}</button>
             }
           </div>
           @if (rejectingPaid() === c.uid) {
@@ -105,6 +105,8 @@ interface Waiter { uid: string; name: string; }
     .tc-item { display: flex; align-items: center; gap: 10px; padding: 12px 12px 12px 14px; border-radius: 14px; background: #f5a524; color: #1a1206; box-shadow: 0 10px 30px rgba(0,0,0,.35); animation: tc-in .25s ease-out; }
     .tc-item.bill { background: #2b2118; color: #f6ecdc; border: 2px solid #f5a524; }
     .tc-item.paid { background: #1e5d32; color: #fff; }
+    .tc-item.win { background: #6a1b9a; color: #fff; border: 2px solid #f5a524; }
+    .tc-item.win button { background: #f5a524; color: #1a1206; }
     .tc-item.order { align-items: flex-start; background: #fff8ea; color: #1a1206; border: 2px solid #f5a524; }
     .tc-ico { font-size: 22px; }
     .tc-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
@@ -219,6 +221,7 @@ export class TableCalls {
 
   private callLine(c: TableCall): string {
     if (c.kind === 'ORDER') return `${c.tableName} imeagiza: ${c.note || ''}`;
+    if (c.kind === 'WIN') return `🏆 ${c.tableName}: ${c.note || 'mshindi wa Chemsha Bongo'}`;
     if (c.kind === 'BILL') return `${c.tableName} inaomba bill${c.note ? ': ' + c.note : ''}`;
     return c.staffName ? `${c.tableName} inamwita ${c.staffName}` : `${c.tableName} inaita mhudumu`;
   }

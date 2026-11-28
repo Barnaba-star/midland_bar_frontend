@@ -551,7 +551,7 @@ export class CustomerTable {
   quizName = '';
   private quizDeadline = 0;
   private quizTimer: ReturnType<typeof setInterval> | null = null;
-  readonly letters = ['A', 'B', 'C', 'D'];
+  readonly letters = 'ABCDEFGHIJKLMNO'.split('');
 
   private loadQuiz(): void {
     this.http.get<{ data?: QuizView }>(this.url('/burudani')).subscribe({

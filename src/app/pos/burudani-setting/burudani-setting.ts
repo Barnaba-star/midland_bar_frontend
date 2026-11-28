@@ -5,28 +5,12 @@ import * as QRCode from 'qrcode';
 import { environment } from '../../Utils/enviroments/environment';
 import { AlertService } from '../../Utils/services/alert';
 
-interface Settings { hasKey: boolean; keyEnd: string; leagues: string[]; message: string | null; showOffers: boolean; showFootball: boolean; tvToken: string; }
-interface League { id: number; name: string; country: string; type?: string; logo?: string; }
-
-/** The usual leagues, known without asking the football service. */
-const KNOWN: League[] = [
-  { id: 39, name: 'Premier League', country: 'England' },
-  { id: 140, name: 'La Liga', country: 'Spain' },
-  { id: 135, name: 'Serie A', country: 'Italy' },
-  { id: 78, name: 'Bundesliga', country: 'Germany' },
-  { id: 61, name: 'Ligue 1', country: 'France' },
-  { id: 2, name: 'UEFA Champions League', country: 'World' },
-  { id: 3, name: 'UEFA Europa League', country: 'World' },
-  { id: 848, name: 'UEFA Conference League', country: 'World' },
-  { id: 6, name: 'Africa Cup of Nations', country: 'World' },
-  { id: 12, name: 'CAF Champions League', country: 'Africa' },
-  { id: 1, name: 'World Cup', country: 'World' },
-];
+interface Settings { message: string | null; showOffers: boolean; tvToken: string; }
 
 /**
- * POS Setting > Burudani TV (owner, 2026-11-27): the bar's own API-Football
- * key, which leagues the TV shows, offers on or off, the running message, and
- * the TV link (+ QR) to open on the TV's browser.
+ * Burudani TV settings (owner, 2026-11-27/28): the TV link (+ QR) to open on
+ * the TV's browser, offers on or off and the running message. Football and
+ * its leagues were taken off on 2026-11-28 - the TV shows Chemsha Bongo.
  */
 @Component({
   selector: 'app-burudani-setting',
@@ -52,47 +36,13 @@ const KNOWN: League[] = [
 
       <section class="card">
         <h3>Vinavyoonekana kwenye TV</h3>
-        <label class="tick"><input type="checkbox" [(ngModel)]="showFootball" /> Mpira (mechi live, za leo, matokeo)</label>
+        <p class="muted">TV inaonyesha Chemsha Bongo ikiendelea (swali, muda, wanaoongoza, mshindi), ofa na ujumbe huu.</p>
         <label class="tick"><input type="checkbox" [(ngModel)]="showOffers" /> Ofa zinazoendelea sasa (kutoka Madeni na Ofa)</label>
         <label class="lbl">Ujumbe unaopita chini ya TV</label>
         <textarea rows="2" maxlength="500" [(ngModel)]="message" placeholder="mfano Karibu! Leo Ijumaa: nyama choma + Castle 2 kwa Tsh 10,000"></textarea>
         <button type="button" class="save" (click)="save()" [disabled]="busy()">Hifadhi</button>
       </section>
 
-      <section class="card">
-        <h3>API ya Mpira (API-Football)</h3>
-        <p class="muted">Jisajili kwenye <b>dashboard.api-football.com</b> (api-sports.io), nakili API key yako uiweke hapa. Mpango wa bure una maombi ~100 kwa siku; TV inauliza kila dakika 2 mechi zikiendelea, kila dakika 30 zisipokuwepo - TV ngapi zote zinatumia ombi lilelile.</p>
-        @if (s()?.hasKey) { <p class="ok">API key imewekwa (inaishia na …{{ s()!.keyEnd }})</p> }
-        <div class="row">
-          <input type="password" [(ngModel)]="key" placeholder="{{ s()?.hasKey ? 'Weka key mpya kubadilisha' : 'Bandika API key hapa' }}" autocomplete="off" />
-          <button type="button" (click)="saveKey()" [disabled]="busy() || !key.trim()">Weka key</button>
-          @if (s()?.hasKey) { <button type="button" class="ghost danger" (click)="removeKey()" [disabled]="busy()">Ondoa</button> }
-        </div>
-      </section>
-
-      <section class="card">
-        <h3>Ligi zinazoonekana</h3>
-        <div class="leagues">
-          @for (l of shown(); track l.id) {
-            <label class="tick lg"><input type="checkbox" [checked]="picked().includes('' + l.id)" (change)="toggle(l.id)" />
-              {{ l.name }} <small>{{ l.country }}</small></label>
-          }
-        </div>
-        <div class="row">
-          <input type="text" [(ngModel)]="q" placeholder="Tafuta ligi au nchi, mfano Tanzania, Kenya, FA Cup" (keydown.enter)="search()" />
-          <button type="button" (click)="search()" [disabled]="busy() || !s()?.hasKey">Tafuta</button>
-        </div>
-        @if (!s()?.hasKey) { <small class="muted">Kutafuta ligi nyingine (mf. Ligi Kuu Tanzania) kunahitaji API key.</small> }
-        @if (found().length) {
-          <div class="leagues found">
-            @for (l of found(); track l.id) {
-              <label class="tick lg"><input type="checkbox" [checked]="picked().includes('' + l.id)" (change)="toggle(l.id, l)" />
-                {{ l.name }} <small>{{ l.country }}{{ l.type ? ' · ' + l.type : '' }}</small></label>
-            }
-          </div>
-        }
-        <button type="button" class="save" (click)="save()" [disabled]="busy()">Hifadhi ligi</button>
-      </section>
     </div>
   `,
   styles: [`
@@ -128,26 +78,11 @@ export class BurudaniSetting {
   readonly qr = signal('');
   readonly busy = signal(false);
   readonly confirmNew = signal(false);
-  readonly picked = signal<string[]>([]);
-  readonly found = signal<League[]>([]);
-  readonly extra = signal<League[]>([]);
-  key = '';
-  q = '';
   message = '';
   showOffers = true;
-  showFootball = true;
 
   constructor() {
     this.http.get<{ data?: Settings }>(this.url).subscribe((res) => res?.data && this.take(res.data));
-  }
-
-  /** Known leagues, then picked ones found by search (so they stay on the list). */
-  shown(): League[] {
-    const ids = new Set(KNOWN.map((l) => l.id));
-    const more = this.extra().filter((l) => !ids.has(l.id));
-    const unknownPicked = this.picked().filter((id) => !ids.has(+id) && !more.some((l) => l.id === +id))
-      .map((id) => ({ id: +id, name: `Ligi #${id}`, country: '' }));
-    return [...KNOWN, ...more, ...unknownPicked];
   }
 
   link(): string {
@@ -156,31 +91,13 @@ export class BurudaniSetting {
 
   private take(d: Settings): void {
     this.s.set(d);
-    this.picked.set(d.leagues ?? []);
     this.message = d.message ?? '';
     this.showOffers = d.showOffers;
-    this.showFootball = d.showFootball;
     QRCode.toDataURL(this.link(), { margin: 1, width: 300 }).then((u) => this.qr.set(u)).catch(() => {});
   }
 
-  toggle(id: number, l?: League): void {
-    const s = '' + id;
-    const now = this.picked();
-    this.picked.set(now.includes(s) ? now.filter((x) => x !== s) : [...now, s]);
-    if (l && !this.extra().some((x) => x.id === l.id)) this.extra.set([...this.extra(), l]);
-  }
-
   save(): void {
-    this.post({ leagues: this.picked(), message: this.message, showOffers: this.showOffers, showFootball: this.showFootball }, 'Burudani TV imehifadhiwa');
-  }
-
-  saveKey(): void {
-    this.post({ footballKey: this.key.trim() }, 'API key imewekwa');
-    this.key = '';
-  }
-
-  removeKey(): void {
-    this.post({ footballKey: '' }, 'API key imeondolewa');
+    this.post({ message: this.message, showOffers: this.showOffers }, 'Burudani TV imehifadhiwa');
   }
 
   newLink(): void {
@@ -189,22 +106,6 @@ export class BurudaniSetting {
     this.busy.set(true);
     this.http.post<{ data?: Settings }>(`${this.url}/newLink`, {}).subscribe({
       next: (res) => { this.busy.set(false); if (res?.data) { this.take(res.data); this.alerts.show('success', 'Link mpya ya TV iko tayari'); } },
-      error: () => this.busy.set(false),
-    });
-  }
-
-  search(): void {
-    const q = this.q.trim();
-    if (q.length < 3) { this.alerts.show('error', 'Andika angalau herufi 3'); return; }
-    this.busy.set(true);
-    this.http.get<{ data?: { leagues: League[] }; message?: string }>(`${this.url}/leagues`, { params: { q } }).subscribe({
-      next: (res) => {
-        this.busy.set(false);
-        if (res?.data) {
-          this.found.set(res.data.leagues);
-          if (!res.data.leagues.length) this.alerts.show('error', 'Hakuna ligi iliyopatikana');
-        } else this.alerts.show('error', res?.message || 'Haikufanikiwa');
-      },
       error: () => this.busy.set(false),
     });
   }

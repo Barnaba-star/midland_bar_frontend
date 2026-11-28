@@ -64,9 +64,9 @@ const PAGE = 6;
               } @else if (data()!.quiz!.question; as q) {
                 <div class="qmeta"><span>SWALI {{ g.index + 1 }} / {{ g.total }}</span><span class="cd" [class.out]="quizLeft() <= 0">{{ quizLeft() > 0 ? quizLeft() : 'MUDA UMEKWISHA' }}</span><span>WAMEJIBU {{ q.answered }}</span></div>
                 <p class="qtext">{{ q.text }}</p>
-                <div class="qopts">
+                <div class="qopts" [class.many]="q.options.length > 4" [class.lots]="q.options.length > 9">
                   @for (o of q.options; track $index) {
-                    <div class="qopt" [class.right]="q.correct != null && q.correct === $index" [class.dim]="q.correct != null && q.correct !== $index"><b>{{ 'ABCD'[$index] }}</b>{{ o }}</div>
+                    <div class="qopt" [class.right]="q.correct != null && q.correct === $index" [class.dim]="q.correct != null && q.correct !== $index"><b>{{ 'ABCDEFGHIJKLMNO'[$index] }}</b>{{ o }}</div>
                   }
                 </div>
                 <p class="howto">SCAN QR YA BILL YAKO › BURUDANI › JIBU@if (g.prize) { · ZAWADI: {{ g.prize }} }</p>
@@ -229,6 +229,10 @@ const PAGE = 6;
     .qtext { font-family: Inter, sans-serif; font-weight: 700; font-size: 4.4vh; line-height: 1.25; margin: 2vh 0; text-transform: none; }
     .qopts { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6vh 1.2vw; }
     .qopt { display: flex; gap: 1vw; align-items: center; padding: 2vh 1.4vw; border-radius: 1.4vh; background: rgba(255,255,255,.07); border: .25vh solid rgba(245,165,36,.5); font-family: Inter, sans-serif; font-weight: 600; font-size: 3.4vh; text-transform: none; }
+    .qopts.many { grid-template-columns: 1fr 1fr 1fr; gap: 1.2vh 1vw; }
+    .qopts.many .qopt { padding: 1.2vh 1vw; font-size: 2.8vh; }
+    .qopts.lots { grid-template-columns: repeat(5, 1fr); }
+    .qopts.lots .qopt { font-size: 2.2vh; }
     .qopt b { font-family: 'Bebas Neue', sans-serif; font-size: 4.4vh; color: #f5a524; }
     .qopt.right { background: rgba(31,157,85,.35); border-color: #1f9d55; }
     .qopt.dim { opacity: .35; }

@@ -166,6 +166,13 @@ menuItems: SidenavItem[] = [
     roles: [...this.allRoles, 'ACCOUNTANT']
   },
   {
+    // Burudani TV: football, offers and a message on the bar's TV (owner, 2026-11-27/28).
+    label: 'MENU.BURUDANI',
+    icon: 'events',
+    route: '/pos/burudani', ui: 'MENU_BURUDANI',
+    roles: this.noCashierRoles
+  },
+  {
     label: 'MENU.SETTING',
     icon: 'setting',
     route: '/pos/barSetting', ui: 'MENU_POS_SETTING',

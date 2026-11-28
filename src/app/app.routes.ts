@@ -218,6 +218,12 @@ export const routes: Routes = [
         loadComponent:()=>import('./pos/jack-point/jack-point').then(m=>m.JackPointPage)
       },
       {
+        // Burudani TV, its own window (owner, 2026-11-28): CEO, MANAGER, main office.
+        path: 'burudani',
+        canActivate: [uiGate('MENU_BURUDANI', '/pos', posNoStoreKeeperGuard)],
+        loadComponent:()=>import('./pos/burudani-setting/burudani-page').then(m=>m.BurudaniPage)
+      },
+      {
         // Customers' debts: CEO, MANAGER and CASHIER (VIEW_DEBT on the backend).
         path: 'madeni',
         canActivate: [uiGate('MENU_DEBTS', '/pos', posNoStoreKeeperGuard)],

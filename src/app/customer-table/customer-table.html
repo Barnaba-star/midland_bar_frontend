@@ -404,7 +404,7 @@
                   <button type="button" class="ct-send" [disabled]="quizBusy()" (click)="joinQuiz()">{{ t('quizJoin') }}</button>
                 } @else if (quiz()!.question; as q) {
                   <div class="qz-top"><span>{{ t('quizQ') }} {{ g.index + 1 }} / {{ g.total }}</span>
-                    <b [class.out]="quizLeft() <= 0">{{ quizLeft() > 0 ? quizLeft() + 's' : t('quizTimeUp') }}</b></div>
+                    <b [class.out]="quizLeft() <= 0">{{ quizLeft() > 0 ? quizClock(quizLeft()) : t('quizTimeUp') }}</b></div>
                   <p class="qz-q">{{ q.text }}</p>
                   <div class="qz-opts">
                     @for (o of q.options; track $index) {

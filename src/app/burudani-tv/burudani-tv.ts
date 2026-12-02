@@ -62,7 +62,7 @@ const PAGE = 6;
                   } @else { <span class="w2">MCHEZO UMEISHA</span> }
                 </div>
               } @else if (data()!.quiz!.question; as q) {
-                <div class="qmeta"><span>SWALI {{ g.index + 1 }} / {{ g.total }}</span><span class="cd" [class.out]="quizLeft() <= 0">{{ quizLeft() > 0 ? quizLeft() : 'MUDA UMEKWISHA' }}</span><span>WAMEJIBU {{ q.answered }}</span></div>
+                <div class="qmeta"><span>SWALI {{ g.index + 1 }} / {{ g.total }}</span><span class="cd" [class.out]="quizLeft() <= 0">{{ quizLeft() > 0 ? quizClock(quizLeft()) : 'MUDA UMEKWISHA' }}</span><span>WAMEJIBU {{ q.answered }}</span></div>
                 <p class="qtext">{{ q.text }}</p>
                 <div class="qopts" [class.many]="q.options.length > 4" [class.lots]="q.options.length > 9">
                   @for (o of q.options; track $index) {
@@ -268,6 +268,10 @@ export class BurudaniTv {
   readonly quizGame = computed(() => this.data()?.quiz?.game ?? null);
   readonly board = computed(() => (this.data()?.quiz?.leaders ?? []).slice(0, 5));
   readonly quizLeft = signal(0);
+  /** A countdown: 45, 4:05 (questions can last up to an hour). */
+  quizClock(s: number): string {
+    return s < 60 ? String(s) : Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  }
   private quizDeadline = 0;
 
   // Room on the screen: live games take the most; the rest share what is left.

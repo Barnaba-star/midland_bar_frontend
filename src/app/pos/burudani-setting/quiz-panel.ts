@@ -38,7 +38,7 @@ const LETTERS = 'ABCDEFGHIJKLMNO'.split('');
           <div class="ghead">
             <div>
               <h3>{{ g.title }} <span class="st" [class]="g.status">{{ label(g.status) }}</span></h3>
-              <small>{{ g.category }} · maswali {{ g.total }} · kila swali sekunde {{ g.seconds }} · wachezaji {{ g.players ?? 0 }}@if (g.prize) { · Zawadi: {{ g.prize }} }</small>
+              <small>{{ g.category }} · maswali {{ g.total }} · kila swali {{ timeText(g.seconds) }} · wachezaji {{ g.players ?? 0 }}@if (g.prize) { · Zawadi: {{ g.prize }} }</small>
             </div>
             <button type="button" class="ghost" (click)="close()">Rudi</button>
           </div>
@@ -80,7 +80,7 @@ const LETTERS = 'ABCDEFGHIJKLMNO'.split('');
 
           @if (g.status === 'LIVE' && cur(); as q) {
             <div class="qcard">
-              <div class="qtop"><b>Swali {{ q.idx + 1 }} / {{ g.total }}</b><span class="timer" [class.out]="left() <= 0">{{ left() > 0 ? left() + 's' : 'Muda umekwisha' }}</span></div>
+              <div class="qtop"><b>Swali {{ q.idx + 1 }} / {{ g.total }}</b><span class="timer" [class.out]="left() <= 0">{{ left() > 0 ? clock(left()) : 'Muda umekwisha' }}</span></div>
               <h4>{{ q.text }}</h4>
               <div class="opts" [class.many]="q.options.length > 6">
                 @for (o of q.options; track $index) {
@@ -149,9 +149,14 @@ const LETTERS = 'ABCDEFGHIJKLMNO'.split('');
           <div class="grid">
             <label>Jina la mchezo<input [(ngModel)]="title" maxlength="80" placeholder="mf. Chemsha Bongo ya Ijumaa" /></label>
             <label>Zawadi (unaitoa wewe)<input [(ngModel)]="prize" maxlength="120" placeholder="mf. Bia 1 bure" /></label>
-            <label>Muda wa kila swali (sekunde)
-              <input type="number" min="5" max="300" [(ngModel)]="seconds" />
-              <small>Swali linakaa kwa muda huu, kisha jibu sahihi linaonyeshwa (5 hadi 300)</small>
+            <label>Muda wa kila swali
+              <span style="display:flex;gap:6px">
+                <input type="number" [min]="unit === 'M' ? 1 : 5" [max]="unit === 'M' ? 60 : 3600" [(ngModel)]="timeValue" style="flex:1" />
+                <select [(ngModel)]="unit" (ngModelChange)="timeValue = $event === 'M' ? 1 : 30" style="width:auto">
+                  <option value="S">Sekunde</option><option value="M">Dakika</option>
+                </select>
+              </span>
+              <small>Swali linakaa kwa muda huu, kisha jibu sahihi linaonyeshwa ({{ unit === 'M' ? 'dakika 1 hadi 60' : 'sekunde 5 hadi 3600' }})</small>
             </label>
             @if (source === 'API') {
               <label>Lugha ya maswali
@@ -281,6 +286,19 @@ export class QuizPanel {
   amount = 10;
   options = 4;
   seconds = 30;
+  /** Typed in sekunde or dakika (owner, 2026-12-03: up to an hour). */
+  unit: 'S' | 'M' = 'S';
+  timeValue = 30;
+  /** 45 -> sekunde 45, 300 -> dakika 5. */
+  timeText(s: number): string {
+    if (s < 60) return 'sekunde ' + s;
+    const m = Math.floor(s / 60), r = s % 60;
+    return r ? `dakika ${m} sekunde ${r}` : 'dakika ' + m;
+  }
+  /** A countdown: 45s, 4:05. */
+  clock(s: number): string {
+    return s < 60 ? s + 's' : Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  }
   qText = '';
   qOpts: string[] = ['', '', '', ''];
   qCorrect = 0;
@@ -338,7 +356,7 @@ export class QuizPanel {
   create(): void {
     this.busy.set(true);
     this.http.post<{ data?: Game; message?: string }>(this.url, {
-      source: this.source, title: this.title, prize: this.prize, seconds: this.seconds,
+      source: this.source, title: this.title, prize: this.prize, seconds: (this.seconds = this.unit === 'M' ? Number(this.timeValue) * 60 : Number(this.timeValue)),
       lang: this.lang, options: this.options, amount: this.amount,
       category: this.category || null, difficulty: this.difficulty || null,
     }).subscribe({

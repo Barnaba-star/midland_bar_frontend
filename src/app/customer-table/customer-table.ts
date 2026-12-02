@@ -546,6 +546,10 @@ export class CustomerTable {
 
   readonly quiz = signal<QuizView | null>(null);
   readonly quizLeft = signal(0);
+  /** A countdown: 45s, 4:05 (questions can last up to an hour). */
+  quizClock(s: number): string {
+    return s < 60 ? s + 's' : Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  }
   readonly quizErr = signal('');
   readonly quizBusy = signal(false);
   quizName = '';

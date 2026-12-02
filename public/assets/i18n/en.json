@@ -3554,6 +3554,10 @@
     "REPORT_SUBTITLE": "What each area (Kawaida, VIP, Garden...) sold, at that area's prices",
     "REPORT_NONE": "No sales in this period",
     "REPORT_TOTAL": "Total",
-    "REPORT_BILLS": "{{n}} bills"
+    "REPORT_BILLS": "{{n}} bills",
+    "MY_AREA": "Area: {{name}}",
+    "STAFF_AREA": "Area",
+    "ASKED_EACH_BILL": "Asked on each bill",
+    "STAFF_AREA_SAVED": "Waiter's area saved"
   }
 }

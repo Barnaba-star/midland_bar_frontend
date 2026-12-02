@@ -3554,6 +3554,10 @@
     "REPORT_SUBTITLE": "Kila eneo (Kawaida, VIP, Garden...) limeuza kiasi gani, kwa bei za eneo hilo",
     "REPORT_NONE": "Hakuna mauzo katika kipindi hiki",
     "REPORT_TOTAL": "Jumla",
-    "REPORT_BILLS": "bili {{n}}"
+    "REPORT_BILLS": "bili {{n}}",
+    "MY_AREA": "Eneo: {{name}}",
+    "STAFF_AREA": "Eneo lake",
+    "ASKED_EACH_BILL": "Anaulizwa kila bili",
+    "STAFF_AREA_SAVED": "Eneo la mhudumu limehifadhiwa"
   }
 }

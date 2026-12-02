@@ -92,6 +92,9 @@
                   <th>{{ 'STAFF_PAGE.COL_GENDER' | translate }}</th>
                   <th>{{ 'STAFF_PAGE.COL_DOB' | translate }}</th>
                   <th>{{ 'STAFF_PAGE.COL_ROLE' | translate }}</th>
+                  @if (areaStore.areas().length) {
+                    <th>{{ 'AREAS.STAFF_AREA' | translate }}</th>
+                  }
                   <th>{{ 'COMMON.STATUS' | translate }}</th>
                   <th>{{ 'COMMON.ACTIONS' | translate }}</th>
                 </tr>
@@ -190,6 +193,22 @@
                       }
                     </td>
 
+                    <!-- Area they serve (VIP...): their bills open there -->
+                    @if (areaStore.areas().length) {
+                      <td>
+                        @if (canSetArea) {
+                          <select class="staff-area-select" [value]="staff.areaUid ?? ''" (change)="setArea(staff, $any($event.target).value)">
+                            <option value="">{{ 'AREAS.ASKED_EACH_BILL' | translate }}</option>
+                            @for (a of areaStore.areas(); track a.uid) {
+                              <option [value]="a.uid" [selected]="a.uid === staff.areaUid">{{ a.name }}</option>
+                            }
+                          </select>
+                        } @else {
+                          <span class="category-badge">{{ staff.areaUid ? areaStore.nameOf(staff.areaUid) : ('AREAS.ASKED_EACH_BILL' | translate) }}</span>
+                        }
+                      </td>
+                    }
+
                     <!-- Status -->
                     <td>
                       @if (staff.active === true) {
@@ -254,7 +273,7 @@
 
                 @if (barStaffDataSource.data.length === 0 && filtering) {
                   <tr>
-                    <td colspan="9" class="no-match">
+                    <td [attr.colspan]="areaStore.areas().length ? 10 : 9" class="no-match">
                       {{ 'STAFF_PAGE.NO_MATCH' | translate }}
                     </td>
                   </tr>

@@ -313,6 +313,9 @@
             <div class="hero-foot">
               <div class="hero-who">
                 <strong class="hero-name">{{ staff.name }}</strong>
+                @if (myArea) {
+                  <span class="area-badge">{{ 'AREAS.MY_AREA' | translate: { name: myArea } }}</span>
+                }
                 @if (photos.length > 1) {
                   <span class="hero-dots">@for (u of photos; track u; let i = $index) { <i [class.on]="i === photoAt"></i> }</span>
                 }

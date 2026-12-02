@@ -976,6 +976,12 @@ export class BarStaffSell implements OnInit, OnDestroy {
   readonly KAWAIDA = KAWAIDA;
   askingArea = false;
 
+  /** The waiter's own area, while it still exists in the branch. */
+  get myArea(): string {
+    const uid = this.staff?.areaUid;
+    return uid && this.areaStore.areas().some((a) => a.uid === uid) ? this.areaStore.nameOf(uid) : '';
+  }
+
   /** A new bill for this staff member; its code comes from theirs (K1-1, K1-2...). */
   openBill(areaUid?: string): void {
     if (!this.staff || this.opening) {
@@ -983,6 +989,10 @@ export class BarStaffSell implements OnInit, OnDestroy {
     }
     if (this.frozen()) {
       return;
+    }
+    // The waiter serves one area (VIP...): their bills open there without asking.
+    if (areaUid === undefined && this.myArea) {
+      areaUid = this.staff.areaUid!;
     }
     // The branch has areas: "Mteja yuko wapi?" first.
     if (areaUid === undefined && this.areaStore.areas().length) {

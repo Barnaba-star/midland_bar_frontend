@@ -475,6 +475,11 @@ openStaffBill(dto: { staffCode: string; areaUid?: string }): Observable<Response
   return this.http.post<Response<SalesOpened>>(`${this.barURL}/staffSell/openBill`, dto);
 }
 
+/** The area a waiter serves (VIP...); blank = asked on every bill. */
+setStaffArea(staffUid: string, areaUid: string): Observable<Response<any>> {
+  return this.http.post<Response<any>>(`${this.barURL}/staff/${staffUid}/area`, { areaUid });
+}
+
 /** Ring lines up on an open bill; stock, buckets and the seller's commission move with it. */
 addSaleItems(dto: { salesOpenedUID: string; items: { barServiceUID: string; quantity: number }[] }): Observable<Response<any>> {
   return this.http.post<Response<any>>(`${this.barURL}/addSaleItems`, dto);

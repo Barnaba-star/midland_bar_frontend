@@ -17,6 +17,8 @@ export interface BarStaffDTO{
 }
 export interface BarStaffEntity{
   uid?: string;
+  /** The area they serve (VIP...): their bills open there without asking. */
+  areaUid?: string | null;
   /** Typed at Staff Sell and at sign-in: 4 digits (older staff: 3). Never shown; Manage Staff rows send only hasCode. */
   staffCode?: string;
   /** Whether they have a code (Manage Staff rows - the code itself is their secret). */
@@ -356,6 +358,8 @@ export interface StaffSellStaff {
     /** /public/staffPhoto/... - the first is what customers see. */
     photo?: string | null;
     photos?: string[];
+    /** The area they serve (VIP...): their bills open there without asking. */
+    areaUid?: string | null;
 }
 
 /** Staff Sell summary: unpaid bills split cash / phone, and what is paid this shift. */

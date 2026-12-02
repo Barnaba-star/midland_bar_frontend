@@ -1505,3 +1505,16 @@
 .area-ask-buttons button.cancel { background: transparent; color: var(--color-text); border: 1px solid var(--color-border, #d8cdb9); min-width: 0; }
 .bill-area { padding: 1px 8px; border-radius: 999px; background: var(--color-primary, #2b2118); color: #f6ecdc; font-size: 11px; font-weight: 800; letter-spacing: .06em; }
 .bill-area-move { height: 26px; padding: 0 4px; border: 1px solid var(--color-border, #d8cdb9); border-radius: 8px; font: inherit; font-size: 12px; background: var(--color-bg, #fff); color: var(--color-text); }
+
+/* The waiter's own area (VIP...) under their name */
+.area-badge {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(232, 163, 61, 0.18);
+  color: #e8a33d;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}

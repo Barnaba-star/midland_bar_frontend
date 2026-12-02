@@ -798,3 +798,14 @@
   color: #9a3412;
   background: #ffedd5;
 }
+
+/* The area a waiter serves (VIP...) */
+.staff-area-select {
+  padding: 6px 8px;
+  border: 1px solid #e8dcc8;
+  border-radius: 8px;
+  background: #ffffff;
+  font-size: 12px;
+  color: #4a3f33;
+  max-width: 170px;
+}

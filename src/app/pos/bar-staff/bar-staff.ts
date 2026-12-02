@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, ViewChild, inject } from '@angular/core';
 import { TitleAction, Title2 } from '../../Utils/component/title2/title2';
 import { Authentication } from '../../Utils/services/authentication';
 import { MatIconModule } from '@angular/material/icon';
@@ -20,6 +20,7 @@ import { StaffDetailsDialogComponent } from '../../Utils/component/dialogs/staff
 import { DeleteConfirmationComponent } from '../../Utils/component/dialogs/delete-confirmation-component/delete-confirmation-component';
 import { EmptyStateComponent } from '../../Utils/component/empty-state/empty-state';
 import { StaffQrDialog } from './staff-qr-dialog/staff-qr-dialog';
+import { AreaStore } from '../areas/area-store';
 import { StaffCodeIssuedDialog } from '../../Utils/component/dialogs/staff-code-issued-dialog/staff-code-issued-dialog';
 
 /** Stored as the backend's StaffCategory names. */
@@ -77,7 +78,31 @@ export class BarStaff implements OnInit{
     private dialog: MatDialog,
     private translate: TranslateService,
   ) {}
+  /** Areas with their own prices (owner, 2026-12-03): each waiter can serve one. */
+  readonly areaStore = inject(AreaStore);
+
+  get canSetArea(): boolean {
+    return this.visibility.hasPermission('MANAGE_AREAS') || this.visibility.hasPermission('SAVE_STAFF');
+  }
+
+  /** The waiter's area: blank = asked on every bill. */
+  setArea(staff: BarStaffEntity, areaUid: string): void {
+    if (!staff?.uid || (staff.areaUid ?? '') === areaUid) return;
+    this.barService.setStaffArea(staff.uid, areaUid).subscribe({
+      next: (res) => {
+        if (res?.data) {
+          staff.areaUid = areaUid || null;
+          this.alertService.show('success', this.translate.instant('AREAS.STAFF_AREA_SAVED'));
+        } else if (res?.message) {
+          this.alertService.show('error', res.message);
+        }
+        this.cdr.markForCheck();
+      },
+    });
+  }
+
   ngOnInit(): void {
+    this.areaStore.load();
     this.selectedStaff = 'STAFF.MANAGE';
     this.loadStaffPage();
   }

@@ -471,7 +471,7 @@ myJackPoint(staffCode: string): Observable<Response<{ games: JackPointProgress[]
 }
 
 /** Staff Sell: open a bill that belongs to the staff member, numbered from their code (K1-1, K1-2...). */
-openStaffBill(dto: { staffCode: string }): Observable<Response<SalesOpened>> {
+openStaffBill(dto: { staffCode: string; areaUid?: string }): Observable<Response<SalesOpened>> {
   return this.http.post<Response<SalesOpened>>(`${this.barURL}/staffSell/openBill`, dto);
 }
 

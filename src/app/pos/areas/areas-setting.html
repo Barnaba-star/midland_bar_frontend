@@ -1,0 +1,91 @@
+<div class="ar">
+  <header class="ar-head">
+    <div class="ar-title">
+      <mat-icon>map</mat-icon>
+      <div>
+        <h3>Maeneo na bei zake</h3>
+        <p>Kama bar ina sehemu zenye bei tofauti (VIP, Garden...), ziandike hapa. <b>{{ KAWAIDA }}</b> ni bei ya kawaida ya kila huduma - ipo tayari. Mhudumu akifungua bili ataulizwa mteja yuko wapi, na meza ya QR inachukua eneo lake.</p>
+      </div>
+    </div>
+
+    <div class="ar-areas">
+      <span class="ar-chip base">{{ KAWAIDA }}</span>
+      @for (a of areas(); track a.uid) {
+        @if (editing === a.uid) {
+          <input class="ar-name-input" maxlength="40" [(ngModel)]="editName" (keyup.enter)="saveName(a)" (blur)="saveName(a)" />
+        } @else {
+          <span class="ar-chip">
+            <button type="button" class="ar-chip-name" (click)="startRename(a)" title="Badilisha jina">{{ a.name }}</button>
+            <button type="button" class="ar-chip-x" [class.sure]="confirmDelete === a.uid" (click)="remove(a)"
+                    [title]="confirmDelete === a.uid ? 'Bonyeza tena kuondoa' : 'Ondoa'">
+              <mat-icon>{{ confirmDelete === a.uid ? 'delete_forever' : 'close' }}</mat-icon>
+            </button>
+          </span>
+        }
+      }
+    </div>
+    @if (confirmDelete) {
+      <p class="ar-warn">Eneo likiondolewa, bei zake zinafutwa na meza zake zinarudi {{ KAWAIDA }}. Bili za zamani zinabaki na jina lake. Bonyeza tena kuthibitisha.</p>
+    }
+    <div class="ar-add">
+      <input type="text" maxlength="40" [(ngModel)]="newName" placeholder="Jina la eneo jipya (mfano VIP)" (keyup.enter)="addArea()" />
+      <button type="button" class="ar-save" [disabled]="busy() || !newName.trim()" (click)="addArea()"><mat-icon>add</mat-icon>Ongeza eneo</button>
+    </div>
+  </header>
+
+  @if (areas().length) {
+    <section class="ar-prices">
+      <div class="ar-prices-head">
+        <h4>Bei kwa kila eneo</h4>
+        <p>Acha wazi kuuza kwa bei ya {{ KAWAIDA }}. Kila mstari una kitufe chake cha kuhifadhi.</p>
+        <div class="ar-bumps">
+          @for (a of areas(); track a.uid) {
+            <label class="ar-bump">
+              <span>{{ a.name }}: ongeza kwa zisizo na bei</span>
+              <div>
+                <input type="number" min="0" step="100" [(ngModel)]="bump[a.uid]" placeholder="mfano 500" />
+                <button type="button" [disabled]="busy()" (click)="fillBlank(a)">Weka kwa zote</button>
+              </div>
+            </label>
+          }
+        </div>
+        <input class="ar-search" type="search" [(ngModel)]="search" placeholder="Tafuta huduma..." />
+      </div>
+      <div class="ar-table-wrap">
+        <table class="ar-table">
+          <thead>
+            <tr>
+              <th>Huduma</th>
+              <th class="num">{{ KAWAIDA }}</th>
+              @for (a of areas(); track a.uid) { <th class="num">{{ a.name }}</th> }
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (s of visible; track s.uid) {
+              <tr>
+                <td>{{ s.serviceName }}</td>
+                <td class="num">{{ s.price | number }}</td>
+                @for (a of areas(); track a.uid) {
+                  <td class="num">
+                    <input type="number" min="0" step="100" [ngModel]="value(s, a)" (ngModelChange)="setValue(s, a, $event)"
+                           [placeholder]="(s.price | number) ?? ''" (keyup.enter)="saveRow(s)" />
+                  </td>
+                }
+                <td>
+                  @if (dirty(s)) {
+                    <button type="button" class="ar-row-save" [disabled]="busy()" (click)="saveRow(s)"><mat-icon>save</mat-icon></button>
+                  }
+                </td>
+              </tr>
+            } @empty {
+              <tr><td [attr.colspan]="areas().length + 3" class="ar-empty">Hakuna huduma</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  } @else if (store.loaded()) {
+    <p class="ar-empty">Bado hakuna eneo lingine - bili zote zinauzwa kwa bei ya {{ KAWAIDA }} na mhudumu haulizwi.</p>
+  }
+</div>

@@ -40,3 +40,6 @@
 .bt-info-grid span { font-size: 12px; color: var(--color-text-muted, #7a6f60); }
 .bt-info-grid input, .bt-info-grid textarea { padding: 10px 12px; border: 1px solid var(--color-border, #d8cdb9); border-radius: 10px; font: inherit; font-size: 15px; background: var(--color-bg, #fff); color: var(--color-text); text-transform: none; }
 .bt-hint { margin: 10px 0; color: var(--color-text-muted, #7a6f60); font-size: 13px; }
+.bt-area { display: flex; align-items: center; gap: 6px; width: 100%; }
+.bt-area span { font-size: 12px; color: var(--color-text-muted, #7a6f60); }
+.bt-area select { flex: 1; height: 34px; padding: 0 8px; border: 1px solid var(--color-border, #d8cdb9); border-radius: 8px; font: inherit; background: var(--color-bg, #fff); color: var(--color-text); }

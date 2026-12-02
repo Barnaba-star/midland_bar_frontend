@@ -78,6 +78,16 @@
                 <div class="sale-header">
                   <div class="sale-code">
                     <strong>{{ sale.salesCode }}</strong>
+                    @if (sale.areaName) {
+                      <span class="sale-area">{{ sale.areaName }}</span>
+                    }
+                    @if (areaStore.areas().length && sale.paymentStatus !== 'PAID') {
+                      <select class="sale-area-move" [ngModel]="sale.areaUid ?? ''" (ngModelChange)="moveArea(sale, $event)"
+                              [title]="'AREAS.MOVE' | translate" [attr.aria-label]="'AREAS.MOVE' | translate" (click)="$event.stopPropagation()">
+                        <option value="">Kawaida</option>
+                        @for (a of areaStore.areas(); track a.uid) { <option [value]="a.uid">{{ a.name }}</option> }
+                      </select>
+                    }
                     @if (billOwner(sale)) {
                       <span class="sale-staff">{{ billOwner(sale) }}</span>
                     }

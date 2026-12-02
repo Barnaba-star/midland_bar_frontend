@@ -61,6 +61,15 @@
         } @else {
           <button type="button" class="bt-name" (click)="startRename(t)" title="Badilisha jina">{{ t.name }} <mat-icon>edit</mat-icon></button>
         }
+        @if (areas.areas().length) {
+          <label class="bt-area">
+            <span>Eneo</span>
+            <select [ngModel]="t.areaUid ?? ''" (ngModelChange)="setArea(t, $event)" [disabled]="!canEdit">
+              <option value="">Kawaida</option>
+              @for (a of areas.areas(); track a.uid) { <option [value]="a.uid">{{ a.name }}</option> }
+            </select>
+          </label>
+        }
         <a class="bt-link" [href]="link(t)" target="_blank" rel="noopener">Fungua dirisha la mteja</a>
         <div class="bt-actions">
           @if (canEdit) {

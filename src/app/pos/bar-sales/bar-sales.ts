@@ -23,6 +23,7 @@ import { ServiceBarMethod } from '../service-bar-method';
 import { SaleOpenedDTO, SalesOpened, BarSalesDTO } from '../BarModel';
 import { AlertService } from '../../Utils/services/alert';
 import { MatDialog } from '@angular/material/dialog';
+import { AreaStore, KAWAIDA } from '../areas/area-store';
 import { SaleItemDialogComponent, SaleItemResult } from '../../Utils/component/dialogs/sale-item-dialog-component/sale-item-dialog-component';
 import { PayBillDialogComponent, PayBillResult } from '../../Utils/component/dialogs/pay-bill-dialog-component/pay-bill-dialog-component';
 import { ReceiptDialogComponent } from '../../Utils/component/dialogs/receipt-dialog-component/receipt-dialog-component';
@@ -91,6 +92,8 @@ export class BarSales implements OnInit{
     this.offline.warmUp();
     // The add-item list, loaded before the first tap.
     this.sellable.prefetch();
+    // Areas with their own prices (VIP...): the bill asks where, and shows that price.
+    this.areaStore.load();
     // Sales made offline have reached the server: show its list again.
     this.offline.synced.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
       if (this.selectedSales === 'SALES.ADD') {
@@ -377,19 +380,30 @@ export class BarSales implements OnInit{
     });
   }
 
+  /** Areas with their own prices (owner, 2026-12-03): asked only when the branch has some. */
+  readonly areaStore = inject(AreaStore);
+
   private openBillDialog() {
+    const areas = this.areaStore.areas();
+    const fields: FormField[] = areas.length
+      ? [...this.openSales, {
+          name: 'areaUid', type: 'radio', label: 'AREAS.WHERE', required: false,
+          options: [{ label: KAWAIDA, value: '' }, ...areas.map((a) => ({ label: a.name, value: a.uid }))],
+        }]
+      : this.openSales;
     const dialogRef = this.dialog.open(DialogComponent, {
       width: '520px',
       maxWidth: '95vw',
       data: {
         formTitle: 'SALES_FLOW.OPEN_TITLE',
-        fields: this.openSales,
+        fields,
       },
     });
     dialogRef.afterClosed().subscribe((result) => {
       if (!result) return;
       const openSaleDTO: SaleOpenedDTO = {
         salesCode: result.openSaleCode,
+        ...(result.areaUid ? { areaUid: result.areaUid } : {}),
       };
       this.barServce.saveOpenSale(openSaleDTO).subscribe({
         next: (res) => {
@@ -612,6 +626,21 @@ openSaleDetailsDialogForMore(sale: SalesOpened) {
 
   addingTo: string | null = null;
 
+  /** The customer moved (Kawaida -> VIP): what is added from now on takes the new area's prices. */
+  moveArea(sale: SalesOpened, areaUid: string): void {
+    if (!sale?.uid || (sale.areaUid ?? '') === areaUid) return;
+    this.areaStore.moveBill(sale.uid, areaUid || null).subscribe((res) => {
+      if (res?.data) {
+        this.salesOpenedList = this.salesOpenedList.map((b) => (b.uid === sale.uid ? { ...b, areaUid: res.data.areaUid, areaName: res.data.areaName } : b));
+        if (this.selectedSale?.uid === sale.uid) this.selectedSale = { ...this.selectedSale, areaUid: res.data.areaUid, areaName: res.data.areaName };
+        this.alertService.show('success', this.translate.instant('AREAS.MOVED', { code: sale.salesCode, area: res.data.areaName || KAWAIDA }));
+        this.cdr.markForCheck();
+      } else if (res?.message) {
+        this.alertService.show('error', res.message);
+      }
+    });
+  }
+
   saveBarSales(sale: SalesOpened) {
     if (!sale?.uid || this.addingTo) {
       return;
@@ -623,7 +652,7 @@ openSaleDetailsDialogForMore(sale: SalesOpened) {
       exitAnimationDuration: 0,
       maxWidth: '95vw',
       autoFocus: false,
-      data: { billCode: sale.salesCode },
+      data: { billCode: sale.salesCode, areaUid: sale.areaUid, areaName: sale.areaName },
     });
     dialogRef.afterClosed().subscribe((result?: SaleItemResult) => {
       if (!result) return;

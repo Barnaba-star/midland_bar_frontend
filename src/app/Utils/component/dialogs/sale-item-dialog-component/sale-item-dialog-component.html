@@ -88,7 +88,7 @@
               <small>{{ s.serviceCode }}</small>
             </span>
             <span class="result-side">
-              <strong>Tshs {{ s.price | number }}</strong>
+              <strong>Tshs {{ priceOf(s) | number }}</strong>
               <small>
                 @if (s.stockSourceUid) {
                   @if (left === 0) {
@@ -116,7 +116,7 @@
       <mat-icon class="result-icon">{{ selected.category | categoryIcon }}</mat-icon>
       <div class="result-main">
         <span class="result-name">{{ selected.serviceName }}</span>
-        <small>{{ selected.serviceCode }} · Tshs {{ selected.price | number }} {{ 'SALE_ITEM.EACH' | translate }}</small>
+        <small>{{ selected.serviceCode }} · Tshs {{ priceOf(selected) | number }} {{ 'SALE_ITEM.EACH' | translate }}@if (data.areaName) { · {{ data.areaName }} }</small>
       </div>
       <button type="button" class="link-btn" (click)="changeService()">{{ 'SALE_ITEM.CHANGE' | translate }}</button>
     </div>

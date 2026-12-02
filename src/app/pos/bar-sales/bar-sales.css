@@ -4484,3 +4484,7 @@ app-shift-bar .add-bill-btn:not(:disabled):hover span {
 .pick-staff-hint mat-icon {
   color: #b86e00;
 }
+
+/* Areas with their own prices (owner, 2026-12-03). */
+.sale-area { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--color-primary, #2b2118); color: #f6ecdc; font-size: 11px; font-weight: 800; letter-spacing: .06em; }
+.sale-area-move { margin-left: 6px; height: 26px; padding: 0 4px; border: 1px solid var(--color-border, #d8cdb9); border-radius: 8px; font: inherit; font-size: 12px; background: var(--color-bg, #fff); color: var(--color-text); }

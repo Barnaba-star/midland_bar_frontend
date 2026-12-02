@@ -96,6 +96,13 @@
               <div class="bill-card">
                 <div class="bill-head">
                   <strong class="bill-code">{{ bill.salesCode }}</strong>
+                  @if (bill.areaName) { <span class="bill-area">{{ bill.areaName }}</span> }
+                  @if (areaStore.areas().length && bill.paymentStatus !== 'PAID') {
+                    <select class="bill-area-move" [ngModel]="bill.areaUid ?? ''" (ngModelChange)="moveArea(bill, $event)" [attr.aria-label]="'AREAS.MOVE' | translate">
+                      <option value="">{{ KAWAIDA }}</option>
+                      @for (a of areaStore.areas(); track a.uid) { <option [value]="a.uid">{{ a.name }}</option> }
+                    </select>
+                  }
                   <!-- Only while the bill reads zero; once a service is on it there is nothing to delete. -->
                   @if (!((bill.bill || 0) > 0) && !hasOrders(bill) && bill.paymentStatus !== 'PAID') {
                     <button type="button" class="bill-delete-btn" (click)="deleteEmptyBill(bill)" [disabled]="busyBill === bill.uid">
@@ -379,6 +386,18 @@
             </button>
           </div>
 
+          @if (askingArea) {
+            <div class="area-ask" role="group" aria-label="Mteja yuko wapi?">
+              <b>{{ 'AREAS.WHERE' | translate }}</b>
+              <div class="area-ask-buttons">
+                <button type="button" (click)="openBill('')">{{ KAWAIDA }}</button>
+                @for (a of areaStore.areas(); track a.uid) {
+                  <button type="button" (click)="openBill(a.uid)">{{ a.name }}</button>
+                }
+                <button type="button" class="cancel" (click)="askingArea = false">{{ 'COMMON.CANCEL' | translate }}</button>
+              </div>
+            </div>
+          }
           <div class="bill-picker">
             @if (pickerOpen) {
               <div class="picker-panel" role="listbox">

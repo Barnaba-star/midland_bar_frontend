@@ -48,6 +48,9 @@
         <div class="r-rule"></div>
 
         <div class="r-row"><span>{{ 'RECEIPT.BILL' | translate }}</span><span>{{ receipt.code }}</span></div>
+        @if (receipt.areaName) {
+          <div class="r-row"><span>{{ 'AREAS.AREA' | translate }}</span><span>{{ receipt.areaName }}</span></div>
+        }
         @if (receipt.paidAt) {
           <div class="r-row"><span>{{ 'RECEIPT.DATE' | translate }}</span><span>{{ receipt.paidAt | date: 'dd/MM/yyyy HH:mm' }}</span></div>
         }

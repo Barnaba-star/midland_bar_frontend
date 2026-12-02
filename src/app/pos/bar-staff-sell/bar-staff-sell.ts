@@ -6,6 +6,7 @@ import { TransferBillDialog } from '../../Utils/component/dialogs/transfer-bill-
 import { SellableItems } from '../../Utils/services/sellable-items';
 import { OfflineService } from '../../Utils/offline/offline.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { AreaStore, KAWAIDA } from '../areas/area-store';
 import { BillNicknames } from '../../Utils/services/bill-nicknames';
 import { ShiftBar } from '../shift-bar/shift-bar';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, OnDestroy, OnInit, ViewChild, inject, DestroyRef } from '@angular/core';
@@ -107,6 +108,8 @@ export class BarStaffSell implements OnInit, OnDestroy {
   private poll: ReturnType<typeof setInterval> | null = null;
 
   ngOnInit(): void {
+    // Areas with their own prices (VIP...): asked on a new bill, shown on the bills.
+    this.areaStore.load();
     // Sound may only start from a tap; the first one on the page wakes it for the shift.
     ['pointerdown', 'keydown', 'touchstart'].forEach((e) => document.addEventListener(e, this.wakeSound, { capture: true }));
     // From here on the till stays in Staff Sell until a manager lets it out.
@@ -968,17 +971,29 @@ export class BarStaffSell implements OnInit, OnDestroy {
     });
   }
 
+  /** Areas with their own prices (owner, 2026-12-03): a new bill asks where the customer sits. */
+  readonly areaStore = inject(AreaStore);
+  readonly KAWAIDA = KAWAIDA;
+  askingArea = false;
+
   /** A new bill for this staff member; its code comes from theirs (K1-1, K1-2...). */
-  openBill(): void {
+  openBill(areaUid?: string): void {
     if (!this.staff || this.opening) {
       return;
     }
     if (this.frozen()) {
       return;
     }
+    // The branch has areas: "Mteja yuko wapi?" first.
+    if (areaUid === undefined && this.areaStore.areas().length) {
+      this.askingArea = true;
+      this.cdr.markForCheck();
+      return;
+    }
+    this.askingArea = false;
     this.opening = true;
     this.cdr.markForCheck();
-    this.barService.openStaffBill({ staffCode: this.staff.staffCode }).subscribe({
+    this.barService.openStaffBill({ staffCode: this.staff.staffCode, ...(areaUid ? { areaUid } : {}) }).subscribe({
       next: (opened) => {
         this.opening = false;
         if (opened?.data) {
@@ -998,6 +1013,17 @@ export class BarStaffSell implements OnInit, OnDestroy {
     });
   }
 
+  /** The customer moved (Kawaida -> VIP): what is added from now on takes the new area's prices. */
+  moveArea(bill: SalesOpened, areaUid: string): void {
+    if (!bill?.uid || (bill.areaUid ?? '') === areaUid) return;
+    this.areaStore.moveBill(bill.uid, areaUid || null).subscribe((res) => {
+      if (res?.data) {
+        this.bills = this.bills.map((b) => (b.uid === bill.uid ? { ...b, areaUid: res.data.areaUid, areaName: res.data.areaName } : b));
+        this.cdr.markForCheck();
+      }
+    });
+  }
+
   /** preselect: a drink already found (the drink search) - the dialog opens at "how many". */
   addToBill(bill: SalesOpened, preselect?: any): void {
     if (this.frozen()) {
@@ -1013,7 +1039,7 @@ export class BarStaffSell implements OnInit, OnDestroy {
       exitAnimationDuration: 0,
       maxWidth: '95vw',
       autoFocus: false,
-      data: { billCode: bill.salesCode, askServing: true, preselect },
+      data: { billCode: bill.salesCode, askServing: true, preselect, areaUid: bill.areaUid, areaName: bill.areaName },
     }).afterClosed().subscribe((result?: SaleItemResult) => {
       if (!result) {
         return;
@@ -1111,7 +1137,7 @@ export class BarStaffSell implements OnInit, OnDestroy {
       exitAnimationDuration: 0,
       maxWidth: '95vw',
       autoFocus: false,
-      data: { billCode: bill.salesCode, askServing: true, exchange: { name: line.serviceName, max } },
+      data: { billCode: bill.salesCode, askServing: true, exchange: { name: line.serviceName, max }, areaUid: bill.areaUid, areaName: bill.areaName },
     }).afterClosed().subscribe((result?: SaleItemResult) => {
       if (!result) {
         return;

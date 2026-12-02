@@ -155,6 +155,7 @@
     "SERVICE": "Huduma",
     "COMMISSION": "Kamisheni",
     "BILL_CODES": "Codes za Bill",
+    "AREAS": "Maeneo & Bei",
     "TABLES": "Meza & QR",
     "BURUDANI": "Burudani TV",
     "FEEDBACK": "Maoni ya Wateja",
@@ -194,7 +195,8 @@
     "MGR_SERVICE_EXPENSES": "Matumizi ya Huduma",
     "MGR_STOCK_PURCHASE": "Manunuzi ya Stock",
     "GIVEAWAYS": "Ofa na Punguzo",
-    "LOYALTY": "Ofa za Wateja"
+    "LOYALTY": "Ofa za Wateja",
+    "AREAS": "Mauzo kwa Eneo"
   },
   "STORE": {
     "ADD": "Ongeza Kwenye Store",
@@ -3542,5 +3544,16 @@
     "SELECT_METHOD": "Chagua njia ya malipo",
     "PROCEED": "Endelea kulipa",
     "CLOSE": "Funga"
+  },
+  "AREAS": {
+    "WHERE": "Mteja yuko wapi?",
+    "MOVE": "Badilisha eneo",
+    "MOVED": "Bili {{code}} sasa iko {{area}} - vitakavyoongezwa vinachukua bei za huko",
+    "AREA": "Eneo",
+    "REPORT_TITLE": "Mauzo kwa Eneo",
+    "REPORT_SUBTITLE": "Kila eneo (Kawaida, VIP, Garden...) limeuza kiasi gani, kwa bei za eneo hilo",
+    "REPORT_NONE": "Hakuna mauzo katika kipindi hiki",
+    "REPORT_TOTAL": "Jumla",
+    "REPORT_BILLS": "bili {{n}}"
   }
 }

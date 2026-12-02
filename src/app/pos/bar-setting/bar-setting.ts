@@ -1,5 +1,6 @@
 import { BranchRules } from '../branch-rules/branch-rules';
 import { BarTables } from '../bar-tables/bar-tables';
+import { AreasSetting } from '../areas/areas-setting';
 import { BurudaniSetting } from '../burudani-setting/burudani-setting';
 import { CustomerFeedback } from '../customer-feedback/customer-feedback';
 import { OtherSplit } from '../other-split/other-split';
@@ -109,7 +110,7 @@ const STOCK_UNIT_OPTIONS = [
 @Component({
   selector: 'app-bar-setting',
   imports: [CategoryLabelPipe, 
-    OtherSplit, BranchRules, BarTables, BurudaniSetting, CustomerFeedback, EmptyStateComponent,Title2, MatIconModule, RecordtableComponent, DecimalPipe, UpperCasePipe, CommonModule, FormsModule, MatMenuModule, MatPaginator, MatButtonModule, TranslatePipe, MatTooltipModule, UnitLabelPipe],
+    OtherSplit, BranchRules, BarTables, AreasSetting, BurudaniSetting, CustomerFeedback, EmptyStateComponent,Title2, MatIconModule, RecordtableComponent, DecimalPipe, UpperCasePipe, CommonModule, FormsModule, MatMenuModule, MatPaginator, MatButtonModule, TranslatePipe, MatTooltipModule, UnitLabelPipe],
   templateUrl: './bar-setting.html',
   styleUrl: './bar-setting.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -200,6 +201,12 @@ private reloadPagedTab() {
       icon: 'more',
       title: 'SALON.BILL_CODES', ui: 'TAB_SET_BILL_CODES',
       roles: ['ROOT', 'STAFF', 'DIRECTOR', 'ADMIN', 'CEO', 'MANAGER', 'CASHIER']
+    },
+    {
+      // Areas with their own prices - VIP, Garden... (owner, 2026-12-03).
+      icon: 'more',
+      title: 'SALON.AREAS',
+      permissions: ['MANAGE_AREAS']
     },
     {
       // Tables and their QR cards for the customers' window (owner, 2026-11-09).

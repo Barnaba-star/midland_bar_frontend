@@ -7,6 +7,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { SellableItems } from '../../../services/sellable-items';
 import { StockPacksPipe } from '../../../pipes/stock-packs.pipe';
 import { CategoryIconPipe } from '../../../pipes/product-category.pipe';
+import { AreaStore } from '../../../../pos/areas/area-store';
 
 /** What the dialog hands back: one service and how many of it. */
 export interface SaleItemResult {
@@ -52,6 +53,9 @@ export class SaleItemDialogComponent implements OnInit, AfterViewInit {
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: {
       billCode?: string;
+      /** The bill's area (VIP...): items show at that area's price. */
+      areaUid?: string | null;
+      areaName?: string | null;
       askServing?: boolean;
       preselect?: any;
       /** Staff Sell, a change: the item going back and how many are on the bill. */
@@ -60,7 +64,13 @@ export class SaleItemDialogComponent implements OnInit, AfterViewInit {
     private dialogRef: MatDialogRef<SaleItemDialogComponent, SaleItemResult>,
     private sellable: SellableItems,
     private cdr: ChangeDetectorRef,
+    private areas: AreaStore,
   ) {}
+
+  /** What one of [s] costs on this bill: its area's price, else its own. */
+  priceOf(s: any): number {
+    return this.areas.priceOf(s?.uid, s?.price, this.data?.areaUid);
+  }
 
   ngOnInit(): void {
     // A change sends the whole line back unless the waiter says fewer.
@@ -220,7 +230,7 @@ export class SaleItemDialogComponent implements OnInit, AfterViewInit {
   }
 
   get total(): number {
-    return (Number(this.selected?.price) || 0) * (Number(this.quantity) || 0);
+    return (this.selected ? this.priceOf(this.selected) : 0) * (Number(this.quantity) || 0);
   }
 
   get validQuantity(): boolean {

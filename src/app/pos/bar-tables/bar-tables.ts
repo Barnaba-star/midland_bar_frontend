@@ -7,8 +7,9 @@ import * as QRCode from 'qrcode';
 import { environment } from '../../Utils/enviroments/environment';
 import { AlertService } from '../../Utils/services/alert';
 import { silent } from '../../Utils/inteceptor/silent-request';
+import { AreaStore } from '../areas/area-store';
 
-interface BarTable { uid: string; number: number; name: string; token: string; }
+interface BarTable { uid: string; number: number; name: string; token: string; areaUid?: string | null; }
 
 /**
  * POS Setting > Meza & QR (owner, 2026-11-09): how many tables this branch
@@ -28,6 +29,8 @@ export class BarTables {
   readonly canEdit = inject(Authentication).canSee('BTN_TABLES', true);
   private readonly http = inject(HttpClient);
   private readonly alerts = inject(AlertService);
+  /** Areas with their own prices (VIP...): a table's QR menu and bills take its area. */
+  readonly areas = inject(AreaStore);
   private readonly url = `${environment.baseApiUrl}/bar/tables`;
 
   readonly tables = signal<BarTable[]>([]);
@@ -52,6 +55,7 @@ export class BarTables {
   editName = '';
 
   constructor() {
+    this.areas.load();
     this.load();
     this.http.get<{ data?: Record<string, string> }>(`${this.url}/info`, { context: silent() })
       .subscribe((res) => (this.info = { ...(res?.data ?? {}) }));
@@ -144,6 +148,18 @@ export class BarTables {
     });
   }
 
+  /** The table's area: its QR menu shows that area's prices and its bills open there. */
+  setArea(t: BarTable, areaUid: string): void {
+    this.areas.setTableArea(t.uid, areaUid || null).subscribe((res) => {
+      if (res?.data) {
+        this.tables.set(this.tables().map((x) => (x.uid === t.uid ? res.data : x)));
+        this.alerts.show('success', `${t.name}: ${this.areas.nameOf(res.data.areaUid)}`);
+      } else if (res?.message) {
+        this.alerts.show('error', res.message);
+      }
+    });
+  }
+
   newCard(t: BarTable): void {
     if (this.confirming() !== t.uid) {
       this.confirming.set(t.uid);
@@ -178,6 +194,7 @@ export class BarTables {
         <div class="head"><img class="logo" src="${logo}" alt=""><span>BaronixTZ</span></div>
         <div class="scan">Scan kuona menyu</div>
         <img class="qr" src="${codes[i]}" alt="">
+        ${t.areaUid ? `<div class="area">${esc(this.areas.nameOf(t.areaUid))}</div>` : ''}
         <div class="table">${esc(t.name)}</div>
         ${branch ? `<div class="branch">${branch}</div>` : ''}
         <div class="hint">Scan QR, kisha gusa <b>Open</b></div>
@@ -195,6 +212,7 @@ export class BarTables {
         .scan { margin-top: 3mm; font-size: 13pt; font-weight: 700; color: #b86e00; text-transform: uppercase; letter-spacing: .06em; }
         .qr { width: 62mm; height: 62mm; margin: 4mm 0; }
         .table { font-size: 26pt; font-weight: 800; }
+        .area { font-size: 14pt; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #fff; background: #1a1206; padding: 1mm 5mm; border-radius: 99px; margin-bottom: 1mm; }
         .branch { margin-top: 1mm; font-size: 11pt; color: #5c5246; }
         .hint { margin-top: 3mm; font-size: 12pt; color: #1a1206; }
       </style></head><body><div class="sheet">${cards}</div></body></html>`;

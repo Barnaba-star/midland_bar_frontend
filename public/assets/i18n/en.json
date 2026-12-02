@@ -155,6 +155,7 @@
     "SERVICE": "Services",
     "COMMISSION": "Commissions",
     "BILL_CODES": "Bill Codes",
+    "AREAS": "Areas & prices",
     "TABLES": "Tables & QR",
     "BURUDANI": "Entertainment TV",
     "FEEDBACK": "Customer Feedback",
@@ -194,7 +195,8 @@
     "MGR_SERVICE_EXPENSES": "Service Expenses",
     "MGR_STOCK_PURCHASE": "Stock Purchase",
     "GIVEAWAYS": "Offers & Discounts",
-    "LOYALTY": "Customer Offers"
+    "LOYALTY": "Customer Offers",
+    "AREAS": "Sales by area"
   },
   "STORE": {
     "ADD": "Add Store",
@@ -3542,5 +3544,16 @@
     "SELECT_METHOD": "Choose payment method",
     "PROCEED": "Continue to payment",
     "CLOSE": "Close"
+  },
+  "AREAS": {
+    "WHERE": "Where is the customer?",
+    "MOVE": "Change area",
+    "MOVED": "Bill {{code}} is now in {{area}} - items added from now take its prices",
+    "AREA": "Area",
+    "REPORT_TITLE": "Sales by area",
+    "REPORT_SUBTITLE": "What each area (Kawaida, VIP, Garden...) sold, at that area's prices",
+    "REPORT_NONE": "No sales in this period",
+    "REPORT_TOTAL": "Total",
+    "REPORT_BILLS": "{{n}} bills"
   }
 }

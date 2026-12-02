@@ -1,6 +1,7 @@
 import { OfflineService } from '../../Utils/offline/offline.service';
 import { Giveaways } from '../giveaways/giveaways';
 import { LoyaltyReport } from '../loyalty-report/loyalty-report';
+import { AreaReport } from '../areas/area-report';
 import { localDate } from '../../Utils/services/local-date';
 import { Insights } from '../insights/insights';
 import { PotsLedger } from '../pots-ledger/pots-ledger';
@@ -43,7 +44,7 @@ import { StockPacksPipe } from '../../Utils/pipes/stock-packs.pipe';
 @Component({
   selector: 'app-bar-reports',
   standalone: true,
-  imports: [Giveaways, LoyaltyReport, Insights, PotsLedger, CashUp, StockTake, PotNamePipe, StockPacksPipe, 
+  imports: [Giveaways, LoyaltyReport, AreaReport, Insights, PotsLedger, CashUp, StockTake, PotNamePipe, StockPacksPipe, 
     EmptyStateComponent,Title2, MatIcon, CommonModule, FormsModule, CdkConnectedOverlay, CdkOverlayOrigin, MatFormField, MatLabel, FormsModule,
     MatDatepickerModule,
     MatFormFieldModule,
@@ -176,6 +177,12 @@ export class BarReports implements OnInit{
       // The regular-customer offer: big bills, offers earned and spent, held now.
       icon: 'pay',
       title: 'REPORTS.LOYALTY', ui: 'TAB_REPORT_LOYALTY',
+      roles: [...this.fullAccessRoles, 'MANAGER', 'ACCOUNTANT']
+    },
+    {
+      // Sales per area - Kawaida, VIP, Garden... (owner, 2026-12-03).
+      icon: 'pay',
+      title: 'REPORTS.AREAS',
       roles: [...this.fullAccessRoles, 'MANAGER', 'ACCOUNTANT']
     },
 

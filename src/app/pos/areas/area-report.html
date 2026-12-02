@@ -1,0 +1,30 @@
+<div class="action-container db-page">
+  <div class="db-card">
+    <div class="db-card-header">
+      <div>
+        <h3>{{ 'AREAS.REPORT_TITLE' | translate }}</h3>
+        <p>{{ 'AREAS.REPORT_SUBTITLE' | translate }}</p>
+      </div>
+    </div>
+    <div class="of-days">
+      @for (r of ranges; track r) {
+        <button type="button" class="row-action" [class.edit]="range === r" [class.view]="range !== r" (click)="setRange(r)">{{ 'LOYALTY_REPORT.R_' + r | translate }}</button>
+      }
+    </div>
+
+    @if (loaded && !rows.length) {
+      <p class="db-hint">{{ 'AREAS.REPORT_NONE' | translate }}</p>
+    } @else if (rows.length) {
+      <div class="db-totals">
+        <div class="db-total grand"><small>{{ 'AREAS.REPORT_TOTAL' | translate }}</small><strong>Tshs {{ total | number }}</strong></div>
+        @for (r of rows; track r.area) {
+          <div class="db-total">
+            <small>{{ r.area }}</small>
+            <strong>Tshs {{ r.amount | number }}</strong>
+            <span>{{ 'AREAS.REPORT_BILLS' | translate: { n: r.bills } }} · {{ share(r) }}%</span>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

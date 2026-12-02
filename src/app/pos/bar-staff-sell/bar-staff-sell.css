@@ -1496,3 +1496,12 @@
 
 /* Nimesahau code | Umesahau PIN side by side (owner, 2026-11-21). */
 .forgot-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; }
+
+/* Areas with their own prices (owner, 2026-12-03). */
+.area-ask { margin: 10px 0; padding: 14px; border-radius: 14px; background: var(--color-surface, #fbf6ec); border: 2px solid var(--color-accent, #f5a524); }
+.area-ask b { display: block; margin-bottom: 10px; font-size: 18px; }
+.area-ask-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.area-ask-buttons button { min-width: 110px; height: 56px; padding: 0 18px; border: 0; border-radius: 14px; background: var(--color-primary, #2b2118); color: #f6ecdc; font: inherit; font-size: 17px; font-weight: 800; cursor: pointer; }
+.area-ask-buttons button.cancel { background: transparent; color: var(--color-text); border: 1px solid var(--color-border, #d8cdb9); min-width: 0; }
+.bill-area { padding: 1px 8px; border-radius: 999px; background: var(--color-primary, #2b2118); color: #f6ecdc; font-size: 11px; font-weight: 800; letter-spacing: .06em; }
+.bill-area-move { height: 26px; padding: 0 4px; border: 1px solid var(--color-border, #d8cdb9); border-radius: 8px; font: inherit; font-size: 12px; background: var(--color-bg, #fff); color: var(--color-text); }

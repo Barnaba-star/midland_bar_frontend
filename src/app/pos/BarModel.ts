@@ -191,6 +191,8 @@ export interface BarServiceEntity{
 export interface SaleOpenedDTO {
      uid?: string;
     salesCode?: string;
+    /** Where the customer sits (VIP, Garden...); blank = Kawaida. */
+    areaUid?: string;
     paymentMethod?: string;
     paidAmount?:number;
     paymentStatus?:string;
@@ -199,6 +201,9 @@ export interface SaleOpenedDTO {
 export interface SalesOpened{
     uid?: string;
     salesCode?: string;
+    /** The area the bill is in (VIP...) and its name; none = Kawaida. */
+    areaUid?: string | null;
+    areaName?: string | null;
     /** Set on bills opened at Staff Sell - whose bill it is. */
     staffUid?: string;
     staffName?: string;

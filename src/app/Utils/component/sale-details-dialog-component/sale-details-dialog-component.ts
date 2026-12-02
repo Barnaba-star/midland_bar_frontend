@@ -14,7 +14,7 @@ import { AlertService } from '../../services/alert';
 import { ReceiptDialogComponent } from '../dialogs/receipt-dialog-component/receipt-dialog-component';
 import { Authentication } from '../../services/authentication';
 import { OfflineService } from '../../offline/offline.service';
-import { CREDIT_METHOD, PAYMENT_METHODS } from '../dialogs/pay-bill-dialog-component/pay-bill-dialog-component';
+import { PAYMENT_METHODS } from '../dialogs/pay-bill-dialog-component/pay-bill-dialog-component';
 
 @Component({
   selector: 'app-sale-details-dialog-component',
@@ -125,7 +125,7 @@ export class SaleDetailsDialogComponent {
    */
   private auth = inject(Authentication);
   private offline = inject(OfflineService);
-  readonly refundMethods = [...PAYMENT_METHODS, CREDIT_METHOD];
+  readonly refundMethods = PAYMENT_METHODS;
   refundingUid: string | null = null;
   refundQty = 1;
   refundMethod = 'cash';
@@ -145,7 +145,7 @@ export class SaleDetailsDialogComponent {
   startRefund(service: any): void {
     this.refundingUid = service.uid;
     this.refundQty = Number(service.quantity) || 1;
-    this.refundMethod = this.data.sale?.paymentMethod === CREDIT_METHOD ? CREDIT_METHOD : 'cash';
+    this.refundMethod = 'cash';
     this.refundReason = '';
   }
 

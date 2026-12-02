@@ -37,7 +37,7 @@ interface Settings { message: string | null; showOffers: boolean; tvToken: strin
       <section class="card">
         <h3>Vinavyoonekana kwenye TV</h3>
         <p class="muted">TV inaonyesha Chemsha Bongo ikiendelea (swali, muda, wanaoongoza, mshindi), ofa na ujumbe huu.</p>
-        <label class="tick"><input type="checkbox" [(ngModel)]="showOffers" /> Ofa zinazoendelea sasa (kutoka Madeni na Ofa)</label>
+        <label class="tick"><input type="checkbox" [(ngModel)]="showOffers" /> Ofa zinazoendelea sasa (kutoka Ofa)</label>
         <label class="lbl">Ujumbe unaopita chini ya TV</label>
         <textarea rows="2" maxlength="500" [(ngModel)]="message" placeholder="mfano Karibu! Leo Ijumaa: nyama choma + Castle 2 kwa Tsh 10,000"></textarea>
         <button type="button" class="save" (click)="save()" [disabled]="busy()">Hifadhi</button>

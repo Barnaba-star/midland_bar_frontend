@@ -4,7 +4,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../Utils/enviroments/environment';
-import { CommissionDTO, PayStockAndPurchaseDTO, SaleOpenedDTO, BarBookingDTO, BarSalesDTO, BarServiceDTO, BarStaffDTO, SpendDTO, StaffCommissionDTO, StoreDTO, StockReceiptDTO, SalesOpened, StaffSellStaff, StaffSalesRow, StaffColleague, JackPoint, JackPointAward, JackPointProgress, StaffOrder, PaymentNoteRow, StaffHandover, DebtCustomer, DebtEntry, DebtReport, LoyaltyRule, LoyaltyCard } from './BarModel';
+import { CommissionDTO, PayStockAndPurchaseDTO, SaleOpenedDTO, BarBookingDTO, BarSalesDTO, BarServiceDTO, BarStaffDTO, SpendDTO, StaffCommissionDTO, StoreDTO, StockReceiptDTO, SalesOpened, StaffSellStaff, StaffSalesRow, StaffColleague, JackPoint, JackPointAward, JackPointProgress, StaffOrder, PaymentNoteRow, StaffHandover, DebtCustomer, LoyaltyRule, LoyaltyCard } from './BarModel';
 import { PageableParam, Response, ResponseList, ResponsePage } from '../Utils/models/responces';
 
 @Injectable({
@@ -494,11 +494,6 @@ payBill(dto: { salesOpenedUID: string; payments: { method: string; amount: numbe
   return this.http.post<Response<any>>(`${this.barURL}/payBill`, dto);
 }
 
-/** Every branch this login may use: today and yesterday's figures (owner dashboard). */
-findOwnerBranches(): Observable<ResponseList<any>> {
-  return this.http.get<ResponseList<any>>(`${this.barURL}/owner/branches`);
-}
-
 /* Suppliers, purchase orders, buying prices. */
 
 findSuppliers(): Observable<ResponseList<any>> { return this.http.get<ResponseList<any>>(`${this.barURL}/suppliers`); }
@@ -570,38 +565,9 @@ decideRefund(uid: string, approve: boolean, note?: string): Observable<Response<
   return this.http.post<Response<any>>(`${this.barURL}/refunds/${uid}/${approve ? 'approve' : 'reject'}`, approve ? {} : { note });
 }
 
-/* Madeni - customers who drink on credit. */
-
-/** Every credit customer with what they owe, their limit and since when, most owed first. */
+/** Registered customers with what is left of their offer - the Pay dialog's ofa row. */
 findDebtCustomers(): Observable<ResponseList<DebtCustomer>> {
   return this.http.get<ResponseList<DebtCustomer>>(`${this.barURL}/debt/customers`);
-}
-
-/** One customer's account: their row plus every line, newest first. */
-findDebtLedger(uid: string): Observable<Response<DebtCustomer & { entries: DebtEntry[] }>> {
-  return this.http.get<Response<DebtCustomer & { entries: DebtEntry[] }>>(`${this.barURL}/debt/customers/${uid}`);
-}
-
-/** Register (no uid) or edit a customer. The limit is kept only from a CEO or manager. */
-saveDebtCustomer(body: { name: string; phone: string; note?: string; creditLimit?: number; monthlyOffer?: number }, uid?: string): Observable<Response<DebtCustomer>> {
-  return uid
-    ? this.http.put<Response<DebtCustomer>>(`${this.barURL}/debt/customers/${uid}`, body)
-    : this.http.post<Response<DebtCustomer>>(`${this.barURL}/debt/customers`, body);
-}
-
-/** Money a customer brought in - in the cashier's open shift and cash-up. */
-payDebt(body: { customerUid: string; method: string; amount: number; tendered?: number; note?: string }): Observable<Response<DebtCustomer & { entries: DebtEntry[] }>> {
-  return this.http.post<Response<DebtCustomer & { entries: DebtEntry[] }>>(`${this.barURL}/debt/pay`, body);
-}
-
-/** CEO: give up on (part of) a debt, with the reason. */
-writeOffDebt(body: { customerUid: string; amount: number; reason: string }): Observable<Response<DebtCustomer & { entries: DebtEntry[] }>> {
-  return this.http.post<Response<DebtCustomer & { entries: DebtEntry[] }>>(`${this.barURL}/debt/writeOff`, body);
-}
-
-/** Charged, paid and written off in a period (DAY, WEEK, MONTH...), its lines, and what is owed now. */
-findDebtReport(filter: string): Observable<Response<DebtReport>> {
-  return this.http.get<Response<DebtReport>>(`${this.barURL}/debt/report/${filter}`);
 }
 
 /** Lines, payments, totals and who took the money - for the printed receipt. */
@@ -647,7 +613,7 @@ resetCustomerPin(customerUid: string): Observable<Response<any>> {
   return this.http.post<Response<any>>(`${this.barURL}/loyalty/customers/${customerUid}/resetPin`, {});
 }
 
-/** Madeni customers a bill can be noted to as ofa / deni: names and what is left. */
+/** Customers a bill can be noted to as ofa: names and what is left. */
 noteCustomers(method: string): Observable<ResponseList<{ uid: string; name: string; left: number }>> {
   return this.http.get<ResponseList<{ uid: string; name: string; left: number }>>(`${this.barURL}/bills/noteCustomers`, { params: { method } });
 }

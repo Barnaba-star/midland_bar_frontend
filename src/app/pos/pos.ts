@@ -143,13 +143,13 @@ menuItems: SidenavItem[] = [
     roles: this.allRoles,
   },
   {
-    // Customers who drink on credit - who owes what, and paying it back.
+    // Ofa (was Madeni na Ofa; debts taken out 2026-12-03): offers + Jack Point.
     label: 'MENU.DEBTS',
     icon: 'pay',
     route: '/pos/madeni', ui: 'MENU_DEBTS',
     permissions: ['VIEW_DEBT']
   },
-  // Jack Point (the waiters' game) lives only inside Madeni na Ofa - no menu of its own
+  // Jack Point (the waiters' game) lives only inside Ofa - no menu of its own
   // (owner, 2026-11-12 and 2026-11-28); /pos/jackPoint still opens it for old links.
   {
     label: this.reportLabel,
@@ -242,12 +242,6 @@ return this.visibility.filteredMenuItems(menu);
   // worth rendering.
 
   summary: any = null;
-  /** Every branch this login may use - today and yesterday (shown when there is more than one). */
-  branches: any[] = [];
-
-  branchTotal(key: 'today' | 'yesterday', field: string): number {
-    return this.branches.reduce((sum, b) => sum + (Number(b?.[key]?.[field]) || 0), 0);
-  }
   dashboardLoading = false;
 
   /** Trend geometry, computed once per load rather than per change detection pass. */
@@ -318,18 +312,6 @@ return this.visibility.filteredMenuItems(menu);
     if (!this.seesMoney) {
       return;
     }
-
-    // An owner with more than one bar: every branch side by side.
-    this.barService.findOwnerBranches().subscribe({
-      next: (response) => {
-        this.branches = response?.data ?? [];
-        this.cdr.markForCheck();
-      },
-      error: () => {
-        this.branches = [];
-        this.cdr.markForCheck();
-      }
-    });
 
     this.barService.findRevenueTrend(30).subscribe({
       next: (response) => {

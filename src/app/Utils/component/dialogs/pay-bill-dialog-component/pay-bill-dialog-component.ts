@@ -14,9 +14,6 @@ import { CustomerPin } from '../../customer-pin/customer-pin';
 /** The ways a bill can be paid - the same set the backend accepts. */
 export const PAYMENT_METHODS = ['cash', 'mpesa', 'tigopesa', 'airtelmoney', 'halopesa', 'bank'];
 
-/** Not money in: the part goes on a credit customer's account (Madeni). Online only - the limit is checked there. */
-export const CREDIT_METHOD = 'deni';
-
 /** Not money in: the bar gives this part free out of the customer's monthly offer (ofa). Online only. */
 export const OFFER_METHOD = 'ofa';
 
@@ -25,7 +22,7 @@ interface PaymentRow {
   amount: number | null;
   /** Cash only: what the customer handed over. */
   tendered: number | null;
-  /** Deni only: the customer it goes on. */
+  /** Ofa only: the customer it is for. */
   customerUid?: string;
 }
 
@@ -51,11 +48,10 @@ export class PayBillDialogComponent {
   private barService = inject(ServiceBarMethod);
   private cdr = inject(ChangeDetectorRef);
 
-  /** Deni is offered to whoever may see the debts, and only with internet. */
+  /** Ofa only with internet (debts / deni were taken out 2026-12-03). */
   readonly methods = this.auth.hasPermission('VIEW_DEBT') && this.offline.online()
-    ? [...PAYMENT_METHODS, CREDIT_METHOD, OFFER_METHOD]
+    ? [...PAYMENT_METHODS, OFFER_METHOD]
     : PAYMENT_METHODS;
-  readonly credit = CREDIT_METHOD;
   readonly offer = OFFER_METHOD;
   rows: PaymentRow[];
   error = '';
@@ -103,12 +99,8 @@ export class PayBillDialogComponent {
     this.cdr.markForCheck();
   }
 
-  /** Credit customers, fetched the first time a row turns to Deni. */
+  /** Customers with offers, fetched the first time a row turns to Ofa. */
   customers: DebtCustomer[] | null = null;
-  customerSearch = '';
-  /** Registering a customer on the spot (their limit is set by a CEO/manager). */
-  registering = false;
-  newCustomer = { name: '', phone: '' };
 
   constructor(
     /** method: start on this one (a bill noted "paid by phone"); note: that note, shown to check against. */
@@ -138,8 +130,8 @@ export class PayBillDialogComponent {
     }
     const start = data.method && this.methods.includes(data.method) ? data.method : 'cash';
     this.rows = [{ method: start, amount: data.total, tendered: null }];
-    // Noted ofa / deni at Staff Sell: that customer is already chosen.
-    if (start === CREDIT_METHOD || start === OFFER_METHOD) {
+    // Noted ofa at Staff Sell: that customer is already chosen.
+    if (start === OFFER_METHOD) {
       this.rows[0].customerUid = data.customerUid;
       this.loadCustomers();
     }
@@ -181,13 +173,12 @@ export class PayBillDialogComponent {
 
   get canPay(): boolean {
     return this.remaining === 0 && this.rows.every((r) => Number(r.amount) > 0 && (this.change(r) ?? 0) >= 0)
-      && this.rows.every((r) => r.method !== CREDIT_METHOD || this.creditOk(r))
       && this.rows.every((r) => r.method !== OFFER_METHOD || this.offerOk(r));
   }
 
-  /** A row turned to Deni: bring the customers in. */
+  /** A row turned to Ofa: bring the customers in. */
   methodChanged(row: PaymentRow): void {
-    if (row.method !== CREDIT_METHOD && row.method !== OFFER_METHOD) {
+    if (row.method !== OFFER_METHOD) {
       row.customerUid = undefined;
       return;
     }
@@ -200,11 +191,10 @@ export class PayBillDialogComponent {
     }
   }
 
-  private loadCustomers(pick?: (c: DebtCustomer[]) => void): void {
+  private loadCustomers(): void {
     this.barService.findDebtCustomers().subscribe({
       next: (res) => {
         this.customers = res?.data ?? [];
-        pick?.(this.customers);
         this.cdr.markForCheck();
       },
       error: () => {
@@ -214,20 +204,8 @@ export class PayBillDialogComponent {
     });
   }
 
-  get matchingCustomers(): DebtCustomer[] {
-    const q = this.customerSearch.trim().toLowerCase();
-    const digits = q.replace(/\D/g, '');
-    return (this.customers ?? []).filter((c) => !q || c.name.toLowerCase().includes(q) || (!!digits && c.phone.includes(digits)));
-  }
-
   customerOf(row: PaymentRow): DebtCustomer | undefined {
     return this.customers?.find((c) => c.uid === row.customerUid);
-  }
-
-  /** The customer is chosen and the part fits in what they may still owe. */
-  creditOk(row: PaymentRow): boolean {
-    const c = this.customerOf(row);
-    return !!c && c.creditLimit > 0 && (Number(row.amount) || 0) <= c.available;
   }
 
   /** The customer is chosen and the part fits in what is left of their offer this month. */
@@ -262,7 +240,7 @@ export class PayBillDialogComponent {
   /** Shown above the rows: "NAME has OFF offer - they pay REST". */
   offerNote: { off: number; rest: number } | null = null;
 
-  /** Ofa needs Deni/ofa methods to be offered here (with internet, VIEW_DEBT). */
+  /** Ofa needs the ofa method to be offered here (with internet, VIEW_DEBT). */
   private get offers(): boolean {
     return this.methods.includes(OFFER_METHOD);
   }
@@ -276,26 +254,6 @@ export class PayBillDialogComponent {
       return this.autoLeft.left;
     }
     return this.customerOf(row)?.offerLeft ?? 0;
-  }
-
-  /** Customers with an offer, for an ofa row. */
-  get offerCustomers(): DebtCustomer[] {
-    return this.matchingCustomers.filter((c) => (c.monthlyOffer ?? 0) > 0);
-  }
-
-  registerCustomer(row: PaymentRow): void {
-    const body = { name: this.newCustomer.name, phone: this.newCustomer.phone };
-    this.barService.saveDebtCustomer(body).subscribe({
-      next: (res) => {
-        const saved = res?.data;
-        if (saved) {
-          this.registering = false;
-          this.newCustomer = { name: '', phone: '' };
-          this.loadCustomers(() => (row.customerUid = saved.uid));
-        }
-        this.cdr.markForCheck();
-      },
-    });
   }
 
   pay(): void {
@@ -312,7 +270,7 @@ export class PayBillDialogComponent {
       this.error = 'PAY_BILL.ERR_TENDERED';
       return;
     }
-    if (this.rows.some((r) => r.method === CREDIT_METHOD || r.method === OFFER_METHOD) && !this.offline.online()) {
+    if (this.rows.some((r) => r.method === OFFER_METHOD) && !this.offline.online()) {
       this.error = 'PAY_BILL.ERR_CREDIT_OFFLINE';
       return;
     }
@@ -320,16 +278,12 @@ export class PayBillDialogComponent {
       this.error = 'PAY_BILL.ERR_OFFER';
       return;
     }
-    if (this.rows.some((r) => r.method === CREDIT_METHOD && !this.creditOk(r))) {
-      this.error = 'PAY_BILL.ERR_CREDIT';
-      return;
-    }
     this.dialogRef.close({
       payments: this.rows.map((r) => ({
         method: r.method,
         amount: Number(r.amount),
         tendered: this.change(r) !== null ? Number(r.tendered) : undefined,
-        customerUid: r.method === CREDIT_METHOD || r.method === OFFER_METHOD ? r.customerUid : undefined,
+        customerUid: r.method === OFFER_METHOD ? r.customerUid : undefined,
       })),
     });
   }

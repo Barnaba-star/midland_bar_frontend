@@ -10,7 +10,7 @@ import { AlertService } from '../../Utils/services/alert';
 /**
  * The branch's customer loyalty rule, set by the boss, manager or cashier:
  * a bill of at least this much, this many of them within so many days, earn
- * this much ofa. Shown at the top of Madeni.
+ * this much ofa. Shown on the Ofa page.
  */
 @Component({
   selector: 'app-loyalty-rule',

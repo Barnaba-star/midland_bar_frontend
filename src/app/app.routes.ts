@@ -224,7 +224,7 @@ export const routes: Routes = [
         loadComponent:()=>import('./pos/burudani-setting/burudani-page').then(m=>m.BurudaniPage)
       },
       {
-        // Customers' debts: CEO, MANAGER and CASHIER (VIEW_DEBT on the backend).
+        // Ofa (was Madeni na Ofa; debts taken out 2026-12-03). Path kept for old links and ticks.
         path: 'madeni',
         canActivate: [uiGate('MENU_DEBTS', '/pos', posNoStoreKeeperGuard)],
         loadComponent:()=>import('./pos/debts/debts').then(m=>m.Debts)

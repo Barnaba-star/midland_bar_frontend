@@ -111,7 +111,7 @@
                          [attr.aria-label]="'BILL_NICKNAME.LABEL' | translate" />
                 </label>
 
-                <!-- How the bill is paid: cash by default; phone (name), ofa or deni (Madeni customer + code). -->
+                <!-- How the bill is paid: cash by default; phone (name) or ofa (customer + PIN). -->
                 @if (sale.paymentNoteMethod) {
                   <button type="button" class="pay-note on" (click)="openPaymentNote(sale)">
                     <mat-icon>{{ noteIcon(sale.paymentNoteMethod) }}</mat-icon>

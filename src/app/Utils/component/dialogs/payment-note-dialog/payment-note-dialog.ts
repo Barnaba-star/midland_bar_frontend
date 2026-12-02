@@ -12,13 +12,13 @@ import { CustomerPin } from '../../customer-pin/customer-pin';
 
 /** The ways a customer can pay without handing over cash. */
 export const NOTE_METHODS = ['mpesa', 'tigopesa', 'airtelmoney', 'halopesa', 'bank'];
-/** Not money: a Madeni customer's monthly offer, or their credit. */
-export const CUSTOMER_NOTE_METHODS = ['ofa', 'deni'];
+/** Not money: a registered customer's offer (deni was taken out 2026-12-03). */
+export const CUSTOMER_NOTE_METHODS = ['ofa'];
 
 /**
  * How the customer pays an unpaid bill, for the cashier at handover. Cash is
  * the default (no note). Phone/bank: method + the name the money came from.
- * Ofa / deni: the customer types their phone + own PIN. A bill at or over
+ * Ofa: the customer types their phone + own PIN. A bill at or over
  * the branch's loyalty amount asks "does the customer have a code?" so it
  * counts towards their reward. Marks nothing paid. Closes with the bill.
  */

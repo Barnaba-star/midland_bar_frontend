@@ -126,7 +126,7 @@ export class CatalogSetting implements OnInit {
       unit: f.method === 'LADDER' ? f.unit : (f.unit && f.unit !== 'Chupa' ? f.unit : 'Kilo'),
       packUnit: null,
       unitsPerPack: 1,
-      cutPieces: f.cutPieces?.length ? f.cutPieces : [{ name: '', min: null, max: null }],
+      cutPieces: f.cutPieces?.length ? f.cutPieces : [],
       ladder: f.ladder?.length ? f.ladder : [{ name: '', per: 1 }],
     };
   }
@@ -244,7 +244,6 @@ export class CatalogSetting implements OnInit {
       return { ...base, ladder, cutPieces: null };
     }
     const cutPieces = (f.cutPieces || []).filter((p) => p.name?.trim()).map((p) => ({ uid: null, name: p.name.trim(), min: p.min || null, max: p.max || null }));
-    if (!cutPieces.length) return this.translate.instant('CATALOG.PIECES_REQUIRED');
     if (cutPieces.some((p) => p.min && p.max && p.min > p.max)) return this.translate.instant('CATALOG.PIECE_RANGE_BAD');
     return { ...base, method: 'CUT', unit: f.unit?.trim() || 'Kilo', cutPieces, ladder: null };
   }

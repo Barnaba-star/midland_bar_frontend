@@ -58,6 +58,9 @@ export class CutPiecesDialog implements OnInit {
   readonly price = signal<number | null>(null);
   readonly category = signal('FOOD');
   readonly template = signal('');
+  /** Mipangilio's malighafi (owner, 2026-12-03): picked, name and unit come from there. */
+  readonly catalog = signal<{ uid: string; name: string; unit: string; added: boolean }[]>([]);
+  readonly catalogUid = signal<string | null>(null);
   readonly units = ['Kilo', 'Lita', 'Mfuko', 'Kipande'];
   readonly categories = [
     { value: 'FOOD', label: 'CUT.CAT_FOOD' },
@@ -92,8 +95,28 @@ export class CutPiecesDialog implements OnInit {
     this.rows.set(t.pieces.map((p) => ({ name: p.startsWith('CUT.') ? this.translate.instant(p) : p, min: null, max: null })));
   }
 
+  pickCatalog(c: { uid: string; name: string; unit: string }): void {
+    this.catalogUid.set(c.uid);
+    this.name.set(c.name);
+    this.unit.set(c.unit || 'Kilo');
+  }
+
+  typeOwn(): void {
+    if (this.catalogUid()) this.name.set('');
+    this.catalogUid.set(null);
+  }
+
   ngOnInit(): void {
-    if (!this.data.cutSource) return;
+    if (this.isNew) {
+      this.cuts.catalog().subscribe({ next: (r) => this.catalog.set(r.data || []) });
+      return;
+    }
+    // No pieces yet: open straight on the Huduma to pick from.
+    if (!this.data.cutSource) {
+      this.rows.set([]);
+      this.togglePicker();
+      return;
+    }
     this.loading.set(true);
     this.cuts.items().subscribe({
       next: (r) => {
@@ -169,7 +192,7 @@ export class CutPiecesDialog implements OnInit {
         return;
       }
       this.saving.set(true);
-      this.cuts.create({ name, unit: this.unit(), buyingPrice: this.price(), category: this.category(), pieces }).subscribe({
+      this.cuts.create({ name, unit: this.unit(), buyingPrice: this.price(), category: this.category(), pieces: [], catalogUid: this.catalogUid() }).subscribe({
         next: (r) => {
           this.saving.set(false);
           if (r.data) this.ref.close(r.data.name || name);

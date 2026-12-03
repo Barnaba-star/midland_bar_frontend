@@ -67,12 +67,12 @@
             </div>
             @if (form()?.rawUid !== item.uid) {
               <div class="item-actions">
-                @if (canSetup) {
+                @if (canSetup && item.pieces.length) {
                   <button type="button" class="btn-ghost" (click)="editPieces(item)">
                     <mat-icon>tune</mat-icon>{{ 'CUT.PIECES_BTN' | translate }}
                   </button>
                 }
-                @if (canCut) {
+                @if (canCut && item.pieces.length) {
                   <button type="button" class="btn-main" (click)="open(item)">
                     <mat-icon>content_cut</mat-icon>{{ 'CUT.CUT_BTN' | translate }}
                   </button>
@@ -91,7 +91,14 @@
                   @if (rangeText(p, unitOf(item)); as r) { <small>{{ r }}</small> }
                 </div>
               } @empty {
-                <p class="muted">{{ 'CUT.NO_PIECES' | translate }}</p>
+                <div class="no-pieces">
+                  <p class="muted">{{ 'CUT.NO_PIECES' | translate }}</p>
+                  @if (canSetup) {
+                    <button type="button" class="btn-main" (click)="editPieces(item)">
+                      <mat-icon>restaurant_menu</mat-icon>{{ 'CUT.PICK_PIECES' | translate }}
+                    </button>
+                  }
+                </div>
               }
             </div>
           } @else {

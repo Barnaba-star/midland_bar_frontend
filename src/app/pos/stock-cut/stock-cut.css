@@ -436,3 +436,10 @@
   color: #a5671a;
   font-weight: 600;
 }
+
+.no-pieces {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}

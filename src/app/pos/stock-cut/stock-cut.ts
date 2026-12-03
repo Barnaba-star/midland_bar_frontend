@@ -79,7 +79,7 @@ export class StockCutPage implements OnInit {
   editPieces(item: CutItem): void {
     this.dialog.open(CutPiecesDialog, {
       width: '680px', maxWidth: '96vw', autoFocus: false,
-      data: { rawUid: item.uid, rawName: item.name, cutSource: true },
+      data: { rawUid: item.uid, rawName: item.name, cutSource: !!item.pieces?.length },
     }).afterClosed().subscribe((changed?: boolean) => {
       if (changed) this.loadItems();
     });

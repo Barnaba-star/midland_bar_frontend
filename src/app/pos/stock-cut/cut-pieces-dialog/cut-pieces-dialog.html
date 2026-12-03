@@ -19,18 +19,23 @@
   } @else {
     <div class="list">
       @if (isNew) {
-        <span class="form-label">{{ 'CUT.TEMPLATES' | translate }}</span>
-        <div class="templates">
-          @for (t of templates; track t.key) {
-            <button type="button" class="chip" [class.on]="template() === t.key" (click)="useTemplate(t.key)">{{ t.label | translate }}</button>
-          }
-        </div>
+        @if (catalog().length) {
+          <span class="form-label">{{ 'CUT.FROM_SETTINGS' | translate }}</span>
+          <div class="templates">
+            @for (c of catalog(); track c.uid) {
+              <button type="button" class="chip" [class.on]="catalogUid() === c.uid" [disabled]="c.added" (click)="pickCatalog(c)">
+                {{ c.name }} · {{ c.unit }}@if (c.added) { ✓ }
+              </button>
+            }
+            <button type="button" class="chip" [class.on]="!catalogUid()" (click)="typeOwn()">{{ 'CUT.TYPE_OWN' | translate }}</button>
+          </div>
+        }
         <div class="raw-grid">
           <label class="wide">{{ 'CUT.RAW_NAME' | translate }}
-            <input [ngModel]="name()" (ngModelChange)="name.set($event)" placeholder="Mahindi ya Bisi" />
+            <input [ngModel]="name()" (ngModelChange)="name.set($event)" placeholder="Ulezi" [readonly]="!!catalogUid()" />
           </label>
           <label>{{ 'CUT.RAW_UNIT' | translate }}
-            <select [ngModel]="unit()" (ngModelChange)="unit.set($event)">
+            <select [ngModel]="unit()" (ngModelChange)="unit.set($event)" [disabled]="!!catalogUid()">
               @for (u of units; track u) { <option [value]="u">{{ u }}</option> }
             </select>
           </label>
@@ -43,8 +48,8 @@
             <input type="number" min="0" inputmode="numeric" [ngModel]="price()" (ngModelChange)="price.set($event === '' || $event === null ? null : +$event)" />
           </label>
         </div>
-        <span class="form-label">{{ 'CUT.PIECES_LABEL' | translate }} · {{ 'CUT.PIECES_SUB' | translate: { unit: unit() } }}</span>
-      }
+        <small class="tip">{{ 'CUT.NEW_TIP' | translate }}</small>
+      } @else {
       @for (r of rows(); track $index; let i = $index) {
         <div class="price-row piece-row">
           <label>{{ 'CATALOG.PIECE_NAME' | translate }}
@@ -92,6 +97,7 @@
         </div>
       }
       <small class="tip">{{ 'CUT.PIECES_TIP' | translate }}</small>
+      }
     </div>
   }
 

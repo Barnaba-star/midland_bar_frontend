@@ -30,6 +30,8 @@ export interface CutItem {
   stock: number;
   stockText: string;
   buyingPrice?: number | null;
+  /** False: a store malighafi with no pieces picked yet (owner, 2026-12-03). */
+  cutSource?: boolean;
   pieces: CutPieceStock[];
 }
 
@@ -100,8 +102,13 @@ export class StockCutService {
     return this.http.post<Response<any>>(`${this.url}/pieces`, { rawUid, pieces });
   }
 
+  /** The main office's malighafi to pick from in Ongeza malighafi. */
+  catalog(): Observable<ResponseList<{ uid: string; name: string; unit: string; added: boolean }>> {
+    return this.http.get<ResponseList<{ uid: string; name: string; unit: string; added: boolean }>>(`${this.url}/catalog`);
+  }
+
   /** Kugawanya > Ongeza malighafi: a raw material and its pieces in one step (SAVE_SERVICE or SAVE_STORE). */
-  create(body: { name: string; unit: string; buyingPrice?: number | null; category?: string; pieces: { name: string; min?: number | null; max?: number | null; serviceUid?: string | null }[] }): Observable<Response<CutItem>> {
+  create(body: { name: string; unit: string; buyingPrice?: number | null; category?: string; pieces: { name: string; min?: number | null; max?: number | null; serviceUid?: string | null }[]; catalogUid?: string | null }): Observable<Response<CutItem>> {
     return this.http.post<Response<CutItem>>(`${this.url}/new`, body);
   }
 

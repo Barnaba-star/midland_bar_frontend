@@ -3517,7 +3517,10 @@
     "BRAND": "Brand",
     "DRINK_TYPE": "Type",
     "TASTE": "Taste notes",
-    "TASTE_PH": "e.g. lime taste, a little sour, very fizzy"
+    "TASTE_PH": "e.g. lime taste, a little sour, very fizzy",
+    "IMPORT": "Upload Excel",
+    "IMPORTING": "Uploading...",
+    "IMPORT_DONE": "Excel read: {{rows}} rows, {{added}} new drinks, {{skipped}} already there."
   },
   "CUT": {
     "TITLE": "Cutting raw materials",

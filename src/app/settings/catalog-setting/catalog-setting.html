@@ -4,12 +4,23 @@
       <h2>{{ 'CATALOG.TITLE' | translate }}</h2>
       <p>{{ 'CATALOG.SUBTITLE' | translate }}</p>
     </div>
+    @if (canEdit && !form() && !mg() && view() === 'HUDUMA') {
+      <!-- A drinks catalog Excel adds its drinks (owner, 2026-12-04). -->
+      <input #excelFile type="file" accept=".xlsx" hidden (change)="uploadExcel($any($event.target))" />
+      <button type="button" class="primary-btn ghost" [disabled]="importing()" (click)="excelFile.click()">
+        <mat-icon>upload_file</mat-icon> {{ (importing() ? 'CATALOG.IMPORTING' : 'CATALOG.IMPORT') | translate }}
+      </button>
+    }
     @if (canEdit && !form() && !mg() && view() !== 'VIPIMO') {
       <button type="button" class="primary-btn" (click)="add()">
         <mat-icon>add</mat-icon> {{ (view() === 'MALIGHAFI' ? 'CATALOG.ADD_KIPIMO' : view() === 'MAPISHI' ? 'CATALOG.ADD_DISH' : view() === 'MGAWANYO' ? 'CATALOG.ADD_MG' : 'CATALOG.ADD') | translate }}
       </button>
     }
   </div>
+
+  @if (importNote(); as n) {
+    <p class="import-note">{{ n }}</p>
+  }
 
   <!-- Huduma na Malighafi (owner, 2026-12-03): one tab at a time. -->
   <div class="cat-tabs" role="group">

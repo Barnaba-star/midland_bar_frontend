@@ -141,6 +141,13 @@ export class CatalogService {
     return this.http.get<ResponseList<CatalogItem>>(`${this.url}/items`);
   }
 
+  /** A drinks catalog Excel (.xlsx) into Huduma; already-there drinks are skipped. */
+  importExcel(file: File): Observable<Response<{ rows: number; added: number; skipped: number }>> {
+    const form = new FormData();
+    form.append('file', file);
+    return this.http.post<Response<{ rows: number; added: number; skipped: number }>>(`${this.url}/import`, form);
+  }
+
   save(item: CatalogItem): Observable<Response<CatalogItem>> {
     return this.http.post<Response<CatalogItem>>(`${this.url}/save`, item);
   }

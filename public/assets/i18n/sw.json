@@ -3517,7 +3517,10 @@
     "BRAND": "Brand",
     "DRINK_TYPE": "Aina",
     "TASTE": "Maelezo ya ladha",
-    "TASTE_PH": "Mfano: ladha ya ndimu, chachu kidogo, gesi nyingi"
+    "TASTE_PH": "Mfano: ladha ya ndimu, chachu kidogo, gesi nyingi",
+    "IMPORT": "Pakia Excel",
+    "IMPORTING": "Inapakia...",
+    "IMPORT_DONE": "Excel imesomwa: mistari {{rows}}, vinywaji vipya {{added}}, vilivyokuwepo tayari {{skipped}}."
   },
   "CUT": {
     "TITLE": "Kugawanya malighafi",

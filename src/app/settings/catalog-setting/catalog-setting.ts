@@ -98,6 +98,31 @@ export class CatalogSetting implements OnInit {
     this.canEdit = auth.canSee('BTN_CATALOG_EDIT', () => ['ROOT', 'DIRECTOR', 'ADMIN'].some((r) => auth.hasRole(r)));
   }
 
+  /** "Pakia Excel" (owner, 2026-12-04): busy, and what the last upload did. */
+  readonly importing = signal(false);
+  readonly importNote = signal<string | null>(null);
+
+  uploadExcel(input: HTMLInputElement): void {
+    const file = input.files?.[0];
+    input.value = '';
+    if (!file || this.importing()) {
+      return;
+    }
+    this.importing.set(true);
+    this.importNote.set(null);
+    this.catalog.importExcel(file).subscribe({
+      next: (res) => {
+        this.importing.set(false);
+        const r = res?.data;
+        if (r) {
+          this.importNote.set(this.translate.instant('CATALOG.IMPORT_DONE', { added: r.added, skipped: r.skipped, rows: r.rows }));
+          this.load();
+        }
+      },
+      error: () => this.importing.set(false),
+    });
+  }
+
   ngOnInit(): void {
     this.load();
     this.loadGroups();

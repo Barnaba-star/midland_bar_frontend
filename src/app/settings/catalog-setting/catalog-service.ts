@@ -17,6 +17,22 @@ export interface CatalogCutPiece {
   name: string;
   min?: number | null;
   max?: number | null;
+  /** Mgawanyo (owner, 2026-12-03): the Huduma this piece goes to. */
+  serviceCatalogUid?: string | null;
+}
+
+/** Huduma na Malighafi > Huduma: a group (Vinywaji, Chakula...) on one base kind. */
+export interface CatalogGroup {
+  uid?: string;
+  name: string;
+  baseCategory: string;
+  sortOrder?: number | null;
+}
+
+/** Huduma na Malighafi > Vipimo: a scale (Kilo, Portion, Mshikaki). */
+export interface CatalogScale {
+  uid?: string;
+  name: string;
 }
 
 /** One kipimo a dish takes per sale: 3 x Mshikaki of Nyama (owner, 2026-11-15). */
@@ -50,6 +66,8 @@ export interface CatalogItem {
   cutPieces?: CatalogCutPiece[] | null;
   /** MAPISHI only: the vipimo one sale takes, the main one first. */
   recipe?: RecipePart[] | null;
+  /** Huduma: its group. */
+  groupUid?: string | null;
 }
 
 /** The same drink as one branch sees it, with its prices there if it sells it. */
@@ -125,6 +143,30 @@ export class CatalogService {
 
   remove(uid: string): Observable<Response<CatalogItem>> {
     return this.http.post<Response<CatalogItem>>(`${this.url}/delete/${uid}`, {});
+  }
+
+  groups(): Observable<ResponseList<CatalogGroup>> {
+    return this.http.get<ResponseList<CatalogGroup>>(`${this.url}/groups`);
+  }
+
+  saveGroup(g: CatalogGroup): Observable<Response<CatalogGroup>> {
+    return this.http.post<Response<CatalogGroup>>(`${this.url}/groups/save`, g);
+  }
+
+  removeGroup(uid: string): Observable<Response<CatalogGroup>> {
+    return this.http.post<Response<CatalogGroup>>(`${this.url}/groups/delete/${uid}`, {});
+  }
+
+  scales(): Observable<ResponseList<CatalogScale>> {
+    return this.http.get<ResponseList<CatalogScale>>(`${this.url}/scales`);
+  }
+
+  saveScale(x: CatalogScale): Observable<Response<CatalogScale>> {
+    return this.http.post<Response<CatalogScale>>(`${this.url}/scales/save`, x);
+  }
+
+  removeScale(uid: string): Observable<Response<CatalogScale>> {
+    return this.http.post<Response<CatalogScale>>(`${this.url}/scales/delete/${uid}`, {});
   }
 
   forBranch(): Observable<ResponseList<BranchCatalogItem>> {

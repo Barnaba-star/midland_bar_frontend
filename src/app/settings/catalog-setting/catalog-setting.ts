@@ -6,7 +6,18 @@ import { MatIconModule } from '@angular/material/icon';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Authentication } from '../../Utils/services/authentication';
 import { ConfirmDeleteDialogComponent } from '../../Utils/component/dialogs/confirm-delete-dialog-component/confirm-delete-dialog-component';
-import { CatalogCutPiece, CatalogItem, CatalogRung, CatalogService, RecipePart, kipimoMeasures, kipimoSummary } from './catalog-service';
+import { CatalogCutPiece, CatalogGroup, CatalogItem, CatalogRung, CatalogScale, CatalogService, RecipePart, kipimoMeasures, kipimoSummary } from './catalog-service';
+
+type View = 'HUDUMA' | 'MALIGHAFI' | 'VIPIMO' | 'MAPISHI' | 'MGAWANYO';
+const DRINK_BASES = ['DRINK', 'JUICE'];
+const HUDUMA_BASES = ['DRINK', 'JUICE', 'FOOD', 'SHISHA', 'POOL'];
+
+/** Mgawanyo being written: a malighafi, what it is bought by, what it splits into and where each goes. */
+interface MgForm {
+  kipimoUid: string;
+  unit: string;
+  pieces: CatalogCutPiece[];
+}
 
 /**
  * Settings > Vinywaji (owner, 2026-11-14): the main office describes each
@@ -35,21 +46,41 @@ export class CatalogSetting implements OnInit {
   readonly form = signal<CatalogItem | null>(null);
   readonly saving = signal(false);
   readonly error = signal('');
-  /** Vinywaji (drinks and juice) or Vipimo (stock items) - one tab at a time. */
-  readonly view = signal<'DRINKS' | 'VIPIMO' | 'MAPISHI'>('DRINKS');
+  /**
+   * Huduma na Malighafi (owner, 2026-12-03): Huduma (in groups), Malighafi,
+   * Vipimo (scales), Mapishi and Mgawanyo - one tab at a time.
+   */
+  readonly view = signal<View>('HUDUMA');
+  readonly groups = signal<CatalogGroup[]>([]);
+  readonly group = signal<string>('');
+  readonly groupForm = signal<CatalogGroup | null>(null);
+  readonly scales = signal<CatalogScale[]>([]);
+  readonly scaleName = signal('');
+  readonly scaleEdit = signal<CatalogScale | null>(null);
+  readonly mg = signal<MgForm | null>(null);
+  readonly bases = HUDUMA_BASES;
 
   /** ROOT, DIRECTOR and ADMIN keep the list; STAFF only reads it. */
   readonly canEdit: boolean;
 
-  readonly drinkCount = computed(() => this.items().filter((c) => this.tab(c) === 'DRINKS').length);
+  readonly hudumaCount = computed(() => this.items().filter((c) => this.tab(c) === 'HUDUMA').length);
   readonly kipimoCount = computed(() => this.items().filter((c) => c.category === 'KIPIMO').length);
+  /** The malighafi that are cut (not a fixed ladder) - what Mgawanyo is about. */
+  readonly cutMalighafi = computed(() => this.items().filter((c) => c.category === 'KIPIMO' && c.method !== 'LADDER'));
+  readonly mgCount = computed(() => this.cutMalighafi().filter((c) => (c.cutPieces || []).length).length);
+  /** The Huduma a piece can go to. */
+  readonly huduma = computed(() => this.items().filter((c) => HUDUMA_BASES.includes(c.category || 'DRINK')));
+  readonly currentGroup = computed(() => this.groups().find((g) => g.uid === this.group()) || null);
   readonly dishCount = computed(() => this.items().filter((c) => c.category === 'MAPISHI').length);
   /** The vipimo a dish can be made from. */
   readonly vipimo = computed(() => this.items().filter((c) => c.category === 'KIPIMO'));
 
   readonly shown = computed(() => {
     const q = this.search().trim().toLowerCase();
-    const list = this.items().filter((c) => this.tab(c) === this.view());
+    const v = this.view() === 'MGAWANYO' ? 'MALIGHAFI' : this.view();
+    let list = this.items().filter((c) => this.tab(c) === v);
+    if (v === 'MALIGHAFI' && this.view() === 'MGAWANYO') list = list.filter((c) => c.method !== 'LADDER');
+    if (v === 'HUDUMA' && this.group()) list = list.filter((c) => this.groupOf(c) === this.group());
     if (!q) return list;
     return list.filter((c) =>
       [c.name, c.flavour, c.size, c.barcode, c.packBarcode, c.qrCode].some((v) => (v || '').toLowerCase().includes(q)));
@@ -67,6 +98,215 @@ export class CatalogSetting implements OnInit {
 
   ngOnInit(): void {
     this.load();
+    this.loadGroups();
+    this.loadScales();
+  }
+
+  loadGroups(): void {
+    this.catalog.groups().subscribe({
+      next: (r) => {
+        this.groups.set(r.data || []);
+        if (!this.group() || !this.groups().some((g) => g.uid === this.group())) this.group.set(this.groups()[0]?.uid || '');
+      },
+    });
+  }
+
+  loadScales(): void {
+    this.catalog.scales().subscribe({ next: (r) => this.scales.set(r.data || []) });
+  }
+
+  /** The group a Huduma shows in: its own, else the first group of its kind. */
+  groupOf(c: CatalogItem): string {
+    if (c.groupUid && this.groups().some((g) => g.uid === c.groupUid)) return c.groupUid;
+    return this.groups().find((g) => g.baseCategory === (c.category || 'DRINK'))?.uid || '';
+  }
+
+  groupCount(uid: string): number {
+    return this.items().filter((c) => this.tab(c) === 'HUDUMA' && this.groupOf(c) === uid).length;
+  }
+
+  groupName(uid: string | null | undefined): string {
+    return this.groups().find((g) => g.uid === uid)?.name || '';
+  }
+
+  baseLabel(b: string): string {
+    return this.translate.instant('CATALOG.BASE_' + b);
+  }
+
+  setView(v: View): void {
+    this.view.set(v);
+    this.form.set(null);
+    this.mg.set(null);
+    this.groupForm.set(null);
+  }
+
+  // ------------------------------------------------------------ groups
+
+  newGroup(): void {
+    this.error.set('');
+    this.groupForm.set({ name: '', baseCategory: 'FOOD' });
+  }
+
+  editGroup(): void {
+    const g = this.currentGroup();
+    if (g) {
+      this.error.set('');
+      this.groupForm.set({ ...g });
+    }
+  }
+
+  patchGroup(field: keyof CatalogGroup, value: any): void {
+    const g = this.groupForm();
+    if (g) this.groupForm.set({ ...g, [field]: value });
+  }
+
+  saveGroup(): void {
+    const g = this.groupForm();
+    if (!g || this.saving()) return;
+    this.saving.set(true);
+    this.catalog.saveGroup(g).subscribe({
+      next: (r) => {
+        this.saving.set(false);
+        if (r.data) {
+          this.groupForm.set(null);
+          this.group.set(r.data.uid || '');
+          this.loadGroups();
+        } else this.error.set(r.message || '');
+      },
+      error: () => this.saving.set(false),
+    });
+  }
+
+  removeGroup(): void {
+    const g = this.currentGroup();
+    if (!g?.uid) return;
+    this.catalog.removeGroup(g.uid).subscribe((r) => {
+      if (r.data) {
+        this.group.set('');
+        this.loadGroups();
+      } else this.error.set(r.message || '');
+    });
+  }
+
+  // ------------------------------------------------------------ vipimo (scales)
+
+  saveScale(): void {
+    const name = this.scaleName().trim();
+    if (!name || this.saving()) return;
+    const edit = this.scaleEdit();
+    this.saving.set(true);
+    this.catalog.saveScale({ uid: edit?.uid, name }).subscribe({
+      next: (r) => {
+        this.saving.set(false);
+        if (r.data) {
+          this.scaleName.set('');
+          this.scaleEdit.set(null);
+          this.error.set('');
+          this.loadScales();
+        } else this.error.set(r.message || '');
+      },
+      error: () => this.saving.set(false),
+    });
+  }
+
+  hasScale(name: string | null | undefined): boolean {
+    return this.scales().some((x) => x.name === name);
+  }
+
+  editScale(x: CatalogScale): void {
+    this.scaleEdit.set(x);
+    this.scaleName.set(x.name);
+  }
+
+  removeScale(x: CatalogScale): void {
+    if (x.uid) this.catalog.removeScale(x.uid).subscribe(() => this.loadScales());
+  }
+
+  // ------------------------------------------------------------ mgawanyo
+
+  /** "Kilo → Mshikaki (Mshikaki Nyama), Portion" */
+  mgText(c: CatalogItem): string {
+    const pieces = (c.cutPieces || []).map((p) => {
+      const h = p.serviceCatalogUid ? this.huduma().find((x) => x.uid === p.serviceCatalogUid) : null;
+      return h ? `${p.name} (${this.label(h)})` : p.name;
+    });
+    return pieces.length ? `${c.unit || 'Kilo'} → ${pieces.join(', ')}` : '';
+  }
+
+  hudumaName(uid?: string | null): string {
+    const h = uid ? this.huduma().find((x) => x.uid === uid) : null;
+    return h ? this.label(h) : '';
+  }
+
+  newMg(): void {
+    this.error.set('');
+    const first = this.cutMalighafi().find((c) => !(c.cutPieces || []).length) || this.cutMalighafi()[0];
+    this.mg.set({ kipimoUid: first?.uid || '', unit: first?.unit || 'Kilo', pieces: first?.cutPieces?.length ? first.cutPieces.map((p) => ({ ...p })) : [{ name: '', min: null, max: null, serviceCatalogUid: null }] });
+  }
+
+  editMg(c: CatalogItem): void {
+    this.error.set('');
+    this.mg.set({ kipimoUid: c.uid || '', unit: c.unit || 'Kilo', pieces: (c.cutPieces || []).length ? (c.cutPieces || []).map((p) => ({ ...p })) : [{ name: '', min: null, max: null, serviceCatalogUid: null }] });
+  }
+
+  mgPick(uid: string): void {
+    const c = this.items().find((x) => x.uid === uid);
+    const m = this.mg();
+    if (!m) return;
+    this.mg.set({ kipimoUid: uid, unit: c?.unit || 'Kilo', pieces: c?.cutPieces?.length ? c.cutPieces.map((p) => ({ ...p })) : m.pieces });
+  }
+
+  mgPatch(field: 'unit', value: string): void {
+    const m = this.mg();
+    if (m) this.mg.set({ ...m, [field]: value });
+  }
+
+  mgPiece(i: number, field: keyof CatalogCutPiece, value: any): void {
+    const m = this.mg();
+    if (!m) return;
+    const v = field === 'name' || field === 'serviceCatalogUid' ? (value || null) : this.num(value);
+    this.mg.set({ ...m, pieces: m.pieces.map((p, j) => (j === i ? { ...p, [field]: field === 'name' ? (value || '') : v } : p)) });
+  }
+
+  mgAdd(): void {
+    const m = this.mg();
+    if (m) this.mg.set({ ...m, pieces: [...m.pieces, { name: '', min: null, max: null, serviceCatalogUid: null }] });
+  }
+
+  mgRemove(i: number): void {
+    const m = this.mg();
+    if (m) this.mg.set({ ...m, pieces: m.pieces.filter((_, j) => j !== i) });
+  }
+
+  saveMg(): void {
+    const m = this.mg();
+    if (!m || this.saving()) return;
+    const k = this.items().find((x) => x.uid === m.kipimoUid);
+    if (!k) {
+      this.error.set(this.translate.instant('CATALOG.MG_PICK_RAW'));
+      return;
+    }
+    const pieces = m.pieces.filter((p) => p.name?.trim()).map((p) => ({ uid: null, name: p.name.trim(), min: p.min || null, max: p.max || null, serviceCatalogUid: p.serviceCatalogUid || null }));
+    if (!pieces.length) {
+      this.error.set(this.translate.instant('CATALOG.PIECES_REQUIRED'));
+      return;
+    }
+    if (pieces.some((p) => p.min && p.max && p.min > p.max)) {
+      this.error.set(this.translate.instant('CATALOG.PIECE_RANGE_BAD'));
+      return;
+    }
+    this.saving.set(true);
+    this.catalog.save({ ...k, category: 'KIPIMO', method: 'CUT', unit: m.unit || 'Kilo', cutPieces: pieces, ladder: null, packUnit: null, unitsPerPack: 1, packBarcode: null }).subscribe({
+      next: (r) => {
+        this.saving.set(false);
+        if (r.data) {
+          this.mg.set(null);
+          this.error.set('');
+          this.load();
+        } else this.error.set(r.message || '');
+      },
+      error: () => this.saving.set(false),
+    });
   }
 
   load(): void {
@@ -77,8 +317,12 @@ export class CatalogSetting implements OnInit {
     });
   }
 
-  private tab(c: CatalogItem): 'DRINKS' | 'VIPIMO' | 'MAPISHI' {
-    return c.category === 'KIPIMO' ? 'VIPIMO' : c.category === 'MAPISHI' ? 'MAPISHI' : 'DRINKS';
+  private tab(c: CatalogItem): View {
+    return c.category === 'KIPIMO' ? 'MALIGHAFI' : c.category === 'MAPISHI' ? 'MAPISHI' : 'HUDUMA';
+  }
+
+  isDrink(c: CatalogItem): boolean {
+    return DRINK_BASES.includes(c.category || 'DRINK');
   }
 
   label(c: CatalogItem): string {
@@ -86,14 +330,19 @@ export class CatalogSetting implements OnInit {
   }
 
   packText(c: CatalogItem): string {
-    if (c.category === 'KIPIMO') return kipimoSummary(c, this.translate.instant('CATALOG.CUT_WORD'));
+    if (c.category === 'KIPIMO') return c.method === 'LADDER' ? kipimoSummary(c, '') : (this.mgText(c) || this.translate.instant('CATALOG.NO_MG'));
     if (c.category === 'MAPISHI') return this.recipeText(c);
+    if (!this.isDrink(c)) return c.unit || '';
     return c.packUnit ? `${c.unitsPerPack} ${c.unit || ''} / ${c.packUnit}` : (c.unit || '');
   }
 
   add(): void {
     this.error.set('');
-    if (this.view() === 'VIPIMO') {
+    if (this.view() === 'MGAWANYO') {
+      this.newMg();
+      return;
+    }
+    if (this.view() === 'MALIGHAFI') {
       this.form.set(this.asKipimo({ name: '', flavour: '', size: '', barcode: '', packBarcode: '', qrCode: '' }));
       return;
     }
@@ -101,7 +350,23 @@ export class CatalogSetting implements OnInit {
       this.form.set(this.asDish({ name: '', flavour: '', size: '', barcode: '', packBarcode: '', qrCode: '' }));
       return;
     }
-    this.form.set({ name: '', flavour: '', size: '', category: 'DRINK', unit: 'Chupa', packUnit: 'Kreti', unitsPerPack: 24, barcode: '', packBarcode: '', qrCode: '' });
+    const g = this.currentGroup();
+    const base = g?.baseCategory || 'DRINK';
+    this.form.set(DRINK_BASES.includes(base)
+      ? { name: '', flavour: '', size: '', category: base, groupUid: g?.uid || null, unit: 'Chupa', packUnit: 'Kreti', unitsPerPack: 24, barcode: '', packBarcode: '', qrCode: '' }
+      : { name: '', flavour: '', size: '', category: base, groupUid: g?.uid || null, unit: '', packUnit: null, unitsPerPack: 1, barcode: '', packBarcode: null, qrCode: '' });
+  }
+
+  /** Moving a Huduma to another group: its kind follows; drink fields come and go. */
+  setGroup(uid: string): void {
+    const f = this.form();
+    const g = this.groups().find((x) => x.uid === uid);
+    if (!f || !g) return;
+    const drink = DRINK_BASES.includes(g.baseCategory);
+    const wasDrink = DRINK_BASES.includes(f.category || 'DRINK');
+    this.form.set(drink === wasDrink ? { ...f, groupUid: uid, category: g.baseCategory }
+      : drink ? { ...f, groupUid: uid, category: g.baseCategory, unit: 'Chupa', packUnit: 'Kreti', unitsPerPack: 24 }
+      : { ...f, groupUid: uid, category: g.baseCategory, unit: '', packUnit: null, unitsPerPack: 1, packBarcode: null });
   }
 
   edit(c: CatalogItem): void {
@@ -111,7 +376,7 @@ export class CatalogSetting implements OnInit {
       return;
     }
     if (c.category !== 'KIPIMO') {
-      this.form.set({ ...c });
+      this.form.set({ ...c, groupUid: c.groupUid || this.groupOf(c) || null });
       return;
     }
     this.form.set(this.asKipimo({ ...c, ladder: (c.ladder || []).map((r) => ({ ...r })), cutPieces: (c.cutPieces || []).map((p) => ({ ...p })) }));
@@ -243,7 +508,7 @@ export class CatalogSetting implements OnInit {
       if (ladder.some((r, i) => i > 0 && r.per < 2)) return this.translate.instant('CATALOG.LADDER_PER_MIN');
       return { ...base, ladder, cutPieces: null };
     }
-    const cutPieces = (f.cutPieces || []).filter((p) => p.name?.trim()).map((p) => ({ uid: null, name: p.name.trim(), min: p.min || null, max: p.max || null }));
+    const cutPieces = (f.cutPieces || []).filter((p) => p.name?.trim()).map((p) => ({ uid: null, name: p.name.trim(), min: p.min || null, max: p.max || null, serviceCatalogUid: p.serviceCatalogUid || null }));
     if (cutPieces.some((p) => p.min && p.max && p.min > p.max)) return this.translate.instant('CATALOG.PIECE_RANGE_BAD');
     return { ...base, method: 'CUT', unit: f.unit?.trim() || 'Kilo', cutPieces, ladder: null };
   }
@@ -283,6 +548,8 @@ export class CatalogSetting implements OnInit {
         return;
       }
       body = { ...f, packUnit: null, unitsPerPack: 1, packBarcode: null, recipe };
+    } else if (!this.isDrink(f)) {
+      body = { ...f, packUnit: null, unitsPerPack: 1, packBarcode: null };
     } else {
       body = {
         ...f,

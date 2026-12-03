@@ -202,3 +202,41 @@
 /* A dish waiting for its vipimo (owner, 2026-11-15). */
 .row.blocked { opacity: 0.6; cursor: not-allowed; }
 .row .missing { color: var(--warn, #d97706); font-weight: 600; }
+
+.groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.group-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 16px;
+  border: 1px solid #e3d6c3;
+  background: #fff;
+  color: #4a3f33;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.group-chip span {
+  font-size: 11px;
+  padding: 0 6px;
+  border-radius: 8px;
+  background: #f4ebdd;
+}
+
+.group-chip.on {
+  background: #c8862a;
+  border-color: #c8862a;
+  color: #fff;
+}
+
+.group-chip.on span {
+  background: rgba(255, 255, 255, 0.25);
+}

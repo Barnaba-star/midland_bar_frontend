@@ -17,6 +17,19 @@
   } @else if (rows().length === 0) {
     <div class="empty">{{ (kind === 'KIPIMO' ? 'CATALOG.NO_KIPIMO_CATALOG' : 'CATALOG.NO_CATALOG') | translate }}</div>
   } @else if (step() === 1) {
+    @if (groups().length) {
+      <div class="groups">
+        <button type="button" class="group-chip" [class.on]="!group()" (click)="group.set('')">{{ 'CATALOG.ALL' | translate }} <span>{{ rows().length }}</span></button>
+        @for (g of groups(); track g.uid) {
+          @if (groupCount(g.uid || '')) {
+            <button type="button" class="group-chip" [class.on]="group() === g.uid" (click)="group.set(g.uid || '')">{{ g.name }} <span>{{ groupCount(g.uid || '') }}</span></button>
+          }
+        }
+        @if (groupCount('MAPISHI')) {
+          <button type="button" class="group-chip" [class.on]="group() === 'MAPISHI'" (click)="group.set('MAPISHI')">{{ 'CATALOG.TAB_MAPISHI' | translate }} <span>{{ groupCount('MAPISHI') }}</span></button>
+        }
+      </div>
+    }
     <div class="search">
       <mat-icon>search</mat-icon>
       <input type="search" [ngModel]="search()" (ngModelChange)="search.set($event)" [placeholder]="'CATALOG.SEARCH' | translate" />
@@ -52,10 +65,10 @@
               <input type="number" min="1" placeholder="TSh" [ngModel]="r.buy" (ngModelChange)="setPrice(r, 'buy', $event)" />
             </label>
           } @else {
-            <label>{{ 'CATALOG.SELL_PER' | translate: { unit: (r.unit || 'chupa').toLowerCase() } }}
+            <label>{{ 'CATALOG.SELL_PER' | translate: { unit: (r.unit || (isPlain(r) || isDish(r) ? '1' : 'chupa')).toLowerCase() } }}
               <input type="number" min="1" placeholder="TSh" [ngModel]="r.sell" (ngModelChange)="setPrice(r, 'sell', $event)" />
             </label>
-            @if (!isDish(r)) {
+            @if (!isDish(r) && !isPlain(r)) {
               <label>{{ 'CATALOG.BUY_PER_PACK' | translate: { pack: (r.packUnit || r.unit || '').toLowerCase() } }}
                 <input type="number" min="1" placeholder="TSh" [ngModel]="r.buy" (ngModelChange)="setPrice(r, 'buy', $event)" />
               </label>

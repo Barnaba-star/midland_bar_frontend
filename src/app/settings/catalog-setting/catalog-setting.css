@@ -372,3 +372,120 @@ td small {
     grid-column: 1 / -1;
   }
 }
+
+/* Huduma na Malighafi (owner, 2026-12-03) */
+.groups {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 12px;
+}
+
+.group-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 18px;
+  border: 1px solid #e3d6c3;
+  background: #fff;
+  color: #4a3f33;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.group-chip span {
+  font-size: 11px;
+  padding: 1px 7px;
+  border-radius: 10px;
+  background: #f4ebdd;
+}
+
+.group-chip.on {
+  background: #c8862a;
+  border-color: #c8862a;
+  color: #fff;
+}
+
+.group-chip.on span {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.group-chip.add {
+  border-style: dashed;
+  color: #a5671a;
+}
+
+.group-chip mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.ghost-btn.small {
+  height: 32px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+.scale-add {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.scale-add input {
+  flex: 1 1 220px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #e3d6c3;
+  border-radius: 10px;
+  font: inherit;
+}
+
+.scales {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.scale-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 36px;
+  padding: 0 6px 0 14px;
+  border-radius: 18px;
+  border: 1px solid #e3d6c3;
+  background: #fff;
+  font-weight: 600;
+  color: #4a3f33;
+}
+
+.scale-chip button {
+  border: 0;
+  background: transparent;
+  color: #7a6f60;
+  cursor: pointer;
+  display: inline-flex;
+  padding: 2px;
+}
+
+.scale-chip mat-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+}
+
+.sub-row.mg-row {
+  grid-template-columns: 1.2fr 0.8fr 0.8fr 2fr 40px;
+}
+
+@media (max-width: 760px) {
+  .sub-row.mg-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}

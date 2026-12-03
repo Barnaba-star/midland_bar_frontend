@@ -5,7 +5,7 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { Inject, Optional } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { BranchCatalogItem, CatalogPickResult, CatalogService, kipimoBuyUnit, kipimoSummary } from '../../settings/catalog-setting/catalog-service';
+import { BranchCatalogItem, CatalogPickResult, CatalogService, kipimoBuyUnit, kipimoSummary, CatalogGroup } from '../../settings/catalog-setting/catalog-service';
 
 interface Row extends BranchCatalogItem {
   ticked: boolean;
@@ -41,9 +41,25 @@ export class CatalogPick implements OnInit {
   readonly failed = signal<CatalogPickResult[]>([]);
   private saved = 0;
 
+  /** Huduma na Malighafi (owner, 2026-12-03): the main office's groups, to filter by. */
+  readonly groups = signal<CatalogGroup[]>([]);
+  readonly group = signal<string>('');
+
+  /** The group a row shows in: its own, else the first of its kind; dishes under 'MAPISHI'. */
+  groupOf(r: Row): string {
+    if (r.category === 'MAPISHI') return 'MAPISHI';
+    if (r.groupUid && this.groups().some((g) => g.uid === r.groupUid)) return r.groupUid;
+    return this.groups().find((g) => g.baseCategory === (r.category || 'DRINK'))?.uid || '';
+  }
+
+  groupCount(uid: string): number {
+    return this.rows().filter((r) => this.groupOf(r) === uid).length;
+  }
+
   readonly shown = computed(() => {
     const q = this.search().trim().toLowerCase();
-    const all = this.rows();
+    const g = this.group();
+    const all = g ? this.rows().filter((r) => this.groupOf(r) === g) : this.rows();
     return q ? all.filter((r) => [r.displayName, r.barcode, r.packBarcode, r.qrCode].some((v) => (v || '').toLowerCase().includes(q))) : all;
   });
   readonly ticked = computed(() => this.rows().filter((r) => r.ticked));
@@ -73,6 +89,7 @@ export class CatalogPick implements OnInit {
   }
 
   ngOnInit(): void {
+    if (this.kind === 'SERVICE') this.catalog.groups().subscribe({ next: (r) => this.groups.set(r.data || []) });
     this.catalog.forBranch().subscribe({
       next: (r) => {
         const isKipimo = this.kind === 'KIPIMO';
@@ -86,6 +103,11 @@ export class CatalogPick implements OnInit {
 
   isDish(r: Row): boolean {
     return r.category === 'MAPISHI';
+  }
+
+  /** Chakula, Shisha, Pool: only a selling price at the branch. */
+  isPlain(r: Row): boolean {
+    return ['FOOD', 'SHISHA', 'POOL'].includes(r.category || '');
   }
 
   /** A dish whose vipimo the branch has not taken yet cannot be ticked. */
@@ -112,6 +134,7 @@ export class CatalogPick implements OnInit {
   pack(r: Row): string {
     if (r.category === 'KIPIMO') return kipimoSummary(r, this.translate.instant('CATALOG.CUT_WORD'));
     if (r.category === 'MAPISHI') return r.recipeText || '';
+    if (this.isPlain(r)) return r.unit || '';
     return r.packUnit ? `${r.unitsPerPack} ${r.unit || ''} / ${r.packUnit}` : (r.unit || '');
   }
 
@@ -132,13 +155,13 @@ export class CatalogPick implements OnInit {
   save(): void {
     const picks = this.ticked();
     const isKipimo = this.kind === 'KIPIMO';
-    if (picks.some((r) => (!isKipimo && (!r.sell || r.sell <= 0)) || (!this.isDish(r) && (!r.buy || r.buy <= 0)))) {
+    if (picks.some((r) => (!isKipimo && (!r.sell || r.sell <= 0)) || (!this.isDish(r) && !this.isPlain(r) && (!r.buy || r.buy <= 0)))) {
       this.error.set(this.translate.instant(isKipimo ? 'CATALOG.BUY_PRICE_REQUIRED' : 'CATALOG.PRICES_REQUIRED'));
       return;
     }
     this.saving.set(true);
     this.error.set('');
-    this.catalog.addToBranch(picks.map((r) => ({ catalogUid: r.uid, price: isKipimo ? null : r.sell!, buyingPrice: this.isDish(r) ? 0 : r.buy! }))).subscribe({
+    this.catalog.addToBranch(picks.map((r) => ({ catalogUid: r.uid, price: isKipimo ? null : r.sell!, buyingPrice: this.isDish(r) || this.isPlain(r) ? 0 : r.buy! }))).subscribe({
       next: (res) => {
         this.saving.set(false);
         const results = res.data || [];

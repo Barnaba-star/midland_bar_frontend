@@ -240,3 +240,46 @@
 .group-chip.on span {
   background: rgba(255, 255, 255, 0.25);
 }
+
+/* Price step as the app's cards (owner, 2026-12-04). */
+.pc-intro { margin: 0 0 4px; font-weight: 700; color: #7a6f60; text-transform: uppercase; letter-spacing: .04em; }
+.pc {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px 18px;
+  background: #fff;
+  border: 1px solid #f0e6d6;
+  border-radius: 18px;
+  box-shadow: 0 2px 10px rgba(40, 24, 8, .05);
+}
+.pc-name { font-size: 18px; font-weight: 800; color: #1f150b; }
+.pc-detail { font-size: 15px; color: #1f150b; }
+.pc-pack { font-size: 13px; color: #7a6f60; text-transform: uppercase; }
+.pc-prices { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+.pc-prices label, .pc-area-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #7a6f60;
+  text-transform: uppercase;
+}
+.pc input {
+  height: 46px;
+  border: 1px solid #e8dcc8;
+  border-radius: 14px;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 15px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.pc-areas { display: flex; flex-direction: column; gap: 4px; margin-top: 14px; }
+.pc-areas > strong { font-size: 14px; color: #1f150b; text-transform: uppercase; }
+.pc-areas > small { font-size: 12px; color: #7a6f60; text-transform: uppercase; }
+.pc-area-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin-top: 6px; }
+@media (max-width: 600px) {
+  .pc-prices { grid-template-columns: 1fr 1fr; }
+}

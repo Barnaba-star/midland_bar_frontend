@@ -1,4 +1,8 @@
-import { ChangeDetectionStrategy, Component, OnInit, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
+import { forkJoin, of } from 'rxjs';
+import { catchError } from 'rxjs/operators';
+import { AreaStore } from '../areas/area-store';
+import { Authentication } from '../../Utils/services/authentication';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
@@ -64,6 +68,24 @@ export class CatalogPick implements OnInit {
   });
   readonly ticked = computed(() => this.rows().filter((r) => r.ticked));
 
+  /** Areas with their own prices (owner, 2026-12-04): set here too, as in the app. */
+  readonly areaStore = inject(AreaStore);
+  readonly canAreas = inject(Authentication).hasPermission('MANAGE_AREAS');
+  /** Typed area prices: row uid -> area uid -> price (null = blank = Kawaida). */
+  private readonly areaEdits = signal<Record<string, Record<string, number | null>>>({});
+
+  areaValue(r: Row, areaUid: string): number | null {
+    const typed = this.areaEdits()[r.uid];
+    if (typed && areaUid in typed) return typed[areaUid];
+    return r.serviceUid ? (this.areaStore.prices()[r.serviceUid]?.[areaUid] ?? null) : null;
+  }
+
+  setArea(r: Row, areaUid: string, value: any): void {
+    const n = value === '' || value === null || value === undefined ? null : Number(value);
+    const all = this.areaEdits();
+    this.areaEdits.set({ ...all, [r.uid]: { ...(all[r.uid] || {}), [areaUid]: n } });
+  }
+
   constructor(
     private catalog: CatalogService,
     private ref: MatDialogRef<CatalogPick, number | 'manual'>,
@@ -89,6 +111,7 @@ export class CatalogPick implements OnInit {
   }
 
   ngOnInit(): void {
+    if (this.kind === 'SERVICE') this.areaStore.load();
     if (this.kind === 'SERVICE') this.catalog.groups().subscribe({ next: (r) => this.groups.set(r.data || []) });
     this.catalog.forBranch().subscribe({
       next: (r) => {
@@ -168,9 +191,10 @@ export class CatalogPick implements OnInit {
         const bad = results.filter((x) => !x.ok);
         this.saved += results.length - bad.length;
         if (bad.length === 0) {
-          this.ref.close(this.saved);
+          this.saveAreaPrices(picks, results, () => this.ref.close(this.saved));
           return;
         }
+        this.saveAreaPrices(picks, results, () => {});
         // Keep only the ones that did not go in, ticked, so they can be fixed.
         const badIds = new Set(bad.map((b) => b.catalogUid));
         this.rows.set(this.rows().map((r) => ({ ...r, ticked: badIds.has(r.uid), added: r.added || (r.ticked && !badIds.has(r.uid)) })));
@@ -178,6 +202,30 @@ export class CatalogPick implements OnInit {
       },
       error: () => this.saving.set(false),
     });
+  }
+
+  /** Each saved drink's price per area, once it is a branch service (as the app does). */
+  private saveAreaPrices(picks: Row[], results: CatalogPickResult[], then: () => void): void {
+    const areas = this.areaStore.areas();
+    if (this.kind === 'KIPIMO' || !areas.length || !this.canAreas) {
+      then();
+      return;
+    }
+    const serviceOf = new Map(results.filter((x) => x.ok && x.serviceUid).map((x) => [x.catalogUid, x.serviceUid!] as [string, string]));
+    const calls = picks
+      .filter((r) => this.areaEdits()[r.uid])
+      .map((r) => ({ r, serviceUid: serviceOf.get(r.uid) || r.serviceUid }))
+      .filter((x) => !!x.serviceUid)
+      .map(({ r, serviceUid }) => {
+        const byArea: Record<string, number | null> = {};
+        for (const a of areas) byArea[a.uid] = this.areaValue(r, a.uid) ?? 0;
+        return this.areaStore.setPrices(serviceUid!, byArea).pipe(catchError(() => of(null)));
+      });
+    if (!calls.length) {
+      then();
+      return;
+    }
+    forkJoin(calls).subscribe({ next: () => { this.areaStore.loadPrices(); then(); }, error: () => then() });
   }
 
   close(): void {

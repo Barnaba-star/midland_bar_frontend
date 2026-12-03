@@ -3520,7 +3520,11 @@
     "TASTE_PH": "Mfano: ladha ya ndimu, chachu kidogo, gesi nyingi",
     "IMPORT": "Pakia Excel",
     "IMPORTING": "Inapakia...",
-    "IMPORT_DONE": "Excel imesomwa: mistari {{rows}}, vinywaji vipya {{added}}, vilivyokuwepo tayari {{skipped}}."
+    "IMPORT_DONE": "Excel imesomwa: mistari {{rows}}, vinywaji vipya {{added}}, vilivyokuwepo tayari {{skipped}}.",
+    "PC_INTRO": "Weka bei za tawi hili",
+    "AREA_PRICES": "Bei kwa kila eneo",
+    "KAWAIDA": "Kawaida",
+    "AREA_BLANK": "Wazi = bei ya kawaida"
   },
   "CUT": {
     "TITLE": "Kugawanya malighafi",

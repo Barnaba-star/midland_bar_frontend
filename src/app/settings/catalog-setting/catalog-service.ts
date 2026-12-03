@@ -129,6 +129,8 @@ export interface CatalogPickResult {
   ok: boolean;
   updated?: boolean;
   message?: string;
+  /** The branch service the drink became - its area prices are saved against it. */
+  serviceUid?: string | null;
 }
 
 @Injectable({ providedIn: 'root' })

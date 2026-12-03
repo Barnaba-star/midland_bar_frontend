@@ -3520,7 +3520,11 @@
     "TASTE_PH": "e.g. lime taste, a little sour, very fizzy",
     "IMPORT": "Upload Excel",
     "IMPORTING": "Uploading...",
-    "IMPORT_DONE": "Excel read: {{rows}} rows, {{added}} new drinks, {{skipped}} already there."
+    "IMPORT_DONE": "Excel read: {{rows}} rows, {{added}} new drinks, {{skipped}} already there.",
+    "PC_INTRO": "Set this branch's prices",
+    "AREA_PRICES": "Price in each area",
+    "KAWAIDA": "Regular",
+    "AREA_BLANK": "Blank = the regular price"
   },
   "CUT": {
     "TITLE": "Cutting raw materials",

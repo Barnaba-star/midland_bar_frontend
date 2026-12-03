@@ -7,8 +7,9 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { StockCutService } from '../stock-cut-service';
 
 export interface CutPiecesData {
-  rawUid: string;
-  rawName: string;
+  /** Empty: Ongeza malighafi - a new raw material with its pieces (owner, 2026-12-03). */
+  rawUid?: string;
+  rawName?: string;
   /** Already cut: its pieces are read back and "Acha kukata" is offered. */
   cutSource?: boolean;
 }
@@ -40,12 +41,44 @@ export class CutPiecesDialog implements OnInit {
   readonly error = signal('');
   readonly unit = signal('Kilo');
 
+  /** Ongeza malighafi: the raw material itself. */
+  readonly isNew: boolean;
+  readonly name = signal('');
+  readonly price = signal<number | null>(null);
+  readonly category = signal('FOOD');
+  readonly template = signal('');
+  readonly units = ['Kilo', 'Lita', 'Mfuko', 'Kipande'];
+  readonly categories = [
+    { value: 'FOOD', label: 'CUT.CAT_FOOD' },
+    { value: 'JUICE', label: 'CUT.CAT_JUICE' },
+    { value: 'DRINK', label: 'CUT.CAT_DRINK' },
+  ];
+  /** Quick starts: Nyama, Bisi, Juisi - everything stays editable. */
+  readonly templates = [
+    { key: 'meat', label: 'CUT.T_MEAT', name: 'Nyama ya Ngombe', unit: 'Kilo', category: 'FOOD', pieces: ['Mshikaki', 'Portion', 'Pande'] },
+    { key: 'bisi', label: 'CUT.T_BISI', name: 'Mahindi ya Bisi', unit: 'Kilo', category: 'FOOD', pieces: ['CUT.BOWL'] },
+    { key: 'juice', label: 'CUT.T_JUICE', name: 'Embe', unit: 'Kilo', category: 'JUICE', pieces: ['CUT.GLASS', 'CUT.JUG'] },
+    { key: 'other', label: 'CUT.T_OTHER', name: '', unit: 'Kilo', category: 'FOOD', pieces: [''] },
+  ];
+
   constructor(
     private cuts: StockCutService,
-    private ref: MatDialogRef<CutPiecesDialog, boolean>,
+    private ref: MatDialogRef<CutPiecesDialog, boolean | string>,
     private translate: TranslateService,
     @Inject(MAT_DIALOG_DATA) readonly data: CutPiecesData,
-  ) {}
+  ) {
+    this.isNew = !data.rawUid;
+  }
+
+  useTemplate(key: string): void {
+    const t = this.templates.find((x) => x.key === key);
+    if (!t) return;
+    this.template.set(key);
+    this.name.set(t.name);
+    this.unit.set(t.unit);
+    this.category.set(t.category);
+    this.rows.set(t.pieces.map((p) => ({ name: p.startsWith('CUT.') ? this.translate.instant(p) : p, min: null, max: null })));
+  }
 
   ngOnInit(): void {
     if (!this.data.cutSource) return;
@@ -91,8 +124,25 @@ export class CutPiecesDialog implements OnInit {
       return;
     }
     this.error.set('');
+    if (this.isNew) {
+      const name = this.name().trim();
+      if (!name) {
+        this.error.set(this.translate.instant('CUT.NAME_REQUIRED'));
+        return;
+      }
+      this.saving.set(true);
+      this.cuts.create({ name, unit: this.unit(), buyingPrice: this.price(), category: this.category(), pieces }).subscribe({
+        next: (r) => {
+          this.saving.set(false);
+          if (r.data) this.ref.close(r.data.name || name);
+          else this.error.set(r.message || '');
+        },
+        error: () => this.saving.set(false),
+      });
+      return;
+    }
     this.saving.set(true);
-    this.cuts.setPieces(this.data.rawUid, pieces).subscribe({
+    this.cuts.setPieces(this.data.rawUid!, pieces).subscribe({
       next: (r) => {
         this.saving.set(false);
         if (r.data) this.ref.close(true);
@@ -104,7 +154,7 @@ export class CutPiecesDialog implements OnInit {
 
   stopCutting(): void {
     this.saving.set(true);
-    this.cuts.stop(this.data.rawUid).subscribe({
+    this.cuts.stop(this.data.rawUid!).subscribe({
       next: (r) => {
         this.saving.set(false);
         if (r.data) this.ref.close(true);

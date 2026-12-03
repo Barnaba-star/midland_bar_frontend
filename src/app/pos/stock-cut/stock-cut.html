@@ -10,6 +10,11 @@
         <h3>{{ 'CUT.TITLE' | translate }}</h3>
         <p>{{ 'CUT.SUBTITLE' | translate }}</p>
       </div>
+      @if (canSetup) {
+        <button type="button" class="btn-main add-raw" (click)="addRaw()">
+          <mat-icon>add</mat-icon>{{ 'CUT.ADD_RAW' | translate }}
+        </button>
+      }
     </div>
   </section>
 
@@ -47,6 +52,9 @@
       <mat-icon>restaurant</mat-icon>
       <strong>{{ 'CUT.EMPTY_TITLE' | translate }}</strong>
       <p>{{ 'CUT.EMPTY_TEXT' | translate }}</p>
+      @if (canSetup) {
+        <button type="button" class="btn-main" (click)="addRaw()"><mat-icon>add</mat-icon>{{ 'CUT.ADD_RAW' | translate }}</button>
+      }
     </section>
   } @else {
     <div class="cut-grid">
@@ -57,10 +65,19 @@
               <h4>{{ item.name }}</h4>
               <span class="store-pill">{{ 'CUT.STORE' | translate }}: {{ item.stockText }}</span>
             </div>
-            @if (canCut && form()?.rawUid !== item.uid) {
-              <button type="button" class="btn-main" (click)="open(item)">
-                <mat-icon>content_cut</mat-icon>{{ 'CUT.CUT_BTN' | translate }}
-              </button>
+            @if (form()?.rawUid !== item.uid) {
+              <div class="item-actions">
+                @if (canSetup) {
+                  <button type="button" class="btn-ghost" (click)="editPieces(item)">
+                    <mat-icon>tune</mat-icon>{{ 'CUT.PIECES_BTN' | translate }}
+                  </button>
+                }
+                @if (canCut) {
+                  <button type="button" class="btn-main" (click)="open(item)">
+                    <mat-icon>content_cut</mat-icon>{{ 'CUT.CUT_BTN' | translate }}
+                  </button>
+                }
+              </div>
             }
           </div>
 
@@ -80,6 +97,14 @@
             <!-- Gawanya: how much was cut, then the count of each piece. -->
             @if (form(); as f) {
               <div class="cut-form">
+                <div class="in-store" [class.none]="item.stock <= 0">
+                  <mat-icon>inventory_2</mat-icon>
+                  @if (item.stock > 0) {
+                    {{ 'CUT.IN_STORE' | translate: { stock: item.stockText } }}
+                  } @else {
+                    {{ 'CUT.IN_STORE_EMPTY' | translate: { name: item.name } }}
+                  }
+                </div>
                 <label class="field amount">
                   <span>{{ 'CUT.AMOUNT' | translate: { unit: unitOf(item) } }}</span>
                   <input type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"

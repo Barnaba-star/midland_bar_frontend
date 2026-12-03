@@ -1,8 +1,13 @@
 <div class="pick">
   <div class="pick-head">
     <div>
-      <h2>{{ 'CUT.PIECES_TITLE' | translate }}</h2>
-      <p>{{ data.rawName }} · {{ 'CUT.PIECES_SUB' | translate: { unit: unit() } }}</p>
+      @if (isNew) {
+        <h2>{{ 'CUT.NEW_TITLE' | translate }}</h2>
+        <p>{{ 'CUT.NEW_SUB' | translate }}</p>
+      } @else {
+        <h2>{{ 'CUT.PIECES_TITLE' | translate }}</h2>
+        <p>{{ data.rawName }} · {{ 'CUT.PIECES_SUB' | translate: { unit: unit() } }}</p>
+      }
     </div>
     <button type="button" class="icon-btn" (click)="close()" [attr.aria-label]="'COMMON.CLOSE' | translate">
       <mat-icon>close</mat-icon>
@@ -13,6 +18,33 @@
     <div class="empty">...</div>
   } @else {
     <div class="list">
+      @if (isNew) {
+        <span class="form-label">{{ 'CUT.TEMPLATES' | translate }}</span>
+        <div class="templates">
+          @for (t of templates; track t.key) {
+            <button type="button" class="chip" [class.on]="template() === t.key" (click)="useTemplate(t.key)">{{ t.label | translate }}</button>
+          }
+        </div>
+        <div class="raw-grid">
+          <label class="wide">{{ 'CUT.RAW_NAME' | translate }}
+            <input [ngModel]="name()" (ngModelChange)="name.set($event)" placeholder="Mahindi ya Bisi" />
+          </label>
+          <label>{{ 'CUT.RAW_UNIT' | translate }}
+            <select [ngModel]="unit()" (ngModelChange)="unit.set($event)">
+              @for (u of units; track u) { <option [value]="u">{{ u }}</option> }
+            </select>
+          </label>
+          <label>{{ 'CUT.RAW_CATEGORY' | translate }}
+            <select [ngModel]="category()" (ngModelChange)="category.set($event)">
+              @for (c of categories; track c.value) { <option [value]="c.value">{{ c.label | translate }}</option> }
+            </select>
+          </label>
+          <label class="wide">{{ 'CUT.RAW_PRICE' | translate: { unit: unit() } }}
+            <input type="number" min="0" inputmode="numeric" [ngModel]="price()" (ngModelChange)="price.set($event === '' || $event === null ? null : +$event)" />
+          </label>
+        </div>
+        <span class="form-label">{{ 'CUT.PIECES_LABEL' | translate }} · {{ 'CUT.PIECES_SUB' | translate: { unit: unit() } }}</span>
+      }
       @for (r of rows(); track $index; let i = $index) {
         <div class="price-row piece-row">
           <label>{{ 'CATALOG.PIECE_NAME' | translate }}
@@ -39,7 +71,7 @@
   @if (error()) { <div class="err">{{ error() }}</div> }
 
   <div class="pick-foot">
-    @if (data.cutSource) {
+    @if (!isNew && data.cutSource) {
       <button type="button" class="ghost-btn danger" [disabled]="saving()" (click)="stopCutting()">{{ 'CUT.STOP' | translate }}</button>
     }
     <span class="count"></span>

@@ -98,6 +98,11 @@ export class StockCutService {
     return this.http.post<Response<any>>(`${this.url}/pieces`, { rawUid, pieces });
   }
 
+  /** Kugawanya > Ongeza malighafi: a raw material and its pieces in one step (SAVE_SERVICE or SAVE_STORE). */
+  create(body: { name: string; unit: string; buyingPrice?: number | null; category?: string; pieces: { name: string; min?: number | null; max?: number | null }[] }): Observable<Response<CutItem>> {
+    return this.http.post<Response<CutItem>>(`${this.url}/new`, body);
+  }
+
   /** Back to an ordinary stock item; the pieces stay as stock items of their own. */
   stop(rawUid: string): Observable<Response<any>> {
     return this.http.post<Response<any>>(`${this.url}/stop/${rawUid}`, {});

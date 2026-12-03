@@ -6,6 +6,9 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Title2 } from '../../Utils/component/title2/title2';
 import { Authentication } from '../../Utils/services/authentication';
 import { CutItem, StockCut, StockCutService } from './stock-cut-service';
+import { MatDialog } from '@angular/material/dialog';
+import { CutPiecesDialog } from './cut-pieces-dialog/cut-pieces-dialog';
+import { AlertService } from '../../Utils/services/alert';
 
 /** The open Gawanya form of one item: kilo cut, a count per piece, a note. */
 interface CutForm {
@@ -48,14 +51,38 @@ export class StockCutPage implements OnInit {
 
   /** The store keeper, the manager and the cook cut; VIEW_STORE only reads. */
   readonly canCut: boolean;
+  /** Ongeza malighafi and Vipande: who may register stock items. */
+  readonly canSetup: boolean;
 
   readonly formItem = computed(() => {
     const f = this.form();
     return f ? this.items().find((i) => i.uid === f.rawUid) || null : null;
   });
 
-  constructor(private cuts: StockCutService, private translate: TranslateService, auth: Authentication) {
+  constructor(private cuts: StockCutService, private translate: TranslateService, auth: Authentication,
+              private dialog: MatDialog, private alert: AlertService) {
     this.canCut = auth.hasPermission('SAVE_STORE') || auth.hasPermission('CUT_STOCK');
+    this.canSetup = auth.hasPermission('SAVE_SERVICE') || auth.hasPermission('SAVE_STORE');
+  }
+
+  /** Ongeza malighafi (owner, 2026-12-03): Nyama, Bisi, Juisi... with what each is split into. */
+  addRaw(): void {
+    this.dialog.open(CutPiecesDialog, { width: '680px', maxWidth: '96vw', autoFocus: false, data: {} })
+      .afterClosed().subscribe((made?: boolean | string) => {
+        if (!made) return;
+        this.alert.show('success', this.translate.instant('CUT.CREATED', { name: typeof made === 'string' ? made : '' }));
+        this.loadItems();
+      });
+  }
+
+  /** Change or add the pieces of one raw material. */
+  editPieces(item: CutItem): void {
+    this.dialog.open(CutPiecesDialog, {
+      width: '680px', maxWidth: '96vw', autoFocus: false,
+      data: { rawUid: item.uid, rawName: item.name, cutSource: true },
+    }).afterClosed().subscribe((changed?: boolean) => {
+      if (changed) this.loadItems();
+    });
   }
 
   ngOnInit(): void {

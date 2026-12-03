@@ -102,7 +102,8 @@ export class NotificationService {
 
   private fetchFromServer() {
 
-    if (!this.authDetails.getToken()) {
+    // Staff Sell (code + PIN) sessions have no notifications: asking only earns a 403.
+    if (!this.authDetails.getToken() || this.authDetails.isStaffSession()) {
       return of(null);
     }
 

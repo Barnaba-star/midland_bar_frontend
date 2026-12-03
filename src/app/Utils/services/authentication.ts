@@ -328,7 +328,8 @@ private livePermissions(token: string): Set<string> | null {
 /** Asks the backend for the current list; force skips the one-minute wait. */
 refreshAccess(force = false): void {
   const token = this.getToken();
-  if (!token || this.liveLoading) {
+  // Staff Sell (code + PIN): no role ticks to load - the backend says 403.
+  if (!token || this.liveLoading || this.isStaffSession()) {
     return;
   }
   if (!force && Date.now() - this.liveAt < 60_000) {
@@ -472,6 +473,9 @@ startHeartbeat(): void {
   this.stopHeartbeat();
 
   this.heartbeatInterval = setInterval(() => {
+    // A waiter signed in with code + PIN (Staff Sell) has no account to keep
+    // alive - the backend turns their token away here (403 every 30 s).
+    if (!this.getToken() || this.isStaffSession()) return;
     this.heartbeat().subscribe({
       next: () => {
         console.log('Heartbeat updated');

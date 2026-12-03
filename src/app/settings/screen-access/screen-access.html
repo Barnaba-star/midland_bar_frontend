@@ -1,0 +1,85 @@
+<header class="section-head">
+  <h2>{{ 'SCREEN_ACCESS.TITLE' | translate }}</h2>
+  <p>{{ 'SCREEN_ACCESS.DESC' | translate }}</p>
+</header>
+
+@if (loading()) {
+  <div class="card state">...</div>
+} @else if (loadError()) {
+  <div class="card state">
+    {{ 'SCREEN_ACCESS.ERR_LOAD' | translate }}
+    <button type="button" class="link" (click)="load()">{{ 'SCREEN_ACCESS.RETRY' | translate }}</button>
+  </div>
+} @else if (!roles().length) {
+  <div class="card state">{{ 'SCREEN_ACCESS.NO_ROLES' | translate }}</div>
+} @else {
+  <div class="split">
+    <!-- Roles -->
+    <aside class="card roles">
+      <h3 class="card-title">{{ 'SCREEN_ACCESS.ROLES' | translate }}</h3>
+      <ul class="rlist">
+        @for (r of roles(); track r.uid) {
+          <li>
+            <button type="button" class="ritem" [class.on]="r.uid === roleUid()" (click)="pick(r.uid)">
+              <span class="ravatar">{{ r.name.charAt(0) }}</span>
+              <span class="rbody">
+                <span class="rname">{{ r.name }}</span>
+                @if (hiddenCount(r.uid); as n) {
+                  <span class="rsub warn">{{ 'SCREEN_ACCESS.HIDDEN_N' | translate: { n: n } }}</span>
+                } @else if (hiddenCount(r.uid) === 0) {
+                  <span class="rsub">{{ 'SCREEN_ACCESS.SEES_ALL' | translate }}</span>
+                }
+              </span>
+            </button>
+          </li>
+        }
+      </ul>
+      <p class="admin-note">{{ 'SCREEN_ACCESS.ROOT_NOTE' | translate }}</p>
+    </aside>
+
+    <!-- What the chosen role sees -->
+    @if (role(); as r) {
+      <section class="main">
+        <div class="card head">
+          <div class="head-text">
+            <h3 class="card-title">{{ 'SCREEN_ACCESS.FOR' | translate }}: {{ r.name }}</h3>
+            <p class="hint">{{ 'SCREEN_ACCESS.HINT' | translate }}</p>
+          </div>
+          <span class="save-state" [class]="'save-state ' + state()" role="status">
+            @switch (state()) {
+              @case ('saving') { {{ 'SCREEN_ACCESS.SAVING' | translate }} }
+              @case ('saved') { ✓ {{ 'SCREEN_ACCESS.SAVED' | translate }} }
+              @case ('error') { {{ 'SCREEN_ACCESS.ERR_SAVE' | translate }} }
+            }
+          </span>
+        </div>
+
+        @if (hiddenCount(r.uid) === null) {
+          <div class="card state">...</div>
+        } @else {
+          @for (g of groups(); track g.id) {
+            <div class="card group">
+              <div class="g-head">
+                <h4 class="g-title">{{ g.title }} <span class="g-count">{{ groupVisibleCount(g) }}/{{ g.items.length }}</span></h4>
+                <div class="g-acts">
+                  <button type="button" class="link" [disabled]="state() === 'saving'" (click)="setGroup(g, true)">{{ 'SCREEN_ACCESS.SHOW_ALL' | translate }}</button>
+                  <button type="button" class="link" [disabled]="state() === 'saving'" (click)="setGroup(g, false)">{{ 'SCREEN_ACCESS.HIDE_ALL' | translate }}</button>
+                </div>
+              </div>
+              <div class="items">
+                @for (p of g.items; track p.name) {
+                  <button type="button" class="item" [class.off]="!visible(p)" role="switch" [attr.aria-checked]="visible(p)"
+                          [disabled]="state() === 'saving'" (click)="toggle(p)">
+                    <span class="item-name">{{ label(p) }}</span>
+                    <span class="item-state">{{ (visible(p) ? 'SCREEN_ACCESS.VISIBLE' : 'SCREEN_ACCESS.HIDDEN') | translate }}</span>
+                    <span class="track" aria-hidden="true"><span class="thumb"></span></span>
+                  </button>
+                }
+              </div>
+            </div>
+          }
+        }
+      </section>
+    }
+  </div>
+}

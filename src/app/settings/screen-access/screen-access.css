@@ -1,0 +1,68 @@
+/* Settings > Screen Access - the CRFS layout in Baronix colours (owner, 2026-12-04). */
+:host { display: block; }
+.section-head h2 { margin: 0; font-size: 1.4rem; }
+.section-head p { margin: 4px 0 16px; color: #7a6f60; font-size: .9rem; }
+
+.card { background: #fff; border: 1px solid #eadfce; border-radius: 18px; padding: 18px 20px; min-width: 0; }
+.card-title { font-size: 1.1rem; margin: 0; }
+.state { display: grid; justify-items: center; gap: 10px; padding: 36px 20px; color: #7a6f60; text-align: center; }
+
+.split { display: grid; grid-template-columns: minmax(240px, 300px) minmax(0, 1fr); gap: 16px; align-items: start; }
+
+.roles { position: sticky; top: 84px; }
+.rlist { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }
+.ritem {
+  display: flex; gap: 10px; align-items: center; width: 100%; padding: 10px; border-radius: 12px; text-align: left; cursor: pointer;
+  border: 1.5px solid #eadfce; background: #fff; color: #1f150b; font: inherit;
+}
+.ritem:hover { border-color: #f5a524; }
+.ritem.on { border-color: #f5a524; background: #fdf0dc; box-shadow: inset 4px 0 0 #f5a524; }
+.ravatar {
+  display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 50%;
+  background: linear-gradient(135deg, #f5a524, #b8640a); color: #fff; font-weight: 700; font-size: .85rem;
+}
+.rbody { display: grid; min-width: 0; }
+.rname { font-weight: 700; font-size: .92rem; }
+.rsub { font-size: .76rem; color: #7a6f60; }
+.rsub.warn { color: #b8640a; font-weight: 700; }
+.admin-note { margin: 12px 0 0; font-size: .78rem; color: #7a6f60; }
+
+.main { display: grid; gap: 12px; min-width: 0; }
+.head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; border-top: 3px solid #f5a524; }
+.head-text { min-width: 0; flex: 1 1 280px; }
+.hint { margin: 4px 0 0; color: #7a6f60; font-size: .82rem; }
+.save-state { display: inline-flex; align-items: center; gap: 6px; font-size: .84rem; font-weight: 700; min-height: 20px; }
+.save-state.saved { color: #16a34a; }
+.save-state.saving { color: #7a6f60; }
+.save-state.error { color: #dc2626; }
+
+.g-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+.g-title { font-size: 1rem; margin: 0; display: flex; align-items: center; gap: 8px; }
+.g-count { font-size: .74rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: #f7f1e8; color: #7a6f60; border: 1px solid #eadfce; }
+.g-acts { display: flex; gap: 2px; }
+.link { border: 0; background: none; color: #b8640a; font: inherit; font-weight: 700; font-size: .84rem; cursor: pointer; padding: 6px 8px; border-radius: 8px; }
+.link:hover { background: #fdf0dc; }
+.link:disabled { opacity: .5; cursor: default; }
+
+.items { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px; }
+.item {
+  display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 12px; cursor: pointer; text-align: left;
+  border: 1.5px solid #f5a524; background: #fdf0dc; color: #1f150b; font: inherit;
+  transition: border-color .15s, background .15s;
+}
+.item:disabled { cursor: progress; }
+.item-name { flex: 1; min-width: 0; font-weight: 600; font-size: .88rem; overflow-wrap: anywhere; }
+.item-state { font-size: .72rem; font-weight: 700; color: #b8640a; text-transform: uppercase; letter-spacing: .03em; }
+.item.off { border-color: #eadfce; background: #f7f1e8; }
+.item.off .item-name { color: #7a6f60; text-decoration: line-through; }
+.item.off .item-state { color: #7a6f60; }
+
+.track { position: relative; width: 38px; height: 22px; flex: none; border-radius: 999px; background: #f5a524; transition: background .15s; }
+.thumb { position: absolute; top: 3px; left: 19px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: left .15s; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); }
+.item.off .track { background: #e0d5c4; }
+.item.off .thumb { left: 3px; }
+
+@media (max-width: 1050px) {
+  .split { grid-template-columns: 1fr; }
+  .roles { position: static; }
+}

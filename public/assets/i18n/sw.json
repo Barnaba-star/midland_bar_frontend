@@ -911,7 +911,8 @@
     "PAYMENTS": "Malipo",
     "EXPIRING": "Matawi yanayoisha",
     "REGIONS": "Mikoa",
-    "PAYROLL": "Payroll"
+    "PAYROLL": "Payroll",
+    "SCREEN": "Screen Access"
   },
   "SETTINGS_PAGE": {
     "TITLE": "Mipangilio ya Mfumo",
@@ -3664,5 +3665,25 @@
     "QR": "QR ya bill",
     "RECEIPT": "Risiti",
     "DELETE": "Futa bili"
+  },
+  "SCREEN_ACCESS": {
+    "TITLE": "Screen Access",
+    "DESC": "Chagua jukumu, kisha washa au zima kila menyu, kichupo na kitufe. Kila bonyezo linahifadhiwa hapo hapo - website na simu zinafuata.",
+    "ERR_LOAD": "Imeshindikana kupakia majukumu.",
+    "RETRY": "Jaribu tena",
+    "NO_ROLES": "Hakuna majukumu bado.",
+    "ROLES": "Majukumu",
+    "HIDDEN_N": "{{n}} vimefichwa",
+    "SEES_ALL": "Anaona vyote",
+    "ROOT_NOTE": "ROOT anaona kila kitu kila mara, kwa hiyo hayupo hapa.",
+    "FOR": "Anachoona",
+    "HINT": "Kilichozimwa hakionekani kwa mwenye jukumu hili (ndani ya sekunde 30).",
+    "SAVING": "Inahifadhi...",
+    "SAVED": "Imehifadhiwa",
+    "ERR_SAVE": "Haikuhifadhiwa - jaribu tena",
+    "SHOW_ALL": "Onyesha vyote",
+    "HIDE_ALL": "Ficha vyote",
+    "VISIBLE": "Inaonekana",
+    "HIDDEN": "Imefichwa"
   }
 }

@@ -911,7 +911,8 @@
     "PAYMENTS": "Payments",
     "EXPIRING": "Expiring branches",
     "REGIONS": "Regions",
-    "PAYROLL": "Payroll"
+    "PAYROLL": "Payroll",
+    "SCREEN": "Screen Access"
   },
   "SETTINGS_PAGE": {
     "TITLE": "System Settings",
@@ -3664,5 +3665,25 @@
     "QR": "Bill QR",
     "RECEIPT": "Receipt",
     "DELETE": "Delete bill"
+  },
+  "SCREEN_ACCESS": {
+    "TITLE": "Screen Access",
+    "DESC": "Pick a role, then switch each menu, tab and button on or off. Every click saves at once - the website and the app follow.",
+    "ERR_LOAD": "Could not load the roles.",
+    "RETRY": "Retry",
+    "NO_ROLES": "No roles yet.",
+    "ROLES": "Roles",
+    "HIDDEN_N": "{{n}} hidden",
+    "SEES_ALL": "Sees everything",
+    "ROOT_NOTE": "ROOT always sees everything, so it is not listed.",
+    "FOR": "What it sees",
+    "HINT": "What is switched off disappears for this role (within 30 s).",
+    "SAVING": "Saving...",
+    "SAVED": "Saved",
+    "ERR_SAVE": "Not saved - try again",
+    "SHOW_ALL": "Show all",
+    "HIDE_ALL": "Hide all",
+    "VISIBLE": "Visible",
+    "HIDDEN": "Hidden"
   }
 }

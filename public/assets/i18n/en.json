@@ -3513,7 +3513,11 @@
     "ALL": "All",
     "MG_DESC": "Description (optional)",
     "MG_COL": "Bought by → gives",
-    "MG_FROM_LADDER": "This was on a fixed ratio. Saving makes it split."
+    "MG_FROM_LADDER": "This was on a fixed ratio. Saving makes it split.",
+    "BRAND": "Brand",
+    "DRINK_TYPE": "Type",
+    "TASTE": "Taste notes",
+    "TASTE_PH": "e.g. lime taste, a little sour, very fizzy"
   },
   "CUT": {
     "TITLE": "Cutting raw materials",

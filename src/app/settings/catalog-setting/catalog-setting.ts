@@ -85,7 +85,7 @@ export class CatalogSetting implements OnInit {
     if (v === 'HUDUMA' && this.group()) list = list.filter((c) => this.groupOf(c) === this.group());
     if (!q) return list;
     return list.filter((c) =>
-      [c.name, c.flavour, c.size, c.barcode, c.packBarcode, c.qrCode].some((v) => (v || '').toLowerCase().includes(q)));
+      [c.name, c.flavour, c.size, c.brand, c.drinkType, c.taste, c.barcode, c.packBarcode, c.qrCode].some((v) => (v || '').toLowerCase().includes(q)));
   });
 
   constructor(
@@ -520,6 +520,10 @@ export class CatalogSetting implements OnInit {
   cancel(): void {
     this.form.set(null);
   }
+
+  /** Aina ndogo offered while typing - the drinks catalog's 16 (owner, 2026-12-04). */
+  readonly drinkTypes = ['Beer', 'Cider & Flavoured Beer', 'Coffee & Ready-to-Drink', 'Dairy & Yoghurt Drink', 'Energy Drink',
+    'Iced Tea', 'Juice', 'Malt', 'Soft Drink', 'Spirits', 'Sports Drink', 'Syrup & Concentrate', 'Vodka', 'Water', 'Whisky', 'Wine'];
 
   patch(field: keyof CatalogItem, value: any): void {
     const f = this.form();

@@ -52,6 +52,10 @@ export interface CatalogItem {
   name: string;
   flavour?: string | null;
   size?: string | null;
+  /** Drinks (owner, 2026-12-04): the maker's brand, aina ndogo, maelezo ya ladha. */
+  brand?: string | null;
+  drinkType?: string | null;
+  taste?: string | null;
   category?: string;
   unit?: string | null;
   packUnit?: string | null;

@@ -489,3 +489,14 @@ td small {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* Maelezo ya ladha takes the whole row (owner, 2026-12-04). */
+.grid label.wide { grid-column: 1 / -1; }
+.grid textarea {
+  border: 1px solid #e8dcc8;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 14px;
+  resize: vertical;
+}

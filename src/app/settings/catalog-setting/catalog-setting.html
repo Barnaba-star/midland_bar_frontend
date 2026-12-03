@@ -200,6 +200,21 @@
             <input [ngModel]="f.unit" (ngModelChange)="patch('unit', $event)" placeholder="Sahani, Saa..." />
           </label>
         }
+        <!-- From the drinks catalog (owner, 2026-12-04): brand, aina ndogo, maelezo ya ladha. -->
+        @if (f.category !== 'KIPIMO' && f.category !== 'MAPISHI' && isDrink(f)) {
+          <label>{{ 'CATALOG.BRAND' | translate }}
+            <input [ngModel]="f.brand" (ngModelChange)="patch('brand', $event)" placeholder="Coca-Cola, Serengeti..." />
+          </label>
+          <label>{{ 'CATALOG.DRINK_TYPE' | translate }}
+            <input [ngModel]="f.drinkType" (ngModelChange)="patch('drinkType', $event)" list="drinkTypes" placeholder="Beer, Soft Drink, Whisky..." />
+            <datalist id="drinkTypes">
+              @for (t of drinkTypes; track t) { <option [value]="t"></option> }
+            </datalist>
+          </label>
+          <label class="wide">{{ 'CATALOG.TASTE' | translate }}
+            <textarea rows="2" maxlength="500" [ngModel]="f.taste" (ngModelChange)="patch('taste', $event)" [placeholder]="'CATALOG.TASTE_PH' | translate"></textarea>
+          </label>
+        }
         @if (f.category !== 'KIPIMO' && f.category !== 'MAPISHI' && isDrink(f)) {
           <label>{{ 'CATALOG.UNIT' | translate }}
             <input [ngModel]="f.unit" (ngModelChange)="patch('unit', $event)" placeholder="Chupa" />

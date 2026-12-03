@@ -3513,7 +3513,11 @@
     "ALL": "Zote",
     "MG_DESC": "Maelezo (hiari)",
     "MG_COL": "Inanunuliwa → inatoa",
-    "MG_FROM_LADDER": "Hii ilikuwa ya uwiano maalum. Ukihifadhi itakuwa ya kugawanywa."
+    "MG_FROM_LADDER": "Hii ilikuwa ya uwiano maalum. Ukihifadhi itakuwa ya kugawanywa.",
+    "BRAND": "Brand",
+    "DRINK_TYPE": "Aina",
+    "TASTE": "Maelezo ya ladha",
+    "TASTE_PH": "Mfano: ladha ya ndimu, chachu kidogo, gesi nyingi"
   },
   "CUT": {
     "TITLE": "Kugawanya malighafi",

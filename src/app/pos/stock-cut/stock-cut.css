@@ -431,3 +431,8 @@
 .empty .btn-main {
   margin-top: 8px;
 }
+
+.sold-as {
+  color: #a5671a;
+  font-weight: 600;
+}

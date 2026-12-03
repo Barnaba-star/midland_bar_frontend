@@ -5,6 +5,7 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { StockCutService } from '../stock-cut-service';
+import { ServiceBarMethod } from '../../service-bar-method';
 
 export interface CutPiecesData {
   /** Empty: Ongeza malighafi - a new raw material with its pieces (owner, 2026-12-03). */
@@ -17,6 +18,10 @@ export interface CutPiecesData {
 interface PieceRow {
   uid?: string | null;
   name: string;
+  /** Picked from Huduma: this service sells from the piece (owner, 2026-12-03). */
+  serviceUid?: string | null;
+  /** Huduma already selling from a saved piece. */
+  services?: string[];
   min: number | null;
   max: number | null;
 }
@@ -40,6 +45,12 @@ export class CutPiecesDialog implements OnInit {
   readonly saving = signal(false);
   readonly error = signal('');
   readonly unit = signal('Kilo');
+
+  /** Chagua kutoka Huduma: the branch's services, loaded on first open. */
+  readonly pickerOpen = signal(false);
+  readonly allServices = signal<{ uid: string; name: string }[]>([]);
+  readonly serviceSearch = signal('');
+  readonly servicesLoading = signal(false);
 
   /** Ongeza malighafi: the raw material itself. */
   readonly isNew: boolean;
@@ -66,6 +77,7 @@ export class CutPiecesDialog implements OnInit {
     private ref: MatDialogRef<CutPiecesDialog, boolean | string>,
     private translate: TranslateService,
     @Inject(MAT_DIALOG_DATA) readonly data: CutPiecesData,
+    private barService: ServiceBarMethod,
   ) {
     this.isNew = !data.rawUid;
   }
@@ -90,7 +102,7 @@ export class CutPiecesDialog implements OnInit {
           const top = item.ladder?.length ? item.ladder[item.ladder.length - 1].name : item.unit;
           this.unit.set(top || 'Kilo');
           if (item.pieces?.length) {
-            this.rows.set(item.pieces.map((p) => ({ uid: p.uid, name: p.name, min: p.min ?? null, max: p.max ?? null })));
+            this.rows.set(item.pieces.map((p) => ({ uid: p.uid, name: p.name, min: p.min ?? null, max: p.max ?? null, services: (p.services || []).map((x) => x.name) })));
           }
         }
         this.loading.set(false);
@@ -104,6 +116,31 @@ export class CutPiecesDialog implements OnInit {
     this.rows.set(this.rows().map((r, j) => (j === i ? { ...r, [field]: v } : r)));
   }
 
+  togglePicker(): void {
+    this.pickerOpen.set(!this.pickerOpen());
+    if (!this.pickerOpen() || this.allServices().length || this.servicesLoading()) return;
+    this.servicesLoading.set(true);
+    this.barService.findBarServicePage({ page: 0, size: 1000, filter: 'SERVICES' } as any).subscribe({
+      next: (r) => {
+        this.allServices.set((r.data || []).map((x: any) => ({ uid: x.uid, name: x.serviceName })).sort((a: any, b: any) => a.name.localeCompare(b.name)));
+        this.servicesLoading.set(false);
+      },
+      error: () => this.servicesLoading.set(false),
+    });
+  }
+
+  /** The Huduma not yet a piece here, matching the search. */
+  pickable(): { uid: string; name: string }[] {
+    const q = this.serviceSearch().trim().toLowerCase();
+    const taken = new Set(this.rows().flatMap((r) => [r.serviceUid || '', r.name.trim().toLowerCase(), ...(r.services || []).map((n) => n.toLowerCase())]));
+    return this.allServices().filter((s) => !taken.has(s.uid) && !taken.has(s.name.toLowerCase()) && (!q || s.name.toLowerCase().includes(q)));
+  }
+
+  pickService(s: { uid: string; name: string }): void {
+    const rows = this.rows().filter((r) => r.uid || r.serviceUid || r.name.trim());
+    this.rows.set([...rows, { name: s.name, serviceUid: s.uid, min: null, max: null }]);
+  }
+
   add(): void {
     this.rows.set([...this.rows(), { name: '', min: null, max: null }]);
   }
@@ -114,8 +151,9 @@ export class CutPiecesDialog implements OnInit {
   }
 
   save(): void {
-    const pieces = this.rows().filter((r) => r.name?.trim()).map((r) => ({ uid: r.uid || null, name: r.name.trim(), min: r.min || null, max: r.max || null }));
-    if (!pieces.length) {
+    const pieces = this.rows().filter((r) => r.name?.trim()).map((r) => ({ uid: r.uid || null, name: r.name.trim(), min: r.min || null, max: r.max || null, serviceUid: r.serviceUid || null }));
+    // Ongeza malighafi may come with no pieces: they are picked later in Kugawanya.
+    if (!pieces.length && !this.isNew) {
       this.error.set(this.translate.instant('CATALOG.PIECES_REQUIRED'));
       return;
     }

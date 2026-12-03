@@ -87,6 +87,7 @@
                 <div class="piece">
                   <span>{{ p.name }}</span>
                   <strong>{{ p.stock | number }}</strong>
+                  @if (p.services?.length) { <small class="sold-as">{{ 'CUT.SOLD_AS' | translate: { list: servicesText(p) } }}</small> }
                   @if (rangeText(p, unitOf(item)); as r) { <small>{{ r }}</small> }
                 </div>
               } @empty {

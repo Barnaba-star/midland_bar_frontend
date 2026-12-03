@@ -89,3 +89,47 @@
   color: #1f1a14;
   background: #fff;
 }
+
+.piece-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.piece-buttons .primary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.svc-tag {
+  font-size: 11px;
+  color: #a5671a;
+  font-weight: 600;
+}
+
+.svc-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border: 1px dashed #e3d6c3;
+  border-radius: 10px;
+  background: #fffaf2;
+}
+
+.svc-picker input {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid #e3d6c3;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.svc-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 220px;
+  overflow: auto;
+}

@@ -3523,12 +3523,18 @@
     "CAT_DRINK": "Drink",
     "PIECES_LABEL": "Split into",
     "NAME_REQUIRED": "Enter the raw material's name",
-    "CREATED": "{{name}} added. Now add its stock (Store), then register the selling service in POS Setting > Services and pick its piece as the source.",
+    "CREATED": "{{name}} added. Add its kilos with Add Stock, then in Cutting raw materials press Pieces and pick the services made from it.",
     "IN_STORE": "Store has {{stock}}",
     "IN_STORE_EMPTY": "No {{name}} in the Store - add stock first (Store > Add Stock)",
     "BOWL": "Bowl",
     "GLASS": "Glass",
-    "JUG": "Jug"
+    "JUG": "Jug",
+    "PICK_SERVICES": "Pick from Services",
+    "SEARCH_SERVICES": "Search services, e.g. Millet porridge",
+    "NO_SERVICES": "No other services - register them in POS Setting > Services",
+    "PICK_TIP": "Tap a service: it becomes a piece of this raw material, and each sale takes 1 of what was split.",
+    "FROM_SERVICE": "Service",
+    "SOLD_AS": "Sold as: {{list}}"
   },
   "STICKERS": {
     "TITLE": "Barcode stickers",

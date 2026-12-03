@@ -3523,12 +3523,18 @@
     "CAT_DRINK": "Kinywaji",
     "PIECES_LABEL": "Inagawanywa kuwa",
     "NAME_REQUIRED": "Andika jina la malighafi",
-    "CREATED": "{{name}} imeongezwa. Sasa ongeza stock yake (Simamia Store), kisha sajili huduma ya kuuza kwenye POS Setting > Huduma na uchague inatoka kwenye kipande chake.",
+    "CREATED": "{{name}} imeongezwa. Ongeza kilo zake kwa Ongeza Stock, kisha kwenye Kugawanya malighafi bonyeza Vipande uchague huduma zinazotoka humo.",
     "IN_STORE": "Store ina {{stock}}",
     "IN_STORE_EMPTY": "Store haina {{name}} - ongeza stock kwanza (Simamia Store > Ongeza Stock)",
     "BOWL": "Bakuli",
     "GLASS": "Glasi",
-    "JUG": "Jagi"
+    "JUG": "Jagi",
+    "PICK_SERVICES": "Chagua kutoka Huduma",
+    "SEARCH_SERVICES": "Tafuta huduma, mfano Uji wa Ulezi",
+    "NO_SERVICES": "Hakuna huduma nyingine - sajili kwenye POS Setting > Huduma",
+    "PICK_TIP": "Gusa huduma: inakuwa kipande cha malighafi hii, na kila ikiuzwa inatoa 1 kwenye vilivyogawanywa.",
+    "FROM_SERVICE": "Huduma",
+    "SOLD_AS": "Inauzwa kama: {{list}}"
   },
   "STICKERS": {
     "TITLE": "Stika za barcode",

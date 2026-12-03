@@ -669,3 +669,14 @@
 
 /* Hesabu Stock inside Store (owner, 2026-11-19). */
 .store-tab-page { margin: 20px 0; }
+
+.raw-btn {
+  border-color: #c8862a;
+  color: #a5671a;
+}
+
+.empty-raw {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}

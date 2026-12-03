@@ -13,6 +13,8 @@ export interface CutPieceStock {
   min?: number | null;
   max?: number | null;
   cost?: number | null;
+  /** The Huduma selling from this piece (Uji wa Ulezi). */
+  services?: { uid: string; name: string }[];
 }
 
 /** A branch stock item that is cut and counted - stock in its smallest rung (grams for Kilo). */
@@ -94,12 +96,12 @@ export class StockCutService {
   }
 
   /** Make a branch stock item a cut item, or change its pieces (SAVE_SERVICE). */
-  setPieces(rawUid: string, pieces: { uid?: string | null; name: string; min?: number | null; max?: number | null }[]): Observable<Response<any>> {
+  setPieces(rawUid: string, pieces: { uid?: string | null; name: string; min?: number | null; max?: number | null; serviceUid?: string | null }[]): Observable<Response<any>> {
     return this.http.post<Response<any>>(`${this.url}/pieces`, { rawUid, pieces });
   }
 
   /** Kugawanya > Ongeza malighafi: a raw material and its pieces in one step (SAVE_SERVICE or SAVE_STORE). */
-  create(body: { name: string; unit: string; buyingPrice?: number | null; category?: string; pieces: { name: string; min?: number | null; max?: number | null }[] }): Observable<Response<CutItem>> {
+  create(body: { name: string; unit: string; buyingPrice?: number | null; category?: string; pieces: { name: string; min?: number | null; max?: number | null; serviceUid?: string | null }[] }): Observable<Response<CutItem>> {
     return this.http.post<Response<CutItem>>(`${this.url}/new`, body);
   }
 

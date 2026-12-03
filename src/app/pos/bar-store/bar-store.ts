@@ -22,6 +22,7 @@ import { ServiceBarMethod } from '../service-bar-method';
 import { isStoreKeeperOnly, STOCK_CUT_PERMISSIONS } from '../pos-role.guard';
 import { ActivatedRoute } from '@angular/router';
 import { StockCutPage } from '../stock-cut/stock-cut';
+import { CutPiecesDialog } from '../stock-cut/cut-pieces-dialog/cut-pieces-dialog';
 import { StockTake } from '../stock-take/stock-take';
 import { Suppliers } from '../suppliers/suppliers';
 import { BarServiceEntity, StockReceiptDTO } from '../BarModel';
@@ -64,6 +65,24 @@ export class BarStore implements OnInit {
     // Settings > Role decides once it knows (owner, 2026-11-20): SAVE_STORE alone.
     return this.visibility.hasPermission('SAVE_STORE')
       || (!this.visibility.uiStrict() && ['ROOT', 'DIRECTOR', 'CEO', 'MANAGER'].some(role => this.visibility.hasRole(role)));
+  }
+
+  /** Ongeza malighafi: who may register a stock item. */
+  get canAddRaw(): boolean {
+    return this.visibility.hasPermission('SAVE_SERVICE') || this.canAddStock;
+  }
+
+  /**
+   * Ongeza malighafi (owner, 2026-12-03): Ulezi, Nyama, Mahindi ya Bisi -
+   * bought by the kilo, split in Kugawanya into the Huduma made from it.
+   */
+  addRaw(): void {
+    this.dialog.open(CutPiecesDialog, { width: '680px', maxWidth: '96vw', autoFocus: false, data: {} })
+      .afterClosed().subscribe((made?: boolean | string) => {
+        if (!made) return;
+        this.alert.show('success', this.translate.instant('CUT.CREATED', { name: typeof made === 'string' ? made : '' }));
+        this.loadStock();
+      });
   }
 
   /** The store keeper counts bottles, not money: buying price and stock value stay hidden from them. */

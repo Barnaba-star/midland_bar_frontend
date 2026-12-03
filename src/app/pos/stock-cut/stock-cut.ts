@@ -196,6 +196,10 @@ export class StockCutPage implements OnInit {
     });
   }
 
+  servicesText(p: { services?: { name: string }[] }): string {
+    return (p.services || []).map((x) => x.name).join(', ');
+  }
+
   /** "Portion 30, Mshikaki 40, Pande 15". */
   piecesText(c: StockCut): string {
     return (c.pieces || []).map((p) => `${p.name} ${p.count}`).join(', ');

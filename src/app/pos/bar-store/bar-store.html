@@ -35,6 +35,12 @@
               }
             </div>
 
+            @if (canAddRaw) {
+              <button type="button" class="sticker-btn raw-btn" (click)="addRaw()">
+                <mat-icon>add</mat-icon> {{ 'CUT.ADD_RAW' | translate }}
+              </button>
+            }
+
             <!-- Stika za barcode for products with none (owner, 2026-11-15). -->
             @if (canAddStock) {
               <button type="button" class="sticker-btn" (click)="openStickers()">
@@ -221,6 +227,13 @@
           title="STORE_PAGE.EMPTY_TITLE"
           text="STORE_PAGE.EMPTY_TEXT"
         />
+        @if (canAddRaw) {
+          <div class="empty-raw">
+            <button type="button" class="sticker-btn raw-btn" (click)="addRaw()">
+              <mat-icon>add</mat-icon> {{ 'CUT.ADD_RAW' | translate }}
+            </button>
+          </div>
+        }
       }
     </div>
   }

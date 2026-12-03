@@ -48,7 +48,12 @@
       @for (r of rows(); track $index; let i = $index) {
         <div class="price-row piece-row">
           <label>{{ 'CATALOG.PIECE_NAME' | translate }}
-            <input [ngModel]="r.name" (ngModelChange)="patch(i, 'name', $event)" placeholder="Mshikaki" [readonly]="!!r.uid" />
+            <input [ngModel]="r.name" (ngModelChange)="patch(i, 'name', $event)" placeholder="Mshikaki" [readonly]="!!r.uid || !!r.serviceUid" />
+            @if (r.serviceUid) {
+              <small class="svc-tag">{{ 'CUT.FROM_SERVICE' | translate }}</small>
+            } @else if (r.services?.length) {
+              <small class="svc-tag">{{ 'CUT.SOLD_AS' | translate: { list: r.services!.join(', ') } }}</small>
+            }
           </label>
           <label>{{ 'CATALOG.PIECE_MIN' | translate: { unit: unit() } }}
             <input type="number" min="1" inputmode="numeric" [ngModel]="r.min" (ngModelChange)="patch(i, 'min', $event)" />
@@ -63,7 +68,29 @@
           }
         </div>
       }
-      <button type="button" class="ghost-btn add-piece" (click)="add()">+ {{ 'CATALOG.ADD_PIECE' | translate }}</button>
+      <div class="piece-buttons">
+        <button type="button" class="primary-btn add-piece" (click)="togglePicker()">
+          <mat-icon>restaurant_menu</mat-icon> {{ 'CUT.PICK_SERVICES' | translate }}
+        </button>
+        <button type="button" class="ghost-btn add-piece" (click)="add()">+ {{ 'CATALOG.ADD_PIECE' | translate }}</button>
+      </div>
+      @if (pickerOpen()) {
+        <div class="svc-picker">
+          <input type="search" [placeholder]="'CUT.SEARCH_SERVICES' | translate" [ngModel]="serviceSearch()" (ngModelChange)="serviceSearch.set($event)" />
+          @if (servicesLoading()) {
+            <small class="tip">...</small>
+          } @else {
+            <div class="svc-list">
+              @for (s of pickable(); track s.uid) {
+                <button type="button" class="chip" (click)="pickService(s)">+ {{ s.name }}</button>
+              } @empty {
+                <small class="tip">{{ 'CUT.NO_SERVICES' | translate }}</small>
+              }
+            </div>
+          }
+          <small class="tip">{{ 'CUT.PICK_TIP' | translate }}</small>
+        </div>
+      }
       <small class="tip">{{ 'CUT.PIECES_TIP' | translate }}</small>
     </div>
   }

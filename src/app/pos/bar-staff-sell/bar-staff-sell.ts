@@ -602,6 +602,25 @@ export class BarStaffSell implements OnInit, OnDestroy {
 
   closeBill(): void {
     this.selectedUid = null;
+    this.linesOpenFor = null;
+  }
+
+  /** Which bill shows its lines (tap "N vitu - gusa kuona"), as in the app. */
+  linesOpenFor: string | null = null;
+
+  toggleLines(bill: SalesOpened): void {
+    this.linesOpenFor = this.linesOpenFor === bill.uid ? null : (bill.uid ?? null);
+    if (this.linesOpenFor) {
+      this.loadLines(bill);
+    }
+  }
+
+  sentPlain(bill: SalesOpened): StaffOrder[] {
+    return this.ordersFor(bill, 'SENT').filter((o) => !o.exchange);
+  }
+
+  sentExchanges(bill: SalesOpened): StaffOrder[] {
+    return this.ordersFor(bill, 'SENT').filter((o) => !!o.exchange);
   }
 
   countOf(bill: SalesOpened, status: StaffOrder['status']): number {

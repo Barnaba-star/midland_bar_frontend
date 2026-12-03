@@ -3630,5 +3630,28 @@
     "STAFF_AREA": "Area",
     "ASKED_EACH_BILL": "Asked on each bill",
     "STAFF_AREA_SAVED": "Waiter's area saved"
+  },
+  "STAFF_TICKET": {
+    "NICK_PH": "Add the customer's name",
+    "FROZEN": "This bill was sent for handover - nothing can be done until the cashier receives it.",
+    "METHOD": "Payment method",
+    "ON_BILL": "On the bill",
+    "LOADING": "Loading...",
+    "EMPTY": "Nothing on it yet",
+    "COUNT_SHOW": "{{n}} items · tap to see",
+    "COUNT_HIDE": "{{n}} items · tap to hide",
+    "CHANGE": "Change",
+    "RETURN": "Return",
+    "EMPTY_HINT": "Nothing on it yet - press Add Service.",
+    "NOT_SENT": "Not sent yet",
+    "SENT": "Sent - waiting to be received",
+    "EXCHANGE": "Exchange - waiting",
+    "RETURN_PREFIX": "Return: ",
+    "EXCHANGE_HINT": "Take what came back to the counter/kitchen (for an exchange, collect the new one).",
+    "REASON": "Reason",
+    "AREA": "Area",
+    "QR": "Bill QR",
+    "RECEIPT": "Receipt",
+    "DELETE": "Delete bill"
   }
 }

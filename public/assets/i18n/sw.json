@@ -3630,5 +3630,28 @@
     "STAFF_AREA": "Eneo lake",
     "ASKED_EACH_BILL": "Anaulizwa kila bili",
     "STAFF_AREA_SAVED": "Eneo la mhudumu limehifadhiwa"
+  },
+  "STAFF_TICKET": {
+    "NICK_PH": "Weka jina la mteja",
+    "FROZEN": "Bili hii imetumwa kwa makabidhiano - huwezi kufanya chochote mpaka cashier apokee.",
+    "METHOD": "Njia ya malipo",
+    "ON_BILL": "Vilivyo kwenye bill",
+    "LOADING": "Inapakia...",
+    "EMPTY": "Bado haina kitu",
+    "COUNT_SHOW": "{{n}} vitu · gusa kuona",
+    "COUNT_HIDE": "{{n}} vitu · gusa kuficha",
+    "CHANGE": "Badilisha",
+    "RETURN": "Rudisha",
+    "EMPTY_HINT": "Bado haina kitu - bonyeza Ongeza Huduma.",
+    "NOT_SENT": "Haijatumwa bado",
+    "SENT": "Imetumwa - inasubiri kupokelewa",
+    "EXCHANGE": "Badilisho - inasubiri",
+    "RETURN_PREFIX": "Rudisha: ",
+    "EXCHANGE_HINT": "Peleka ulichorudisha counter/jikoni (kama ni badilisho, uchukue kipya).",
+    "REASON": "Sababu",
+    "AREA": "Eneo",
+    "QR": "QR ya bill",
+    "RECEIPT": "Risiti",
+    "DELETE": "Futa bili"
   }
 }

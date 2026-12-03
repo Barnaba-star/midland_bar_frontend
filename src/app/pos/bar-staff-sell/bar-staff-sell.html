@@ -87,157 +87,172 @@
         @if (selectedBill) {
           <!-- A bill that is open fills the screen until it is closed. -->
           <div class="bill-full">
-            <button type="button" class="bill-back" (click)="closeBill()">
-              <mat-icon>arrow_back</mat-icon>
-              <span>{{ 'COMMON.BACK' | translate }}</span>
-            </button>
           <div class="bill-grid">
             @for (bill of shownBills; track bill.uid) {
-              <div class="bill-card">
-                <div class="bill-head">
-                  <strong class="bill-code">{{ bill.salesCode }}</strong>
-                  @if (bill.areaName) { <span class="bill-area">{{ bill.areaName }}</span> }
-                  @if (areaStore.areas().length && bill.paymentStatus !== 'PAID') {
-                    <select class="bill-area-move" [ngModel]="bill.areaUid ?? ''" (ngModelChange)="moveArea(bill, $event)" [attr.aria-label]="'AREAS.MOVE' | translate">
-                      <option value="">{{ KAWAIDA }}</option>
-                      @for (a of areaStore.areas(); track a.uid) { <option [value]="a.uid">{{ a.name }}</option> }
-                    </select>
-                  }
-                  <!-- Only while the bill reads zero; once a service is on it there is nothing to delete. -->
-                  @if (!((bill.bill || 0) > 0) && !hasOrders(bill) && bill.paymentStatus !== 'PAID') {
-                    <button type="button" class="bill-delete-btn" (click)="deleteEmptyBill(bill)" [disabled]="busyBill === bill.uid">
-                      <mat-icon>delete</mat-icon>
-                      <span>{{ 'COMMON.DELETE' | translate }}</span>
-                    </button>
-                  }
-                  <span class="bill-status">{{ bill.paymentStatus }}</span>
-                  <button type="button" class="bill-close" (click)="closeBill()" [attr.aria-label]="'COMMON.CLOSE' | translate">
+              <!-- The bill as a printed ticket, the same as the app (owner, 2026-12-04):
+                   code + total on top, a dashed tear, then what is on it and what to do. -->
+              <div class="tk">
+                <div class="tk-head">
+                  <div class="tk-who">
+                    <div class="tk-code-row">
+                      <strong class="tk-code">Bill {{ bill.salesCode }}</strong>
+                      @if (bill.areaName) { <span class="tk-area">{{ bill.areaName }}</span> }
+                    </div>
+                    <!-- Only on this device, never saved: who the customer is. -->
+                    <label class="tk-nick" [class.set]="!!nicknames.get(bill.uid)">
+                      <mat-icon>{{ nicknames.get(bill.uid) ? 'edit' : 'add' }}</mat-icon>
+                      <input id="billNickname" type="text" maxlength="40" [readOnly]="handoverSent"
+                             [value]="nicknames.get(bill.uid)"
+                             (input)="nicknames.set(bill.uid, $any($event.target).value)"
+                             [placeholder]="'STAFF_TICKET.NICK_PH' | translate"
+                             [attr.aria-label]="'BILL_NICKNAME.LABEL' | translate" />
+                    </label>
+                  </div>
+                  <strong class="tk-total">Tshs {{ (bill.bill || 0) | number }}</strong>
+                  <button type="button" class="tk-close" (click)="closeBill()" [attr.aria-label]="'COMMON.CLOSE' | translate">
                     <mat-icon>close</mat-icon>
                   </button>
                 </div>
+                <div class="tk-tear"></div>
 
-                <!-- Only on this device, never saved: who the customer is. -->
-                <label class="bill-nickname">
-                  <mat-icon>sell</mat-icon>
-                  <input id="billNickname" type="text" maxlength="40" [readOnly]="handoverSent"
-                         [value]="nicknames.get(bill.uid)"
-                         (input)="nicknames.set(bill.uid, $any($event.target).value)"
-                         [placeholder]="'BILL_NICKNAME.PH' | translate"
-                         [attr.aria-label]="'BILL_NICKNAME.LABEL' | translate" />
-                </label>
-
-                <!-- How the bill is paid: cash by default; phone (name) or ofa (customer + PIN). -->
-                @if (bill.paymentNoteMethod) {
-                  <button type="button" class="pay-note on" [disabled]="handoverSent" (click)="openPaymentNote(bill)">
-                    <mat-icon>{{ noteIcon(bill.paymentNoteMethod) }}</mat-icon>
-                    <span class="pay-note-text"><b>{{ 'PAY_BILL.METHOD_' + bill.paymentNoteMethod | translate }}</b> · {{ bill.paymentNotePayer }}@if (bill.paymentNoteRef) { · {{ bill.paymentNoteRef }} }</span>
-                    <mat-icon class="pay-note-edit">edit</mat-icon>
-                  </button>
-                } @else {
-                  <button type="button" class="pay-note" [disabled]="handoverSent" (click)="openPaymentNote(bill)">
-                    <mat-icon>payments</mat-icon>
-                    <span class="pay-note-text">{{ 'PAYMENT_NOTE.ADD' | translate }}</span>
-                    <mat-icon class="pay-note-edit">edit</mat-icon>
-                  </button>
-                }
-
-                <!-- The bill's own QR: the customer scans it to see the bill and order more onto it. -->
-                @if (bill.paymentStatus !== 'PAID') {
-                  <button type="button" class="pay-note" (click)="showBillQr(bill)">
-                    <mat-icon>qr_code_2</mat-icon>
-                    <span class="pay-note-text">QR ya bill</span>
-                  </button>
-                }
-
-                <!-- Going off with the customer still drinking: the bill and its commission go to a colleague. -->
-                @if (!handoverSent && bill.paymentStatus !== 'PAID') {
-                  <button type="button" class="pay-note" [disabled]="busyBill === bill.uid" (click)="transferBill(bill)">
-                    <mat-icon>swap_horiz</mat-icon>
-                    <span class="pay-note-text">{{ 'BILL_TRANSFER.BUTTON' | translate }}</span>
-                  </button>
-                }
-
-                <div class="bill-amount">
-                  <span>{{ 'SALES_PAGE.BILL' | translate }}</span>
-                  <strong>Tshs {{ (bill.bill || 0) | number }}</strong>
-                </div>
-
-                <!-- Written, not on the bill yet -->
-                @for (order of ordersFor(bill, 'DRAFT'); track order.uid) {
-                  <div class="order-block draft">
-                    <span class="order-tag">{{ 'STAFF_SELL_PAGE.ORDER_DRAFT_TO' | translate: { place: (placeKey(order) | translate) } }}</span>
-                    <ul class="order-lines">
-                      @for (line of order.lines; track line.uid) {
-                        <li>
-                          <span>{{ line.quantity }} × {{ line.serviceName }} @if (line.serving) { <span class="serving-tag" [class.warm]="line.serving === 'WARM'">{{ (line.serving === 'WARM' ? 'SALE_ITEM.WARM' : 'SALE_ITEM.COLD') | translate }}</span> }</span>
-                          <button type="button" class="line-remove" [hidden]="handoverSent" (click)="removeLine(order, line.uid)" [attr.aria-label]="'COMMON.DELETE' | translate">
-                            <mat-icon>close</mat-icon>
-                          </button>
-                        </li>
-                      }
-                    </ul>
-                  </div>
-                }
-                @for (order of ordersFor(bill, 'SENT'); track order.uid) {
-                  @if (order.exchange) {
-                    <div class="order-block sent exchange">
-                      <span class="order-tag"><span class="exchange-light" aria-hidden="true"></span>{{ 'STAFF_SELL_PAGE.EXCHANGE_WAITING' | translate: { place: (placeKey(order) | translate) } }}</span>
-                      <ul class="order-lines">
-                        @for (line of order.lines; track line.uid) {
-                          <li [class]="line.returnOfSalesUid ? 'swap-back' : 'swap-give'">
-                            <span><b class="swap-tag">{{ (line.returnOfSalesUid ? 'STAFF_SELL_PAGE.RETURN' : 'STAFF_SELL_PAGE.GIVE') | translate }}</b> {{ line.quantity }} × {{ line.serviceName }} @if (line.serving) { <span class="serving-tag" [class.warm]="line.serving === 'WARM'">{{ (line.serving === 'WARM' ? 'SALE_ITEM.WARM' : 'SALE_ITEM.COLD') | translate }}</span> }</span>
-                          </li>
-                        }
-                      </ul>
-                    </div>
-                  } @else {
-                  <div class="order-block sent">
-                    <span class="order-tag"><mat-icon>hourglass_top</mat-icon>{{ 'STAFF_SELL_PAGE.ORDER_SENT_TO' | translate: { place: (placeKey(order) | translate) } }}</span>
-                    <ul class="order-lines">
-                      @for (line of order.lines; track line.uid) {
-                        <li><span>{{ line.quantity }} × {{ line.serviceName }} @if (line.serving) { <span class="serving-tag" [class.warm]="line.serving === 'WARM'">{{ (line.serving === 'WARM' ? 'SALE_ITEM.WARM' : 'SALE_ITEM.COLD') | translate }}</span> }</span><span>{{ line.quantity * line.unitPrice | number }}</span></li>
-                      }
-                    </ul>
-                  </div>
+                <div class="tk-body">
+                  @if (handoverSent) {
+                    <div class="tk-frozen"><mat-icon>lock</mat-icon><span>{{ 'STAFF_TICKET.FROZEN' | translate }}</span></div>
                   }
-                }
-                @for (order of ordersFor(bill, 'REJECTED'); track order.uid) {
-                  <div class="order-block rejected">
-                    <span class="order-tag"><mat-icon>block</mat-icon>{{ (order.exchange ? 'STAFF_SELL_PAGE.EXCHANGE_REJECTED' : 'STAFF_SELL_PAGE.ORDER_REJECTED') | translate }}: {{ order.rejectReason }}</span>
-                    <ul class="order-lines">
-                      @for (line of order.lines; track line.uid) {
-                        <li><span>@if (order.exchange) { <b class="swap-tag">{{ (line.returnOfSalesUid ? 'STAFF_SELL_PAGE.RETURN' : 'STAFF_SELL_PAGE.GIVE') | translate }}</b> }{{ line.quantity }} × {{ line.serviceName }} @if (line.serving) { <span class="serving-tag" [class.warm]="line.serving === 'WARM'">{{ (line.serving === 'WARM' ? 'SALE_ITEM.WARM' : 'SALE_ITEM.COLD') | translate }}</span> }</span></li>
+                  @if (bill.paymentNoteMethod) {
+                    <span class="tk-pill">{{ 'STAFF_TICKET.METHOD' | translate }}: {{ 'PAY_BILL.METHOD_' + bill.paymentNoteMethod | translate }} · {{ bill.paymentNotePayer }}@if (bill.paymentNoteRef) { · {{ bill.paymentNoteRef }} }</span>
+                  }
+
+                  <!-- What is on the bill: a count, tap to see the lines. -->
+                  <div class="tk-sec">
+                    <span class="tk-sec-title"><i></i>{{ 'STAFF_TICKET.ON_BILL' | translate }}</span>
+                    <button type="button" class="tk-toggle" (click)="toggleLines(bill)">
+                      <span>
+                        @if (!billLines[bill.uid!]) { {{ 'STAFF_TICKET.LOADING' | translate }} }
+                        @else if (!lineCount(bill)) { {{ 'STAFF_TICKET.EMPTY' | translate }} }
+                        @else { {{ (linesOpenFor === bill.uid ? 'STAFF_TICKET.COUNT_HIDE' : 'STAFF_TICKET.COUNT_SHOW') | translate: { n: lineCount(bill) } }} }
+                      </span>
+                      <mat-icon>{{ linesOpenFor === bill.uid ? 'expand_less' : 'expand_more' }}</mat-icon>
+                    </button>
+                    @if (linesOpenFor === bill.uid) {
+                      @for (line of billLines[bill.uid!] ?? []; track line.uid) {
+                        <div class="tk-line">
+                          <span class="tk-line-name">{{ (line.quantity || 1) - (line.freeUnits || 0) }} × {{ line.serviceName }}@if (line.freeUnits) { <b class="tk-free">+ {{ line.freeUnits }} {{ 'RECEIPT.FREE_WORD' | translate }}</b> }</span>
+                          <span class="tk-line-amt">{{ (line.lineTotal ?? line.price) | number }}</span>
+                          @if (!handoverSent) {
+                            <button type="button" class="tk-mini" [disabled]="busyBill === bill.uid" (click)="exchange(bill, line)">{{ 'STAFF_TICKET.CHANGE' | translate }}</button>
+                            <button type="button" class="tk-mini red" [disabled]="busyBill === bill.uid" (click)="returnLine(bill, line, 1)">{{ 'STAFF_TICKET.RETURN' | translate }}</button>
+                          }
+                        </div>
+                      } @empty {
+                        <p class="tk-muted">{{ 'STAFF_TICKET.EMPTY_HINT' | translate }}</p>
                       }
-                    </ul>
-                  </div>
-                }
-
-                <!-- What is already on the bill shows only in View inside; its count rides on that button. -->
-
-                @if (countOf(bill, 'DRAFT')) {
-                  <button type="button" class="bill-send" [disabled]="sending || handoverSent" (click)="sendOrders()">
-                    <mat-icon>send</mat-icon>
-                    {{ 'STAFF_SELL_PAGE.SEND' | translate }} ({{ unsentCount }})
-                  </button>
-                }
-
-                @if (handoverSent) {
-                  <p class="bill-frozen"><mat-icon>lock</mat-icon>{{ 'STAFF_SELL_PAGE.BILL_FROZEN' | translate }}</p>
-                }
-
-                <div class="bill-actions">
-                  <!-- Sent for handover: no adding at all. -->
-                  <button type="button" class="bill-btn add" [hidden]="handoverSent" [disabled]="busyBill === bill.uid" (click)="addToBill(bill)">
-                    <mat-icon>add</mat-icon>
-                    {{ 'SERVICE.ADD' | translate }}
-                  </button>
-                  <button type="button" class="bill-btn view" [disabled]="busyBill === bill.uid" (click)="viewBill(bill)">
-                    <mat-icon>visibility</mat-icon>
-                    {{ 'SALES_PAGE.VIEW_INSIDE' | translate }}
-                    @if (lineCount(bill)) {
-                      <span class="bill-count">{{ lineCount(bill) }}</span>
                     }
-                  </button>
+                  </div>
+
+                  <!-- Written, not on the bill yet -->
+                  @if (ordersFor(bill, 'DRAFT').length) {
+                    <div class="tk-sec">
+                      <span class="tk-sec-title amber"><i></i>{{ 'STAFF_TICKET.NOT_SENT' | translate }}</span>
+                      @for (order of ordersFor(bill, 'DRAFT'); track order.uid) {
+                        <span class="tk-station">{{ placeKey(order) | translate }}</span>
+                        @for (line of order.lines; track line.uid) {
+                          <div class="tk-line">
+                            <span class="tk-line-name">{{ line.quantity }} × {{ line.serviceName }} @if (line.serving) { <span class="serving-tag" [class.warm]="line.serving === 'WARM'">{{ (line.serving === 'WARM' ? 'SALE_ITEM.WARM' : 'SALE_ITEM.COLD') | translate }}</span> }</span>
+                            <span class="tk-line-amt">{{ line.quantity * line.unitPrice | number }}</span>
+                            @if (!handoverSent) {
+                              <button type="button" class="tk-x" (click)="removeLine(order, line.uid)" [attr.aria-label]="'COMMON.DELETE' | translate"><mat-icon>close</mat-icon></button>
+                            }
+                          </div>
+                        }
+                      }
+                    </div>
+                  }
+                  <!-- Sent, not received yet: orange until the station takes it. -->
+                  @if (sentPlain(bill).length) {
+                    <div class="tk-sec tk-sent">
+                      <span class="tk-sec-title orange"><i></i>{{ 'STAFF_TICKET.SENT' | translate }}</span>
+                      @for (order of sentPlain(bill); track order.uid) {
+                        <span class="tk-station">{{ placeKey(order) | translate }}</span>
+                        @for (line of order.lines; track line.uid) {
+                          <div class="tk-line">
+                            <span class="tk-line-name">{{ line.quantity }} × {{ line.serviceName }} @if (line.serving) { <span class="serving-tag" [class.warm]="line.serving === 'WARM'">{{ (line.serving === 'WARM' ? 'SALE_ITEM.WARM' : 'SALE_ITEM.COLD') | translate }}</span> }</span>
+                            <span class="tk-line-amt">{{ line.quantity * line.unitPrice | number }}</span>
+                          </div>
+                        }
+                      }
+                    </div>
+                  }
+                  @if (sentExchanges(bill).length) {
+                    <div class="tk-sec">
+                      <span class="tk-sec-title red"><i></i>{{ 'STAFF_TICKET.EXCHANGE' | translate }}</span>
+                      @for (order of sentExchanges(bill); track order.uid) {
+                        <span class="tk-station">{{ placeKey(order) | translate }}</span>
+                        @for (line of order.lines; track line.uid) {
+                          <div class="tk-line" [class.back]="line.returnOfSalesUid">
+                            <span class="tk-line-name">{{ line.returnOfSalesUid ? ('STAFF_TICKET.RETURN_PREFIX' | translate) : '' }}{{ line.quantity }} × {{ line.serviceName }}</span>
+                            <span class="tk-line-amt">{{ line.returnOfSalesUid ? '-' : '' }}{{ line.quantity * line.unitPrice | number }}</span>
+                          </div>
+                        }
+                      }
+                      <p class="tk-muted">{{ 'STAFF_TICKET.EXCHANGE_HINT' | translate }}</p>
+                    </div>
+                  }
+                  @if (ordersFor(bill, 'REJECTED').length) {
+                    <div class="tk-sec">
+                      <span class="tk-sec-title red"><i></i>{{ 'STAFF_SELL_PAGE.ORDER_REJECTED' | translate }}</span>
+                      @for (order of ordersFor(bill, 'REJECTED'); track order.uid) {
+                        @for (line of order.lines; track line.uid) {
+                          <div class="tk-line"><span class="tk-line-name">{{ line.quantity }} × {{ line.serviceName }}</span><span class="tk-line-amt">{{ line.quantity * line.unitPrice | number }}</span></div>
+                        }
+                        <p class="tk-reject">{{ 'STAFF_TICKET.REASON' | translate }}: {{ order.rejectReason || '-' }}</p>
+                      }
+                    </div>
+                  }
+
+                  <!-- Sent for handover: no adding at all - the note above says why. -->
+                  @if (!handoverSent && bill.paymentStatus !== 'PAID') {
+                    <div class="tk-main">
+                      <button type="button" class="tk-btn add" [disabled]="busyBill === bill.uid" (click)="addToBill(bill)">
+                        <mat-icon>add</mat-icon>{{ 'SERVICE.ADD' | translate }}
+                      </button>
+                      @if (countOf(bill, 'DRAFT')) {
+                        <button type="button" class="tk-btn send" [disabled]="sending" (click)="sendOrders()">
+                          <mat-icon>send</mat-icon>{{ 'STAFF_SELL_PAGE.SEND' | translate }}
+                        </button>
+                      }
+                    </div>
+                  }
+
+                  <div class="tk-links">
+                    @if (!handoverSent) {
+                      <button type="button" class="tk-link" (click)="openPaymentNote(bill)">
+                        <mat-icon>{{ bill.paymentNoteMethod ? noteIcon(bill.paymentNoteMethod) : 'payments' }}</mat-icon>
+                        @if (bill.paymentNoteMethod) { {{ 'STAFF_TICKET.METHOD' | translate }}: {{ 'PAY_BILL.METHOD_' + bill.paymentNoteMethod | translate }} } @else { {{ 'PAYMENT_NOTE.ADD' | translate }} }
+                      </button>
+                    }
+                    @if (!handoverSent && areaStore.areas().length && bill.paymentStatus !== 'PAID') {
+                      <label class="tk-link">
+                        <mat-icon>place</mat-icon>
+                        <select [ngModel]="bill.areaUid ?? ''" (ngModelChange)="moveArea(bill, $event)" [attr.aria-label]="'AREAS.MOVE' | translate">
+                          <option value="">{{ 'STAFF_TICKET.AREA' | translate }}: {{ KAWAIDA }}</option>
+                          @for (a of areaStore.areas(); track a.uid) { <option [value]="a.uid">{{ 'STAFF_TICKET.AREA' | translate }}: {{ a.name }}</option> }
+                        </select>
+                      </label>
+                    }
+                    @if (bill.paymentStatus !== 'PAID') {
+                      <button type="button" class="tk-link" (click)="showBillQr(bill)"><mat-icon>qr_code_2</mat-icon>{{ 'STAFF_TICKET.QR' | translate }}</button>
+                    }
+                    @if (!handoverSent && bill.paymentStatus !== 'PAID') {
+                      <button type="button" class="tk-link" [disabled]="busyBill === bill.uid" (click)="transferBill(bill)"><mat-icon>swap_horiz</mat-icon>{{ 'BILL_TRANSFER.BUTTON' | translate }}</button>
+                    }
+                    @if (lineCount(bill)) {
+                      <button type="button" class="tk-link" [disabled]="busyBill === bill.uid" (click)="viewBill(bill)"><mat-icon>receipt_long</mat-icon>{{ 'STAFF_TICKET.RECEIPT' | translate }}</button>
+                    }
+                    @if (!((bill.bill || 0) > 0) && !hasOrders(bill) && bill.paymentStatus !== 'PAID' && !handoverSent) {
+                      <button type="button" class="tk-link red" (click)="deleteEmptyBill(bill)" [disabled]="busyBill === bill.uid"><mat-icon>delete_outline</mat-icon>{{ 'STAFF_TICKET.DELETE' | translate }}</button>
+                    }
+                  </div>
                 </div>
               </div>
             }

@@ -16,17 +16,14 @@
     <button type="button" [class.active]="view() === 'HUDUMA'" (click)="setView('HUDUMA')">
       {{ 'CATALOG.TAB_HUDUMA' | translate }} <span>{{ hudumaCount() }}</span>
     </button>
-    <button type="button" [class.active]="view() === 'MALIGHAFI'" (click)="setView('MALIGHAFI')">
-      {{ 'CATALOG.TAB_MALIGHAFI' | translate }} <span>{{ kipimoCount() }}</span>
+    <button type="button" [class.active]="view() === 'MGAWANYO'" (click)="setView('MGAWANYO')">
+      {{ 'CATALOG.TAB_MALIGHAFI' | translate }} <span>{{ mgCount() }}</span>
     </button>
     <button type="button" [class.active]="view() === 'VIPIMO'" (click)="setView('VIPIMO')">
       {{ 'CATALOG.TAB_VIPIMO' | translate }} <span>{{ scales().length }}</span>
     </button>
     <button type="button" [class.active]="view() === 'MAPISHI'" (click)="setView('MAPISHI')">
       {{ 'CATALOG.TAB_MAPISHI' | translate }} <span>{{ dishCount() }}</span>
-    </button>
-    <button type="button" [class.active]="view() === 'MGAWANYO'" (click)="setView('MGAWANYO')">
-      {{ 'CATALOG.TAB_MGAWANYO' | translate }} <span>{{ mgCount() }}</span>
     </button>
   </div>
 
@@ -112,13 +109,13 @@
   <!-- Mgawanyo: how a malighafi is bought, what it splits into and which Huduma each piece goes to. -->
   @if (mg(); as m) {
     <div class="cat-form">
-      <h3>{{ 'CATALOG.MG_TITLE' | translate }}</h3>
+      <h3>{{ (m.kipimoUid ? 'CATALOG.EDIT_KIPIMO' : 'CATALOG.ADD_KIPIMO') | translate }}</h3>
       <div class="grid">
-        <label>{{ 'CATALOG.MG_RAW' | translate }} *
-          <select [ngModel]="m.kipimoUid" (ngModelChange)="mgPick($event)">
-            <option value="">{{ 'CATALOG.RECIPE_CHOOSE' | translate }}</option>
-            @for (k of cutMalighafi(); track k.uid) { <option [value]="k.uid">{{ label(k) }}</option> }
-          </select>
+        <label>{{ 'CATALOG.NAME' | translate }} *
+          <input [ngModel]="m.name" (ngModelChange)="mgSet('name', $event)" placeholder="Nyama ya Ng'ombe" />
+        </label>
+        <label>{{ 'CATALOG.MG_DESC' | translate }}
+          <input [ngModel]="m.flavour" (ngModelChange)="mgSet('flavour', $event)" />
         </label>
         <label>{{ 'CATALOG.MG_BUY' | translate }}
           <select [ngModel]="m.unit" (ngModelChange)="mgPatch('unit', $event)">
@@ -127,7 +124,7 @@
           </select>
         </label>
       </div>
-      @if (!cutMalighafi().length) { <small class="sub-tip">{{ 'CATALOG.MG_NO_RAW' | translate }}</small> }
+      @if (mgWasLadder()) { <small class="sub-tip">{{ 'CATALOG.MG_FROM_LADDER' | translate }}</small> }
       <div class="sub-list">
         <span class="method-label">{{ 'CATALOG.MG_SPLIT' | translate }}</span>
         @for (p of m.pieces; track $index; let i = $index) {
@@ -157,7 +154,7 @@
                 }
               </select>
             </label>
-            <button type="button" class="ghost-btn danger icon" [disabled]="m.pieces.length < 2" (click)="mgRemove(i)" [attr.aria-label]="'COMMON.DELETE' | translate">
+            <button type="button" class="ghost-btn danger icon" (click)="mgRemove(i)" [attr.aria-label]="'COMMON.DELETE' | translate">
               <mat-icon>close</mat-icon>
             </button>
           </div>
@@ -329,7 +326,7 @@
         <tr>
           <th>#</th>
           <th>{{ 'CATALOG.NAME' | translate }}</th>
-          <th>{{ (view() === 'MALIGHAFI' ? 'CATALOG.METHOD' : view() === 'MGAWANYO' ? 'CATALOG.TAB_MGAWANYO' : view() === 'MAPISHI' ? 'CATALOG.RECIPE' : 'CATALOG.PACK') | translate }}</th>
+          <th>{{ (view() === 'MALIGHAFI' ? 'CATALOG.METHOD' : view() === 'MGAWANYO' ? 'CATALOG.MG_COL' : view() === 'MAPISHI' ? 'CATALOG.RECIPE' : 'CATALOG.PACK') | translate }}</th>
           <th>{{ 'CATALOG.BARCODE' | translate }}</th>
           @if (canEdit) { <th></th> }
         </tr>
@@ -346,7 +343,8 @@
             @if (canEdit) {
               <td class="row-actions">
                 @if (view() === 'MGAWANYO') {
-                  <button type="button" class="ghost-btn" (click)="editMg(c)">{{ ((c.cutPieces || []).length ? 'COMMON.EDIT' : 'CATALOG.SET_MG') | translate }}</button>
+                  <button type="button" class="ghost-btn" (click)="editMg(c)">{{ 'COMMON.EDIT' | translate }}</button>
+                  <button type="button" class="ghost-btn danger" (click)="remove(c)">{{ 'COMMON.DELETE' | translate }}</button>
                 } @else {
                   <button type="button" class="ghost-btn" (click)="edit(c)">{{ 'COMMON.EDIT' | translate }}</button>
                   <button type="button" class="ghost-btn danger" (click)="remove(c)">{{ 'COMMON.DELETE' | translate }}</button>

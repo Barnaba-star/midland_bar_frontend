@@ -15,6 +15,9 @@ const HUDUMA_BASES = ['DRINK', 'JUICE', 'FOOD', 'SHISHA', 'POOL'];
 /** Mgawanyo being written: a malighafi, what it is bought by, what it splits into and where each goes. */
 interface MgForm {
   kipimoUid: string;
+  /** Typed (owner, 2026-12-03): Malighafi is now this form - name, maelezo, bought by, gives what. */
+  name: string;
+  flavour: string;
   unit: string;
   pieces: CatalogCutPiece[];
 }
@@ -67,7 +70,7 @@ export class CatalogSetting implements OnInit {
   readonly kipimoCount = computed(() => this.items().filter((c) => c.category === 'KIPIMO').length);
   /** The malighafi that are cut (not a fixed ladder) - what Mgawanyo is about. */
   readonly cutMalighafi = computed(() => this.items().filter((c) => c.category === 'KIPIMO' && c.method !== 'LADDER'));
-  readonly mgCount = computed(() => this.cutMalighafi().filter((c) => (c.cutPieces || []).length).length);
+  readonly mgCount = computed(() => this.items().filter((c) => c.category === 'KIPIMO').length);
   /** The Huduma a piece can go to. */
   readonly huduma = computed(() => this.items().filter((c) => HUDUMA_BASES.includes(c.category || 'DRINK')));
   readonly currentGroup = computed(() => this.groups().find((g) => g.uid === this.group()) || null);
@@ -79,7 +82,6 @@ export class CatalogSetting implements OnInit {
     const q = this.search().trim().toLowerCase();
     const v = this.view() === 'MGAWANYO' ? 'MALIGHAFI' : this.view();
     let list = this.items().filter((c) => this.tab(c) === v);
-    if (v === 'MALIGHAFI' && this.view() === 'MGAWANYO') list = list.filter((c) => c.method !== 'LADDER');
     if (v === 'HUDUMA' && this.group()) list = list.filter((c) => this.groupOf(c) === this.group());
     if (!q) return list;
     return list.filter((c) =>
@@ -240,20 +242,25 @@ export class CatalogSetting implements OnInit {
 
   newMg(): void {
     this.error.set('');
-    const first = this.cutMalighafi().find((c) => !(c.cutPieces || []).length) || this.cutMalighafi()[0];
-    this.mg.set({ kipimoUid: first?.uid || '', unit: first?.unit || 'Kilo', pieces: first?.cutPieces?.length ? first.cutPieces.map((p) => ({ ...p })) : [{ name: '', min: null, max: null, serviceCatalogUid: null }] });
+    this.mg.set({ kipimoUid: '', name: '', flavour: '', unit: 'Kilo', pieces: [{ name: '', min: null, max: null, serviceCatalogUid: null }] });
   }
 
   editMg(c: CatalogItem): void {
     this.error.set('');
-    this.mg.set({ kipimoUid: c.uid || '', unit: c.unit || 'Kilo', pieces: (c.cutPieces || []).length ? (c.cutPieces || []).map((p) => ({ ...p })) : [{ name: '', min: null, max: null, serviceCatalogUid: null }] });
+    const unit = c.method === 'LADDER' ? 'Kilo' : (c.unit || 'Kilo');
+    this.mg.set({ kipimoUid: c.uid || '', name: c.name || '', flavour: c.flavour || '', unit,
+      pieces: c.method !== 'LADDER' && (c.cutPieces || []).length ? (c.cutPieces || []).map((p) => ({ ...p })) : [{ name: '', min: null, max: null, serviceCatalogUid: null }] });
   }
 
-  mgPick(uid: string): void {
-    const c = this.items().find((x) => x.uid === uid);
+  /** The item being edited was on a fixed ladder: saving makes it split. */
+  mgWasLadder(): boolean {
     const m = this.mg();
-    if (!m) return;
-    this.mg.set({ kipimoUid: uid, unit: c?.unit || 'Kilo', pieces: c?.cutPieces?.length ? c.cutPieces.map((p) => ({ ...p })) : m.pieces });
+    return !!m?.kipimoUid && this.items().find((x) => x.uid === m.kipimoUid)?.method === 'LADDER';
+  }
+
+  mgSet(field: 'name' | 'flavour', value: string): void {
+    const m = this.mg();
+    if (m) this.mg.set({ ...m, [field]: value });
   }
 
   mgPatch(field: 'unit', value: string): void {
@@ -281,22 +288,19 @@ export class CatalogSetting implements OnInit {
   saveMg(): void {
     const m = this.mg();
     if (!m || this.saving()) return;
-    const k = this.items().find((x) => x.uid === m.kipimoUid);
-    if (!k) {
-      this.error.set(this.translate.instant('CATALOG.MG_PICK_RAW'));
+    const name = m.name.trim();
+    if (!name) {
+      this.error.set(this.translate.instant('CATALOG.NAME_REQUIRED'));
       return;
     }
+    const k: CatalogItem = this.items().find((x) => x.uid === m.kipimoUid) || { name, barcode: null, qrCode: null };
     const pieces = m.pieces.filter((p) => p.name?.trim()).map((p) => ({ uid: null, name: p.name.trim(), min: p.min || null, max: p.max || null, serviceCatalogUid: p.serviceCatalogUid || null }));
-    if (!pieces.length) {
-      this.error.set(this.translate.instant('CATALOG.PIECES_REQUIRED'));
-      return;
-    }
     if (pieces.some((p) => p.min && p.max && p.min > p.max)) {
       this.error.set(this.translate.instant('CATALOG.PIECE_RANGE_BAD'));
       return;
     }
     this.saving.set(true);
-    this.catalog.save({ ...k, category: 'KIPIMO', method: 'CUT', unit: m.unit || 'Kilo', cutPieces: pieces, ladder: null, packUnit: null, unitsPerPack: 1, packBarcode: null }).subscribe({
+    this.catalog.save({ ...k, name, flavour: m.flavour.trim() || null, size: k.size || null, recipe: null, category: 'KIPIMO', method: 'CUT', unit: m.unit || 'Kilo', cutPieces: pieces, ladder: null, packUnit: null, unitsPerPack: 1, packBarcode: null }).subscribe({
       next: (r) => {
         this.saving.set(false);
         if (r.data) {

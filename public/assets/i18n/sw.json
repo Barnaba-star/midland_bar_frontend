@@ -3495,13 +3495,13 @@
     "SCALE_PH": "Mfano Portion",
     "ADD_SCALE": "Ongeza kipimo",
     "SCALES_EMPTY": "Hakuna vipimo bado",
-    "MG_HINT": "Mgawanyo: kila malighafi inanunuliwa kwa kipimo gani, inagawanyika kuwa vipimo gani, na kila kimoja kinaenda kwenye huduma gani. Matawi yanafuata yenyewe.",
-    "ADD_MG": "Weka mgawanyo",
+    "MG_HINT": "Andika malighafi (mfano Nyama ya Ng'ombe), inanunuliwa kwa nini (Kilo) na inatoa nini (Mshikaki, Portion) - chagua kutoka Vipimo. Kila kipimo kinaweza kwenda kwenye huduma yake. Matawi yanafuata yenyewe.",
+    "ADD_MG": "Ongeza malighafi",
     "SET_MG": "Weka mgawanyo",
     "MG_TITLE": "Mgawanyo wa malighafi",
     "MG_RAW": "Malighafi",
     "MG_BUY": "Inanunuliwa kwa",
-    "MG_SPLIT": "Inagawanyika kuwa",
+    "MG_SPLIT": "Inatoa nini",
     "MG_SCALE": "Kipimo",
     "MG_GOES_TO": "Inaenda kwenye huduma",
     "MG_NO_SERVICE": "- Hakuna -",
@@ -3510,7 +3510,10 @@
     "MG_NO_RAW": "Ongeza malighafi kwanza kwenye tabo ya Malighafi.",
     "NO_MG": "Bado haina mgawanyo",
     "CUT_IN_MG": "Jinsi inavyonunuliwa na kugawanywa unaweka kwenye tabo ya Mgawanyo",
-    "ALL": "Zote"
+    "ALL": "Zote",
+    "MG_DESC": "Maelezo (hiari)",
+    "MG_COL": "Inanunuliwa → inatoa",
+    "MG_FROM_LADDER": "Hii ilikuwa ya uwiano maalum. Ukihifadhi itakuwa ya kugawanywa."
   },
   "CUT": {
     "TITLE": "Kugawanya malighafi",

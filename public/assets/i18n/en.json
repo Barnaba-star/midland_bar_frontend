@@ -3495,13 +3495,13 @@
     "SCALE_PH": "e.g. Portion",
     "ADD_SCALE": "Add scale",
     "SCALES_EMPTY": "No scales yet",
-    "MG_HINT": "Split: what each raw material is bought by, what it splits into, and which service each piece goes to. Branches follow it by themselves.",
-    "ADD_MG": "Set split",
+    "MG_HINT": "Write the raw material (e.g. Beef), what it is bought by (Kilo) and what it gives (Mshikaki, Portion) - picked from Scales. Each can go to its service. Branches follow by themselves.",
+    "ADD_MG": "Add raw material",
     "SET_MG": "Set split",
     "MG_TITLE": "Raw material split",
     "MG_RAW": "Raw material",
     "MG_BUY": "Bought by",
-    "MG_SPLIT": "Splits into",
+    "MG_SPLIT": "Gives",
     "MG_SCALE": "Scale",
     "MG_GOES_TO": "Goes to service",
     "MG_NO_SERVICE": "- None -",
@@ -3510,7 +3510,10 @@
     "MG_NO_RAW": "Add a raw material first under Raw materials.",
     "NO_MG": "No split yet",
     "CUT_IN_MG": "How it is bought and split is set under Split",
-    "ALL": "All"
+    "ALL": "All",
+    "MG_DESC": "Description (optional)",
+    "MG_COL": "Bought by → gives",
+    "MG_FROM_LADDER": "This was on a fixed ratio. Saving makes it split."
   },
   "CUT": {
     "TITLE": "Cutting raw materials",

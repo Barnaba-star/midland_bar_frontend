@@ -143,10 +143,11 @@ menuItems: SidenavItem[] = [
     roles: this.allRoles,
   },
   {
-    // Ofa (was Madeni na Ofa; debts taken out 2026-12-03): offers + Jack Point.
+    // Ofa na Burudani (owner, 2026-12-04): offers, Jack Point and Burudani TV in
+    // one menu - either old tick (Ofa or Burudani) still opens it.
     label: 'MENU.DEBTS',
     icon: 'pay',
-    route: '/pos/madeni', ui: 'MENU_DEBTS',
+    route: '/pos/madeni', ui: 'MENU_DEBTS|MENU_BURUDANI',
     permissions: ['VIEW_DEBT']
   },
   // Jack Point (the waiters' game) lives only inside Ofa - no menu of its own
@@ -157,13 +158,6 @@ menuItems: SidenavItem[] = [
     route: '/pos/barReports', ui: 'MENU_REPORT',
     // The accountant reads the money side.
     roles: [...this.allRoles, 'ACCOUNTANT']
-  },
-  {
-    // Burudani TV: football, offers and a message on the bar's TV (owner, 2026-11-27/28).
-    label: 'MENU.BURUDANI',
-    icon: 'events',
-    route: '/pos/burudani', ui: 'MENU_BURUDANI',
-    roles: this.noCashierRoles
   },
   {
     label: 'MENU.SETTING',

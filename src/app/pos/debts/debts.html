@@ -1,18 +1,38 @@
 <div class="action-container db-page">
-  <!-- Ofa page (was Madeni na Ofa; debts removed by the owner 2026-12-03): offers + Jack Point. -->
-  @if (canJack) {
+  <!-- Ofa na Burudani (owner, 2026-12-04): offers, Jack Point and Burudani TV in one menu. -->
+  @if ((canOfa ? 1 : 0) + (canJack ? 1 : 0) + (canBurudani ? 1 : 0) > 1) {
     <div class="db-tabs" role="tablist">
+      @if (canOfa) {
       <button type="button" role="tab" [class.on]="tab === 'OFFERS'" [attr.aria-selected]="tab === 'OFFERS'" (click)="tab = 'OFFERS'">
         <mat-icon>local_offer</mat-icon><span>{{ 'OFFERS.TITLE' | translate }}</span>
       </button>
+      }
+      @if (canJack) {
       <button type="button" role="tab" [class.on]="tab === 'JACK'" [attr.aria-selected]="tab === 'JACK'" (click)="tab = 'JACK'">
         <mat-icon>emoji_events</mat-icon><span>Jack Point</span>
       </button>
+      }
+      @if (canBurudani) {
+      <button type="button" role="tab" [class.on]="tab === 'BURUDANI'" [attr.aria-selected]="tab === 'BURUDANI'" (click)="tab = 'BURUDANI'">
+        <mat-icon>live_tv</mat-icon><span>Burudani TV</span>
+      </button>
+      }
     </div>
   }
   @if (tab === 'JACK' && canJack) {
     <app-jack-point />
-  } @else {
+  } @else if (tab === 'BURUDANI' && canBurudani) {
+    <div class="db-card">
+      <div class="db-card-header">
+        <div>
+          <h3>Burudani TV</h3>
+          <p>Chemsha bongo kwa wateja (QR ya bill), na TV ya bar: maswali, wanaoongoza, mpira, ofa na ujumbe.</p>
+        </div>
+      </div>
+      <app-quiz-panel />
+      <app-burudani-setting />
+    </div>
+  } @else if (canOfa) {
     @if (canLoyalty) {
       <app-loyalty-rule />
     }

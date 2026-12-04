@@ -225,14 +225,14 @@ export const routes: Routes = [
       },
       {
         // Burudani TV, its own window (owner, 2026-11-28): CEO, MANAGER, main office.
+        // Now a tab of Ofa na Burudani (owner, 2026-12-04); old links land there.
         path: 'burudani',
-        canActivate: [uiGate('MENU_BURUDANI', '/pos', posNoStoreKeeperGuard)],
-        loadComponent:()=>import('./pos/burudani-setting/burudani-page').then(m=>m.BurudaniPage)
+        redirectTo: '/pos/madeni?tab=burudani'
       },
       {
         // Ofa (was Madeni na Ofa; debts taken out 2026-12-03). Path kept for old links and ticks.
         path: 'madeni',
-        canActivate: [uiGate('MENU_DEBTS', '/pos', posNoStoreKeeperGuard)],
+        canActivate: [uiGate('MENU_DEBTS|MENU_BURUDANI', '/pos', posNoStoreKeeperGuard)],
         loadComponent:()=>import('./pos/debts/debts').then(m=>m.Debts)
       },
       {

@@ -286,7 +286,8 @@ uiStrict(): boolean {
 /** A menu, tab or button with its own tick in Settings > Role; [legacy] is the old rule. */
 canSee(ui: string, legacy: boolean | (() => boolean) = false): boolean {
   if (this.hasRole('ROOT')) return true;
-  if (this.uiStrict()) return this.hasPermission(ui);
+  // "MENU_DEBTS|MENU_BURUDANI": either tick opens a merged menu (owner, 2026-12-04).
+  if (this.uiStrict()) return ui.split('|').some((u) => this.hasPermission(u));
   return typeof legacy === 'function' ? legacy() : legacy;
 }
 

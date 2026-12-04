@@ -121,7 +121,14 @@ export class ReceiptDialogComponent implements OnInit {
     // The branch's name, faint and slanted, repeated across the whole slip
     // behind the text - seen from a distance, it says whose receipt it is.
     const branch = escapeHtml(this.receipts[0]?.branchName || 'BaronixTZ');
-    const watermark = `<div class="r-wm" aria-hidden="true">${Array(ReceiptDialogComponent.WATERMARK_REPEAT).fill(`<span>${branch}</span>`).join('')}</div>`;
+    // A computer's receipt printer gets plain black text only: a see-through,
+    // turned watermark (or a grey-filtered logo) makes Windows send the page as
+    // one big picture, which the thermal driver cut into 20+ pages with no
+    // readable text (owner, 2026-12-04). Phones keep the watermark.
+    const handheld = isHandheld();
+    const watermark = handheld
+      ? `<div class="r-wm" aria-hidden="true">${Array(ReceiptDialogComponent.WATERMARK_REPEAT).fill(`<span>${branch}</span>`).join('')}</div>`
+      : '';
     const paper = (html: string) => `<div class="r-paper">${watermark}${html}</div>`;
     // One receipt per bill (owner, 2026-12-04) - it used to print the customer's and the bar's copy.
     const copies = this.many ? pages.map(paper).join('') : paper(pages[0]);
@@ -142,7 +149,11 @@ export class ReceiptDialogComponent implements OnInit {
     // The slip's sizes, in mm on the 58mm roll, as shares of the paper width.
     const PX = (ReceiptDialogComponent.PAPER_MM / 25.4) * 96; // 58mm in CSS px (~219)
     const SIDE = ReceiptDialogComponent.SIDE_MM;
-    const vw = (mm: number) => `${((mm / ReceiptDialogComponent.PAPER_MM) * 100).toFixed(3)}vw`;
+    // On a phone sizes follow the paper (vw); on a computer they are fixed mm
+    // on the 58mm roll, whatever paper the printer driver says it has.
+    const vw = (mm: number) => handheld
+      ? `${((mm / ReceiptDialogComponent.PAPER_MM) * 100).toFixed(3)}vw`
+      : `${mm}mm`;
     win.document.open();
     win.document.write(`<!doctype html><html><head><title>${this.data.title ?? this.receipts[0]?.code ?? 'Receipt'}</title>
       <style>
@@ -155,7 +166,8 @@ export class ReceiptDialogComponent implements OnInit {
          */
         * { box-sizing: border-box; }
         html, body { margin: 0; padding: 0; width: 100%; }
-        body { font-family: 'Courier New', monospace; font-size: calc(100vw * 12 / ${PX}); color: #000; }
+        body { font-family: 'Courier New', monospace; font-size: ${handheld ? `calc(100vw * 12 / ${PX})` : '12px'}; color: #000; }
+        ${handheld ? '' : `html, body { width: ${ReceiptDialogComponent.PAPER_MM}mm; } .r-logo { filter: none !important; }`}
         .r-paper { width: 100%; margin: 0; padding: ${vw(3)} ${vw(SIDE)}; position: relative; overflow: hidden; }
         .r-paper > *:not(.r-wm) { position: relative; z-index: 1; }
         .r-wm {
@@ -197,7 +209,7 @@ export class ReceiptDialogComponent implements OnInit {
     // page size - its print dialog lays the page on the paper its printer app
     // reports (often A4) and shrinks a 58mm page into the middle - so there
     // the page size is left to the paper, and the vw-sized slip fills it.
-    win.document.getElementById('page-size')!.textContent = isHandheld()
+    win.document.getElementById('page-size')!.textContent = handheld
       ? `@page { margin: 0; }`
       : `@page { size: ${ReceiptDialogComponent.PAPER_MM}mm ${lengthMm}mm; margin: 0; }`;
     const done = () => setTimeout(() => frame.remove(), 500);

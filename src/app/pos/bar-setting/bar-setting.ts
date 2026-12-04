@@ -40,7 +40,7 @@ import { EmptyStateComponent } from '../../Utils/component/empty-state/empty-sta
 import { ComfirmDialogComponent } from '../../Utils/component/comfirm-dialog/comfirm-dialog';
 import { CategoryLabelPipe } from '../../Utils/pipes/product-category.pipe';
 import { CatalogPick } from '../catalog-pick/catalog-pick';
-import { BranchCatalogItem, CatalogService, kipimoSummary } from '../../settings/catalog-setting/catalog-service';
+import { BranchCatalogItem, CatalogGroup, CatalogService, kipimoSummary } from '../../settings/catalog-setting/catalog-service';
 import { CutPiecesDialog } from '../stock-cut/cut-pieces-dialog/cut-pieces-dialog';
 
 export interface BarServiceEntity {
@@ -157,6 +157,7 @@ private reloadPagedTab() {
   this.barServiceAddForm=false;
   this.serviceDataSource.data=[];
   this.findBarServicePage();
+  this.loadCatalogGroups();
   this.addCommission=false;
   }
   /** Buttons follow the role's permissions (Settings > Role, owner 2026-11-20). */
@@ -441,7 +442,7 @@ loadCatalogMissing(){
 /** Huduma shows the drinks and juice not taken yet; Kipimo the vipimo (owner, 2026-11-14). */
 catalogShown(): BranchCatalogItem[] {
   const kipimo = this.serviceKindView === 'STOCK_ITEMS';
-  const list = this.catalogMissing.filter((c) => (c.category === 'KIPIMO') === kipimo);
+  const list = this.catalogMissing.filter((c) => (c.category === 'KIPIMO') === kipimo && this.inServiceGroup(c));
   const q = (this.serviceSearch || '').trim().toLowerCase();
   return q ? list.filter((c) => (c.displayName + ' ' + (c.barcode || '')).toLowerCase().includes(q)) : list;
 }
@@ -711,6 +712,41 @@ tableConfig = {
   ] as TableColumn[]
 };
 
+/** Huduma in Mipangilio's groups (owner, 2026-12-04): '' = all, a group uid, or 'MAPISHI'. */
+catalogGroups: CatalogGroup[] = [];
+serviceGroup = '';
+
+loadCatalogGroups() {
+  this.catalogService.groups().subscribe({
+    next: (r) => { this.catalogGroups = r.data || []; this.cdr.markForCheck(); },
+    error: () => {},
+  });
+}
+
+hasDishes(): boolean {
+  return this.catalogMissing.some((c) => c.category === 'MAPISHI');
+}
+
+private serviceGroupBase(): string | null {
+  if (!this.serviceGroup) return null;
+  if (this.serviceGroup === 'MAPISHI') return 'MAPISHI';
+  return (this.catalogGroups.find((g) => g.uid === this.serviceGroup)?.baseCategory || '').toUpperCase() || null;
+}
+
+inServiceGroup(c: BranchCatalogItem): boolean {
+  if (!this.serviceGroup) return true;
+  if (this.serviceGroup === 'MAPISHI') return c.category === 'MAPISHI';
+  if (c.groupUid) return c.groupUid === this.serviceGroup;
+  return (c.category || 'DRINK').toUpperCase() === this.serviceGroupBase();
+}
+
+setServiceGroup(uid: string) {
+  if (this.serviceGroup === uid) return;
+  this.serviceGroup = uid;
+  this.page = 0;
+  this.findBarServicePage();
+}
+
 /** Services tab: the services, or the stock items (malighafi) they are made from. */
 serviceKindView: 'SERVICES' | 'STOCK_ITEMS' = 'SERVICES';
 
@@ -759,7 +795,7 @@ findBarServicePage() {
     size: this.size,
     searchParam: this.serviceSearch || undefined,
     // Malighafi is picked as a service's source, not listed among the services.
-    filter: this.serviceKindView,
+    filter: this.serviceKindView === 'SERVICES' && this.serviceGroupBase() ? 'SERVICES:' + this.serviceGroupBase() : this.serviceKindView,
   };
 
   // Names for the recipes shown in the list ("+ Mchele 1 Sahani").

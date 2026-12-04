@@ -315,9 +315,6 @@
             <button class="btn btn-primary" (click)="openCatalogPick(true)">{{ 'SERVICE.ADD' | translate }}</button>
             }
             @if (can('SAVE_SERVICE')) {
-            <button class="btn btn-primary" (click)="onAddStockItem()">{{ 'PRODUCT_FORM.ADD_STOCK_ITEM_TITLE' | translate }}</button>
-            }
-            @if (can('SAVE_SERVICE')) {
             <button class="btn btn-primary" (click)="openCatalogPick()">{{ 'CATALOG.PICK_BTN' | translate }}</button>
             }
 
@@ -349,14 +346,15 @@
 
   </div>
 
- <!-- Services, or the malighafi they are made from - not the two mixed. -->
+ <!-- Huduma in Mipangilio's groups (owner, 2026-12-04): Zote, Vinywaji, Juisi, Chakula... Malighafi is taken in the Store. -->
  <div class="service-kind" role="group">
-   <button type="button" [class.active]="serviceKindView === 'SERVICES'" (click)="setServiceKindView('SERVICES')">
-     {{ 'SERVICE_PAGE.KIND_SERVICES' | translate }}
-   </button>
-   <button type="button" [class.active]="serviceKindView === 'STOCK_ITEMS'" (click)="setServiceKindView('STOCK_ITEMS')">
-     {{ 'SERVICE_PAGE.KIND_STOCK_ITEMS' | translate }}
-   </button>
+   <button type="button" [class.active]="!serviceGroup" (click)="setServiceGroup('')">{{ 'CATALOG.ALL' | translate }}</button>
+   @for (g of catalogGroups; track g.uid) {
+     <button type="button" [class.active]="serviceGroup === g.uid" (click)="setServiceGroup(g.uid || '')">{{ g.name }}</button>
+   }
+   @if (hasDishes()) {
+     <button type="button" [class.active]="serviceGroup === 'MAPISHI'" (click)="setServiceGroup('MAPISHI')">{{ 'CATALOG.TAB_MAPISHI' | translate }}</button>
+   }
  </div>
 
  <!-- Search by name, code or description, as on the Services and Store pages. -->
@@ -389,16 +387,6 @@
 
     <span>{{ 'SERVICE.ADD' | translate }}</span>
 
-  </button>
-  }
-  @if (can('SAVE_SERVICE')) {
-  <button
-    mat-stroked-button
-    class="add-service-btn secondary"
-    type="button"
-    (click)="onAddStockItem()">
-    <mat-icon>inventory_2</mat-icon>
-    <span>{{ 'PRODUCT_FORM.ADD_STOCK_ITEM_TITLE' | translate }}</span>
   </button>
   }
   <!-- The main office's drinks, ticked for this branch (owner, 2026-11-14). -->

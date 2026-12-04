@@ -325,8 +325,8 @@
         </div>
       }
 
-     <!-- Opens at once with the main office's huduma beside the branch's own (owner, 2026-12-04), as on the phone. -->
-     @if (serviceDataSource.data.length > 0 || serviceSearch || serviceKindView === 'STOCK_ITEMS' || catalogMissing.length > 0) {
+     <!-- Only this branch's own huduma (owner, 2026-12-04); the system's come in through Ongeza Huduma, ticked. -->
+     @if (serviceDataSource.data.length > 0 || serviceSearch || serviceGroup) {
 
   <div class="service-table-card">
 
@@ -376,12 +376,13 @@
  </div>
 
  <div class="header-right">
+  <!-- Ongeza Huduma opens the system's huduma this branch does not have: tick, set prices, they join the branch. -->
   @if (can('SAVE_SERVICE')) {
   <button
     mat-flat-button
     class="add-service-btn"
     type="button"
-    (click)="onAddService()">
+    (click)="openCatalogPick(true)">
 
     <mat-icon>add</mat-icon>
 
@@ -389,48 +390,10 @@
 
   </button>
   }
-  <!-- The main office's drinks, ticked for this branch (owner, 2026-11-14). -->
-  @if (can('SAVE_SERVICE')) {
-  <button
-    mat-stroked-button
-    class="add-service-btn secondary"
-    type="button"
-    (click)="openCatalogPick()">
-    <mat-icon>playlist_add_check</mat-icon>
-    <span>{{ (serviceKindView === 'STOCK_ITEMS' ? 'CATALOG.PICK_KIPIMO_TITLE' : 'CATALOG.PICK_TITLE') | translate }}</span>
-  </button>
-  }
 </div>
 
 
 </div>
-
-
-
-    <!-- The system drinks (Huduma) or vipimo (Kipimo) this branch does not have yet, ticked right here (owner, 2026-11-14). -->
-    @if (catalogShown().length) {
-      <div class="catalog-strip">
-        <div class="catalog-strip-head">
-          <span></span>
-          @if (catalogTick.size) {
-            <button type="button" class="add-service-btn" mat-flat-button (click)="pricesForTicked()">
-              {{ 'CATALOG.CONTINUE_PRICES' | translate: { n: catalogTick.size } }}
-            </button>
-          }
-        </div>
-        <div class="catalog-strip-list">
-          @for (c of catalogShown(); track c.uid) {
-            <label class="catalog-chip" [class.on]="catalogTick.has(c.uid)">
-              <input type="checkbox" [checked]="catalogTick.has(c.uid)" (change)="toggleCatalog(c.uid)" />
-              <span>
-                <strong>{{ c.name }}</strong>
-                <small>{{ catalogChipText(c) }}</small>
-              </span>
-            </label>
-          }
-        </div>
-      </div>
-    }
 
     <!-- Table -->
     <div class="table-scroll">
@@ -698,7 +661,7 @@
 
 }
 
-      @if (serviceDataSource.data.length === 0 && barServiceAddForm === false && barServiceInfo === false) {
+      @if (serviceDataSource.data.length === 0 && !serviceSearch && !serviceGroup && barServiceAddForm === false && barServiceInfo === false) {
         <app-empty-state
           icon="service"
           title="SETTING_PAGE.EMPTY_SERVICES_TITLE"

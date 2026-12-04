@@ -40,7 +40,7 @@ import { EmptyStateComponent } from '../../Utils/component/empty-state/empty-sta
 import { ComfirmDialogComponent } from '../../Utils/component/comfirm-dialog/comfirm-dialog';
 import { CategoryLabelPipe } from '../../Utils/pipes/product-category.pipe';
 import { CatalogPick } from '../catalog-pick/catalog-pick';
-import { BranchCatalogItem, CatalogGroup, CatalogService, kipimoSummary } from '../../settings/catalog-setting/catalog-service';
+import { BranchCatalogItem, CatalogGroup, CatalogService } from '../../settings/catalog-setting/catalog-service';
 import { CutPiecesDialog } from '../stock-cut/cut-pieces-dialog/cut-pieces-dialog';
 
 export interface BarServiceEntity {
@@ -419,63 +419,21 @@ serviceColumns: {
     header: 'Status'
   }
 ];
-onAddService(){
-  this.barServiceInfo=false;
-  this.loadStockItems(() => this.openServiceDialog('SERVICE'));
-}
-
-/** System drinks this branch does not have yet - shown above its own services (owner, 2026-11-14). */
+/** System huduma this branch does not have yet - only for the Mapishi chip; the list shows the branch's own (owner, 2026-12-04). */
 catalogMissing: BranchCatalogItem[] = [];
-catalogTick = new Set<string>();
 
 loadCatalogMissing(){
   this.catalogService.forBranch().subscribe({
     next: (r) => {
       this.catalogMissing = (r.data || []).filter((c) => !c.added);
-      this.catalogTick = new Set([...this.catalogTick].filter((u) => this.catalogMissing.some((c) => c.uid === u)));
       this.cdr.markForCheck();
     },
     error: () => {},
   });
 }
 
-/** Huduma shows the drinks and juice not taken yet; Kipimo the vipimo (owner, 2026-11-14). */
-catalogShown(): BranchCatalogItem[] {
-  const kipimo = this.serviceKindView === 'STOCK_ITEMS';
-  const list = this.catalogMissing.filter((c) => (c.category === 'KIPIMO') === kipimo && this.inServiceGroup(c));
-  const q = (this.serviceSearch || '').trim().toLowerCase();
-  return q ? list.filter((c) => (c.displayName + ' ' + (c.barcode || '')).toLowerCase().includes(q)) : list;
-}
-
-/** The line under a chip: crate size for a drink, its pieces or ladder for a kipimo. */
-catalogChipText(c: BranchCatalogItem): string {
-  if (c.category === 'KIPIMO') return kipimoSummary(c, this.translate.instant('CATALOG.CUT_WORD'));
-  if (c.category === 'MAPISHI') return c.missing?.length
-    ? this.translate.instant('CATALOG.DISH_MISSING', { names: c.missing.join(', ') })
-    : (c.recipeText || '');
-  const detail = [c.flavour, c.size].join(' ').trim();
-  const pack = c.packUnit ? (c.unitsPerPack + ' ' + c.unit + ' / ' + c.packUnit) : (c.unit || '');
-  return detail ? detail + ' · ' + pack : pack;
-}
-
 private catalogKind(): 'SERVICE' | 'KIPIMO' {
   return this.serviceKindView === 'STOCK_ITEMS' ? 'KIPIMO' : 'SERVICE';
-}
-
-toggleCatalog(uid: string){
-  const next = new Set(this.catalogTick);
-  next.has(uid) ? next.delete(uid) : next.add(uid);
-  this.catalogTick = next;
-}
-
-pricesForTicked(){
-  this.dialog.open(CatalogPick, { width: '760px', maxWidth: '96vw', autoFocus: false, data: { preselected: [...this.catalogTick], kind: this.catalogKind() } })
-    .afterClosed().subscribe((result?: number | 'manual') => {
-      if (result && result !== 'manual') {
-        this.catalogTick = new Set();
-        this.findBarServicePage();
-      }
-    });
 }
 
 /** The main office's drinks: tick the ones this branch has, then set its prices. */
@@ -486,7 +444,7 @@ openCatalogPick(offerManual = false){
   this.dialog.open(CatalogPick, { width: '760px', maxWidth: '96vw', autoFocus: false, data: { offerManual, kind } })
     .afterClosed().subscribe((result?: number | 'manual') => {
       if (result === 'manual') this.loadStockItems(() => this.openServiceDialog('SERVICE'));
-      else if (result) this.findBarServicePage();
+      else if (result) { this.findBarServicePage(); this.loadCatalogMissing(); }
     });
 }
 
@@ -733,13 +691,6 @@ private serviceGroupBase(): string | null {
   return (this.catalogGroups.find((g) => g.uid === this.serviceGroup)?.baseCategory || '').toUpperCase() || null;
 }
 
-inServiceGroup(c: BranchCatalogItem): boolean {
-  if (!this.serviceGroup) return true;
-  if (this.serviceGroup === 'MAPISHI') return c.category === 'MAPISHI';
-  if (c.groupUid) return c.groupUid === this.serviceGroup;
-  return (c.category || 'DRINK').toUpperCase() === this.serviceGroupBase();
-}
-
 setServiceGroup(uid: string) {
   if (this.serviceGroup === uid) return;
   this.serviceGroup = uid;
@@ -755,8 +706,6 @@ setServiceKindView(view: 'SERVICES' | 'STOCK_ITEMS') {
     return;
   }
   this.serviceKindView = view;
-  // Ticks belong to one list - drinks or vipimo - so they start again.
-  this.catalogTick = new Set();
   this.page = 0;
   this.findBarServicePage();
 }

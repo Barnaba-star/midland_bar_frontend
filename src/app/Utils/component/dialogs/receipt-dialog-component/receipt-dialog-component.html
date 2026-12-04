@@ -31,6 +31,13 @@
           <img class="r-logo" [class.wide]="logoIsDefault" [src]="logoUrl" alt="" />
         }
         <div class="r-center r-title">{{ receipt.branchName || 'BaronixTZ' }}</div>
+        <!-- Where the branch is and its phone, under its name (owner, 2026-12-04). -->
+        @if (receipt.branchAddress || receipt.branchRegion) {
+          <div class="r-center r-muted">{{ receipt.branchAddress }}@if (receipt.branchAddress && receipt.branchRegion) {, }{{ receipt.branchRegion }}</div>
+        }
+        @if (receipt.branchPhone) {
+          <div class="r-center r-muted">Simu: {{ receipt.branchPhone }}</div>
+        }
         @if (receipt.taxTin || receipt.taxVrn) {
           <div class="r-center r-muted">@if (receipt.taxTin) {TIN {{ receipt.taxTin }}}@if (receipt.taxTin && receipt.taxVrn) { · }@if (receipt.taxVrn) {VRN {{ receipt.taxVrn }}}</div>
         }

@@ -809,3 +809,9 @@
   color: #4a3f33;
   max-width: 170px;
 }
+
+/* Five actions (View, Edit, QR, Code mpya, Delete) wrap rather than run past
+   the card's edge, where Delete was cut off (owner, 2026-12-04). */
+.staff-table .row-actions {
+  flex-wrap: wrap;
+}

@@ -66,8 +66,10 @@ const GENDER_OPTIONS = [
 })
 export class BarStaff implements OnInit{
   /** Only those with DELETE_STAFF see the delete buttons; the server checks it too. */
+  /** The permission, or the boss's roles - the CEO always sees Delete (owner, 2026-12-04). */
   get canDeleteStaff(): boolean {
-    return this.visibility.hasPermission('DELETE_STAFF');
+    return this.visibility.hasPermission('DELETE_STAFF')
+      || ['ROOT', 'CEO', 'DIRECTOR', 'ADMIN', 'MANAGER'].some((r) => this.visibility.hasRole(r));
   }
 
   constructor(

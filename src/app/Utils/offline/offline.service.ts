@@ -433,6 +433,14 @@ export class OfflineService {
   async queueOpenBill(url: string, body: any, id = this.newId()): Promise<any> {
     if (body?.uid) throw new OfflineRefusal('NEEDS_INTERNET');
     await this.requireOpenShift();
+    // The opener's initials and the next free number, as the server names it (owner, 2026-12-04).
+    const held = new Set((await this.openBillsView()).map((b) => b.salesCode));
+    const words = String(this.auth.getFullName?.() || this.user() || '').split('@')[0].split(/[\s._-]+/)
+      .map((w: string) => w.replace(/[^\p{L}]/gu, '')).filter(Boolean);
+    const prefix = words.length ? (words[0][0] + (words.length > 1 ? words[words.length - 1][0] : '')).toUpperCase() : 'B';
+    let n = 1;
+    while (held.has(`${prefix}-${n}`)) n++;
+    body = { ...body, salesCode: body?.salesCode || `${prefix}-${n}` };
     const clientUid = body.clientUid ?? this.newId();
     const at = Date.now();
     const bill = {

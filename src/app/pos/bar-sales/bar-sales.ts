@@ -215,16 +215,9 @@ export class BarSales implements OnInit{
     },
   ];
 
+  // No code to choose (owner, 2026-12-04): the server names the bill from the
+  // opener's initials - BC-1, BC-2.
   openSales: FormField[] = [
-    {
-      name: 'openSaleCode',
-      type: 'select',
-      label: 'SALES_FLOW.CODE',
-      placeholder: 'SALES_FLOW.CODE',
-      required: true,
-      // Filled each time from the codes no unpaid bill is holding.
-      options: [],
-    },
     {
       // Optional; kept on this device only, like the box on the bill card.
       name: 'nickname',
@@ -365,19 +358,7 @@ export class BarSales implements OnInit{
   }
 
   openNewSales() {
-    // Only codes set up in POS Setting that no unpaid bill is holding.
-    this.barServce.findAvailableBillCodes().subscribe({
-      next: (res) => {
-        const codes = res.data ?? [];
-        if (codes.length === 0) {
-          this.alertService.show('error', this.translate.instant('SALES_FLOW.NO_FREE_CODE'));
-          return;
-        }
-        this.openSales[0].options = codes.map((code) => ({ label: code, value: code }));
-        this.openBillDialog();
-      },
-      error: (err) => console.error('Error loading bill codes:', err),
-    });
+    this.openBillDialog();
   }
 
   /** Areas with their own prices (owner, 2026-12-03): asked only when the branch has some. */
@@ -402,7 +383,6 @@ export class BarSales implements OnInit{
     dialogRef.afterClosed().subscribe((result) => {
       if (!result) return;
       const openSaleDTO: SaleOpenedDTO = {
-        salesCode: result.openSaleCode,
         ...(result.areaUid ? { areaUid: result.areaUid } : {}),
       };
       this.barServce.saveOpenSale(openSaleDTO).subscribe({

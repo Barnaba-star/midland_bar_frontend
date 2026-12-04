@@ -199,11 +199,6 @@ private reloadPagedTab() {
       roles: ['DIRECTOR', 'CEO']
     },
     {
-      icon: 'more',
-      title: 'SALON.BILL_CODES', ui: 'TAB_SET_BILL_CODES',
-      roles: ['ROOT', 'STAFF', 'DIRECTOR', 'ADMIN', 'CEO', 'MANAGER', 'CASHIER']
-    },
-    {
       // Areas with their own prices - VIP, Garden... (owner, 2026-12-03).
       icon: 'more',
       title: 'SALON.AREAS',
@@ -238,9 +233,6 @@ private reloadPagedTab() {
   // Users and Services share one pager: each tab starts on its first page.
   if (action === 'SALON.STAFF' || action === 'SALON.SERVICE') {
     this.page = 0;
-  }
-  if (action === 'SALON.BILL_CODES') {
-    this.loadBillCodes();
   }
  if (action === 'SALON.SERVICE') {
   this.barServiceInfo=false;
@@ -1087,73 +1079,6 @@ deleteCommission(row: any) {
 
 
 
-   /****
-    * ************************************************************************** BILL CODES *****************************************************************
-    * The names bills are opened under. A code is taken while an unpaid bill
-    * holds it, and cannot be deleted until that bill is paid.
-    */
-
-billCodes: { uid: string; code: string; inUse: boolean }[] = [];
-newBillCode = '';
-savingBillCode = false;
-
-loadBillCodes() {
-  this.barService.findBillCodes().subscribe({
-    next: (res) => {
-      this.billCodes = res.data ?? [];
-      this.cdr.detectChanges();
-    },
-    error: (err) => console.error('Error loading bill codes:', err),
-  });
-}
-
-addBillCode() {
-  const code = this.newBillCode.trim().toUpperCase();
-  if (!code || this.savingBillCode) {
-    return;
-  }
-  this.savingBillCode = true;
-  this.barService.saveBillCode(code).subscribe({
-    next: (res) => {
-      this.savingBillCode = false;
-      if (res?.data) {
-        this.newBillCode = '';
-        this.alertService.show('success', this.translate.instant('BILL_CODES.SAVED', { code }));
-        this.loadBillCodes();
-      }
-    },
-    error: (err) => {
-      this.savingBillCode = false;
-      console.error('Error saving bill code:', err);
-    },
-  });
-}
-
-removeBillCode(row: { uid: string; code: string; inUse: boolean }) {
-  if (row.inUse) {
-    return;
-  }
-  const dialogRef = this.dialog.open(DeleteConfirmationComponent, {
-    width: '420px',
-    maxWidth: '95vw',
-    disableClose: true,
-    data: { itemName: row.code },
-  });
-  dialogRef.afterClosed().subscribe((confirmed: boolean) => {
-    if (!confirmed) {
-      return;
-    }
-    this.barService.deleteBillCode(row.uid).subscribe({
-      next: (res) => {
-        if (res?.data) {
-          this.alertService.show('success', this.translate.instant('BILL_CODES.DELETED', { code: row.code }));
-          this.loadBillCodes();
-        }
-      },
-      error: (err) => console.error('Error deleting bill code:', err),
-    });
-  });
-}
 
 userDataSource: UserTableData[] = [];
 

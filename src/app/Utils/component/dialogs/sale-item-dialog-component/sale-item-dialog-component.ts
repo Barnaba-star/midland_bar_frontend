@@ -43,7 +43,7 @@ export class SaleItemDialogComponent implements OnInit, AfterViewInit {
   selected: any = null;
   /** A touch screen: no auto-focus on text boxes, which would pop the on-screen keyboard up. */
   private readonly touch = typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: coarse)').matches;
-  readonly letters = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ', '#'];
+  readonly letters = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ', ...'0123456789', '#'];
   quantity = 1;
   /** A change: how many of the old item go back (all of them unless said). */
   returnQty = 1;
@@ -109,18 +109,38 @@ export class SaleItemDialogComponent implements OnInit, AfterViewInit {
     }
   }
 
-  /** The A-Z grid key a name falls under: its first letter, or # for a digit or symbol. */
-  private keyOf(service: any): string {
-    const first = String(service?.serviceName ?? '').trim().charAt(0).toUpperCase();
-    return first >= 'A' && first <= 'Z' ? first : '#';
+  /**
+   * Every grid key a name falls under: the first character of each of its
+   * words - "7UP Cola Kubwa 2L" is under 7 and C, so a waiter finds it by
+   * tapping C (owner, 2026-12-04). Size words (Kubwa/Kati/Ndogo) and volumes
+   * (2L, 500ml) are left out, or K and the digits would hold every drink.
+   */
+  private keysOf(service: any): Set<string> {
+    const keys = new Set<string>();
+    const words = String(service?.serviceName ?? '').toUpperCase().replace(/[()\[\],\/+&-]/g, ' ').split(/\s+/).filter(Boolean);
+    words.forEach((w, i) => {
+      if (i > 0 && (/^(KUBWA|KATI|NDOGO)$/.test(w) || /^\d+([.,]\d+)?(ML|L|CL|LTR|LITRE|LITA|G|KG)?$/.test(w))) {
+        return;
+      }
+      const c = w.charAt(0);
+      keys.add(/[A-Z0-9]/.test(c) ? c : '#');
+    });
+    return keys;
+  }
+
+  /** The key its name starts with - those come first under a key. */
+  private firstKey(service: any): string {
+    const c = String(service?.serviceName ?? '').trim().charAt(0).toUpperCase();
+    return /[A-Z0-9]/.test(c) ? c : '#';
   }
 
   /** How many services sit under each letter - empty letters are greyed out. */
   get letterCounts(): Record<string, number> {
     const counts: Record<string, number> = {};
     for (const s of this.services) {
-      const k = this.keyOf(s);
-      counts[k] = (counts[k] || 0) + 1;
+      for (const k of this.keysOf(s)) {
+        counts[k] = (counts[k] || 0) + 1;
+      }
     }
     return counts;
   }
@@ -152,8 +172,9 @@ export class SaleItemDialogComponent implements OnInit, AfterViewInit {
         return [];
       }
       return this.services
-        .filter((s) => this.keyOf(s) === this.letter)
-        .sort((a, b) => String(a.serviceName).localeCompare(String(b.serviceName)));
+        .filter((s) => this.keysOf(s).has(this.letter!))
+        .sort((a, b) => (Number(this.firstKey(b) === this.letter) - Number(this.firstKey(a) === this.letter))
+          || String(a.serviceName).localeCompare(String(b.serviceName)));
     }
     const words = term.split(/\s+/).filter(Boolean);
     const starts: any[] = [];

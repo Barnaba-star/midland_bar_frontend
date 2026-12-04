@@ -19,6 +19,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { Authentication } from '../../services/authentication';
 import { PreviousRouteService } from '../../services/previous-route-service';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatMenuModule } from '@angular/material/menu';
 
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -49,6 +50,7 @@ export interface Breadcrumb {
     MatToolbarModule,
     MatIconModule,
     MatTooltipModule,
+    MatMenuModule,
     RouterLink,
     TranslatePipe
   ],
@@ -64,6 +66,14 @@ export class Title2 implements AfterViewInit, OnChanges {
   @Input() breadcrumbs: Breadcrumb[] = [];
 
   @Input() actions: TitleAction[] = [];
+
+  /** Tabs kept out of sight under a "Zaidi" drop-down (owner, 2026-12-04: Ripoti had too many). */
+  @Input() more: TitleAction[] = [];
+
+  /** The hidden tab now open, so the Zaidi button names it. */
+  get activeMore(): TitleAction | undefined {
+    return this.more.find((a) => a.title === this.activeAction);
+  }
 
   /** Lets the parent page keep the highlighted tab in sync with its
    *  own selected view (e.g. on first load, before any click). */

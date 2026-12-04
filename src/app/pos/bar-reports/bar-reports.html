@@ -1,6 +1,7 @@
 <app-title2
   [titleHeader]="isManagerOnly ? 'MENU.EXPENSES' : 'MENU.REPORT'"
-  [actions]="getTitled(titleActions)"
+  [actions]="mainTabs"
+  [more]="moreTabs"
   [activeAction]="selectedReport"
   (customButtonClick)="onAction($event)"
 >

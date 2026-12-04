@@ -98,6 +98,22 @@
 
       }
 
+      @if (more.length) {
+        <div class="action more-action" [class.active]="!!activeMore" role="tab" tabindex="0"
+             [attr.aria-selected]="!!activeMore" [matMenuTriggerFor]="moreMenu">
+          <mat-icon class="app-icon">expand_more</mat-icon>
+          <span class="app-title-sm">{{ activeMore ? ((activeMore.label || activeMore.title) | translate) : ('COMMON.MORE' | translate) }}</span>
+        </div>
+        <mat-menu #moreMenu="matMenu" xPosition="before">
+          @for (action of more; track action.title) {
+            <button mat-menu-item type="button" [disabled]="action.disabled" (click)="onActionClick(action)">
+              <mat-icon [svgIcon]="action.icon"></mat-icon>
+              <span>{{ (action.label || action.title) | translate }}</span>
+            </button>
+          }
+        </mat-menu>
+      }
+
     </div>
 
     @if (hasOverflowEnd) {

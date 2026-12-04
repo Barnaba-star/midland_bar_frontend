@@ -96,7 +96,8 @@ export class BarReports implements OnInit{
     // ?tab=REPORTS.CASHUP - the shift bar's "Go to Cash-up" lands straight on it.
     const asked = this.route.snapshot.queryParamMap.get('tab');
     const defaultTab = (asked && visible.includes(asked) ? asked : null)
-      ?? ['REPORTS.SERVICE', 'REPORTS.STAFF'].find(tab => visible.includes(tab)) ?? visible[0];
+      // The first of the main tabs (Mapato & Matumizi first), owner 2026-12-04.
+      ?? BarReports.MAIN_TABS.find(tab => visible.includes(tab)) ?? visible[0];
     if (defaultTab) {
       this.onAction(defaultTab);
     }
@@ -207,6 +208,23 @@ export class BarReports implements OnInit{
     return (this.visibility.hasRole('MANAGER') || this.visibility.hasRole('CASHIER'))
       && !this.fullAccessRoles.some(role => this.visibility.hasRole(role));
   }
+
+  /** Shown as tabs; every other report waits under "Zaidi" (owner, 2026-12-04). */
+  private static readonly MAIN_TABS = ['REPORTS.INCOME', 'REPORTS.STOCK', 'REPORTS.STAFF', 'REPORTS.STORE'];
+  private splitFor?: TitleAction[];
+  private split: { main: TitleAction[]; more: TitleAction[] } = { main: [], more: [] };
+
+  private splitTabs() {
+    const all = this.getTitled(this.titleActions);
+    if (this.splitFor !== all) {
+      this.splitFor = all;
+      const main = BarReports.MAIN_TABS.map((k) => all.find((a) => a.title === k)).filter((a): a is TitleAction => !!a);
+      this.split = { main, more: all.filter((a) => !BarReports.MAIN_TABS.includes(a.title)) };
+    }
+    return this.split;
+  }
+  get mainTabs(): TitleAction[] { return this.splitTabs().main; }
+  get moreTabs(): TitleAction[] { return this.splitTabs().more; }
 
   getTitled(title: TitleAction[]): TitleAction[] {
     const visible: TitleAction[] = this.visibility.filteredTitleActions(title);

@@ -215,7 +215,10 @@ export class ReceiptDialogComponent implements OnInit {
 /** A phone or tablet - where the system print dialog picks the paper, not the page. */
 function isHandheld(): boolean {
   try {
-    return matchMedia('(pointer: coarse)').matches || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+    // By the device, not by touch: a bar's POS computer with a touch screen
+    // is a computer - taken for a phone, its slip got no page size and the
+    // printer fed the whole roll with the receipt in the middle (owner, 2026-12-04).
+    return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
   } catch {
     return false;
   }

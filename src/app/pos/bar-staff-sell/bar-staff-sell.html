@@ -246,8 +246,9 @@
                     @if (!handoverSent && bill.paymentStatus !== 'PAID') {
                       <button type="button" class="tk-link" [disabled]="busyBill === bill.uid" (click)="transferBill(bill)"><mat-icon>swap_horiz</mat-icon>{{ 'BILL_TRANSFER.BUTTON' | translate }}</button>
                     }
-                    @if (lineCount(bill)) {
-                      <button type="button" class="tk-link" [disabled]="busyBill === bill.uid" (click)="viewBill(bill)"><mat-icon>receipt_long</mat-icon>{{ 'STAFF_TICKET.RECEIPT' | translate }}</button>
+                    <!-- Risiti prints straight from the bill, no "Angalia ndani" first (owner, 2026-12-04). -->
+                    @if (lineCount(bill) || (bill.bill || 0) > 0) {
+                      <button type="button" class="tk-link" (click)="printReceipt(bill)"><mat-icon>print</mat-icon>{{ 'STAFF_TICKET.RECEIPT' | translate }}</button>
                     }
                     @if (!((bill.bill || 0) > 0) && !hasOrders(bill) && bill.paymentStatus !== 'PAID' && !handoverSent) {
                       <button type="button" class="tk-link red" (click)="deleteEmptyBill(bill)" [disabled]="busyBill === bill.uid"><mat-icon>delete_outline</mat-icon>{{ 'STAFF_TICKET.DELETE' | translate }}</button>

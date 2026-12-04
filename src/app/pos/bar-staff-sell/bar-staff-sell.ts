@@ -40,6 +40,7 @@ import { localDate } from '../../Utils/services/local-date';
 import { JackPointAward, JackPointProgress, SalesOpened, StaffOrder, StaffSellStaff } from '../BarModel';
 import { CategoryIconPipe } from '../../Utils/pipes/product-category.pipe';
 import { BillQrDialog } from '../../Utils/component/dialogs/bill-qr-dialog/bill-qr-dialog';
+import { ReceiptDialogComponent } from '../../Utils/component/dialogs/receipt-dialog-component/receipt-dialog-component';
 
 /**
  * Staff Sell, a module of its own beside POS, Settings and Admin. Staff are
@@ -1110,6 +1111,21 @@ export class BarStaffSell implements OnInit, OnDestroy {
         }
         this.cdr.markForCheck();
       },
+    });
+  }
+
+  /** Risiti on the bill itself: printed at once, customer's and bar's copies (owner, 2026-12-04). */
+  printReceipt(bill: SalesOpened): void {
+    if (!bill.uid) {
+      return;
+    }
+    this.dialog.open(ReceiptDialogComponent, {
+      width: '400px',
+      maxWidth: '95vw',
+      autoFocus: false,
+      hasBackdrop: false,
+      panelClass: 'receipt-auto-print',
+      data: { billUid: bill.uid, autoPrint: true },
     });
   }
 

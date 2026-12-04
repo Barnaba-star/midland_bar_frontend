@@ -43,6 +43,17 @@ export class ReceiptDialogComponent implements OnInit {
   logoIsDefault = false;
   /** Phones and tablets always show their print dialog; the direct-print tip is for computers. */
   readonly handheld = isHandheld();
+  /**
+   * The paper this computer prints receipts on, remembered on it: 'page' - an
+   * office printer's A4/Letter sheet, the slip enlarged to fill one page
+   * (owner, 2026-12-04) - or 'roll', a 58mm receipt roll cut at the slip's end.
+   */
+  paper: 'page' | 'roll' = readPaper();
+
+  setPaper(paper: 'page' | 'roll'): void {
+    this.paper = paper;
+    try { localStorage.setItem(PAPER_KEY, paper); } catch { /* private mode */ }
+  }
   loading = true;
 
   constructor(
@@ -151,9 +162,10 @@ export class ReceiptDialogComponent implements OnInit {
     const SIDE = ReceiptDialogComponent.SIDE_MM;
     // On a phone sizes follow the paper (vw); on a computer they are fixed mm
     // on the 58mm roll, whatever paper the printer driver says it has.
-    const vw = (mm: number) => handheld
-      ? `${((mm / ReceiptDialogComponent.PAPER_MM) * 100).toFixed(3)}vw`
-      : `${mm}mm`;
+    // Every size is in em of the slip's 12px type, so one font-size scales the
+    // whole slip: 12px on the roll, larger to fill a page.
+    const vw = (mm: number) => `${((mm * 96) / 25.4 / 12).toFixed(3)}em`;
+    const roll = !handheld && this.paper === 'roll';
     win.document.open();
     win.document.write(`<!doctype html><html><head><title>${this.data.title ?? this.receipts[0]?.code ?? 'Receipt'}</title>
       <style>
@@ -166,9 +178,9 @@ export class ReceiptDialogComponent implements OnInit {
          */
         * { box-sizing: border-box; }
         html, body { margin: 0; padding: 0; width: 100%; }
-        body { font-family: 'Courier New', monospace; font-size: ${handheld ? `calc(100vw * 12 / ${PX})` : '12px'}; color: #000; }
-        ${handheld ? '' : `html, body { width: ${ReceiptDialogComponent.PAPER_MM}mm; } .r-logo { filter: none !important; }`}
-        .r-paper { width: 100%; margin: 0; padding: ${vw(3)} ${vw(SIDE)}; position: relative; overflow: hidden; }
+        body { font-family: 'Courier New', monospace; font-size: 12px; color: #000; }
+        ${handheld ? '' : `.r-logo { filter: none !important; }`}
+        .r-paper { width: ${(PX / 12).toFixed(3)}em; margin: 0 auto; padding: ${vw(3)} ${vw(SIDE)}; position: relative; overflow: hidden; }
         .r-paper > *:not(.r-wm) { position: relative; z-index: 1; }
         .r-wm {
           position: absolute; inset: -30% -60%; z-index: 0; pointer-events: none;
@@ -204,14 +216,17 @@ export class ReceiptDialogComponent implements OnInit {
     // Never shorter than it is wide: a page wider than tall is landscape, and
     // the printer turns the slip on its side.
     const lengthMm = Math.max(Math.ceil(tallestPx * 25.4 / 96) + 4, ReceiptDialogComponent.PAPER_MM + 12);
-    // A computer prints on the roll at exactly this size (and, with
-    // --kiosk-printing, straight to it). A phone or tablet does not honour a
-    // page size - its print dialog lays the page on the paper its printer app
-    // reports (often A4) and shrinks a 58mm page into the middle - so there
-    // the page size is left to the paper, and the vw-sized slip fills it.
-    win.document.getElementById('page-size')!.textContent = handheld
-      ? `@page { margin: 0; }`
-      : `@page { size: ${ReceiptDialogComponent.PAPER_MM}mm ${lengthMm}mm; margin: 0; }`;
+    // The roll: a 58mm page exactly as long as the slip, cut after it.
+    // A page (office printer, phone): the paper is the printer's own; the
+    // slip is enlarged as far as the page's width and height allow, so it
+    // fills one page and never runs onto a second.
+    const pageCss = roll
+      ? `@page { size: ${ReceiptDialogComponent.PAPER_MM}mm ${lengthMm}mm; margin: 0; }`
+      : `@page { margin: 6mm; }
+         ${this.many ? '' : 'html, body { height: 100%; overflow: hidden; }'}
+         body { font-size: min(calc(100vw * 12 / ${PX.toFixed(2)}), calc(100vh * 12 / ${(tallestPx + 8).toFixed(0)})); }
+         .r-paper + .r-paper { margin-top: 0; }`;
+    win.document.getElementById('page-size')!.textContent = pageCss;
     const done = () => setTimeout(() => frame.remove(), 500);
     win.addEventListener('afterprint', done, { once: true });
     win.focus();
@@ -222,6 +237,16 @@ export class ReceiptDialogComponent implements OnInit {
 
   close(): void {
     this.dialogRef.close();
+  }
+}
+
+const PAPER_KEY = 'baronix.receiptPaper';
+
+function readPaper(): 'page' | 'roll' {
+  try {
+    return localStorage.getItem(PAPER_KEY) === 'roll' ? 'roll' : 'page';
+  } catch {
+    return 'page';
   }
 }
 

@@ -109,3 +109,7 @@
 
 /* The bill's own QR on screen (the printed slip has its own copy of this rule). */
 .r-qr img { display: block; margin: 8px auto 4px; width: 140px; height: 140px; }
+
+.r-paper-pick { display: flex; gap: 8px; justify-content: center; margin: 10px 0 4px; }
+.r-paper-pick button { border: 1px solid var(--border, #555); background: transparent; color: inherit; border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 13px; cursor: pointer; }
+.r-paper-pick button.on { background: var(--amber, #f5a623); border-color: var(--amber, #f5a623); color: #111; font-weight: 700; }

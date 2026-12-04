@@ -115,6 +115,13 @@
     </div>
   }
 
+  @if (!handheld) {
+    <!-- Which paper this computer prints on - remembered on it. -->
+    <div class="r-paper-pick">
+      <button type="button" [class.on]="paper === 'page'" (click)="setPaper('page')">A4 / Letter</button>
+      <button type="button" [class.on]="paper === 'roll'" (click)="setPaper('roll')">Roll 58mm</button>
+    </div>
+  }
   <div class="r-actions">
     <button type="button" class="row-action view" (click)="close()">
       <mat-icon>close</mat-icon>

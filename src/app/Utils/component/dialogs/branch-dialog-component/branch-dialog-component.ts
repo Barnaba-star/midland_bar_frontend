@@ -45,6 +45,9 @@ export class BranchDialogComponent implements OnInit {
   region = '';
   address = '';
   phone = '';
+  /** Optional - printed on the receipt. */
+  email = '';
+  tin = '';
   status = 'ACTIVE';
   description = '';
 
@@ -75,6 +78,8 @@ export class BranchDialogComponent implements OnInit {
       this.regionSearch = branch.region ?? '';
       this.address = branch.address ?? '';
       this.phone = branch.phone ?? '';
+      this.email = branch.email ?? '';
+      this.tin = branch.tin ?? '';
       // Existing rows hold both "Active" and "ACTIVE", so read loosely and
       // write one way.
       this.status = (branch.status ?? '').toUpperCase().startsWith('ACTIVE') ? 'ACTIVE' : 'INACTIVE';
@@ -170,6 +175,8 @@ export class BranchDialogComponent implements OnInit {
       region: this.region,
       address: this.address.trim(),
       phone: this.phone.trim(),
+      email: this.email.trim(),
+      tin: this.tin.trim(),
       status: this.status,
       description: this.description.trim(),
     });

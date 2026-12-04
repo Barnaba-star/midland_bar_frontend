@@ -7,6 +7,9 @@ branchCategory?: string;
 region?: string;
 address?: string;
 phone?: string;
+/** Optional, printed on the receipt. */
+email?: string;
+tin?: string;
 status?: string;
 description?: string;
 openSubscription?: string;
@@ -30,6 +33,9 @@ branchCategory?: string;
 region?: string;
 address?: string;
 phone?: string;
+/** Optional, printed on the receipt. */
+email?: string;
+tin?: string;
 status?: string;
 description?: string;
 openSubscription?: string;

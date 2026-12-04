@@ -38,6 +38,9 @@
         @if (receipt.branchPhone) {
           <div class="r-center r-muted">Simu: {{ receipt.branchPhone }}</div>
         }
+        @if (receipt.branchEmail) {
+          <div class="r-center r-muted">{{ receipt.branchEmail }}</div>
+        }
         @if (receipt.taxTin || receipt.taxVrn) {
           <div class="r-center r-muted">@if (receipt.taxTin) {TIN {{ receipt.taxTin }}}@if (receipt.taxTin && receipt.taxVrn) { · }@if (receipt.taxVrn) {VRN {{ receipt.taxVrn }}}</div>
         }

@@ -3629,6 +3629,8 @@
     "CLOSE": "Close"
   },
   "AREAS": {
+    "PRICE_IN": "{{area}} price (TSh)",
+    "PRICE_BLANK": "Blank = the normal price",
     "WHERE": "Where is the customer?",
     "MOVE": "Change area",
     "MOVED": "Bill {{code}} is now in {{area}} - items added from now take its prices",

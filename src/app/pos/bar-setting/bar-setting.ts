@@ -1,6 +1,7 @@
 import { BranchRules } from '../branch-rules/branch-rules';
 import { BarTables } from '../bar-tables/bar-tables';
 import { AreasSetting } from '../areas/areas-setting';
+import { AreaStore } from '../areas/area-store';
 import { BurudaniSetting } from '../burudani-setting/burudani-setting';
 import { CustomerFeedback } from '../customer-feedback/customer-feedback';
 import { OtherSplit } from '../other-split/other-split';
@@ -149,9 +150,11 @@ private reloadPagedTab() {
   constructor(
     private visibility: Authentication, private service: ServiceBarMethod, private alertService: AlertService, private cdr: ChangeDetectorRef, private catalogService: CatalogService,
     private dialog:MatDialog, private barService:ServiceBarMethod, private userService: UserService,
-    private translate: TranslateService
+    private translate: TranslateService, private areaStore: AreaStore
   ) { }
   ngOnInit(): void {
+    // VIP, Garden...: each huduma's price there, on its form (owner, 2026-12-04).
+    this.areaStore.load();
     this.selectedSetting='SALON.SERVICE'
       this.barServiceInfo=false;
   this.barServiceAddForm=false;
@@ -335,6 +338,12 @@ private serviceFormFields(): FormField[] {
     },
     { name: 'saleUnitCount', type: 'number', label: 'PRODUCT_FORM.SALE_UNIT_COUNT', placeholder: 'PRODUCT_FORM.SALE_UNIT_COUNT_PH', visibleWhen: linked },
     { name: 'price', type: 'number', label: 'PRODUCT_FORM.SELLING_PRICE', placeholder: 'PRODUCT_FORM.SELLING_PRICE_PH', required: true },
+    // One price per area (VIP, Garden...); blank = the price above (owner, 2026-12-04).
+    ...this.areaStore.areas().map((a): FormField => ({
+      name: 'area_' + a.uid, type: 'number',
+      label: this.translate.instant('AREAS.PRICE_IN', { area: a.name }),
+      placeholder: this.translate.instant('AREAS.PRICE_BLANK'),
+    })),
     // Bought by the crate / carton: drinks and juice counted on their own.
     { name: 'packUnit', type: 'select', label: 'PRODUCT_FORM.PACK_UNIT', placeholder: 'PRODUCT_FORM.PACK_UNIT', options: PRODUCT_PACK_OPTIONS, visibleWhen: bottled },
     { name: 'unitsPerPack', type: 'number', label: 'PRODUCT_FORM.UNITS_PER_PACK', placeholder: 'PRODUCT_FORM.UNITS_PER_PACK_PH', visibleWhen: bottled },
@@ -516,6 +525,7 @@ private openServiceDialog(kind: 'SERVICE' | 'STOCK_ITEM', row?: any) {
         buyingOne: row.buyingPrice,
         makeCost: row.buyingPrice,
         saleUnitCount: row.saleUnitCount ?? row.unitsPerSale ?? 1,
+        ...Object.fromEntries(Object.entries(this.areaStore.prices()[row.uid] ?? {}).map(([k, v]) => ['area_' + k, v])),
       }
     : (isStockItem ? {} : { stockSource: 'SELF', foodSource: '', saleUnitCount: 1 });
 
@@ -586,14 +596,14 @@ private openServiceDialog(kind: 'SERVICE' | 'STOCK_ITEM', row?: any) {
         recipe.afterClosed().subscribe((extras?: ExtraIngredientDTO[]) => {
           // Closed without choosing: keep what is stored.
           dto.extraIngredients = extras ?? this.storedExtras(row, uid);
-          this.saveService(dto, !!row);
+          this.saveService(dto, !!row, isStockItem ? undefined : this.areaPricesOf(data));
         });
         return;
       } else {
         dto.stockSource = data.stockSource;
       }
     }
-    this.saveService(dto, !!row);
+    this.saveService(dto, !!row, isStockItem ? undefined : this.areaPricesOf(data));
   });
 }
 
@@ -606,9 +616,25 @@ private storedExtras(row: any, primaryUid: string): ExtraIngredientDTO[] {
       : { stockItemUid: x.uid, unitsPerSale: x.units });
 }
 
-private saveService(dto: BarServiceDTO, editing: boolean) {
+/** The area prices typed on the form: blank clears that area back to Kawaida. */
+private areaPricesOf(data: any): Record<string, number | null> | undefined {
+  const areas = this.areaStore.areas();
+  if (!areas.length) return undefined;
+  const out: Record<string, number | null> = {};
+  for (const a of areas) {
+    const v = Number(data?.['area_' + a.uid]);
+    out[a.uid] = v > 0 ? v : null;
+  }
+  return out;
+}
+
+private saveService(dto: BarServiceDTO, editing: boolean, areaPrices?: Record<string, number | null>) {
     this.service.saveBarEntity(dto).subscribe({
       next: (response) => {
+        const uid = (response?.data as any)?.uid;
+        if (response?.data && areaPrices && uid) {
+          this.areaStore.setPrices(uid, areaPrices).subscribe({ error: () => {} });
+        }
         if (response?.data) {
           this.alertService.show('success', this.translate.instant(editing ? 'PRODUCT_FORM.UPDATED' : 'PRODUCT_FORM.SAVED'));
           this.findBarServicePage();

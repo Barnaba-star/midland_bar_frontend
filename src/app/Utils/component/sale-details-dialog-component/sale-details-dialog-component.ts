@@ -263,7 +263,7 @@ export class SaleDetailsDialogComponent {
 
   /**
    * Print the bill as it stands (a pro-forma until it is paid) straight away:
-   * customer's and bar's copies in one job, no preview to click through. The
+   * one receipt, no preview to click through. The
    * receipt dialog fetches it, prints and closes without being shown.
    */
   print() {

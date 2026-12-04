@@ -1114,7 +1114,7 @@ export class BarStaffSell implements OnInit, OnDestroy {
     });
   }
 
-  /** Risiti on the bill itself: printed at once, customer's and bar's copies (owner, 2026-12-04). */
+  /** Risiti on the bill itself: printed at once, one receipt (owner, 2026-12-04). */
   printReceipt(bill: SalesOpened): void {
     if (!bill.uid) {
       return;

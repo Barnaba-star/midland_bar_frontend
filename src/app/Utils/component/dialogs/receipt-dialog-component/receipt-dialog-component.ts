@@ -123,7 +123,8 @@ export class ReceiptDialogComponent implements OnInit {
     const branch = escapeHtml(this.receipts[0]?.branchName || 'BaronixTZ');
     const watermark = `<div class="r-wm" aria-hidden="true">${Array(ReceiptDialogComponent.WATERMARK_REPEAT).fill(`<span>${branch}</span>`).join('')}</div>`;
     const paper = (html: string) => `<div class="r-paper">${watermark}${html}</div>`;
-    const copies = this.many ? pages.map(paper).join('') : [pages[0], pages[0]].map(paper).join('');
+    // One receipt per bill (owner, 2026-12-04) - it used to print the customer's and the bar's copy.
+    const copies = this.many ? pages.map(paper).join('') : paper(pages[0]);
     // A hidden frame, not a popup window: nothing for a popup blocker to stop,
     // and nothing to close. With Chrome started with --kiosk-printing it goes
     // straight to the default printer, with no print dialog.

@@ -328,7 +328,8 @@
         </div>
       }
 
-     @if (serviceDataSource.data.length > 0 || serviceSearch || serviceKindView === 'STOCK_ITEMS') {
+     <!-- Opens at once with the main office's huduma beside the branch's own (owner, 2026-12-04), as on the phone. -->
+     @if (serviceDataSource.data.length > 0 || serviceSearch || serviceKindView === 'STOCK_ITEMS' || catalogMissing.length > 0) {
 
   <div class="service-table-card">
 

@@ -48,7 +48,7 @@ export const routes: Routes = [
       {
         // Screen Access (owner, 2026-12-04, as in CRFS): per-role on/off of menus, tabs and buttons.
         path: 'screen',
-        canActivate: [uiGate('TAB_SYS_SCREEN', settingsLandingRoute, settingsRootOnlyGuard)],
+        canActivate: [uiGate('TAB_SYS_PERMISSIONS', settingsLandingRoute, settingsRootOnlyGuard)],
         loadComponent: () => import('./settings/screen-access/screen-access').then(m => m.ScreenAccess)
       },
        {

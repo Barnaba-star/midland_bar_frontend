@@ -76,7 +76,7 @@ menuItems: SidenavItem[] = [
       {
         label: 'SETTINGS_MENU.SCREEN',
         icon: 'permission',
-        route: '/settings/screen', ui: 'TAB_SYS_SCREEN',
+        route: '/settings/screen', ui: 'TAB_SYS_PERMISSIONS',
         roles: this.rootOnlyRoles
       },
       {

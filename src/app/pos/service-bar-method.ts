@@ -668,5 +668,7 @@ export interface StationReport {
   from: string;
   to: string;
   given: { orders: number; qty: number; value: number; lines: { name: string; qty: number; value: number }[] };
-  store: { qty: number; costValue: number; sellValue: number; lines: { name: string; qty: number; costValue: number; sellValue: number; canMake?: string }[] };
+  /** stores: a keeper's own stores - then the lines are what is left there (owner, 2026-12-05). */
+  store: { qty: number; costValue: number; sellValue: number; stores?: string[];
+    lines: { name: string; qty: number; costValue: number; sellValue: number; canMake?: string; unitsPerPack?: number; packUnit?: string | null }[] };
 }

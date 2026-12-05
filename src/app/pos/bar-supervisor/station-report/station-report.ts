@@ -3,6 +3,8 @@ import { DecimalPipe } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ServiceBarMethod, StationReport } from '../../service-bar-method';
+import { TranslateService } from '@ngx-translate/core';
+import { unitKey } from '../../../Utils/pipes/stock-packs.pipe';
 
 /**
  * Oda za wahudumu > Ripoti (owner, 2026-11-22): what this station gave out in
@@ -17,6 +19,18 @@ import { ServiceBarMethod, StationReport } from '../../service-bar-method';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class StationReportView implements OnInit {
+  private readonly tr = inject(TranslateService);
+
+  /** "2 Kreti + 4" for a drink kept by the crate; the plain count otherwise (owner, 2026-12-05). */
+  count(l: { qty: number; unitsPerPack?: number; packUnit?: string | null }): string {
+    const per = l.unitsPerPack ?? 1;
+    if (per <= 1 || !l.packUnit || Math.abs(l.qty) < per) return String(l.qty);
+    const k = unitKey(l.packUnit);
+    const name = k === l.packUnit ? l.packUnit : this.tr.instant(k);
+    const packs = Math.floor(l.qty / per), loose = l.qty % per;
+    return `${packs} ${name}` + (loose > 0 ? ` + ${loose}` : '');
+  }
+
   @Output() closed = new EventEmitter<void>();
   private readonly bar = inject(ServiceBarMethod);
   private readonly cdr = inject(ChangeDetectorRef);

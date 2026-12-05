@@ -32,7 +32,7 @@
           <small>{{ data.given.qty | number }} {{ 'SUPERVISOR_PAGE.REPORT_PIECES' | translate }} · {{ data.given.orders | number }} {{ 'SUPERVISOR_PAGE.REPORT_ORDERS' | translate }}</small>
         </button>
         <button type="button" class="rp-card" [class.on]="tab === 'store'" (click)="tab = 'store'">
-          <span>{{ 'SUPERVISOR_PAGE.REPORT_STORE' | translate }}</span>
+          <span>{{ data.store.stores?.length ? 'Store yako - kilichobaki' : ('SUPERVISOR_PAGE.REPORT_STORE' | translate) }}</span>
           <b>Tsh {{ data.store.costValue | number: '1.0-0' }}</b>
           <small>{{ 'SUPERVISOR_PAGE.REPORT_COST_NOTE' | translate }}@if (data.store.sellValue > 0) { · {{ 'SUPERVISOR_PAGE.REPORT_SELL' | translate }} Tsh {{ data.store.sellValue | number: '1.0-0' }} }</small>
         </button>
@@ -53,6 +53,9 @@
           <p class="rp-empty">{{ 'SUPERVISOR_PAGE.REPORT_NONE' | translate }}</p>
         }
       } @else {
+        @if (data.store.stores?.length) {
+          <p class="rp-mystore"><b>Store yako:</b> {{ data.store.stores!.join(', ') }}</p>
+        }
         @if (data.store.lines.length) {
           <table class="rp-table">
             <thead><tr><th>{{ 'SUPERVISOR_PAGE.REPORT_ITEM' | translate }}</th><th>{{ 'SUPERVISOR_PAGE.REPORT_LEFT' | translate }}</th><th>{{ 'SUPERVISOR_PAGE.REPORT_VALUE' | translate }}</th></tr></thead>
@@ -63,7 +66,7 @@
                     @if (l.canMake) { <small class="rp-make">{{ 'SUPERVISOR_PAGE.REPORT_CAN_MAKE' | translate }}: {{ l.canMake }}</small> }
                     @else if (l.sellValue > 0) { <small class="rp-make">{{ 'SUPERVISOR_PAGE.REPORT_SELL' | translate }}: Tsh {{ l.sellValue | number: '1.0-0' }}</small> }
                   </td>
-                  <td>{{ l.qty | number }}</td><td>{{ l.costValue | number: '1.0-0' }}</td>
+                  <td>{{ count(l) }}</td><td>{{ l.costValue | number: '1.0-0' }}</td>
                 </tr>
               }
             </tbody>

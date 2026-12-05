@@ -29,3 +29,6 @@
 .rp-note { font-size: 12px; }
 .rp-make { display: block; margin-top: 2px; color: var(--rp-muted); font-size: 12px; font-weight: 600; }
 @media (max-width: 560px) { .rp-head h2 { font-size: 32px; } .rp-chips button { height: 42px; padding: 0 20px; font-size: 15px; } .rp-card b { font-size: 22px; } .rp-table th, .rp-table td { font-size: 14px; } }
+
+/* A keeper's own store (owner, 2026-12-05). */
+.rp-mystore { margin: 0 0 8px; color: var(--color-accent-dark, #b86e00); }

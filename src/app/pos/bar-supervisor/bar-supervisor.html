@@ -26,6 +26,10 @@
       <mat-icon>bar_chart</mat-icon>
       <span>{{ 'SUPERVISOR_PAGE.REPORT' | translate }}</span>
     </button>
+    <button type="button" class="bar-btn" (click)="countStore()">
+      <mat-icon>fact_check</mat-icon>
+      <span>Hesabu store</span>
+    </button>
     @if (canCut) {
       <button type="button" class="bar-btn" (click)="toCut()">
         <mat-icon>content_cut</mat-icon>

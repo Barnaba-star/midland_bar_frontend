@@ -16,6 +16,7 @@ import { TitleAction } from '../../Utils/component/title2/title2';
 import { Title2 } from "../../Utils/component/title2/title2";
 import { MatIcon } from "@angular/material/icon";
 import { CustomerFeedback } from '../customer-feedback/customer-feedback';
+import { StoreHandoverReport } from '../store-locations/handover-report/handover-report';
 import { PageableParam } from '../../Utils/models/responces';
 import { ServiceBarMethod } from '../service-bar-method';
 import { CommonModule } from '@angular/common';
@@ -45,7 +46,7 @@ import { StockPacksPipe } from '../../Utils/pipes/stock-packs.pipe';
 @Component({
   selector: 'app-bar-reports',
   standalone: true,
-  imports: [CustomerFeedback, Giveaways, LoyaltyReport, AreaReport, Insights, PotsLedger, CashUp, StockTake, PotNamePipe, StockPacksPipe, 
+  imports: [CustomerFeedback, StoreHandoverReport, Giveaways, LoyaltyReport, AreaReport, Insights, PotsLedger, CashUp, StockTake, PotNamePipe, StockPacksPipe, 
     EmptyStateComponent,Title2, MatIcon, CommonModule, FormsModule, CdkConnectedOverlay, CdkOverlayOrigin, MatFormField, MatLabel, FormsModule,
     MatDatepickerModule,
     MatFormFieldModule,
@@ -185,6 +186,12 @@ export class BarReports implements OnInit{
       // Sales per area - Kawaida, VIP, Garden... (owner, 2026-12-03).
       icon: 'pay',
       title: 'REPORTS.AREAS',
+      roles: [...this.fullAccessRoles, 'MANAGER', 'ACCOUNTANT']
+    },
+    {
+      // What store keepers counted against the system (owner, 2026-12-05).
+      icon: 'more',
+      title: 'REPORTS.STORE_HANDOVER',
       roles: [...this.fullAccessRoles, 'MANAGER', 'ACCOUNTANT']
     },
     {

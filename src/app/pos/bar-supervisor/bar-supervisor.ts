@@ -30,6 +30,7 @@ const REMIND_MS = 30000;
  * Receive lets the drinks leave and puts the order on the bill; Reject turns
  * it back with a reason the staff member sees.
  */
+import { StoreCountDialog } from '../store-locations/count-dialog/count-dialog';
 @Component({
   selector: 'app-bar-supervisor',
   imports: [BrandWord, MatIconModule, DecimalPipe, DatePipe, TranslatePipe, TableCalls, StationReportView],
@@ -409,6 +410,12 @@ export class BarSupervisor implements OnInit, OnDestroy {
   /** The cook (CUT_STOCK) has no POS menu: Kugawanya nyama opens from here (owner, 2026-11-14). */
   /** Ripoti: what this station gave out and what of its items is left (owner, 2026-11-22). */
   showReport = false;
+  private readonly storeDialog = inject(MatDialog);
+
+  /** Hesabu store: count the keeper's store and send the handover (owner, 2026-12-05). */
+  countStore(): void {
+    this.storeDialog.open(StoreCountDialog, { width: '640px', maxWidth: '95vw', autoFocus: false });
+  }
 
   get canCut(): boolean {
     return this.onlySupervisor && this.auth.hasPermission('CUT_STOCK');

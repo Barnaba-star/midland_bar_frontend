@@ -197,7 +197,8 @@
     "MGR_STOCK_PURCHASE": "Manunuzi ya Stock",
     "GIVEAWAYS": "Ofa na Punguzo",
     "LOYALTY": "Ofa za Wateja",
-    "AREAS": "Mauzo kwa Eneo"
+    "AREAS": "Mauzo kwa Eneo",
+    "STORE_HANDOVER": "Makabidhiano ya Store"
   },
   "STORE": {
     "ADD": "Ongeza Kwenye Store",

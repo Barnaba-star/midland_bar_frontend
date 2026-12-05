@@ -1,0 +1,42 @@
+<div class="hr">
+  <div class="hr-periods">
+    @for (p of periods; track p[0]) {
+      <button type="button" [class.on]="period() === p[0]" (click)="load(p[0])">{{ p[1] }}</button>
+    }
+  </div>
+  @if (loading() && !rows().length) {
+    <p class="hr-muted">Inapakia...</p>
+  } @else if (!rows().length) {
+    <p class="hr-muted">Hakuna makabidhiano katika kipindi hiki.</p>
+  }
+  @for (h of rows(); track h.uid) {
+    <div class="hr-card" [class.bad]="h.shortUnits > 0">
+      <button type="button" class="hr-top" (click)="toggle(h.uid)">
+        <mat-icon>{{ h.shortUnits > 0 ? 'warning_amber' : 'check_circle' }}</mat-icon>
+        <div class="hr-who">
+          <b>{{ h.userName }}</b> · {{ h.stores }}
+          <small>{{ h.sentAt | date: 'dd/MM HH:mm' }} · {{ h.itemsCounted }} bidhaa
+            @if (h.shortUnits > 0) { · <span class="red">Pungufu {{ h.shortUnits }} (Tsh {{ h.shortValue | number }})</span> }
+            @if (h.overUnits > 0) { · Zaidi {{ h.overUnits }} }
+            @if (!h.shortUnits && !h.overUnits) { · <span class="green">Sawa</span> }
+          </small>
+        </div>
+        <mat-icon>{{ open() === h.uid ? 'expand_less' : 'expand_more' }}</mat-icon>
+      </button>
+      @if (open() === h.uid) {
+        <table class="hr-table">
+          <thead><tr><th>Bidhaa</th><th>Mfumo</th><th>Kahesabu</th><th>Tofauti</th></tr></thead>
+          <tbody>
+            @for (l of h.lines; track l.serviceUid) {
+              <tr>
+                <td>{{ l.name }}</td><td>{{ count(l.expected, l) }}</td><td>{{ count(l.counted, l) }}</td>
+                <td [class.red]="l.diff < 0" [class.amber]="l.diff > 0" [class.green]="l.diff === 0">{{ l.diff > 0 ? '+' : '' }}{{ l.diff }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+        @if (h.note) { <p class="hr-note"><b>Maelezo:</b> {{ h.note }}</p> }
+      }
+    </div>
+  }
+</div>

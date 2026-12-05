@@ -197,7 +197,8 @@
     "MGR_STOCK_PURCHASE": "Stock Purchase",
     "GIVEAWAYS": "Offers & Discounts",
     "LOYALTY": "Customer Offers",
-    "AREAS": "Sales by area"
+    "AREAS": "Sales by area",
+    "STORE_HANDOVER": "Store handovers"
   },
   "STORE": {
     "ADD": "Add Store",

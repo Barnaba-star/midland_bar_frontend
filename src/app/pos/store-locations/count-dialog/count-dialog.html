@@ -1,0 +1,47 @@
+<div class="sd">
+  <div class="sd-head">
+    <mat-icon>fact_check</mat-icon>
+    <div>
+      <h3>Hesabu store</h3>
+      <p>@if (stores().length) { <b>Store yako: {{ stores().join(', ') }}</b>. } Mfumo unaonyesha kilichopo - hesabu kwa macho, andika ulichokiona, kisha tuma makabidhiano.</p>
+    </div>
+  </div>
+
+  @if (loading()) {
+    <p class="sd-muted">Inapakia...</p>
+  } @else if (error()) {
+    <p class="sd-muted" style="color:#c0392b">{{ error() }}</p>
+  } @else {
+    @if (!lines().length) { <p class="sd-muted">Store yako haina bidhaa bado.</p> }
+    @for (l of lines(); track l.uid) {
+      <div class="sd-row" [class.on]="touched(l)">
+        <div class="sd-tick" style="flex-direction:column;align-items:flex-start;gap:2px">
+          <span>{{ l.name }}</span>
+          <small class="sd-muted">Mfumo: {{ count(l.expected, l) }}
+            @if (touched(l)) {
+              @if (counted(l) === l.expected) { · <b style="color:#2e7d32">Sawa</b> }
+              @else if (counted(l) < l.expected) { · <b style="color:#c0392b">Pungufu {{ count(l.expected - counted(l), l) }}</b> }
+              @else { · <b style="color:#b86e00">Zaidi {{ count(counted(l) - l.expected, l) }}</b> }
+            }
+          </small>
+        </div>
+        @if (l.per > 1) {
+          <label class="sd-num"><span>{{ pack(l) }}</span><input type="number" min="0" [(ngModel)]="l.big" (ngModelChange)="touch()" /></label>
+        }
+        <label class="sd-num"><span>{{ l.per > 1 ? 'Chupa' : 'Idadi' }}</span><input type="number" min="0" [(ngModel)]="l.loose" (ngModelChange)="touch()" /></label>
+      </div>
+    }
+    <label class="sd-num" style="width:100%"><span>Maelezo kwa meneja (si lazima)</span>
+      <input style="width:100%;text-align:left" maxlength="500" [(ngModel)]="note" /></label>
+    @if (sure()) {
+      <p class="sd-muted"><b>Umehesabu {{ done.length }} kati ya {{ lines().length }}.</b> Bonyeza tena kutuma kwa meneja.</p>
+    }
+  }
+
+  <div class="sd-actions">
+    <button type="button" class="sd-cancel" (click)="cancel()">Ghairi</button>
+    <button type="button" class="sd-save" [disabled]="loading() || sending() || !!error() || !lines().length" (click)="send()">
+      <mat-icon>send</mat-icon>{{ sending() ? 'Inatuma...' : sure() ? 'Thibitisha kutuma' : (short ? 'Tuma makabidhiano (' + short + ' pungufu)' : 'Tuma makabidhiano') }}
+    </button>
+  </div>
+</div>

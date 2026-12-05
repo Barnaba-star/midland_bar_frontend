@@ -2,13 +2,17 @@ import { BranchRules } from '../branch-rules/branch-rules';
 import { BarTables } from '../bar-tables/bar-tables';
 import { AreasSetting } from '../areas/areas-setting';
 import { StoreLocations } from '../store-locations/store-locations';
+import { StoreKeeperDialog, HeldStore } from '../store-locations/keeper-dialog/keeper-dialog';
+import { HttpClient } from '@angular/common/http';
+import { environment } from '../../Utils/enviroments/environment';
+import { silent } from '../../Utils/inteceptor/silent-request';
 import { AreaStore } from '../areas/area-store';
 import { BurudaniSetting } from '../burudani-setting/burudani-setting';
 import { OtherSplit } from '../other-split/other-split';
 import { UnitLabelPipe, unitKey } from '../../Utils/pipes/stock-packs.pipe';
 import { StockItemDialogComponent, StockItemResult } from '../../Utils/component/dialogs/stock-item-dialog-component/stock-item-dialog-component';
 import { ExtraIngredientDTO, RecipeDialogComponent, parseExtraIngredients } from '../../Utils/component/dialogs/recipe-dialog-component/recipe-dialog-component';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { TitleAction, Title2 } from "../../Utils/component/title2/title2";
 import { Authentication } from '../../Utils/services/authentication';
 import { MatIconModule } from "@angular/material/icon";
@@ -163,6 +167,36 @@ private reloadPagedTab() {
   this.loadCatalogGroups();
   this.addCommission=false;
   }
+  // ---- Kabidhi store (owner, 2026-12-05): which stores each user looks after ----
+  private readonly http = inject(HttpClient);
+  /** userUid -> the stores they hold. */
+  storeKeepers: Record<string, HeldStore[]> = {};
+
+  loadStoreKeepers(): void {
+    this.http.get<{ data?: Record<string, HeldStore[]> }>(`${environment.baseApiUrl}/bar/storeLocations/keepers`, { context: silent() })
+      .subscribe({ next: (res) => { this.storeKeepers = res?.data ?? {}; this.cdr.markForCheck(); }, error: () => {} });
+  }
+
+  heldStores(userUid: string): string {
+    return (this.storeKeepers[userUid] ?? []).map((s) => s.name).join(', ');
+  }
+
+  get canGiveStore(): boolean {
+    return this.can('SAVE_STORE') || ['CEO', 'DIRECTOR', 'ADMIN', 'MANAGER', 'ROOT'].some((r) => this.visibility.hasRole(r));
+  }
+
+  onGiveStore(user: any): void {
+    this.dialog.open(StoreKeeperDialog, {
+      width: '520px', maxWidth: '95vw', autoFocus: false,
+      data: { user, held: this.storeKeepers[user.uid] ?? [] },
+    }).afterClosed().subscribe((held?: HeldStore[]) => {
+      if (held) {
+        this.storeKeepers = { ...this.storeKeepers, [user.uid]: held };
+        this.cdr.markForCheck();
+      }
+    });
+  }
+
   /** Buttons follow the role's permissions (Settings > Role, owner 2026-11-20). */
   can(permission: string): boolean {
     return this.visibility.hasPermission(permission);
@@ -1149,6 +1183,7 @@ clearUserSearch(input: HTMLInputElement) {
 }
 
 findUserPageByBranch() {
+  this.loadStoreKeepers();
 
   const params: PageableParam = {
     page: this.page,

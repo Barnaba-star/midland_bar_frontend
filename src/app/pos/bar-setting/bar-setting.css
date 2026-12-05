@@ -2835,3 +2835,6 @@ mat-paginator {
   font-size: 11px;
   color: #7a6f60;
 }
+
+/* Store alizokabidhiwa (owner, 2026-12-05). */
+.store-badge { margin-top: 4px; background: #fff3dc; color: #8a5a00; }

@@ -1,0 +1,30 @@
+<div class="sd">
+  <div class="sd-head">
+    <mat-icon>warehouse</mat-icon>
+    <div>
+      <h3>Kabidhi store</h3>
+      <p><b>{{ data.user.fullName || data.user.username }}</b>@if (data.user.roleName) { ({{ data.user.roleName }}) } - tiki store anazozisimamia.</p>
+    </div>
+  </div>
+
+  @if (loading()) {
+    <p class="sd-muted">Inapakia...</p>
+  } @else {
+    @for (s of stores(); track s.uid) {
+      <div class="sd-row" [class.on]="ticked[s.uid]">
+        <label class="sd-tick">
+          <input type="checkbox" [(ngModel)]="ticked[s.uid]" />
+          <span>{{ s.name }}@if (s.mainStore) { <small> (Default)</small> }</span>
+        </label>
+        @if (s.place) { <span class="sd-muted">{{ s.place }}</span> }
+      </div>
+    }
+  }
+
+  <div class="sd-actions">
+    <button type="button" class="sd-cancel" (click)="cancel()">Ghairi</button>
+    <button type="button" class="sd-save" [disabled]="loading() || saving()" (click)="save()">
+      <mat-icon>save</mat-icon>{{ saving() ? 'Inahifadhi...' : 'Hifadhi' }}
+    </button>
+  </div>
+</div>

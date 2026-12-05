@@ -116,6 +116,11 @@
 
                       {{ user.roleName }}
                     </span>
+                    @if (heldStores(user.uid)) {
+                      <span class="role-badge store-badge" title="Store alizokabidhiwa">
+                        <mat-icon>warehouse</mat-icon>{{ heldStores(user.uid) }}
+                      </span>
+                    }
                   </td>
 
                   <!-- Branch -->
@@ -133,6 +138,13 @@
                   <td class="actions-column">
                     <div class="user-actions">
 
+                      <!-- Kabidhi store (owner, 2026-12-05). -->
+                      @if (canGiveStore) {
+                      <button type="button" class="user-action" matTooltip="Kabidhi store" (click)="onGiveStore(user)">
+                        <mat-icon>warehouse</mat-icon>
+                        <span>Kabidhi store</span>
+                      </button>
+                      }
                       @if (can('ASSIGN_USER_ROLE')) {
                       <button
                         type="button"

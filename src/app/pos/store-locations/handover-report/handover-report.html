@@ -12,13 +12,14 @@
   @for (h of rows(); track h.uid) {
     <div class="hr-card" [class.bad]="h.shortUnits > 0">
       <button type="button" class="hr-top" (click)="toggle(h.uid)">
-        <mat-icon>{{ h.shortUnits > 0 ? 'warning_amber' : 'check_circle' }}</mat-icon>
+        <mat-icon>{{ h.status === 'CONFIRMED' ? 'verified' : (h.shortUnits > 0 ? 'warning_amber' : 'hourglass_top') }}</mat-icon>
         <div class="hr-who">
           <b>{{ h.userName }}</b> · {{ h.stores }}
           <small>{{ h.sentAt | date: 'dd/MM HH:mm' }} · {{ h.itemsCounted }} bidhaa
             @if (h.shortUnits > 0) { · <span class="red">Pungufu {{ h.shortUnits }} (Tsh {{ h.shortValue | number }})</span> }
             @if (h.overUnits > 0) { · Zaidi {{ h.overUnits }} }
             @if (!h.shortUnits && !h.overUnits) { · <span class="green">Sawa</span> }
+            · @if (h.status === 'CONFIRMED') { <span class="green">Imethibitishwa</span> } @else { <span class="amber">Inasubiri meneja</span> }
           </small>
         </div>
         <mat-icon>{{ open() === h.uid ? 'expand_less' : 'expand_more' }}</mat-icon>
@@ -36,6 +37,16 @@
           </tbody>
         </table>
         @if (h.note) { <p class="hr-note"><b>Maelezo:</b> {{ h.note }}</p> }
+        @if (h.status === 'CONFIRMED') {
+          <p class="hr-note green">Imethibitishwa na {{ h.confirmedBy }} · {{ h.confirmedAt | date: 'dd/MM HH:mm' }}@if (h.managerNote) { · {{ h.managerNote }} }</p>
+        } @else if (canConfirm) {
+          <div class="hr-confirm">
+            <input maxlength="500" placeholder="Maoni yako (si lazima)" [(ngModel)]="managerNote[h.uid]" />
+            <button type="button" [disabled]="busy()" (click)="confirm(h)">
+              <mat-icon>verified</mat-icon>{{ sure() === h.uid ? 'Bonyeza tena - stock itarekebishwa' : 'Thibitisha makabidhiano' }}
+            </button>
+          </div>
+        }
       }
     </div>
   }

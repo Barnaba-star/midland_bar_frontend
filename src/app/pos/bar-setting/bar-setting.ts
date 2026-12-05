@@ -225,6 +225,23 @@ private reloadPagedTab() {
     return this.visibility.filteredTitleActions(title);
   }
 
+  /** Shown as tabs; the rest wait under "Zaidi" (owner, 2026-12-05) - as in Ripoti. */
+  private static readonly MAIN_TABS = ['SALON.STAFF', 'SALON.SERVICE', 'SALON.COMMISSION'];
+  private splitFor?: TitleAction[];
+  private split: { main: TitleAction[]; more: TitleAction[] } = { main: [], more: [] };
+
+  private splitTabs() {
+    const all = this.getTitled(this.titleActions);
+    if (this.splitFor !== all) {
+      this.splitFor = all;
+      const main = BarSetting.MAIN_TABS.map((k) => all.find((a) => a.title === k)).filter((a): a is TitleAction => !!a);
+      this.split = { main, more: all.filter((a) => !BarSetting.MAIN_TABS.includes(a.title)) };
+    }
+    return this.split;
+  }
+  get mainTabs(): TitleAction[] { return this.splitTabs().main; }
+  get moreTabs(): TitleAction[] { return this.splitTabs().more; }
+
   onAction(action: string) {
   this.selectedSetting = action;
   // Users and Services share one pager: each tab starts on its first page.

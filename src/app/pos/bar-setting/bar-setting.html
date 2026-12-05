@@ -1,6 +1,7 @@
 <app-title2
   titleHeader="MENU.SETTING"
-  [actions]="getTitled(titleActions)"
+  [actions]="mainTabs"
+  [more]="moreTabs"
   [activeAction]="selectedSetting"
   (customButtonClick)="onAction($event)"
 >

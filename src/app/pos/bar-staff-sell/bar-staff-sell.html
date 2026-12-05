@@ -71,6 +71,11 @@
           </button>
 
           <!-- Forgot the PIN they sign in with on their phone: a new one here, a manager approving. -->
+<!-- Cashier, manager... have no waiter code: they sign in by username (owner, 2026-12-05). -->
+          <button type="button" class="forgot-pin by-username" (click)="signInByUsername()" [disabled]="looking">
+            <mat-icon>person</mat-icon>
+            {{ 'STAFF_SELL_PAGE.LOGIN_BY_USERNAME' | translate }}
+          </button>
 <div class="forgot-row">
           <button type="button" class="forgot-pin" (click)="forgotCode()">
             <mat-icon>badge</mat-icon>

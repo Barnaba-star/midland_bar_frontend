@@ -2278,7 +2278,11 @@
     "CODE_RESET_DONE": "New code issued",
     "CODE_RESET_DONE_HINT": "Sign in with them now. You will set your own code and PIN when you sign in.",
     "CODE_RESET_CODE": "Code",
-    "CODE_RESET_ONCE": "Shown once only - the old code and PIN no longer work."
+    "CODE_RESET_ONCE": "Shown once only - the old code and PIN no longer work.",
+    "LOGIN_BY_USERNAME": "No code? Sign in with username",
+    "LOGIN_TITLE": "Sign in with username",
+    "LOGIN_HINT": "For cashiers, managers and others with no waiter code: see your bills and sell.",
+    "LOGIN_BTN": "Sign in"
   },
   "SUPERVISOR_PAGE": {
     "EXCHANGE": "Change",

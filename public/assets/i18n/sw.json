@@ -2278,7 +2278,11 @@
     "CODE_RESET_DONE": "Code mpya imetolewa",
     "CODE_RESET_DONE_HINT": "Ingia nazo sasa. Utaandika code na PIN yako mwenyewe ukiingia.",
     "CODE_RESET_CODE": "Code",
-    "CODE_RESET_ONCE": "Zinaonekana mara moja tu - code na PIN za zamani hazifanyi kazi tena."
+    "CODE_RESET_ONCE": "Zinaonekana mara moja tu - code na PIN za zamani hazifanyi kazi tena.",
+    "LOGIN_BY_USERNAME": "Huna code? Ingia kwa username",
+    "LOGIN_TITLE": "Ingia kwa username",
+    "LOGIN_HINT": "Kwa cashier, meneja na wengine wasio na code ya mhudumu: utaona bill zako na kuuza.",
+    "LOGIN_BTN": "Ingia"
   },
   "SUPERVISOR_PAGE": {
     "EXCHANGE": "Badilisho",

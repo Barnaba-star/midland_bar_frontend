@@ -745,6 +745,21 @@ export class BarStaffSell implements OnInit, OnDestroy {
     this.dialog.open(StaffCodeResetDialog, { width: '440px', maxWidth: '95vw', autoFocus: false });
   }
 
+  /** Cashier, manager... with no waiter code: username + password, then their own bills (owner, 2026-12-05). */
+  signInByUsername(): void {
+    this.dialog.open(StaffSellUnlockDialog, {
+      width: '420px',
+      maxWidth: '95vw',
+      autoFocus: true,
+      data: { signIn: true },
+    }).afterClosed().subscribe((code?: boolean | string) => {
+      if (typeof code === 'string' && code) {
+        this.code = code;
+        this.findStaff();
+      }
+    });
+  }
+
   forgotPin(): void {
     this.dialog.open(StaffPinResetDialog, { width: '440px', maxWidth: '95vw', autoFocus: true });
   }

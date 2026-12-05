@@ -1,9 +1,9 @@
 <form class="unlock" (ngSubmit)="submit()">
   <div class="unlock-head">
-    <span class="unlock-icon"><mat-icon>lock</mat-icon></span>
+    <span class="unlock-icon"><mat-icon>{{ signIn ? 'person' : 'lock' }}</mat-icon></span>
     <div>
-      <h3>{{ 'STAFF_SELL_PAGE.UNLOCK_TITLE' | translate }}</h3>
-      <p>{{ 'STAFF_SELL_PAGE.UNLOCK_HINT' | translate }}</p>
+      <h3>{{ (signIn ? 'STAFF_SELL_PAGE.LOGIN_TITLE' : 'STAFF_SELL_PAGE.UNLOCK_TITLE') | translate }}</h3>
+      <p>{{ (signIn ? 'STAFF_SELL_PAGE.LOGIN_HINT' : 'STAFF_SELL_PAGE.UNLOCK_HINT') | translate }}</p>
     </div>
   </div>
 
@@ -29,8 +29,8 @@
       <span>{{ 'COMMON.CANCEL' | translate }}</span>
     </button>
     <button type="submit" class="unlock-btn" [disabled]="!username.trim() || !password || checking">
-      <mat-icon>lock_open</mat-icon>
-      {{ (checking ? 'COMMON.LOADING' : 'STAFF_SELL_PAGE.UNLOCK_BTN') | translate }}
+      <mat-icon>{{ signIn ? 'login' : 'lock_open' }}</mat-icon>
+      {{ (checking ? 'COMMON.LOADING' : signIn ? 'STAFF_SELL_PAGE.LOGIN_BTN' : 'STAFF_SELL_PAGE.UNLOCK_BTN') | translate }}
     </button>
   </div>
 </form>

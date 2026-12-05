@@ -1726,3 +1726,14 @@
   .tk-code { font-size: 36px; }
   .tk-total { font-size: 26px; }
 }
+
+/* "Huna code? Ingia kwa username": a full button, not a small link - cashiers and managers look for it. */
+.forgot-pin.by-username {
+  align-self: stretch;
+  margin-top: 8px;
+  padding: 10px 14px;
+  border: 1.5px solid #e0b25a;
+  border-radius: 12px;
+  background: #fff7e6;
+  font-size: 14px;
+}

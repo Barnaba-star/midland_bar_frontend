@@ -389,6 +389,11 @@ rejectStaffOrder(orderUid: string, reason: string): Observable<Response<StaffOrd
 }
 
 /** Staff Sell: a manager's login, to hand the screen back to POS. */
+/** Mauzo ya Wahudumu by username: a login with no waiter code gets its own staff row (owner, 2026-12-05). */
+staffSellLogin(dto: { username: string; password: string }): Observable<Response<StaffSellStaff>> {
+  return this.http.post<Response<StaffSellStaff>>(`${this.barURL}/staffSell/login`, dto);
+}
+
 unlockStaffSell(dto: { username: string; password: string }): Observable<Response<boolean>> {
   return this.http.post<Response<boolean>>(`${this.barURL}/staffSell/unlock`, dto);
 }

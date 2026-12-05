@@ -360,6 +360,8 @@ export interface StaffSellStaff {
     photos?: string[];
     /** The area they serve (VIP...): their bills open there without asking. */
     areaUid?: string | null;
+    /** Zamu (owner, 2026-12-05): Naanza zamu / Namaliza zamu. */
+    onDuty?: boolean;
 }
 
 /** Staff Sell summary: unpaid bills split cash / phone, and what is paid this shift. */

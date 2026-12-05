@@ -326,6 +326,19 @@
           }
 
           <!-- Their pictures, big, taking turns; the first is what a customer sees calling by QR. -->
+          <div class="duty-bar" [class.on]="staff.onDuty">
+            <span class="duty-dot"></span>
+            <b>{{ staff.onDuty ? 'Uko kazini' : 'Uko nje ya zamu' }}</b>
+            @if (staff.onDuty) {
+              <button type="button" class="duty-btn off" [disabled]="dutyBusy" (click)="setDuty(false)">
+                <mat-icon>logout</mat-icon>{{ dutySure ? 'Bonyeza tena kumaliza' : 'Namaliza zamu' }}
+              </button>
+            } @else {
+              <button type="button" class="duty-btn" [disabled]="dutyBusy" (click)="setDuty(true)">
+                <mat-icon>play_arrow</mat-icon>Naanza zamu
+              </button>
+            }
+          </div>
           <div class="staff-hero" [class.empty]="!photos.length">
             @for (url of photos; track url; let i = $index) {
               <img class="hero-img" [class.on]="i === photoAt" [src]="photoSrc(url)" alt="" />

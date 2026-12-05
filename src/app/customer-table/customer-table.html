@@ -30,10 +30,10 @@
         @if (view()!.bill; as vb) {
           <h1>{{ t('yourBill') }} <span>{{ vb.code }}</span>@if (view()!.areaName) { <em class="ct-area">{{ view()!.areaName }}</em> }</h1>
           @if (!billOpen()) { <p class="ct-sub">{{ t('billClosed') }}</p> }
-          @if (vb.staffName) { <p class="ct-waiter">{{ t('yourWaiter') }}: <strong>{{ vb.staffName }}</strong></p> }
+          @if (vb.staffName) { <p class="ct-waiter">{{ t('yourWaiter') }}: <strong>{{ vb.staffName }}</strong>@if (vb.staffOnDuty === true) { <em class="ct-duty on">{{ t('onDuty') }}</em> } @else if (vb.staffOnDuty === false) { <em class="ct-duty">{{ t('offDuty') }}</em> }</p> }
         } @else {
           <h1>{{ t('youAt') }} <span>{{ view()!.tableName }}</span>@if (view()!.areaName) { <em class="ct-area">{{ view()!.areaName }}</em> }</h1>
-          @if (waiter()) { <p class="ct-waiter">{{ t('yourWaiter') }}: <strong>{{ waiter() }}</strong></p> }
+          @if (waiter()) { <p class="ct-waiter">{{ t('yourWaiter') }}: <strong>{{ waiter() }}</strong>@if (waiterOnDuty() === true) { <em class="ct-duty on">{{ t('onDuty') }}</em> } @else if (waiterOnDuty() === false) { <em class="ct-duty">{{ t('offDuty') }}</em> }</p> }
         }
       </section>
       <!-- Kept simple for customers (owner, 2026-11-21): two big doors - Ongeza huduma and Bill yangu;

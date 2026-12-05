@@ -93,6 +93,28 @@ export class BarStaffSell implements OnInit, OnDestroy {
   private destroyRef = inject(DestroyRef);
   private liveChanges = inject(LiveChanges);
   private http = inject(HttpClient);
+  dutyBusy = false;
+  dutySure = false;
+
+  /** Naanza zamu / Namaliza zamu: customers scanning a table or bill QR see it (owner, 2026-12-05). */
+  setDuty(on: boolean): void {
+    if (!this.staff || this.dutyBusy) return;
+    if (!on && !this.dutySure) { this.dutySure = true; this.cdr.markForCheck(); return; }
+    this.dutySure = false;
+    this.dutyBusy = true;
+    this.http.post<{ data?: { onDuty?: boolean }; message?: string }>(
+      `${environment.baseApiUrl}/bar/staffSell/${encodeURIComponent(this.staff.staffCode)}/duty`, { on }).subscribe({
+      next: (res) => {
+        this.dutyBusy = false;
+        if (res?.data && this.staff) {
+          this.staff = { ...this.staff, onDuty: res.data.onDuty === true };
+          this.alertService.show('success', on ? 'Zamu imeanza - wateja wanakuona kazini' : 'Zamu imeisha - wateja wanaona uko nje');
+        } else if (res?.message) this.alertService.show('error', res.message);
+        this.cdr.markForCheck();
+      },
+      error: () => { this.dutyBusy = false; this.cdr.markForCheck(); },
+    });
+  }
 
   /** Their commission, right on the page (owner, 2026-11-12): today, this week, this month, still owed. */
   myComm: { today: number; week: number; month: number; owedAll: number } | null = null;

@@ -1737,3 +1737,14 @@
   background: #fff7e6;
   font-size: 14px;
 }
+
+/* Zamu (owner, 2026-12-05) */
+.duty-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; padding: 10px 12px 10px 14px; border-radius: 14px; border: 1px solid var(--color-border, #d8cdb9); background: var(--color-surface); }
+.duty-bar b { flex: 1; font-size: 15px; }
+.duty-bar.on { border-color: #2e7d32; background: rgba(46, 125, 50, .1); }
+.duty-bar.on b { color: #2e7d32; }
+.duty-dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--color-text-muted, #7a6f60); }
+.duty-bar.on .duty-dot { background: #2e7d32; border-color: #2e7d32; }
+.duty-btn { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: #2e7d32; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.duty-btn.off { background: transparent; color: var(--color-text); border: 1px solid var(--color-border, #d8cdb9); }
+.duty-btn:disabled { opacity: .6; }

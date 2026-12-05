@@ -10,7 +10,7 @@ interface MenuItem { uid: string; name: string; price: number; category?: string
 interface Info { wifiName?: string; wifiPassword?: string; hours?: string; phone?: string; note?: string; payMpesa?: string; payTigo?: string; payAirtel?: string; payHalo?: string; payBank?: string; }
 /** A waiter the customer can call by photo (owner, 2026-11-12). */
 interface Waiter { uid: string; name: string; photo?: string | null; }
-interface TableView { tableName: string; tableNumber: number; branchName?: string; areaName?: string | null; menu: MenuItem[]; info?: Info; bill?: { code: string; staffName?: string | null; open: boolean } | null; waiters?: Waiter[] | null; }
+interface TableView { tableName: string; tableNumber: number; branchName?: string; areaName?: string | null; menu: MenuItem[]; info?: Info; bill?: { code: string; staffName?: string | null; staffOnDuty?: boolean | null; open: boolean } | null; waiters?: Waiter[] | null; }
 interface BillCopy { code: string; staffName?: string; status: 'PENDING' | 'PAID' | string; lines: { name: string; qty: number; price: number; total: number; offer?: string | null }[]; total: number; paid: number; toPay: number; }
 interface Card { name?: string; lines: { label: string; value: string }[]; }
 interface OrderLine { name: string; qty: number; price: number; serving?: Serving | null; }
@@ -39,6 +39,8 @@ const T: Record<string, [string, string]> = {
   youAt: ['Uko', 'You are at'],
   sub: ['Angalia menyu, agiza, au mwite mhudumu.', 'See the menu, order, or call a waiter.'],
   yourWaiter: ['Mhudumu wako', 'Your waiter'],
+  onDuty: ['Yupo kazini', 'On duty'],
+  offDuty: ['Yuko nje ya zamu', 'Off duty'],
   callWaiter: ['Mwite mhudumu', 'Call waiter'], called: ['Ameitwa', 'Called'],
   askBill: ['Omba bill', 'Ask for bill'], billAsked: ['Imeombwa', 'Requested'],
   billTitle: ['Bill yako', 'Your bill'], free: ['Bure', 'Free'],
@@ -156,6 +158,8 @@ export class CustomerTable {
   readonly cart = signal<Record<string, number>>({});
   readonly orders = signal<TableOrder[]>([]);
   readonly waiter = signal<string | null>(null);
+  /** Zamu as the waiter set it: true at work, false off, null never set (owner, 2026-12-05). */
+  readonly waiterOnDuty = signal<boolean | null>(null);
   readonly card = signal<Card | null>(null);
   readonly cardError = signal('');
   orderNote = '';
@@ -340,11 +344,12 @@ export class CustomerTable {
 
   private loadOrders(): void {
     if (this.billMode()) this.loadMyBill(false);
-    this.http.get<{ data?: { orders: TableOrder[]; waiter?: string } }>(this.url('/orders')).subscribe({
+    this.http.get<{ data?: { orders: TableOrder[]; waiter?: string; waiterOnDuty?: boolean | null } }>(this.url('/orders')).subscribe({
       next: (res) => {
         if (!res?.data) return;
         this.orders.set(res.data.orders ?? []);
         this.waiter.set(res.data.waiter ?? null);
+        this.waiterOnDuty.set(res.data.waiterOnDuty ?? null);
       },
       error: () => {},
     });

@@ -60,6 +60,11 @@ export class ProfileDialogComponent {
   private static readonly ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
   private static readonly MAX_SIZE_BYTES = 10 * 1024 * 1024;
 
+  /** Bank details: main office only - ROOT, DIRECTOR, ADMIN, STAFF (owner, 2026-12-05). */
+  get showBank(): boolean {
+    return ['ROOT', 'DIRECTOR', 'ADMIN', 'STAFF'].some((r) => this.auth.hasRole(r));
+  }
+
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: ProfileDialogData,
     private dialogRef: MatDialogRef<ProfileDialogComponent>,
@@ -69,7 +74,7 @@ export class ProfileDialogComponent {
     private cdr: ChangeDetectorRef,
     private auth: Authentication,
   ) {
-    this.loadAccountNumber();
+    if (this.showBank) this.loadAccountNumber();
   }
 
   /** Read fresh rather than passed in: the sidenav does not carry it. */

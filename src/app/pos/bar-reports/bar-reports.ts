@@ -15,6 +15,7 @@ import { POS_FULL_ACCESS_ROLES } from '../pos-role.guard';
 import { TitleAction } from '../../Utils/component/title2/title2';
 import { Title2 } from "../../Utils/component/title2/title2";
 import { MatIcon } from "@angular/material/icon";
+import { CustomerFeedback } from '../customer-feedback/customer-feedback';
 import { PageableParam } from '../../Utils/models/responces';
 import { ServiceBarMethod } from '../service-bar-method';
 import { CommonModule } from '@angular/common';
@@ -44,7 +45,7 @@ import { StockPacksPipe } from '../../Utils/pipes/stock-packs.pipe';
 @Component({
   selector: 'app-bar-reports',
   standalone: true,
-  imports: [Giveaways, LoyaltyReport, AreaReport, Insights, PotsLedger, CashUp, StockTake, PotNamePipe, StockPacksPipe, 
+  imports: [CustomerFeedback, Giveaways, LoyaltyReport, AreaReport, Insights, PotsLedger, CashUp, StockTake, PotNamePipe, StockPacksPipe, 
     EmptyStateComponent,Title2, MatIcon, CommonModule, FormsModule, CdkConnectedOverlay, CdkOverlayOrigin, MatFormField, MatLabel, FormsModule,
     MatDatepickerModule,
     MatFormFieldModule,
@@ -185,6 +186,13 @@ export class BarReports implements OnInit{
       icon: 'pay',
       title: 'REPORTS.AREAS',
       roles: [...this.fullAccessRoles, 'MANAGER', 'ACCOUNTANT']
+    },
+    {
+      // What customers wrote from the tables' QR window - moved here from
+      // Setting, under Zaidi (owner, 2026-12-05). Same tick as before.
+      icon: 'support',
+      title: 'SALON.FEEDBACK', ui: 'TAB_SET_FEEDBACK',
+      roles: ['ROOT', 'DIRECTOR', 'CEO', 'MANAGER']
     },
 
   ];

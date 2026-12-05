@@ -3,7 +3,6 @@ import { BarTables } from '../bar-tables/bar-tables';
 import { AreasSetting } from '../areas/areas-setting';
 import { AreaStore } from '../areas/area-store';
 import { BurudaniSetting } from '../burudani-setting/burudani-setting';
-import { CustomerFeedback } from '../customer-feedback/customer-feedback';
 import { OtherSplit } from '../other-split/other-split';
 import { UnitLabelPipe, unitKey } from '../../Utils/pipes/stock-packs.pipe';
 import { StockItemDialogComponent, StockItemResult } from '../../Utils/component/dialogs/stock-item-dialog-component/stock-item-dialog-component';
@@ -111,7 +110,7 @@ const STOCK_UNIT_OPTIONS = [
 @Component({
   selector: 'app-bar-setting',
   imports: [CategoryLabelPipe, 
-    OtherSplit, BranchRules, BarTables, AreasSetting, BurudaniSetting, CustomerFeedback, EmptyStateComponent,Title2, MatIconModule, RecordtableComponent, DecimalPipe, UpperCasePipe, CommonModule, FormsModule, MatMenuModule, MatPaginator, MatButtonModule, TranslatePipe, MatTooltipModule, UnitLabelPipe],
+    OtherSplit, BranchRules, BarTables, AreasSetting, BurudaniSetting, EmptyStateComponent,Title2, MatIconModule, RecordtableComponent, DecimalPipe, UpperCasePipe, CommonModule, FormsModule, MatMenuModule, MatPaginator, MatButtonModule, TranslatePipe, MatTooltipModule, UnitLabelPipe],
   templateUrl: './bar-setting.html',
   styleUrl: './bar-setting.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -218,13 +217,8 @@ private reloadPagedTab() {
       icon: 'more',
       title: 'SALON.BURUDANI', ui: 'TAB_SET_BURUDANI',
       roles: ['ROOT', 'STAFF', 'DIRECTOR', 'ADMIN', 'CEO', 'MANAGER']
-    },
-    {
-      // What customers wrote from the tables' QR window - the boss and the manager.
-      icon: 'support',
-      title: 'SALON.FEEDBACK', ui: 'TAB_SET_FEEDBACK',
-      roles: ['ROOT', 'DIRECTOR', 'CEO', 'MANAGER']
     }
+    // Maoni ya Wateja moved to Ripoti > Zaidi (owner, 2026-12-05).
   ];
 
   getTitled(title: TitleAction[]): TitleAction[] {

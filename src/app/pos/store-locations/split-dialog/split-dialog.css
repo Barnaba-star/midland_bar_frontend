@@ -1,0 +1,25 @@
+.sd { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.sd-head { display: flex; gap: 12px; align-items: flex-start; }
+.sd-head mat-icon { width: 36px; height: 36px; font-size: 36px; color: var(--color-accent-dark, #b86e00); }
+.sd-head h3 { margin: 0; font-size: 20px; }
+.sd-head p { margin: 4px 0 0; color: var(--color-text-muted, #7a6f60); }
+.sd-muted { color: var(--color-text-muted, #7a6f60); }
+.sd-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; padding: 10px 12px; border: 1px solid var(--color-border, #e6dccb); border-radius: 12px; }
+.sd-row.on { border-color: var(--color-accent, #f5a524); background: var(--color-surface, #fbf6ec); }
+.sd-tick { flex: 1; min-width: 160px; display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 16px; cursor: pointer; }
+.sd-tick input { width: 20px; height: 20px; }
+.sd-num { display: flex; flex-direction: column; gap: 2px; }
+.sd-num span { font-size: 11px; color: var(--color-text-muted, #7a6f60); }
+.sd-num input { width: 90px; height: 40px; padding: 0 10px; border: 1px solid var(--color-border, #d8cdb9); border-radius: 10px; font: inherit; text-align: center; background: var(--color-bg, #fff); color: var(--color-text); }
+.sd-main { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 12px; border: 2px solid var(--color-accent, #f5a524); }
+.sd-main mat-icon { color: var(--color-accent-dark, #b86e00); }
+.sd-main-name { flex: 1; font-weight: 700; }
+.sd-main small { font-weight: 400; color: var(--color-text-muted, #7a6f60); }
+.sd-main b { font-size: 17px; color: var(--color-accent-dark, #b86e00); }
+.sd-main.over { border-color: #c0392b; }
+.sd-main.over b { color: #c0392b; }
+.sd-actions { display: flex; justify-content: flex-end; gap: 10px; }
+.sd-cancel, .sd-save { display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer; }
+.sd-cancel { border: 1px solid var(--color-border, #d8cdb9); background: transparent; color: var(--color-text); }
+.sd-save { border: 0; background: var(--color-accent, #f5a524); color: #1a1206; }
+.sd-save:disabled { opacity: .6; cursor: default; }

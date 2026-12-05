@@ -199,6 +199,13 @@
                                 <span>{{ 'STOCK_ADJUST.BTN' | translate }}</span>
                               </button>
                             }
+                            @if (canAddStock && state !== 'NOT_COUNTED') {
+                              <button type="button" class="row-action edit" (click)="onSplit(product)"
+                                      matTooltip="Gawa kwa store" aria-label="Gawa kwa store">
+                                <mat-icon>call_split</mat-icon>
+                                <span>Gawa kwa store</span>
+                              </button>
+                            }
                             <button type="button" class="row-action view" (click)="onHistory(product)"
                                       [matTooltip]="'STOCK_FORM.HISTORY_BTN' | translate" [attr.aria-label]="'STOCK_FORM.HISTORY_BTN' | translate">
                               <mat-icon>history</mat-icon>

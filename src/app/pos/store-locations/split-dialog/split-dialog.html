@@ -1,0 +1,43 @@
+<div class="sd">
+  <div class="sd-head">
+    <mat-icon>call_split</mat-icon>
+    <div>
+      <h3>Gawa kwa store</h3>
+      <p><b>{{ item.serviceName }}</b> zipo <b>{{ text(total()) }}</b>. Tiki store, weka kiasi chake - zinazobaki zinabaki {{ mainName }}.</p>
+    </div>
+  </div>
+
+  @if (loading()) {
+    <p class="sd-muted">Inapakia...</p>
+  } @else {
+    @if (!others.length) {
+      <p class="sd-muted">Hakuna store nyingine bado. Sajili kwenye Setting &gt; Zaidi &gt; Store za Mizigo.</p>
+    }
+    @for (r of others; track r.uid) {
+      <div class="sd-row" [class.on]="r.on">
+        <label class="sd-tick">
+          <input type="checkbox" [(ngModel)]="r.on" (ngModelChange)="touch()" />
+          <span>{{ r.name }}</span>
+        </label>
+        @if (per > 1) {
+          <label class="sd-num"><span>{{ packName }}</span>
+            <input type="number" min="0" [disabled]="!r.on" [(ngModel)]="r.packs" (ngModelChange)="touch()" /></label>
+        }
+        <label class="sd-num"><span>{{ unitName }}</span>
+          <input type="number" min="0" [disabled]="!r.on" [(ngModel)]="r.loose" (ngModelChange)="touch()" /></label>
+      </div>
+    }
+    <div class="sd-main" [class.over]="left < 0">
+      <mat-icon>home_work</mat-icon>
+      <span class="sd-main-name">{{ mainName }} <small>zinazobaki</small></span>
+      <b>{{ left < 0 ? 'Umezidisha ' + text(-left) : text(left) }}</b>
+    </div>
+  }
+
+  <div class="sd-actions">
+    <button type="button" class="sd-cancel" (click)="cancel()">Ghairi</button>
+    <button type="button" class="sd-save" [disabled]="loading() || saving() || left < 0 || !others.length" (click)="save()">
+      <mat-icon>save</mat-icon>{{ saving() ? 'Inahifadhi...' : 'Hifadhi mgawanyo' }}
+    </button>
+  </div>
+</div>

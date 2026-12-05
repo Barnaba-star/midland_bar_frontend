@@ -25,6 +25,7 @@ import { StockCutPage } from '../stock-cut/stock-cut';
 import { CutPiecesDialog } from '../stock-cut/cut-pieces-dialog/cut-pieces-dialog';
 import { StockTake } from '../stock-take/stock-take';
 import { Suppliers } from '../suppliers/suppliers';
+import { StockSplitDialog } from '../store-locations/split-dialog/split-dialog';
 import { BarServiceEntity, StockReceiptDTO } from '../BarModel';
 import { CategoryIconPipe, CategoryLabelPipe } from '../../Utils/pipes/product-category.pipe';
 
@@ -550,6 +551,11 @@ export class BarStore implements OnInit {
         error: (err) => console.error('Error adjusting stock:', err),
       });
     });
+  }
+
+  /** Gawa kwa store: the item's stock over the stores; the rest stays in Main Store (owner, 2026-12-05). */
+  onSplit(product: BarServiceEntity) {
+    this.dialog.open(StockSplitDialog, { width: '560px', maxWidth: '95vw', autoFocus: false, data: product });
   }
 
   onHistory(product: BarServiceEntity) {

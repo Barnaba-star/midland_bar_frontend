@@ -10,12 +10,11 @@ export interface StoreLocation {
   uid: string;
   name: string;
   place?: string | null;
-  keeper?: string | null;
   description?: string | null;
   mainStore?: boolean;
 }
 
-interface Draft { name: string; place: string; keeper: string; description: string; }
+interface Draft { name: string; place: string; description: string; }
 
 /**
  * POS Setting > Zaidi > Store (owner, 2026-12-05): where the branch keeps its
@@ -50,7 +49,7 @@ export class StoreLocations {
   }
 
   private blank(): Draft {
-    return { name: '', place: '', keeper: '', description: '' };
+    return { name: '', place: '', description: '' };
   }
 
   load(): void {
@@ -64,7 +63,7 @@ export class StoreLocations {
   }
 
   startEdit(s: StoreLocation): void {
-    this.draft = { name: s.name, place: s.place ?? '', keeper: s.keeper ?? '', description: s.description ?? '' };
+    this.draft = { name: s.name, place: s.place ?? '', description: s.description ?? '' };
     this.confirmDelete.set(null);
     this.editing.set(s.uid);
   }

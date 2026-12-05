@@ -19,8 +19,6 @@
         <input name="name" maxlength="60" [(ngModel)]="draft.name" placeholder="mfano Stoo ya Bar" required /></label>
       <label><span>Mahali ilipo</span>
         <input name="place" maxlength="120" [(ngModel)]="draft.place" placeholder="mfano Nyuma ya kaunta" /></label>
-      <label><span>Mhusika</span>
-        <input name="keeper" maxlength="80" [(ngModel)]="draft.keeper" placeholder="Anayeitunza" /></label>
       <label class="wide"><span>Maelezo</span>
         <input name="description" maxlength="255" [(ngModel)]="draft.description" placeholder="mfano Vinywaji vya baridi" /></label>
       <div class="sl-actions">
@@ -37,7 +35,6 @@
         <div class="sl-body">
           <div class="sl-name">{{ s.name }} @if (s.mainStore) { <span class="sl-badge">Default</span> }</div>
           @if (s.place) { <div class="sl-meta"><mat-icon>place</mat-icon>{{ s.place }}</div> }
-          @if (s.keeper) { <div class="sl-meta"><mat-icon>person</mat-icon>{{ s.keeper }}</div> }
           @if (s.description) { <div class="sl-desc">{{ s.description }}</div> }
           @if (confirmDelete() === s.uid) { <div class="sl-warn">Bonyeza tena kuthibitisha kuiondoa.</div> }
         </div>

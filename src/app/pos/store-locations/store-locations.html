@@ -1,0 +1,58 @@
+<div class="sl">
+  <header class="sl-head">
+    <div class="sl-title">
+      <mat-icon>warehouse</mat-icon>
+      <div>
+        <h3>Store za kuhifadhia mizigo</h3>
+        <p>Sajili kila sehemu mizigo inapohifadhiwa (mfano Stoo ya Bar, Freezer). <b>Main Store</b> ipo tayari kwa kila branch na haifutwi.</p>
+      </div>
+    </div>
+    @if (canSave && editing() === null) {
+      <button type="button" class="sl-add" (click)="startNew()"><mat-icon>add</mat-icon>Ongeza store</button>
+    }
+  </header>
+
+  @if (editing() !== null) {
+    <form class="sl-form" (ngSubmit)="save()">
+      <h4>{{ editing() ? 'Badilisha store' : 'Store mpya' }}</h4>
+      <label><span>Jina la store *</span>
+        <input name="name" maxlength="60" [(ngModel)]="draft.name" placeholder="mfano Stoo ya Bar" required /></label>
+      <label><span>Mahali ilipo</span>
+        <input name="place" maxlength="120" [(ngModel)]="draft.place" placeholder="mfano Nyuma ya kaunta" /></label>
+      <label><span>Mhusika</span>
+        <input name="keeper" maxlength="80" [(ngModel)]="draft.keeper" placeholder="Anayeitunza" /></label>
+      <label class="wide"><span>Maelezo</span>
+        <input name="description" maxlength="255" [(ngModel)]="draft.description" placeholder="mfano Vinywaji vya baridi" /></label>
+      <div class="sl-actions">
+        <button type="button" class="sl-cancel" (click)="cancel()">Ghairi</button>
+        <button type="submit" class="sl-add" [disabled]="busy() || !draft.name.trim()"><mat-icon>save</mat-icon>Hifadhi</button>
+      </div>
+    </form>
+  }
+
+  <div class="sl-list">
+    @for (s of stores(); track s.uid) {
+      <div class="sl-card" [class.main]="s.mainStore">
+        <mat-icon class="sl-icon">{{ s.mainStore ? 'home_work' : 'inventory_2' }}</mat-icon>
+        <div class="sl-body">
+          <div class="sl-name">{{ s.name }} @if (s.mainStore) { <span class="sl-badge">Default</span> }</div>
+          @if (s.place) { <div class="sl-meta"><mat-icon>place</mat-icon>{{ s.place }}</div> }
+          @if (s.keeper) { <div class="sl-meta"><mat-icon>person</mat-icon>{{ s.keeper }}</div> }
+          @if (s.description) { <div class="sl-desc">{{ s.description }}</div> }
+          @if (confirmDelete() === s.uid) { <div class="sl-warn">Bonyeza tena kuthibitisha kuiondoa.</div> }
+        </div>
+        <div class="sl-btns">
+          @if (canSave) {
+            <button type="button" title="Badilisha" (click)="startEdit(s)"><mat-icon>edit</mat-icon></button>
+          }
+          @if (canDelete && !s.mainStore) {
+            <button type="button" class="del" [class.sure]="confirmDelete() === s.uid" [disabled]="busy()" (click)="remove(s)"
+                    [title]="confirmDelete() === s.uid ? 'Bonyeza tena kuondoa' : 'Ondoa'">
+              <mat-icon>{{ confirmDelete() === s.uid ? 'delete_forever' : 'delete' }}</mat-icon>
+            </button>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</div>

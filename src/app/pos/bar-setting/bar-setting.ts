@@ -1,6 +1,7 @@
 import { BranchRules } from '../branch-rules/branch-rules';
 import { BarTables } from '../bar-tables/bar-tables';
 import { AreasSetting } from '../areas/areas-setting';
+import { StoreLocations } from '../store-locations/store-locations';
 import { AreaStore } from '../areas/area-store';
 import { BurudaniSetting } from '../burudani-setting/burudani-setting';
 import { OtherSplit } from '../other-split/other-split';
@@ -110,7 +111,7 @@ const STOCK_UNIT_OPTIONS = [
 @Component({
   selector: 'app-bar-setting',
   imports: [CategoryLabelPipe, 
-    OtherSplit, BranchRules, BarTables, AreasSetting, BurudaniSetting, EmptyStateComponent,Title2, MatIconModule, RecordtableComponent, DecimalPipe, UpperCasePipe, CommonModule, FormsModule, MatMenuModule, MatPaginator, MatButtonModule, TranslatePipe, MatTooltipModule, UnitLabelPipe],
+    OtherSplit, BranchRules, BarTables, AreasSetting, StoreLocations, BurudaniSetting, EmptyStateComponent,Title2, MatIconModule, RecordtableComponent, DecimalPipe, UpperCasePipe, CommonModule, FormsModule, MatMenuModule, MatPaginator, MatButtonModule, TranslatePipe, MatTooltipModule, UnitLabelPipe],
   templateUrl: './bar-setting.html',
   styleUrl: './bar-setting.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -205,6 +206,12 @@ private reloadPagedTab() {
       icon: 'more',
       title: 'SALON.AREAS',
       permissions: ['MANAGE_AREAS']
+    },
+    {
+      // Where the branch keeps its goods - Main Store by default (owner, 2026-12-05).
+      icon: 'more',
+      title: 'SALON.STORES',
+      permissions: ['VIEW_STORE']
     },
     {
       // Tables and their QR cards for the customers' window (owner, 2026-11-09).

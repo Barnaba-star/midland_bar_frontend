@@ -161,7 +161,8 @@
     "FEEDBACK": "Customer Feedback",
     "OTHER_SPLIT": "Other Expenses",
     "BRANCH_RULES": "Branch: TRA and rules",
-    "OFFERS": "Offers / Happy hour"
+    "OFFERS": "Offers / Happy hour",
+    "STORES": "Storage stores"
   },
   "STAFF": {
     "ADD": "Add Staff",

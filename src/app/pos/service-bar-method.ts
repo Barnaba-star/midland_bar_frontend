@@ -413,6 +413,11 @@ stationReport(filter: string, station: string): Observable<Response<StationRepor
   return this.http.get<Response<StationReport>>(`${this.barURL}/staffOrders/report/${filter}`, { params: { station } });
 }
 
+/** Oda za wahudumu > Ripoti > Kila store: each store given, sold, left (owner, 2026-12-07). */
+storeLocationReport(filter: string): Observable<Response<StoreLocationReport>> {
+  return this.http.get<Response<StoreLocationReport>>(`${this.barURL}/storeLocations/report/${filter}`);
+}
+
 /** Staff Sell keypad: forgot the code - picked by name, a manager approving; a one-time code + PIN comes back to show once. */
 resetStaffCode(dto: { staffUid: string; username: string; password: string }): Observable<Response<{ name: string; staffCode: string; issuedPin: string }>> {
   return this.http.post<Response<{ name: string; staffCode: string; issuedPin: string }>>(`${this.barURL}/staffSell/resetCode`, dto);
@@ -672,3 +677,13 @@ export interface StationReport {
   store: { qty: number; costValue: number; sellValue: number; stores?: string[];
     lines: { name: string; qty: number; costValue: number; sellValue: number; canMake?: string; unitsPerPack?: number; packUnit?: string | null }[] };
 }
+
+export interface StoreLocationReportLine {
+  serviceUid: string; name: string; opening: number; given: number; back: number; sold: number;
+  counted: number; left: number; soldValue: number; unitsPerPack?: number; packUnit?: string | null;
+}
+export interface StoreLocationReportStore {
+  uid: string; name: string; place?: string | null; keepers: string[];
+  given: number; sold: number; left: number; soldValue: number; leftValue: number; lines: StoreLocationReportLine[];
+}
+export interface StoreLocationReport { from: string; to: string; mine: boolean; stores: StoreLocationReportStore[]; }

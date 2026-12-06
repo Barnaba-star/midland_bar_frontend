@@ -37,8 +37,42 @@
           <small>{{ 'SUPERVISOR_PAGE.REPORT_COST_NOTE' | translate }}@if (data.store.sellValue > 0) { · {{ 'SUPERVISOR_PAGE.REPORT_SELL' | translate }} Tsh {{ data.store.sellValue | number: '1.0-0' }} }</small>
         </button>
       </div>
+      @if (stores?.stores?.length) {
+        <button type="button" class="rp-card rp-wide" [class.on]="tab === 'stores'" (click)="tab = 'stores'">
+          <span>{{ stores!.mine ? 'Store zako: kabidhiwa, uzwa, baki' : 'Kila store: kabidhiwa, uzwa, baki' }}</span>
+          <small>{{ stores!.stores.length }} store · Kabidhiwa {{ total('given') | number }} · Imeuzwa {{ total('sold') | number }}</small>
+        </button>
+      }
 
-      @if (tab === 'given') {
+      @if (tab === 'stores' && stores) {
+        @for (s of stores.stores; track s.uid) {
+          <div class="rp-store">
+            <h3>{{ s.name }}</h3>
+            @if (s.keepers.length) { <small class="rp-make">Mtunza store: {{ s.keepers.join(', ') }}</small> }
+            <p class="rp-mystore">Kabidhiwa {{ s.given | number }} · Imeuzwa {{ s.sold | number }} (Tsh {{ s.soldValue | number: '1.0-0' }}) · Imebaki {{ s.left | number }}</p>
+            @if (s.lines.length) {
+              <table class="rp-table">
+                <thead><tr><th>{{ 'SUPERVISOR_PAGE.REPORT_ITEM' | translate }}</th><th>Kabidhiwa</th><th>Imeuzwa</th><th>Imebaki</th></tr></thead>
+                <tbody>
+                  @for (l of s.lines; track l.serviceUid) {
+                    <tr [class.low]="l.left <= 0">
+                      <td>{{ l.name }}
+                        @if (l.opening || l.back || l.counted) {
+                          <small class="rp-make">@if (l.opening) { Mwanzo {{ qty(l, 'opening') }} }@if (l.back) { · Rudishwa {{ qty(l, 'back') }} }@if (l.counted) { · Hesabu {{ l.counted > 0 ? '+' : '' }}{{ l.counted }} }</small>
+                        }
+                      </td>
+                      <td>{{ qty(l, 'given') }}</td><td>{{ qty(l, 'sold') }}</td><td>{{ qty(l, 'left') }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            } @else {
+              <p class="rp-empty">{{ 'SUPERVISOR_PAGE.REPORT_NONE' | translate }}</p>
+            }
+          </div>
+        }
+        <p class="rp-note">Kabidhiwa = kilichogawiwa kwa store hiyo (Gawa kwa store). Imeuzwa = kilichouzwa na mtunza store wake. Imebaki = kilichopo mwisho wa kipindi.</p>
+      } @else if (tab === 'given') {
         @if (data.given.lines.length) {
           <table class="rp-table">
             <thead><tr><th>{{ 'SUPERVISOR_PAGE.REPORT_ITEM' | translate }}</th><th>{{ 'SUPERVISOR_PAGE.REPORT_QTY' | translate }}</th><th>Tsh</th></tr></thead>

@@ -32,3 +32,8 @@
 
 /* A keeper's own store (owner, 2026-12-05). */
 .rp-mystore { margin: 0 0 8px; color: var(--color-accent-dark, #b86e00); }
+
+/* Kila store (owner, 2026-12-07) */
+.rp-wide { width: 100%; margin-top: 10px; }
+.rp-store { border: 2px solid var(--rp-line); background: #fffdf8; border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+.rp-store h3 { margin: 0 0 2px; font-size: 22px; font-weight: 900; text-transform: uppercase; }

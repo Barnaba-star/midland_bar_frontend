@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, ChangeDetectorRef, Component, EventEmitter, On
 import { DecimalPipe } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ServiceBarMethod, StationReport } from '../../service-bar-method';
+import { ServiceBarMethod, StationReport, StoreLocationReport, StoreLocationReportLine } from '../../service-bar-method';
 import { TranslateService } from '@ngx-translate/core';
 import { unitKey } from '../../../Utils/pipes/stock-packs.pipe';
 
@@ -38,9 +38,20 @@ export class StationReportView implements OnInit {
   readonly periods = ['TODAY', 'YESTERDAY', 'THIS_WEEK', 'THIS_MONTH'];
   period = 'TODAY';
   station = 'ALL';
-  tab: 'given' | 'store' = 'given';
+  tab: 'given' | 'store' | 'stores' = 'given';
   loading = true;
   data: StationReport | null = null;
+  /** Kila store: kabidhiwa, uzwa, baki (owner, 2026-12-07); null when not allowed. */
+  stores: StoreLocationReport | null = null;
+
+  /** A store line's figure as "2 Kreti + 4". */
+  qty(l: StoreLocationReportLine, key: 'opening' | 'given' | 'back' | 'sold' | 'left'): string {
+    return this.count({ qty: l[key], unitsPerPack: l.unitsPerPack, packUnit: l.packUnit });
+  }
+
+  total(key: 'given' | 'sold'): number {
+    return (this.stores?.stores ?? []).reduce((a, s) => a + s[key], 0);
+  }
 
   ngOnInit(): void {
     this.load();
@@ -52,6 +63,10 @@ export class StationReportView implements OnInit {
     this.bar.stationReport(this.period, this.station).subscribe({
       next: (res) => { this.data = res?.data ?? null; this.loading = false; this.cdr.markForCheck(); },
       error: () => { this.loading = false; this.cdr.markForCheck(); },
+    });
+    this.bar.storeLocationReport(this.period).subscribe({
+      next: (res) => { this.stores = res?.data ?? null; this.cdr.markForCheck(); },
+      error: () => { this.stores = null; this.cdr.markForCheck(); },
     });
   }
 

@@ -273,7 +273,13 @@
             @case ('profile') {
               @if (profileOf(); as w) {
                 <h2>{{ t('profileTitle') }}</h2>
-                <p class="ct-pname">{{ w.name }}</p>
+                <!-- Nickname: here only, on their profile (owner, 2026-12-07). -->
+                @if (w.nickname) {
+                  <p class="ct-pname">{{ w.nickname }}</p>
+                  <p class="ct-preal">{{ w.name }}</p>
+                } @else {
+                  <p class="ct-pname">{{ w.name }}</p>
+                }
                 @if (profilePhotos(w).length) {
                   <div class="ct-pphotos">
                     @for (p of profilePhotos(w); track p) {

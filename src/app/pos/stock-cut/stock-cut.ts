@@ -9,12 +9,17 @@ import { CutItem, StockCut, StockCutService } from './stock-cut-service';
 import { MatDialog } from '@angular/material/dialog';
 import { CutPiecesDialog } from './cut-pieces-dialog/cut-pieces-dialog';
 import { AlertService } from '../../Utils/services/alert';
+import { CatalogService } from '../../settings/catalog-setting/catalog-service';
+import { Observable, of } from 'rxjs';
+import { map, switchMap } from 'rxjs/operators';
 
 /** The open Gawanya form of one item: kilo cut, a count per piece, a note. */
 interface CutForm {
   rawUid: string;
   amount: number | null;
   counts: Record<string, number | null>;
+  /** Vipimo of Mipangilio not yet pieces of this malighafi, added here (owner, 2026-12-07). */
+  added: { name: string; count: number | null }[];
   note: string;
 }
 
@@ -54,13 +59,16 @@ export class StockCutPage implements OnInit {
   /** Ongeza malighafi and Vipande: who may register stock items. */
   readonly canSetup: boolean;
 
+  /** Mipangilio ya jumla > Kipimo: what "Ongeza kipimo" offers. */
+  readonly scales = signal<string[]>([]);
+
   readonly formItem = computed(() => {
     const f = this.form();
     return f ? this.items().find((i) => i.uid === f.rawUid) || null : null;
   });
 
   constructor(private cuts: StockCutService, private translate: TranslateService, auth: Authentication,
-              private dialog: MatDialog, private alert: AlertService) {
+              private dialog: MatDialog, private alert: AlertService, private catalog: CatalogService) {
     this.canCut = auth.hasPermission('SAVE_STORE') || auth.hasPermission('CUT_STOCK');
     this.canSetup = auth.hasPermission('SAVE_SERVICE') || auth.hasPermission('SAVE_STORE');
   }
@@ -88,11 +96,15 @@ export class StockCutPage implements OnInit {
   ngOnInit(): void {
     this.loadItems();
     this.loadHistory(true);
+    if (this.canSetup) {
+      this.catalog.scales().subscribe({ next: (r) => this.scales.set((r.data || []).map((x) => `${x.name}`)), error: () => {} });
+    }
   }
 
   loadItems(): void {
     this.cuts.items().subscribe({
-      next: (r) => { this.items.set(r.data || []); this.loading.set(false); },
+      // Only malighafi with stock in the store (owner, 2026-12-07).
+      next: (r) => { this.items.set((r.data || []).filter((i) => (i.stock || 0) > 0)); this.loading.set(false); },
       error: () => this.loading.set(false),
     });
   }
@@ -139,7 +151,41 @@ export class StockCutPage implements OnInit {
     this.error.set('');
     const counts: Record<string, number | null> = {};
     item.pieces.forEach((p) => (counts[p.uid] = null));
-    this.form.set({ rawUid: item.uid, amount: null, counts, note: '' });
+    this.form.set({ rawUid: item.uid, amount: null, counts, added: [], note: '' });
+  }
+
+  /** The store's stock in the unit the cook types (Kilo). */
+  stockInUnits(item: CutItem): number {
+    return (item.stock || 0) / (item.unitsPerPack || 1);
+  }
+
+  /** "Store itabaki na 6 Kilo" while the amount fits what is in store. */
+  leftText(item: CutItem, amount: number | null): string {
+    const have = this.stockInUnits(item);
+    if (!amount || amount <= 0 || amount > have) return '';
+    const left = Math.round((have - amount) * 10) / 10;
+    return `Store itabaki na ${left} ${this.unitOf(item)}`;
+  }
+
+  /** Vipimo of Mipangilio this item has no piece of yet, and not already added. */
+  freeScales(item: CutItem, f: CutForm): string[] {
+    const have = new Set([...item.pieces.map((p) => p.name.toLowerCase()), ...f.added.map((a) => a.name.toLowerCase())]);
+    return this.scales().filter((n) => !have.has(n.toLowerCase()));
+  }
+
+  addScale(name: string): void {
+    const f = this.form();
+    if (f) this.form.set({ ...f, added: [...f.added, { name, count: null }] });
+  }
+
+  setAdded(i: number, v: any): void {
+    const f = this.form();
+    if (f) this.form.set({ ...f, added: f.added.map((a, j) => (j === i ? { ...a, count: v === '' || v === null ? null : Number(v) } : a)) });
+  }
+
+  removeAdded(i: number): void {
+    const f = this.form();
+    if (f) this.form.set({ ...f, added: f.added.filter((_, j) => j !== i) });
   }
 
   cancel(): void {
@@ -174,13 +220,33 @@ export class StockCutPage implements OnInit {
     const pieces = Object.entries(f.counts)
       .map(([uid, count]) => ({ uid, count: Math.round(Number(count) || 0) }))
       .filter((p) => p.count > 0);
-    if (!pieces.length) {
+    const fresh = f.added
+      .map((a) => ({ name: a.name, count: Math.round(Number(a.count) || 0) }))
+      .filter((a) => a.count > 0);
+    if (!pieces.length && !fresh.length) {
       this.error.set(this.translate.instant('CUT.COUNT_REQUIRED'));
       return;
     }
     this.error.set('');
     this.saving.set(true);
-    this.cuts.cut({ rawUid: item.uid, unitsUsed, pieces, note: f.note?.trim() || undefined }).subscribe({
+    // New vipimo become pieces of this malighafi first, then the cut counts them.
+    const ready: Observable<{ uid: string; count: number }[] | string> = !fresh.length ? of(pieces) : this.cuts.setPieces(item.uid, [
+      ...item.pieces.map((p) => ({ uid: p.uid, name: p.name, min: p.min ?? null, max: p.max ?? null })),
+      ...fresh.map((a) => ({ name: a.name })),
+    ]).pipe(map((r) => {
+      if (!r?.data) return r?.message || 'Imeshindikana kuongeza vipimo';
+      const made = (r.data.pieces || []) as { uid: string; name: string }[];
+      const all = [...pieces];
+      for (const a of fresh) {
+        const p = made.find((x) => (x.name || '').toLowerCase() === a.name.toLowerCase());
+        if (p) all.push({ uid: p.uid, count: a.count });
+      }
+      return all;
+    }));
+    ready.pipe(switchMap((list) => {
+      if (typeof list === 'string') return of({ data: null, message: list } as any);
+      return this.cuts.cut({ rawUid: item.uid, unitsUsed, pieces: list, note: f.note?.trim() || undefined });
+    })).subscribe({
       next: (r) => {
         this.saving.set(false);
         if (r.data) {

@@ -51,7 +51,7 @@
     <section class="cut-card empty">
       <mat-icon>restaurant</mat-icon>
       <strong>{{ 'CUT.EMPTY_TITLE' | translate }}</strong>
-      <p>{{ 'CUT.EMPTY_TEXT' | translate }}</p>
+      <p>Hakuna malighafi yenye stock. Ongeza stock kwanza: Simamia Store &gt; Malighafi.</p>
       @if (canSetup) {
         <button type="button" class="btn-main" (click)="addRaw()"><mat-icon>add</mat-icon>{{ 'CUT.ADD_RAW' | translate }}</button>
       }
@@ -72,7 +72,8 @@
                     <mat-icon>tune</mat-icon>{{ 'CUT.PIECES_BTN' | translate }}
                   </button>
                 }
-                @if (canCut && item.pieces.length) {
+                <!-- Items without pieces can still be split by setup roles: vipimo are added in the form (owner, 2026-12-07). -->
+                @if (canCut && (item.pieces.length || canSetup)) {
                   <button type="button" class="btn-main" (click)="open(item)">
                     <mat-icon>content_cut</mat-icon>{{ 'CUT.CUT_BTN' | translate }}
                   </button>
@@ -91,14 +92,11 @@
                   @if (rangeText(p, unitOf(item)); as r) { <small>{{ r }}</small> }
                 </div>
               } @empty {
-                <div class="no-pieces">
-                  <p class="muted">{{ 'CUT.NO_PIECES' | translate }}</p>
-                  @if (canSetup) {
-                    <button type="button" class="btn-main" (click)="editPieces(item)">
-                      <mat-icon>restaurant_menu</mat-icon>{{ 'CUT.PICK_PIECES' | translate }}
-                    </button>
-                  }
-                </div>
+                @if (!canSetup) {
+                  <div class="no-pieces">
+                    <p class="muted">Bado haina vipimo - muulize msimamizi</p>
+                  </div>
+                }
               }
             </div>
           } @else {
@@ -113,12 +111,19 @@
                     {{ 'CUT.IN_STORE_EMPTY' | translate: { name: item.name } }}
                   }
                 </div>
+                <span class="form-heading">Unampa mpishi kiasi gani</span>
                 <label class="field amount">
-                  <span>{{ 'CUT.AMOUNT' | translate: { unit: unitOf(item) } }}</span>
-                  <input type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"
+                  <span>{{ unitOf(item) }} za kugawanya</span>
+                  <input type="number" inputmode="decimal" min="0" step="0.1" placeholder="4"
                     [ngModel]="f.amount" (ngModelChange)="setAmount($event)" />
                 </label>
-                <span class="form-label">{{ 'CUT.COUNTED' | translate }}</span>
+                @if (leftText(item, f.amount); as left) {
+                  <small class="left-line">{{ left }}</small>
+                } @else if (f.amount && f.amount > stockInUnits(item)) {
+                  <small class="over-line">Ni zaidi ya kilichopo store ({{ item.stockText }})</small>
+                }
+                <span class="form-heading">Mchanganuo</span>
+                <small class="muted">Kila kipimo kimetoka vingapi (Portion, Mshikaki...).</small>
                 <div class="count-grid">
                   @for (p of item.pieces; track p.uid) {
                     <label class="field">
@@ -128,7 +133,25 @@
                       @if (rangeText(p, unitOf(item)); as r) { <small>{{ r }}</small> }
                     </label>
                   }
+                  @for (a of f.added; track a.name; let i = $index) {
+                    <label class="field added">
+                      <span>{{ a.name }}
+                        <button type="button" class="icon-btn" (click)="removeAdded(i)" aria-label="Ondoa"><mat-icon>close</mat-icon></button>
+                      </span>
+                      <input type="number" inputmode="numeric" min="0" step="1" placeholder="0"
+                        [ngModel]="a.count" (ngModelChange)="setAdded(i, $event)" />
+                    </label>
+                  }
                 </div>
+                <!-- Vipimo of Mipangilio ya jumla > Kipimo not yet here (owner, 2026-12-07). -->
+                @if (canSetup && freeScales(item, f).length) {
+                  <span class="form-label">Ongeza kipimo</span>
+                  <div class="scale-chips">
+                    @for (n of freeScales(item, f); track n) {
+                      <button type="button" class="scale-chip" (click)="addScale(n)"><mat-icon>add</mat-icon>{{ n }}</button>
+                    }
+                  </div>
+                }
                 <label class="field">
                   <span>{{ 'CUT.NOTE' | translate }}</span>
                   <input type="text" [ngModel]="f.note" (ngModelChange)="setNote($event)" />

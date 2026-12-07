@@ -680,3 +680,7 @@
   justify-content: center;
   margin-top: 12px;
 }
+
+/* Mipangilio malighafi waiting to come into the store (owner, 2026-12-07). */
+.waiting-row td { background: #fffaf0; }
+.waiting-row .product-code { color: #8a5a12; }

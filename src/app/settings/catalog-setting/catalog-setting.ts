@@ -8,7 +8,7 @@ import { Authentication } from '../../Utils/services/authentication';
 import { ConfirmDeleteDialogComponent } from '../../Utils/component/dialogs/confirm-delete-dialog-component/confirm-delete-dialog-component';
 import { CatalogCutPiece, CatalogGroup, CatalogItem, CatalogRung, CatalogScale, CatalogService, RecipePart, kipimoMeasures, kipimoSummary } from './catalog-service';
 
-type View = 'HUDUMA' | 'MALIGHAFI' | 'VIPIMO' | 'MAPISHI' | 'MGAWANYO';
+type View = 'HUDUMA' | 'MALIGHAFI' | 'VIPIMO' | 'MAPISHI' | 'MGAWANYO' | 'KUNDI';
 const DRINK_BASES = ['DRINK', 'JUICE'];
 const HUDUMA_BASES = ['DRINK', 'JUICE', 'FOOD', 'SHISHA', 'POOL'];
 
@@ -52,8 +52,10 @@ export class CatalogSetting implements OnInit {
   /**
    * Huduma na Malighafi (owner, 2026-12-03): Huduma (in groups), Malighafi,
    * Vipimo (scales), Mapishi and Mgawanyo - one tab at a time.
+   * Since 2026-12-07 in the order the work is done: Kipimo, Malighafi, Kundi
+   * (its own list), Huduma, Mapishi - Kipimo opens first (as the app, 1.0.238).
    */
-  readonly view = signal<View>('HUDUMA');
+  readonly view = signal<View>('VIPIMO');
   readonly groups = signal<CatalogGroup[]>([]);
   readonly group = signal<string>('');
   readonly groupForm = signal<CatalogGroup | null>(null);
@@ -174,8 +176,8 @@ export class CatalogSetting implements OnInit {
     this.groupForm.set({ name: '', baseCategory: 'FOOD' });
   }
 
-  editGroup(): void {
-    const g = this.currentGroup();
+  editGroup(from?: CatalogGroup): void {
+    const g = from || this.currentGroup();
     if (g) {
       this.error.set('');
       this.groupForm.set({ ...g });
@@ -204,16 +206,33 @@ export class CatalogSetting implements OnInit {
     });
   }
 
-  removeGroup(): void {
-    const g = this.currentGroup();
+  removeGroup(from?: CatalogGroup): void {
+    const g = from || this.currentGroup();
     if (!g?.uid) return;
-    this.catalog.removeGroup(g.uid).subscribe((r) => {
-      if (r.data) {
-        this.group.set('');
-        this.loadGroups();
-      } else this.error.set(r.message || '');
+    this.dialog.open(ConfirmDeleteDialogComponent, {
+      width: '450px',
+      data: { title: 'Futa kundi', message: 'Kundi hili litafutwa.', item: { branchName: g.name, branchCode: '' } },
+    }).afterClosed().subscribe((ok) => {
+      if (!ok || !g.uid) return;
+      this.catalog.removeGroup(g.uid).subscribe((r) => {
+        if (r.data) {
+          if (this.group() === g.uid) this.group.set('');
+          this.loadGroups();
+        } else this.error.set(r.message || '');
+      });
     });
   }
+
+  /** Kundi tab (owner, 2026-12-07): tapping a kundi opens Huduma on it. */
+  openGroup(g: CatalogGroup): void {
+    this.group.set(g.uid || '');
+    this.setView('HUDUMA');
+  }
+
+  readonly shownGroups = computed(() => {
+    const q = this.search().trim().toLowerCase();
+    return this.groups().filter((g) => !q || (g.name || '').toLowerCase().includes(q));
+  });
 
   // ------------------------------------------------------------ vipimo (scales)
 
@@ -367,6 +386,10 @@ export class CatalogSetting implements OnInit {
 
   add(): void {
     this.error.set('');
+    if (this.view() === 'KUNDI') {
+      this.newGroup();
+      return;
+    }
     if (this.view() === 'MGAWANYO') {
       this.newMg();
       return;

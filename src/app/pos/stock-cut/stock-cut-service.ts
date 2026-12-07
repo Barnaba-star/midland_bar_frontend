@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../Utils/enviroments/environment';
 import { Response, ResponseList, ResponsePage } from '../../Utils/models/responces';
+import { silent } from '../../Utils/inteceptor/silent-request';
 
 /** One kind of piece on hand: Mshikaki (Nyama ya Ngombe), with how many usually come from one kilo. */
 export interface CutPieceStock {
@@ -103,13 +104,22 @@ export class StockCutService {
   }
 
   /** The main office's malighafi to pick from in Ongeza malighafi. */
-  catalog(): Observable<ResponseList<{ uid: string; name: string; unit: string; added: boolean }>> {
-    return this.http.get<ResponseList<{ uid: string; name: string; unit: string; added: boolean }>>(`${this.url}/catalog`);
+  catalog(quiet = false): Observable<ResponseList<{ uid: string; name: string; unit: string; added: boolean }>> {
+    return this.http.get<ResponseList<{ uid: string; name: string; unit: string; added: boolean }>>(`${this.url}/catalog`, quiet ? { context: silent() } : {});
   }
 
   /** Kugawanya > Ongeza malighafi: a raw material and its pieces in one step (SAVE_SERVICE or SAVE_STORE). */
   create(body: { name: string; unit: string; buyingPrice?: number | null; category?: string; pieces: { name: string; min?: number | null; max?: number | null; serviceUid?: string | null }[]; catalogUid?: string | null }): Observable<Response<CutItem>> {
     return this.http.post<Response<CutItem>>(`${this.url}/new`, body);
+  }
+
+  /**
+   * Huduma > Andika mwenyewe (owner, 2026-12-07): a food huduma from a
+   * malighafi in several vipimo, each priced. Answers the raw item with its
+   * pieces, each piece with the huduma it sells as.
+   */
+  food(body: { name: string; category: string; malighafiCatalogUid: string; vipimo: { name: string; price: number }[] }): Observable<Response<CutItem>> {
+    return this.http.post<Response<CutItem>>(`${this.url}/food`, body);
   }
 
   /** Back to an ordinary stock item; the pieces stay as stock items of their own. */

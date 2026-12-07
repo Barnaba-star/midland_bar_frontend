@@ -1,0 +1,83 @@
+<div class="pick">
+  <div class="pick-head">
+    <div>
+      <h2>Andika huduma yako</h2>
+      <p>Jina, kundi; chakula: malighafi na vipimo vyake na bei.</p>
+    </div>
+    <button type="button" class="icon-btn" (click)="close()" aria-label="Funga"><mat-icon>close</mat-icon></button>
+  </div>
+
+  @if (loading()) {
+    <div class="empty">...</div>
+  } @else {
+    <div class="list own">
+      <span class="sec">Huduma</span>
+      <label class="fld">Jina la huduma *
+        <input [ngModel]="name()" (ngModelChange)="name.set($event)" placeholder="Nyama ya Mbuzi" />
+      </label>
+
+      <span class="sec">Kundi</span>
+      <div class="chips">
+        @for (g of groups(); track g.uid) {
+          <button type="button" class="chip" [class.on]="group() === g.uid" (click)="group.set(g.uid || '')">{{ g.name }}</button>
+        }
+      </div>
+      @if (kundi() && !food()) {
+        <small class="tip">Kundi hili linaendelea kwenye fomu kamili ya huduma (stock, kreti, barcode).</small>
+      }
+
+      @if (food()) {
+        <span class="sec">Malighafi</span>
+        @if (!malighafi().length) {
+          <small class="tip">Bado hakuna malighafi kwenye Mipangilio ya jumla &gt; Malighafi.</small>
+        } @else {
+          <label class="fld">Inatoka kwenye malighafi gani
+            <select [ngModel]="raw()" (ngModelChange)="raw.set($event)">
+              <option value="">Chagua...</option>
+              @for (m of malighafi(); track m.uid) { <option [value]="m.uid">{{ m.name }} ({{ m.unit }})</option> }
+            </select>
+          </label>
+        }
+
+        <span class="sec">Vipimo na bei</span>
+        <small class="tip">Tiki vipimo vyote inavyouzwa, kisha weka bei ya kila kimoja.</small>
+        @if (!scales().length) {
+          <small class="tip">Bado hakuna kipimo kwenye Mipangilio ya jumla &gt; Kipimo.</small>
+        }
+        <div class="chips">
+          @for (k of scales(); track k) {
+            <button type="button" class="chip" [class.on]="ticked(k)" (click)="toggle(k)">@if (ticked(k)) { ✓ } {{ k }}</button>
+          }
+        </div>
+        @if (rows().length && areas().length) {
+          <small class="tip strong">Tawi lina maeneo: {{ areaList() }} - weka bei ya kila eneo.</small>
+        }
+        @for (r of rows(); track r.name; let i = $index) {
+          <div class="kp">
+            <strong>{{ r.name }}</strong>
+            <div class="kp-grid">
+              <label>{{ kawaida }} (Tshs) *
+                <input type="number" min="1" inputmode="numeric" [ngModel]="r.price" (ngModelChange)="setPrice(i, $event)" />
+              </label>
+              @for (a of areas(); track a.uid) {
+                <label>{{ a.name }} (Tshs) *
+                  <input type="number" min="1" inputmode="numeric" [ngModel]="r.areas[a.uid]" (ngModelChange)="setAreaPrice(i, a.uid, $event)" />
+                </label>
+              }
+            </div>
+          </div>
+        }
+      }
+    </div>
+  }
+
+  @if (error()) { <div class="err">{{ error() }}</div> }
+
+  <div class="pick-foot">
+    <span class="count"></span>
+    <button type="button" class="ghost-btn" (click)="close()">Ghairi</button>
+    <button type="button" class="primary-btn" [disabled]="saving() || loading()" (click)="save()">
+      {{ kundi() && !food() ? 'Endelea' : 'Hifadhi' }}
+    </button>
+  </div>
+</div>

@@ -1,0 +1,76 @@
+.own { gap: 8px; }
+
+.sec {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #1d1812;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.fld {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #7a6f60;
+}
+
+.fld input,
+.fld select,
+.kp input {
+  min-height: 40px;
+  box-sizing: border-box;
+  border: 1px solid #e8dcc8;
+  border-radius: 8px;
+  padding: 0 10px;
+  font-size: 14px;
+  width: 100%;
+  background: #fff;
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.chip {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 17px;
+  border: 1px solid #e3d6c3;
+  background: #fff;
+  color: #4a3f33;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.chip.on { background: #c8862a; border-color: #c8862a; color: #1d1812; }
+
+.tip { font-size: 12px; color: #7a6f60; }
+.tip.strong { color: #8a5a12; font-weight: 700; }
+
+.kp {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid #f0e6d6;
+  border-radius: 10px;
+}
+
+.kp strong { font-size: 17px; font-weight: 900; }
+
+.kp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.kp-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #7a6f60;
+}

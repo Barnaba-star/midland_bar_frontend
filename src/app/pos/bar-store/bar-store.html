@@ -9,7 +9,7 @@
 @switch (selectedAction) {
   @case ('STORE.MANAGE') {
     <div class="action-container">
-      @if (allProducts.length > 0) {
+      @if (allProducts.length > 0 || waiting.length > 0) {
         <div class="store-card">
           <!-- Header -->
           <div class="store-card-header">
@@ -35,11 +35,7 @@
               }
             </div>
 
-            @if (canAddRaw) {
-              <button type="button" class="sticker-btn raw-btn" (click)="addRaw()">
-                <mat-icon>add</mat-icon> {{ 'CUT.ADD_RAW' | translate }}
-              </button>
-            }
+            <!-- + Malighafi taken off the top (owner, 2026-12-07): Mipangilio's malighafi wait under Malighafi below. -->
 
             <!-- Stika za barcode for products with none (owner, 2026-11-15). -->
             @if (canAddStock) {
@@ -64,7 +60,7 @@
               <span class="group-icon"><mat-icon>{{ grp.icon }}</mat-icon></span>
               <span class="group-text">
                 <span class="group-name">{{ grp.name }}</span>
-                <small>{{ grp.items.length }} · @if (seesMoney) { Tshs {{ grp.value | number: '1.0-0' }} }</small>
+                <small>{{ grp.items.length }} · @if (seesMoney) { Tshs {{ grp.value | number: '1.0-0' }} }@if (grp.key === 'STOCK' && waiting.length) { · {{ waiting.length }} bado hazijaingia }</small>
               </span>
               @if (grp.out) { <span class="group-chip out">{{ grp.out }}</span> }
               @if (grp.low) { <span class="group-chip low">{{ grp.low }}</span> }
@@ -92,6 +88,30 @@
                   </thead>
 
                   <tbody>
+                    <!-- Mipangilio's malighafi not yet in the store (owner, 2026-12-07). -->
+                    @if (grp.key === 'STOCK' && !searchTerm) {
+                      @for (m of waiting; track m.uid) {
+                        <tr class="waiting-row">
+                          <td class="index-column">·</td>
+                          <td [attr.colspan]="seesMoney ? 8 : 6">
+                            <div class="product-info">
+                              <span class="product-name">{{ m.name }}</span>
+                              <small class="product-code">Inanunuliwa kwa {{ m.unit }} · bado haijaingia store</small>
+                            </div>
+                          </td>
+                          <td>
+                            @if (canAddStock) {
+                              <div class="row-actions">
+                                <button type="button" class="row-action edit" [disabled]="!!bringing" (click)="bringIn(m)" aria-label="Ongeza stock">
+                                  <mat-icon>add_box</mat-icon>
+                                  <span>Ongeza stock</span>
+                                </button>
+                              </div>
+                            }
+                          </td>
+                        </tr>
+                      }
+                    }
                     @for (product of grp.items; track product.uid; let i = $index) {
                       @let st = product | stockPacks;
                       @let state = stockState(product);
@@ -228,7 +248,7 @@
         </div>
       }
 
-      @if (loaded && allProducts.length === 0) {
+      @if (loaded && allProducts.length === 0 && waiting.length === 0) {
         <app-empty-state
           icon="store"
           title="STORE_PAGE.EMPTY_TITLE"

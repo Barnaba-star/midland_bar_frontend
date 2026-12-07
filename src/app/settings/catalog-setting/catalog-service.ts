@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../Utils/enviroments/environment';
 import { Response, ResponseList } from '../../Utils/models/responces';
+import { silent } from '../../Utils/inteceptor/silent-request';
 
 /** One rung of a fixed ladder, smallest first: per = how many of the rung below make one. */
 export interface CatalogRung {
@@ -158,8 +159,8 @@ export class CatalogService {
     return this.http.post<Response<CatalogItem>>(`${this.url}/delete/${uid}`, {});
   }
 
-  groups(): Observable<ResponseList<CatalogGroup>> {
-    return this.http.get<ResponseList<CatalogGroup>>(`${this.url}/groups`);
+  groups(quiet = false): Observable<ResponseList<CatalogGroup>> {
+    return this.http.get<ResponseList<CatalogGroup>>(`${this.url}/groups`, quiet ? { context: silent() } : {});
   }
 
   saveGroup(g: CatalogGroup): Observable<Response<CatalogGroup>> {

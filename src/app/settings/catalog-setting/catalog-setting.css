@@ -504,3 +504,6 @@ td small {
 /* Pakia Excel (owner, 2026-12-04) */
 .cat-header .primary-btn.ghost { background: transparent; border: 1.5px solid #c47f17; color: #8a5a10; margin-right: 8px; }
 .import-note { margin: 0 0 12px; padding: 10px 14px; border-radius: 10px; background: #dcfce7; color: #166534; font-weight: 600; }
+
+.click-row { cursor: pointer; }
+.click-row:hover td { background: rgba(127,127,127,0.06); }

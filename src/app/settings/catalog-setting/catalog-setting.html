@@ -11,9 +11,9 @@
         <mat-icon>upload_file</mat-icon> {{ (importing() ? 'CATALOG.IMPORTING' : 'CATALOG.IMPORT') | translate }}
       </button>
     }
-    @if (canEdit && !form() && !mg() && view() !== 'VIPIMO') {
+    @if (canEdit && !form() && !mg() && !groupForm() && view() !== 'VIPIMO') {
       <button type="button" class="primary-btn" (click)="add()">
-        <mat-icon>add</mat-icon> {{ (view() === 'MALIGHAFI' ? 'CATALOG.ADD_KIPIMO' : view() === 'MAPISHI' ? 'CATALOG.ADD_DISH' : view() === 'MGAWANYO' ? 'CATALOG.ADD_MG' : 'CATALOG.ADD') | translate }}
+        <mat-icon>add</mat-icon> @if (view() === 'KUNDI') { Ongeza kundi } @else { {{ (view() === 'MALIGHAFI' ? 'CATALOG.ADD_KIPIMO' : view() === 'MAPISHI' ? 'CATALOG.ADD_DISH' : view() === 'MGAWANYO' ? 'CATALOG.ADD_MG' : 'CATALOG.ADD') | translate }} }
       </button>
     }
   </div>
@@ -24,14 +24,18 @@
 
   <!-- Huduma na Malighafi (owner, 2026-12-03): one tab at a time. -->
   <div class="cat-tabs" role="group">
-    <button type="button" [class.active]="view() === 'HUDUMA'" (click)="setView('HUDUMA')">
-      {{ 'CATALOG.TAB_HUDUMA' | translate }} <span>{{ hudumaCount() }}</span>
+    <!-- In the order the work is done (owner, 2026-12-07): Kipimo, Malighafi, Kundi, Huduma, Mapishi. -->
+    <button type="button" [class.active]="view() === 'VIPIMO'" (click)="setView('VIPIMO')">
+      Kipimo <span>{{ scales().length }}</span>
     </button>
     <button type="button" [class.active]="view() === 'MGAWANYO'" (click)="setView('MGAWANYO')">
       {{ 'CATALOG.TAB_MALIGHAFI' | translate }} <span>{{ mgCount() }}</span>
     </button>
-    <button type="button" [class.active]="view() === 'VIPIMO'" (click)="setView('VIPIMO')">
-      {{ 'CATALOG.TAB_VIPIMO' | translate }} <span>{{ scales().length }}</span>
+    <button type="button" [class.active]="view() === 'KUNDI'" (click)="setView('KUNDI')">
+      Kundi <span>{{ groups().length }}</span>
+    </button>
+    <button type="button" [class.active]="view() === 'HUDUMA'" (click)="setView('HUDUMA')">
+      {{ 'CATALOG.TAB_HUDUMA' | translate }} <span>{{ hudumaCount() }}</span>
     </button>
     <button type="button" [class.active]="view() === 'MAPISHI'" (click)="setView('MAPISHI')">
       {{ 'CATALOG.TAB_MAPISHI' | translate }} <span>{{ dishCount() }}</span>
@@ -39,22 +43,19 @@
   </div>
 
   @if (view() === 'HUDUMA') {
+    <p class="cat-hint">Huduma ni kinachouzwa: chagua kundi (Vinywaji, Chakula, Shisha...). Makundi yanapangwa kwenye Kundi. Kila tawi litachagua huduma zake na kuweka bei zake.</p>
     <div class="groups">
       @for (g of groups(); track g.uid) {
         <button type="button" class="group-chip" [class.on]="group() === g.uid" (click)="group.set(g.uid || ''); form.set(null)">
           {{ g.name }} <span>{{ groupCount(g.uid || '') }}</span>
         </button>
       }
-      @if (canEdit) {
-        <button type="button" class="group-chip add" (click)="newGroup()"><mat-icon>add</mat-icon> {{ 'CATALOG.ADD_GROUP' | translate }}</button>
-        @if (currentGroup(); as cg) {
-          <button type="button" class="ghost-btn small" (click)="editGroup()">{{ 'COMMON.EDIT' | translate }} {{ cg.name }}</button>
-          @if (!groupCount(cg.uid || '')) {
-            <button type="button" class="ghost-btn small danger" (click)="removeGroup()">{{ 'COMMON.DELETE' | translate }}</button>
-          }
-        }
-      }
     </div>
+  }
+
+  <!-- Kundi on its own tab (owner, 2026-12-07): every kundi, its aina and how many huduma it holds. -->
+  @if (view() === 'KUNDI') {
+    <p class="cat-hint">Kundi linapanga huduma: Chakula, Vinywaji, Juisi, Shisha... Gusa kundi kuona huduma zake.</p>
     @if (groupForm(); as gf) {
       <div class="cat-form">
         <h3>{{ (gf.uid ? 'CATALOG.EDIT_GROUP' : 'CATALOG.ADD_GROUP') | translate }}</h3>
@@ -75,7 +76,48 @@
           <button type="button" class="primary-btn" [disabled]="saving()" (click)="saveGroup()">{{ 'COMMON.SAVE' | translate }}</button>
         </div>
       </div>
+    } @else if (error()) {
+      <div class="err">{{ error() }}</div>
     }
+    <div class="search">
+      <mat-icon>search</mat-icon>
+      <input type="search" [ngModel]="search()" (ngModelChange)="search.set($event)" [placeholder]="'CATALOG.SEARCH' | translate" />
+      <span class="count">{{ groups().length }}</span>
+    </div>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Kundi</th>
+            <th>Aina</th>
+            <th>Huduma</th>
+            @if (canEdit) { <th></th> }
+          </tr>
+        </thead>
+        <tbody>
+          @for (g of shownGroups(); track g.uid; let i = $index) {
+            <tr class="click-row" (click)="openGroup(g)">
+              <td>{{ i + 1 }}</td>
+              <td class="name">{{ g.name }}</td>
+              <td>{{ baseLabel(g.baseCategory) }}</td>
+              <td>huduma {{ groupCount(g.uid || '') }}</td>
+              @if (canEdit) {
+                <td class="row-actions" (click)="$event.stopPropagation()">
+                  <button type="button" class="ghost-btn" (click)="editGroup(g)">{{ 'COMMON.EDIT' | translate }}</button>
+                  @if (!groupCount(g.uid || '')) {
+                    <button type="button" class="ghost-btn danger" (click)="removeGroup(g)">{{ 'COMMON.DELETE' | translate }}</button>
+                  }
+                </td>
+              }
+            </tr>
+          }
+          @if (!shownGroups().length) {
+            <tr><td [attr.colspan]="canEdit ? 5 : 4" class="empty">Bado hakuna kundi</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
   }
   @if (view() === 'MALIGHAFI' && !form()) {
     <p class="cat-hint">{{ 'CATALOG.MALIGHAFI_HINT' | translate }}</p>
@@ -89,7 +131,7 @@
 
   <!-- Vipimo: the scales Mgawanyo picks from. -->
   @if (view() === 'VIPIMO') {
-    <p class="cat-hint">{{ 'CATALOG.SCALES_HINT' | translate }}</p>
+    <p class="cat-hint">Kipimo cha kununua, kugawanya na kuuza: Kilo, Nusu, Portion, Mshikaki, Lita, Bakuli...</p>
     @if (canEdit) {
       <div class="scale-add">
         <input [ngModel]="scaleName()" (ngModelChange)="scaleName.set($event)" (keyup.enter)="saveScale()" [placeholder]="'CATALOG.SCALE_PH' | translate" />
@@ -339,7 +381,7 @@
     </div>
   }
 
-  @if (view() !== 'VIPIMO') {
+  @if (view() !== 'VIPIMO' && view() !== 'KUNDI') {
   <div class="search">
     <mat-icon>search</mat-icon>
     <input type="search" [ngModel]="search()" (ngModelChange)="search.set($event)" [placeholder]="'CATALOG.SEARCH' | translate" />

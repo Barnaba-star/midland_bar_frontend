@@ -28,6 +28,10 @@ import { Suppliers } from '../suppliers/suppliers';
 import { StockSplitDialog } from '../store-locations/split-dialog/split-dialog';
 import { BarServiceEntity, StockReceiptDTO } from '../BarModel';
 import { CategoryIconPipe, CategoryLabelPipe } from '../../Utils/pipes/product-category.pipe';
+import { StockCutService } from '../stock-cut/stock-cut-service';
+import { CatalogService } from '../../settings/catalog-setting/catalog-service';
+import { forkJoin, of } from 'rxjs';
+import { catchError } from 'rxjs/operators';
 
 /** Where a product's count stands, for the status badge. */
 export type StockState = 'OUT' | 'LOW' | 'OK' | 'NOT_COUNTED';
@@ -47,6 +51,21 @@ export type StockState = 'OUT' | 'LOW' | 'OK' | 'NOT_COUNTED';
 })
 export class BarStore implements OnInit {
   private destroyRef = inject(DestroyRef);
+  private cuts = inject(StockCutService);
+  private catalog = inject(CatalogService);
+
+  /**
+   * The makundi of Setting > Huduma, as Mipangilio sets them (owner,
+   * 2026-12-07): base aina -> first kundi name, in their order.
+   */
+  private kundi = new Map<string, string>();
+
+  /**
+   * Mipangilio > Malighafi not yet in this store (owner, 2026-12-07): shown
+   * under Malighafi so its first stock is added in the unit it is bought in.
+   */
+  waiting: { uid: string; name: string; unit: string }[] = [];
+  bringing = '';
   constructor(
     private visibility: Authentication,
     private barService: ServiceBarMethod,
@@ -84,6 +103,36 @@ export class BarStore implements OnInit {
         this.alert.show('success', this.translate.instant('CUT.CREATED', { name: typeof made === 'string' ? made : '' }));
         this.loadStock();
       });
+  }
+
+  /**
+   * A malighafi of Mipangilio comes into the store, then its first stock -
+   * in Kilo, Lita... as Mipangilio set it (owner, 2026-12-07).
+   */
+  bringIn(m: { uid: string; name: string }): void {
+    if (!this.canAddStock) {
+      this.alert.show('error', 'Huna ruhusa ya kuongeza stock');
+      return;
+    }
+    if (this.bringing) return;
+    this.bringing = m.uid;
+    this.cuts.create({ catalogUid: m.uid } as any).subscribe({
+      next: (res) => {
+        const uid = (res?.data as any)?.uid as string | undefined;
+        if (!uid) {
+          this.bringing = '';
+          if (res?.message) this.alert.show('error', res.message);
+          this.cdr.markForCheck();
+          return;
+        }
+        this.loadStock(() => {
+          this.bringing = '';
+          const item = this.allProducts.find((p) => p.uid === uid);
+          if (item) this.onAddStock(item);
+        });
+      },
+      error: () => { this.bringing = ''; this.cdr.markForCheck(); },
+    });
   }
 
   /** The store keeper counts bottles, not money: buying price and stock value stay hidden from them. */
@@ -308,14 +357,30 @@ export class BarStore implements OnInit {
     return parts.join(' · ');
   }
 
-  loadStock() {
+  loadStock(then?: () => void) {
     this.loadUses();
     const params: PageableParam = { page: 0, size: 1000, filter: 'COUNTED' };
-    this.barService.findBarServicePage(params).subscribe({
-      next: (res) => {
-        this.allProducts = res.data ?? [];
+    forkJoin({
+      page: this.barService.findBarServicePage(params),
+      groups: this.catalog.groups(true).pipe(catchError(() => of(null))),
+      // Only those who may bring a malighafi in are asked (SAVE_SERVICE / SAVE_STORE).
+      raws: this.canAddRaw ? this.cuts.catalog(true).pipe(catchError(() => of(null))) : of(null),
+    }).subscribe({
+      next: ({ page, groups, raws }) => {
+        this.allProducts = page.data ?? [];
+        const kundi = new Map<string, string>();
+        for (const g of (groups?.data ?? []) as any[]) {
+          const base = `${g.baseCategory ?? ''}`.toUpperCase();
+          if (g.isActive !== false && base && !kundi.has(base)) kundi.set(base, `${g.name}`);
+        }
+        if (kundi.size) this.kundi = kundi;
+        // One already in the store by the same name is not waiting.
+        const have = new Set(this.allProducts.filter((p) => p.kind === 'STOCK_ITEM').map((p) => (p.serviceName ?? '').trim().toLowerCase()));
+        this.waiting = ((raws?.data ?? []) as any[])
+          .filter((m) => m.added !== true && !have.has(`${m.name ?? ''}`.trim().toLowerCase()));
         this.loaded = true;
         this.regroup();
+        then?.();
       },
       error: (err) => {
         console.error('Error loading store:', err);
@@ -368,8 +433,11 @@ export class BarStore implements OnInit {
       const key = p.kind === 'STOCK_ITEM' ? 'STOCK' : (p.category || 'DRINK');
       by.set(key, [...(by.get(key) ?? []), p]);
     }
-    const order = ['DRINK', 'JUICE', 'FOOD', 'SHISHA', 'POOL', 'STOCK'];
-    const rank = (k: string) => (order.indexOf(k) < 0 ? 99 : order.indexOf(k));
+    // The waiting malighafi keep the Malighafi group on show (not while searching).
+    if (this.waiting.length && !words.length && !by.has('STOCK')) by.set('STOCK', []);
+    // Makundi order first, then the fixed one; Malighafi always last (owner, 2026-12-07).
+    const order = [...this.kundi.keys(), 'DRINK', 'JUICE', 'FOOD', 'SHISHA', 'POOL'];
+    const rank = (k: string) => (k === 'STOCK' ? 1000 : order.indexOf(k) < 0 ? 99 : order.indexOf(k));
     this.groups = [...by.entries()]
       .sort((x, y) => rank(x[0]) - rank(y[0]))
       .map(([key, items]) => ({
@@ -385,6 +453,8 @@ export class BarStore implements OnInit {
   }
 
   private groupName(key: string): string {
+    const own = this.kundi.get(key);
+    if (own) return own;
     const en = this.translate.getCurrentLang() === 'en';
     const names: Record<string, [string, string]> = {
       DRINK: ['Vinywaji', 'Drinks'],

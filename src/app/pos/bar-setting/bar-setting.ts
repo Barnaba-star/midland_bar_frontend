@@ -45,6 +45,8 @@ import { EmptyStateComponent } from '../../Utils/component/empty-state/empty-sta
 import { ComfirmDialogComponent } from '../../Utils/component/comfirm-dialog/comfirm-dialog';
 import { CategoryLabelPipe } from '../../Utils/pipes/product-category.pipe';
 import { CatalogPick } from '../catalog-pick/catalog-pick';
+import { AddHudumaChoice, AddHudumaHow } from '../own-huduma/add-huduma-choice';
+import { OwnHudumaDialog, OwnHudumaResult } from '../own-huduma/own-huduma-dialog';
 import { BranchCatalogItem, CatalogGroup, CatalogService } from '../../settings/catalog-setting/catalog-service';
 import { CutPiecesDialog } from '../stock-cut/cut-pieces-dialog/cut-pieces-dialog';
 
@@ -492,11 +494,31 @@ private catalogKind(): 'SERVICE' | 'KIPIMO' {
 /** The main office's drinks: tick the ones this branch has, then set its prices. */
 openCatalogPick(offerManual = false){
   this.barServiceInfo=false;
-  // Ongeza Huduma (offerManual) is always drinks; the header button follows the Huduma/Kipimo filter.
-  const kind = offerManual ? 'SERVICE' : this.catalogKind();
-  this.dialog.open(CatalogPick, { width: '760px', maxWidth: '96vw', autoFocus: false, data: { offerManual, kind } })
+  // Ongeza Huduma first asks: Huduma za mfumo or Andika mwenyewe (owner, 2026-12-07, as the app).
+  if (offerManual) {
+    this.dialog.open(AddHudumaChoice, { width: '460px', maxWidth: '96vw', autoFocus: false })
+      .afterClosed().subscribe((how?: AddHudumaHow) => {
+        if (how === 'system') this.openSystemPick('SERVICE');
+        else if (how === 'own') this.openOwnHuduma();
+      });
+    return;
+  }
+  this.openSystemPick(this.catalogKind());
+}
+
+private openSystemPick(kind: 'SERVICE' | 'KIPIMO'){
+  this.dialog.open(CatalogPick, { width: '760px', maxWidth: '96vw', autoFocus: false, data: { offerManual: false, kind } })
     .afterClosed().subscribe((result?: number | 'manual') => {
       if (result === 'manual') this.loadStockItems(() => this.openServiceDialog('SERVICE'));
+      else if (result) { this.findBarServicePage(); this.loadCatalogMissing(); }
+    });
+}
+
+/** Andika mwenyewe: a food huduma in its vipimo; another kundi goes on to the full form. */
+private openOwnHuduma(){
+  this.dialog.open(OwnHudumaDialog, { width: '640px', maxWidth: '96vw', autoFocus: false })
+    .afterClosed().subscribe((result?: OwnHudumaResult) => {
+      if (result === 'full') this.loadStockItems(() => this.openServiceDialog('SERVICE'));
       else if (result) { this.findBarServicePage(); this.loadCatalogMissing(); }
     });
 }

@@ -1,0 +1,25 @@
+<div class="ins">
+  <div class="ins-head">
+    <h2>Weka kwenye simu</h2>
+    <button type="button" class="ins-x" (click)="ref.close()" aria-label="Funga"><mat-icon>close</mat-icon></button>
+  </div>
+  <p class="ins-sub">Baronix Wahudumu itakaa kwenye skrini yako kama app - unaigusa, inafunguka moja kwa moja kwenye bili zako. Haihitaji APK.</p>
+
+  @if (kind === 'iphone') {
+    <ol class="ins-steps">
+      <li>Fungua ukurasa huu kwenye <b>Safari</b>.</li>
+      <li>Gusa kitufe cha <b>Share</b> <mat-icon>ios_share</mat-icon> chini ya skrini.</li>
+      <li>Chagua <b>Add to Home Screen</b> (Ongeza kwenye skrini ya mwanzo).</li>
+      <li>Gusa <b>Add</b>. Ikoni ya <b>Wahudumu</b> itaonekana kwenye skrini.</li>
+    </ol>
+  } @else {
+    <ol class="ins-steps">
+      <li>Fungua ukurasa huu kwenye <b>Chrome</b> (au Samsung Internet).</li>
+      <li>Gusa vitone vitatu <mat-icon>more_vert</mat-icon> juu kulia (Samsung: mistari mitatu chini).</li>
+      <li>Chagua <b>Install app</b> au <b>Add to Home screen</b> (Weka kwenye skrini ya mwanzo).</li>
+      <li>Gusa <b>Install / Add</b>. Ikoni ya <b>Wahudumu</b> itaonekana kwenye skrini.</li>
+    </ol>
+  }
+  <p class="ins-note">Baada ya hapo fungua kwa ikoni hiyo, ingia kwa code na PIN yako mara moja - itakukumbuka.</p>
+  <button type="button" class="ins-ok" (click)="ref.close()">Sawa</button>
+</div>

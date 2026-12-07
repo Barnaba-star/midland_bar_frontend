@@ -27,6 +27,8 @@ import { StaffSellUnlockDialog } from './unlock-dialog/unlock-dialog';
 import { StaffPinResetDialog } from './pin-reset-dialog/pin-reset-dialog';
 import { StaffCodeResetDialog } from './code-reset-dialog/code-reset-dialog';
 import { MyCommissionDialog } from './my-commission-dialog/my-commission-dialog';
+import { InstallDialog } from './install-dialog/install-dialog';
+import { onInstallChange, promptInstall, runningInstalled, useManifest } from '../../Utils/services/home-screen';
 import { StoreChoiceDialog } from './store-choice-dialog/store-choice-dialog';
 import { BodabodaDialog } from './bodaboda-dialog/bodaboda-dialog';
 import { HttpClient } from '@angular/common/http';
@@ -135,7 +137,31 @@ export class BarStaffSell implements OnInit, OnDestroy {
   /** While orders wait on the supervisor, look again now and then so the bill fills in as they are received. */
   private poll: ReturnType<typeof setInterval> | null = null;
 
+  /** "Weka kwenye simu" shows until the page is opened from the home screen (owner, 2026-12-07). */
+  get showInstall(): boolean {
+    return !runningInstalled();
+  }
+
+  installApp(): void {
+    promptInstall().then((shown) => {
+      if (!shown) {
+        this.dialog.open(InstallDialog, { width: '440px', maxWidth: '95vw', autoFocus: false });
+      }
+    });
+  }
+
+  private dropManifest: () => void = () => undefined;
+  private offInstall: () => void = () => undefined;
+
   ngOnInit(): void {
+    // The home-screen app offered here is Baronix Wahudumu, opening on Staff Sell.
+    this.dropManifest = useManifest('manifest-wahudumu.webmanifest');
+    this.offInstall = onInstallChange(() => this.cdr.markForCheck());
+    // Opened from the home screen with nobody signed in: the waiter signs in with code + PIN.
+    if (!this.auth.getToken()) {
+      this.router.navigate(['/login']);
+      return;
+    }
     // Areas with their own prices (VIP...): asked on a new bill, shown on the bills.
     this.areaStore.load();
     // Sound may only start from a tap; the first one on the page wakes it for the shift.
@@ -301,6 +327,8 @@ export class BarStaffSell implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.dropManifest();
+    this.offInstall();
     ['pointerdown', 'keydown', 'touchstart'].forEach((e) => document.removeEventListener(e, this.wakeSound, { capture: true }));
     this.audio?.close().catch(() => undefined);
     this.stopPoll();

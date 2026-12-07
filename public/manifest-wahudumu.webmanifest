@@ -1,0 +1,16 @@
+{
+  "id": "/staff-sell",
+  "name": "Baronix Wahudumu",
+  "short_name": "Wahudumu",
+  "description": "BaronixTZ - mauzo ya wahudumu: bili zako, oda na kamisheni",
+  "start_url": "/staff-sell",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0e0c0a",
+  "theme_color": "#2b2118",
+  "icons": [
+    { "src": "baronix-b-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "baronix-b-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

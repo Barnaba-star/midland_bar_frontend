@@ -90,6 +90,13 @@
             {{ 'STAFF_SELL_PAGE.FORGOT_PIN' | translate }}
           </button>
           </div>
+          @if (showInstall) {
+            <!-- Waiters' phones keep this on the home screen instead of an APK (owner, 2026-12-07). -->
+            <button type="button" class="install-btn" (click)="installApp()">
+              <mat-icon>install_mobile</mat-icon>
+              Weka kwenye simu
+            </button>
+          }
         </form>
       } @else {
         <!-- ============ THE STAFF MEMBER AND THEIR BILLS (laid out as the app, owner 2026-11-13) ============ -->
@@ -510,6 +517,12 @@
               <mat-icon>refresh</mat-icon>
             </button>
           </div>
+          @if (showInstall) {
+            <button type="button" class="install-btn" (click)="installApp()">
+              <mat-icon>install_mobile</mat-icon>
+              Weka kwenye simu
+            </button>
+          }
         }
 
         <!-- Their pictures: up to five, add or remove. -->

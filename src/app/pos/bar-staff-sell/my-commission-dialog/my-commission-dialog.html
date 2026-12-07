@@ -35,6 +35,17 @@
       @if (s.bonus > 0) {
         <p class="mc-bonus"><mat-icon>emoji_events</mat-icon>{{ 'MY_COMMISSION.BONUS' | translate: { amount: (s.bonus | number) } }}</p>
       }
+      @if (info.toCodes && info.toCodes[period] > 0) {
+        <section class="mc-codes">
+          <p class="mc-codes-head"><mat-icon>two_wheeler</mat-icon><b>Imeenda kwa code za bodaboda</b><strong>{{ info.toCodes[period] | number }}</strong></p>
+          <small>Nusu ya commission ya bill walizoleta - haipo kwenye "Umepata".</small>
+          @if (period === 'month') {
+            @for (r of info.toCodes.riders; track r.code) {
+              <p class="mc-rider"><span>{{ r.code }} · {{ r.name }} ({{ r.bills }} bill)</span><span>{{ r.amount | number }}</span></p>
+            }
+          }
+        </section>
+      }
     }
 
     <h3>{{ 'MY_COMMISSION.DAYS' | translate }}</h3>

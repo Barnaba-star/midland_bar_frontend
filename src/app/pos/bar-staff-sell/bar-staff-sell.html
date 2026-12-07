@@ -112,6 +112,12 @@
                              [placeholder]="'STAFF_TICKET.NICK_PH' | translate"
                              [attr.aria-label]="'BILL_NICKNAME.LABEL' | translate" />
                     </label>
+                    <!-- Bodaboda who brought the customer (owner, 2026-12-07). -->
+                    @if (bill.referrerCode) {
+                      <span class="tk-rider"><mat-icon>two_wheeler</mat-icon>{{ bill.referrerCode }} · {{ bill.referrerName }}</span>
+                    } @else if (!handoverSent) {
+                      <button type="button" class="tk-rider add" (click)="bodaboda(bill)"><mat-icon>two_wheeler</mat-icon>Code ya bodaboda</button>
+                    }
                   </div>
                   <strong class="tk-total">Tshs {{ (bill.bill || 0) | number }}</strong>
                   <button type="button" class="tk-close" (click)="closeBill()" [attr.aria-label]="'COMMON.CLOSE' | translate">

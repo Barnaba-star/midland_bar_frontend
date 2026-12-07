@@ -1748,3 +1748,8 @@
 .duty-btn { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: #2e7d32; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
 .duty-btn.off { background: transparent; color: var(--color-text); border: 1px solid var(--color-border, #d8cdb9); }
 .duty-btn:disabled { opacity: .6; }
+
+/* Bodaboda code on the bill (owner, 2026-12-07) */
+.tk-rider { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; font-weight: 800; font-size: 13px; color: #1f7a3a; }
+.tk-rider mat-icon { font-size: 18px; width: 18px; height: 18px; }
+.tk-rider.add { border: 0; background: transparent; color: #8a7d6b; cursor: pointer; padding: 0; font: inherit; font-weight: 700; font-size: 13px; text-transform: uppercase; }

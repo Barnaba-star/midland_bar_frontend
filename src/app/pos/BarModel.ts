@@ -202,6 +202,9 @@ export interface SaleOpenedDTO {
 }
 export interface SalesOpened{
     uid?: string;
+    /** The bodaboda who brought the customer: half the waiter's commission is his (owner, 2026-12-07). */
+    referrerCode?: string | null;
+    referrerName?: string | null;
     salesCode?: string;
     /** The area the bill is in (VIP...) and its name; none = Kawaida. */
     areaUid?: string | null;

@@ -27,6 +27,7 @@ import { StaffSellUnlockDialog } from './unlock-dialog/unlock-dialog';
 import { StaffPinResetDialog } from './pin-reset-dialog/pin-reset-dialog';
 import { StaffCodeResetDialog } from './code-reset-dialog/code-reset-dialog';
 import { MyCommissionDialog } from './my-commission-dialog/my-commission-dialog';
+import { BodabodaDialog } from './bodaboda-dialog/bodaboda-dialog';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../Utils/enviroments/environment';
 import { silent } from '../../Utils/inteceptor/silent-request';
@@ -621,6 +622,16 @@ export class BarStaffSell implements OnInit, OnDestroy {
     this.selectedUid = bill.uid ?? null;
     this.pickerOpen = false;
     this.pickerSearch = '';
+  }
+
+  /** Bodaboda code on the bill: half the waiter's commission goes to him (owner, 2026-12-07). */
+  bodaboda(bill: SalesOpened): void {
+    this.dialog.open(BodabodaDialog, { width: '460px', maxWidth: '95vw', data: bill })
+      .afterClosed().subscribe((updated?: SalesOpened) => {
+        if (!updated) return;
+        this.bills = this.bills.map((b) => (b.uid === updated.uid ? { ...b, ...updated } : b));
+        this.cdr.markForCheck();
+      });
   }
 
   closeBill(): void {

@@ -1,0 +1,38 @@
+<div class="bb">
+  <header class="bb-head">
+    <h2>Bodaboda - bill {{ bill.salesCode }}</h2>
+    <button type="button" class="bb-x" (click)="ref.close()" aria-label="Funga"><mat-icon>close</mat-icon></button>
+  </header>
+  <p class="bb-sub">Aliyemleta mteja anapata nusu ya commission yako kwenye bill hii.</p>
+
+  @if (found(); as f) {
+    <div class="bb-card">
+      <b class="bb-code">{{ f.code }}</b>
+      <strong>{{ f.name }}</strong>
+      @if (f.phone) { <span>{{ f.phone }}</span> }
+      @if (f.existing === false) { <p>Msajili mpya - mwambie aikariri code hii, ni yake kwa kudumu.</p> }
+      @if (f.existing === true) { <p>Namba hii ilishasajiliwa - hii ndiyo code yake.</p> }
+    </div>
+    <button type="button" class="bb-main" [disabled]="busy()" (click)="attach()"><mat-icon>two_wheeler</mat-icon> Weka kwenye bill {{ bill.salesCode }}</button>
+    <button type="button" class="bb-link" [disabled]="busy()" (click)="found.set(null)">Si yeye</button>
+  } @else if (!register()) {
+    <label class="bb-field">Code ya bodaboda
+      <input class="bb-codein" [(ngModel)]="code" placeholder="mfano B4821" maxlength="10" (keyup.enter)="lookUp()" autofocus />
+    </label>
+    <button type="button" class="bb-main" [disabled]="busy()" (click)="lookUp()">Tafuta</button>
+    <button type="button" class="bb-link" [disabled]="busy()" (click)="register.set(true)"><mat-icon>person_add</mat-icon> Mara ya kwanza? Msajili</button>
+  } @else {
+    <label class="bb-field">Jina kamili (kama kwenye kitambulisho)
+      <input [(ngModel)]="name" placeholder="mfano Hamisi Juma" maxlength="80" />
+    </label>
+    <label class="bb-field">Namba ya simu
+      <input [(ngModel)]="phone" placeholder="0712345678" inputmode="tel" maxlength="16" />
+    </label>
+    <label class="bb-field">Namba ya kitambulisho (kama anacho)
+      <input [(ngModel)]="idNumber" maxlength="40" />
+    </label>
+    <button type="button" class="bb-main" [disabled]="busy()" (click)="signUp()">Sajili - pata code</button>
+    <button type="button" class="bb-link" [disabled]="busy()" (click)="register.set(false)">Ana code tayari</button>
+  }
+  @if (error()) { <p class="bb-err">{{ error() }}</p> }
+</div>

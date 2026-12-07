@@ -14,6 +14,8 @@ interface MyCommission {
   month: Sums;
   owedAll: number;
   days: (Sums & { date: string })[];
+  /** What went to bodaboda codes - half of the bills they brought (owner, 2026-12-07). */
+  toCodes?: { today: number; week: number; month: number; riders: { code?: string; name?: string; amount: number; bills: number }[] };
 }
 
 /**

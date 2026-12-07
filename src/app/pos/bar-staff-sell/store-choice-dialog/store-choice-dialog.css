@@ -1,0 +1,12 @@
+.sc { padding: 20px; text-transform: uppercase; }
+.sc-head { display: flex; justify-content: space-between; align-items: center; }
+.sc-head h2 { margin: 0; font-size: 24px; line-height: 1.1; font-weight: 900; }
+.sc-x { border: 0; background: transparent; cursor: pointer; }
+.sc-sub { color: #8a7d6b; margin: 4px 0 14px; font-size: 13px; }
+.sc-list { display: flex; flex-direction: column; gap: 10px; }
+.sc-store { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 0 16px; border: 2px solid #f5a524; background: #fff6e5; border-radius: 14px; font: inherit; font-size: 17px; font-weight: 800; cursor: pointer; text-align: left; color: #1c1410; }
+.sc-store mat-icon { color: #c47a00; }
+.sc-name { flex: 1; }
+.sc-qty { font-size: 13px; font-weight: 700; color: #2e7d32; }
+.sc-store.empty { border-color: #e8dcc8; background: #fff; }
+.sc-store.empty .sc-qty { color: #b3261e; }

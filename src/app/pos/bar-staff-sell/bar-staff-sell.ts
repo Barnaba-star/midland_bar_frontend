@@ -27,6 +27,7 @@ import { StaffSellUnlockDialog } from './unlock-dialog/unlock-dialog';
 import { StaffPinResetDialog } from './pin-reset-dialog/pin-reset-dialog';
 import { StaffCodeResetDialog } from './code-reset-dialog/code-reset-dialog';
 import { MyCommissionDialog } from './my-commission-dialog/my-commission-dialog';
+import { StoreChoiceDialog } from './store-choice-dialog/store-choice-dialog';
 import { BodabodaDialog } from './bodaboda-dialog/bodaboda-dialog';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../Utils/enviroments/environment';
@@ -1127,25 +1128,52 @@ export class BarStaffSell implements OnInit, OnDestroy {
       }
       this.busyBill = bill.uid!;
       this.cdr.markForCheck();
-      // Onto the bill's order for the supervisor - not onto the bill.
-      this.barService.addStaffOrderItem({
-        salesOpenedUID: bill.uid!,
-        barServiceUID: result.service.uid,
-        quantity: result.quantity,
-        serving: result.serving ?? null,
-      }).subscribe({
+      // More than one counter / store: the waiter says which one (owner, 2026-12-07).
+      this.barService.staffSellStores(result.service.uid).subscribe({
         next: (res) => {
-          this.busyBill = null;
-          if (res?.data) {
-            this.orders = [...this.orders.filter((o) => o.uid !== res.data.uid), res.data];
+          const stores = res?.data ?? [];
+          if (stores.length < 2) {
+            this.writeOrderItem(bill, result, null);
+            return;
           }
-          this.cdr.markForCheck();
+          this.dialog.open(StoreChoiceDialog, {
+            width: '440px', maxWidth: '95vw', autoFocus: false,
+            enterAnimationDuration: 0, exitAnimationDuration: 0,
+            data: { item: result.service.serviceName ?? result.service.name ?? '', quantity: result.quantity, stores },
+          }).afterClosed().subscribe((storeUid?: string) => {
+            if (!storeUid) {
+              this.busyBill = null;
+              this.cdr.markForCheck();
+              return;
+            }
+            this.writeOrderItem(bill, result, storeUid);
+          });
         },
-        error: () => {
-          this.busyBill = null;
-          this.cdr.markForCheck();
-        },
+        error: () => this.writeOrderItem(bill, result, null),
       });
+    });
+  }
+
+  /** Onto the bill's order for the supervisor - not onto the bill. */
+  private writeOrderItem(bill: SalesOpened, result: SaleItemResult, storeUid: string | null): void {
+    this.barService.addStaffOrderItem({
+      salesOpenedUID: bill.uid!,
+      barServiceUID: result.service.uid,
+      quantity: result.quantity,
+      serving: result.serving ?? null,
+      storeUid,
+    }).subscribe({
+      next: (res) => {
+        this.busyBill = null;
+        if (res?.data) {
+          this.orders = [...this.orders.filter((o) => o.uid !== res.data.uid), res.data];
+        }
+        this.cdr.markForCheck();
+      },
+      error: () => {
+        this.busyBill = null;
+        this.cdr.markForCheck();
+      },
     });
   }
 

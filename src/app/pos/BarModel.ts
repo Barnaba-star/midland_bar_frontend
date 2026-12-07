@@ -422,6 +422,9 @@ export interface StaffOrder {
     rejectReason?: string;
     /** COUNTER, CHEF, JUICE, BISS, SHISHER or POOL - who receives it; null = any. */
     station?: string | null;
+    /** The counter / store the waiter chose - only its keepers see the order (owner, 2026-12-07). */
+    storeLocationUid?: string | null;
+    storeName?: string | null;
     /** A change (Badilisho): the waiter brings something back and takes something else. */
     exchange?: boolean;
     /** For a change, in words: "Castle Lite x1 -> Serengeti Lite x1". */

@@ -355,8 +355,14 @@ findStaffSell(staffCode: string, quiet = false): Observable<Response<{ staff: St
 }
 
 /** Staff Sell: write an item onto the bill's order for the supervisor - not onto the bill. */
-addStaffOrderItem(dto: { salesOpenedUID: string; barServiceUID: string; quantity: number; serving?: string | null }): Observable<Response<StaffOrder>> {
+addStaffOrderItem(dto: { salesOpenedUID: string; barServiceUID: string; quantity: number; serving?: string | null; storeUid?: string | null }): Observable<Response<StaffOrder>> {
   return this.http.post<Response<StaffOrder>>(`${this.barURL}/staffOrders/addItem`, dto);
+}
+
+/** Staff Sell > Ongeza huduma: the counters / stores an item can come from, with what each holds of it (owner, 2026-12-07). */
+staffSellStores(serviceUid?: string): Observable<Response<{ uid: string; name: string; mainStore?: boolean; keepers?: number; quantity?: number }[]>> {
+  const q = serviceUid ? `?service=${encodeURIComponent(serviceUid)}` : '';
+  return this.http.get<Response<{ uid: string; name: string; mainStore?: boolean; keepers?: number; quantity?: number }[]>>(`${this.barURL}/staffSell/stores${q}`, { context: silent() });
 }
 
 /** Staff Sell: a change on a received line - what goes back and what comes instead, straight to the station(s). */

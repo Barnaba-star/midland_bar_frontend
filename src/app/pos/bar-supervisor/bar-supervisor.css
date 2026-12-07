@@ -637,3 +637,7 @@
   color: #1d1812;
   animation: none;
 }
+
+/* The counter / store the waiter chose (owner, 2026-12-07). */
+.store-badge { display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: #2563eb; color: #fff; font-size: 12px; font-weight: 800; text-transform: uppercase; vertical-align: middle; }
+.store-badge mat-icon { font-size: 15px; width: 15px; height: 15px; }

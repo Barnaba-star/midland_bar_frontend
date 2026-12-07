@@ -1,0 +1,39 @@
+<div class="sa">
+  <header class="sa-head">
+    <h2>{{ data.title || 'Malipo ya kuidhinisha' }}</h2>
+    <button type="button" class="sa-x" (click)="close()" aria-label="Funga"><mat-icon>close</mat-icon></button>
+  </header>
+  @if (loading()) {
+    <p class="sa-empty">Inapakia...</p>
+  } @else if (!rows().length) {
+    <p class="sa-empty">Hakuna malipo yanayosubiri idhini.</p>
+  } @else {
+    @if (data.approver) {
+      <input class="sa-note" [(ngModel)]="note" placeholder="Maelezo kwa ombi (si lazima)" maxlength="300" />
+    }
+    @for (r of rows(); track r.uid) {
+      <article class="sa-card" [class.done]="r.status !== 'PENDING'">
+        <div class="sa-top">
+          <b class="sa-amount">Tsh {{ r.amount | number }}</b>
+          <span class="sa-pill" [class]="'sa-pill ' + r.status">{{ r.status === 'PENDING' ? 'Inasubiri CEO' : r.status === 'APPROVED' ? 'Imeidhinishwa' : 'Imekataliwa' }}</span>
+        </div>
+        <p class="sa-what">{{ r.kind === 'PURCHASE' ? 'Manunuzi' : 'Matumizi' }} · {{ r.targetName }}</p>
+        <p>{{ r.description }}</p>
+        <small>Ameomba: {{ r.requestedByName }} · {{ r.requestedAt | date: 'd/M HH:mm' }} · {{ r.method || 'cash' }}</small>
+        @if (r.status !== 'PENDING') {
+          <small>{{ r.status === 'APPROVED' ? 'Ameidhinisha' : 'Amekataa' }}: {{ r.decidedByName }} · {{ r.decidedAt | date: 'd/M HH:mm' }}@if (r.decisionNote) { · {{ r.decisionNote }} }</small>
+        }
+        @if (r.status === 'PENDING' && data.approver) {
+          <div class="sa-actions">
+            <button type="button" class="sa-no" [disabled]="busy()" (click)="decide(r, false)">
+              {{ armed() === r.uid + ':no' ? 'Gusa tena kukataa' : 'Kataa' }}
+            </button>
+            <button type="button" class="sa-ok" [disabled]="busy()" (click)="decide(r, true)">
+              {{ busy() === r.uid ? 'Inafanya...' : armed() === r.uid + ':ok' ? 'Gusa tena - pesa itatoka' : 'Idhinisha' }}
+            </button>
+          </div>
+        }
+      </article>
+    }
+  }
+</div>

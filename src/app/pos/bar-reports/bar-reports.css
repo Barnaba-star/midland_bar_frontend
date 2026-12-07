@@ -7875,3 +7875,7 @@
 .staff-split .sum b { color: #15803d; }
 .summary-card.jackpoint .summary-icon { color: var(--color-accent, #f5a524); }
 .summary-card.jackpoint small { display: block; font-size: 11px; opacity: .7; }
+
+/* Idhini ya CEO (owner, 2026-12-07) */
+.approval-btn { margin-right: 6px; background: #fff3d6 !important; color: #9a6200 !important; border-color: #e8b04a !important; }
+.approval-btn.ceo { background: #b3261e !important; color: #fff !important; border-color: #b3261e !important; }

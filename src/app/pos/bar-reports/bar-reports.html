@@ -1633,6 +1633,12 @@
                     </td>
                     @if (!breakdownTab(item)) {
                     <td class="action-column">
+                      @if (pendingFor(item.uid); as n) {
+                      <button type="button" class="spend-btn approval-btn" [class.ceo]="approver" (click)="openApprovals(item.uid, item.name)">
+                        <mat-icon>{{ approver ? 'verified_user' : 'hourglass_top' }}</mat-icon>
+                        <span>{{ approver ? 'Idhinisha' : 'Inasubiri CEO' }} ({{ n }})</span>
+                      </button>
+                      }
                       @if (canSpend) {
                       <button
                         type="button"
@@ -1981,6 +1987,12 @@
                       </strong>
                     </td>
                     <td class="action-column">
+                      @if (pendingFor(item.uid); as n) {
+                      <button type="button" class="spend-btn approval-btn" [class.ceo]="approver" (click)="openApprovals(item.uid, item.name)">
+                        <mat-icon>{{ approver ? 'verified_user' : 'hourglass_top' }}</mat-icon>
+                        <span>{{ approver ? 'Idhinisha' : 'Inasubiri CEO' }} ({{ n }})</span>
+                      </button>
+                      }
                       @if (canSpend) {
                       <button
                         type="button"
@@ -2312,6 +2324,12 @@
                       </td>
 
                       <td class="actions-cell">
+                        @if (pendingFor(stock.uid); as n) {
+                        <button type="button" class="action-btn approval-btn" [class.ceo]="approver" (click)="openApprovals(stock.uid, stock.serviceName)">
+                          <mat-icon>{{ approver ? 'verified_user' : 'hourglass_top' }}</mat-icon>
+                          <span>{{ approver ? 'Idhinisha' : 'Inasubiri CEO' }} ({{ n }})</span>
+                        </button>
+                        }
                         @if (canPayStock) {
                         <button
                           type="button"

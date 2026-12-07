@@ -1,0 +1,20 @@
+.sa { padding: 20px; max-height: 85vh; overflow: auto; text-transform: uppercase; }
+.sa-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.sa-head h2 { margin: 0; font-size: 26px; font-weight: 900; }
+.sa-x { border: 0; background: transparent; cursor: pointer; }
+.sa-empty { color: #8a7d6b; padding: 20px 0; }
+.sa-note { width: 100%; padding: 10px 12px; border: 2px solid #e8dcc8; border-radius: 12px; margin-bottom: 12px; font: inherit; }
+.sa-card { border: 2px solid #e8dcc8; border-radius: 16px; padding: 14px; margin-bottom: 10px; background: #fffdf8; }
+.sa-card.done { opacity: .75; }
+.sa-card p { margin: 4px 0; }
+.sa-card small { display: block; color: #8a7d6b; font-size: 12px; }
+.sa-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.sa-amount { font-size: 22px; font-weight: 900; }
+.sa-what { font-weight: 800; }
+.sa-pill { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; background: #fff3d6; color: #9a6200; }
+.sa-pill.APPROVED { background: #e2f6e7; color: #1f7a3a; }
+.sa-pill.REJECTED { background: #fde4e1; color: #b3261e; }
+.sa-actions { display: flex; gap: 10px; margin-top: 10px; }
+.sa-actions button { flex: 1; height: 44px; border-radius: 12px; font: inherit; font-weight: 800; cursor: pointer; }
+.sa-no { border: 2px solid #b3261e; background: #fff; color: #b3261e; }
+.sa-ok { border: 0; background: #1f7a3a; color: #fff; }

@@ -275,6 +275,13 @@ getStockAndPurchaseByFilter(weekFilter:string):Observable<Response<any>> {
 }
 /** What was paid out of Manunuzi in the period, on the days it was paid. */
 findStockPurchaseSpends(filter: string): Observable<ResponseList<any>> { return this.http.get<ResponseList<any>>(`${this.barURL}/stockPurchaseSpends/${filter}`); }
+/** Below the CEO: Tumia / Lipa Manunuzi become a request for the CEO (owner, 2026-12-07). */
+requestSpend(body: { kind: 'SPEND' | 'PURCHASE'; uid: string; amount: number; description: string; method?: string; weekDate?: any }): Observable<Response<any>> {
+  return this.http.post<Response<any>>(`${this.barURL}/spendRequests`, body);
+}
+spendRequests(): Observable<Response<any[]>> {
+  return this.http.get<Response<any[]>>(`${this.barURL}/spendRequests`);
+}
 payStockAndPurchase(payStockAndPurchaseDTO:PayStockAndPurchaseDTO):Observable<Response<any>>{
   return this.http.post<Response<any>>(`${this.barURL}/payStockAndPurchase`, payStockAndPurchaseDTO);
 }

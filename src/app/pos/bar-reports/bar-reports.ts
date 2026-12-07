@@ -31,6 +31,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { SpendDialogComponent } from '../../Utils/component/spend-dialog-component/spend-dialog-component';
+import { APPROVER_ROLES, SpendApprovalsDialog, SpendRequest } from '../spend-approvals/spend-approvals';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { TranslatePipe } from '@ngx-translate/core';
 import { error } from 'console';
@@ -80,6 +81,52 @@ export class BarReports implements OnInit{
     return this.canDo('SAVE_STOCK_AND_PURCHASE');
   }
 
+  /** CEO and above pay at once; the rest ask the CEO (owner, 2026-12-07). */
+  get approver(): boolean {
+    return APPROVER_ROLES.some((r) => this.visibility.hasRole(r));
+  }
+
+  spendRequests: SpendRequest[] = [];
+
+  loadSpendRequests(): void {
+    this.barService.spendRequests().subscribe({
+      next: (res) => { this.spendRequests = (res?.data ?? []) as SpendRequest[]; this.cdr.markForCheck(); },
+      error: () => {},
+    });
+  }
+
+  pendingFor(uid: string): number {
+    return this.spendRequests.filter((r) => r.targetUid === uid && r.status === 'PENDING').length;
+  }
+
+  get pendingAll(): number {
+    return this.spendRequests.filter((r) => r.status === 'PENDING').length;
+  }
+
+  openApprovals(targetUid?: string, title?: string): void {
+    this.dialog.open(SpendApprovalsDialog, {
+      width: '560px', maxWidth: '95vw',
+      data: { approver: this.approver, targetUid, title },
+    }).afterClosed().subscribe((changed) => {
+      this.loadSpendRequests();
+      if (changed) this.onAction(this.selectedReport);
+    });
+  }
+
+  private askCeo(body: { kind: 'SPEND' | 'PURCHASE'; uid: string; amount: number; description: string; method?: string; weekDate?: any }): void {
+    this.barService.requestSpend(body).subscribe({
+      next: (res) => {
+        if (res?.data) {
+          this.alert.show('success', 'Ombi limetumwa kwa CEO - pesa itatoka akiidhinisha');
+          this.loadSpendRequests();
+        } else {
+          this.alert.show('error', res?.message || 'Ombi halikutumwa');
+        }
+      },
+      error: () => this.alert.show('error', 'Ombi halikutumwa - jaribu tena'),
+    });
+  }
+
   private canDo(permission: string): boolean {
     return this.visibility.hasRole('ROOT')
       || (this.visibility.getPermissions() || '').split(',').includes(permission);
@@ -91,6 +138,7 @@ export class BarReports implements OnInit{
   private warmedAt = new Map<string, number>();
 
   ngOnInit(): void {
+    this.loadSpendRequests();
     // Open on the first tab this role can actually see: CEO and above land
     // on Service as before, MANAGER/CASHIER (who can't see Service) land on
     // Staff.
@@ -1536,6 +1584,10 @@ spendIncomeExpense(item: any): void {
         uid:result.uid,
         method:result.method
       }
+      if (!this.approver) {
+        this.askCeo({ kind: 'SPEND', uid: spendDTO.uid!, amount: Number(spendDTO.amount), description: spendDTO.description!, method: spendDTO.method });
+        return;
+      }
       this.barService.addSpend(spendDTO).subscribe({
         next:(res)=>{
           if(res.data){
@@ -1902,6 +1954,11 @@ submitStockPayment(): void {
     description:request.description,
     amount:request.amount,
     method:this.stockPaymentMethod
+  }
+  if (!this.approver) {
+    this.askCeo({ kind: 'PURCHASE', uid: request.stockAndPurchaseUid, amount: request.amount,
+      description: request.description || ('Manunuzi ya ' + (this.selectedStockPurchase?.serviceName ?? '')), method: this.stockPaymentMethod, weekDate: request.weekDate });
+    return;
   }
 
   this.barService.payStockAndPurchase(payStockAndPurchaseDTO).subscribe({

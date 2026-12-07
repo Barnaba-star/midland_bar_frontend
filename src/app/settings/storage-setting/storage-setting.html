@@ -6,6 +6,8 @@
 ></app-title2>
 @switch (storage) {
   @case ('STORAGE_SETTING_PAGE.MANAGE_TAB') {
+    <!-- ROOT only: data care - size, cost per branch, clean-up, archive (owner, 2026-12-07). -->
+    @if (isRoot) { <app-data-care /> }
     <!-- ROOT only: clear one branch's day-to-day records for a period. -->
     @if (isRoot) {
       <section class="period-card">

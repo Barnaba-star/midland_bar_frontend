@@ -13,6 +13,7 @@ import { NodeService } from '../node-setting/node-service';
 import { AlertService } from '../../Utils/services/alert';
 import { localDate } from '../../Utils/services/local-date';
 import { PurgeBranchDialogComponent } from '../../Utils/component/dialogs/purge-branch-dialog/purge-branch-dialog';
+import { DataCare } from '../data-care/data-care';
 
 interface PeriodBranch { uid: string; branchName: string; branchCode: string; }
 interface PeriodRow { table: string; count: number; }
@@ -29,7 +30,7 @@ export interface TableSize {
 }
 @Component({
   selector: 'app-storage-setting',
-  imports: [Title2, CommonModule, TranslatePipe, FormsModule, MatIconModule],
+  imports: [Title2, CommonModule, TranslatePipe, FormsModule, MatIconModule, DataCare],
   templateUrl: './storage-setting.html',
   styleUrl: './storage-setting.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -1,0 +1,126 @@
+@if (d(); as d) {
+  <section class="dc">
+    <header class="dc-head">
+      <h2><mat-icon>auto_delete</mat-icon> Utunzaji wa data</h2>
+      <p>Ukubwa wa database, gharama ya kila branch, usafi wa kila usiku na archive ya data ya zamani.</p>
+    </header>
+
+    <div class="dc-card">
+      <h3>Database yako</h3>
+      <small>Makadirio kwa bei ya {{ usd(d['settings']['usdPerGb']) }} kwa GB kwa mwezi</small>
+      <div class="dc-grid">
+        <div class="dc-stat"><span>Ukubwa sasa</span><b>{{ bytes(d['dbBytes']) }}</b></div>
+        <div class="dc-stat"><span>Inaongezeka kwa mwezi</span><b>{{ bytes(d['growthMonthBytes']) }}</b></div>
+        <div class="dc-stat"><span>Gharama sasa / mwezi</span><b>{{ usd(d['usdMonthNow']) }}</b></div>
+        <div class="dc-stat"><span>Bill moja inachukua</span><b>{{ bytes(d['perBillBytes']) }}</b></div>
+        <div class="dc-stat bad"><span>Baada ya mwaka (bila archive)</span><b>{{ usd(d['usdMonthInYear']) }}</b></div>
+        <div class="dc-stat good"><span>Ukiwasha archive</span><b>{{ usd(d['usdMonthWithArchive']) }}</b></div>
+      </div>
+    </div>
+
+    <div class="dc-card">
+      <h3>Archive ya kiotomatiki</h3>
+      <small>Data ya zamani inahifadhiwa kwenye faili, jumla zake zinabaki, na inaweza kurudishwa.</small>
+      <label class="dc-switch">
+        <input type="checkbox" [checked]="d['settings']['autoArchive']" [disabled]="busy()" (change)="save({ autoArchive: $any($event.target).checked })" />
+        <b>{{ d['settings']['autoArchive'] ? 'Imewashwa' : 'Imezimwa' }}</b> - kila tarehe 1 ya mwezi, saa 9 usiku
+      </label>
+      <label class="dc-row">Data ya karibu inabaki kwa
+        <select [disabled]="busy()" (change)="save({ liveMonths: +$any($event.target).value })">
+          @for (o of liveOptions; track o) { <option [value]="o" [selected]="o === d['settings']['liveMonths']">{{ o }} miezi</option> }
+        </select>
+      </label>
+      <label class="dc-row">Branch isiyolipa: archive baada ya
+        <select [disabled]="busy()" (change)="save({ unpaidArchiveMonths: +$any($event.target).value })">
+          @for (o of unpaidOptions; track o) { <option [value]="o" [selected]="o === d['settings']['unpaidArchiveMonths']">{{ o === 0 ? 'Kamwe' : o + ' miezi' }}</option> }
+        </select>
+      </label>
+      <label class="dc-row">Bei ya GB kwa mwezi (makadirio)
+        <select [disabled]="busy()" (change)="save({ usdPerGb: +$any($event.target).value })">
+          @for (o of priceOptions; track o) { <option [value]="o" [selected]="o === d['settings']['usdPerGb']">{{ usd(o) }}</option> }
+        </select>
+      </label>
+      <small>Branch ikilipa tena, data yake inarudishwa yenyewe usiku huo.</small>
+    </div>
+
+    <div class="dc-card">
+      <h3>Usafi wa kila usiku</h3>
+      <small>Saa 8:15 usiku - rekodi za muda tu, kamwe si mauzo wala pesa.</small>
+      @for (r of d['housekeepingRules']; track r.table) {
+        <p class="dc-line"><span>{{ table(r.table) }}</span><span>siku {{ r.days }}</span></p>
+      }
+      @if (d['housekeepingLast']?.at) {
+        <small>Mara ya mwisho:
+          @for (e of entries(d['housekeepingLast'].rows); track e[0]) { {{ table(e[0]) }} {{ e[1] }}; } @empty { hakukuwa na cha kufuta }
+        </small>
+      }
+      <button type="button" class="dc-btn ghost" [disabled]="busy()" (click)="housekeep()"><mat-icon>cleaning_services</mat-icon> Safisha sasa</button>
+    </div>
+
+    <div class="dc-card">
+      <h3>Faili (archive na picha)</h3>
+      <p class="dc-where" [class.good]="d['filesRemote']"><mat-icon>{{ d['filesRemote'] ? 'cloud_done' : 'storage' }}</mat-icon> {{ d['filesWhere'] }}</p>
+      @if (!d['filesRemote']) {
+        <small>Ukifungua hifadhi ya bei nafuu (Cloudflare R2) faili zitaenda huko na diski ya server haitajaa.</small>
+      }
+    </div>
+
+    <div class="dc-card">
+      <h3>Kila branch</h3>
+      <small>Bofya branch: hamisha data ya zamani au angalia ripoti za zamani.</small>
+      @for (b of d['branches']; track b.uid) {
+        <div class="dc-branch">
+          <button type="button" class="dc-brow" (click)="toggle(b.uid)">
+            <span class="dc-bname">{{ b.name }}
+              @if (b.archivedUnpaid) { <em class="pill warn">Kwenye archive</em> } @else if (unpaid(b)) { <em class="pill bad">Haijalipa</em> }
+            </span>
+            <span class="dc-bmeta">{{ b.bills | number }} bill · {{ bytes(b.bytes) }} · +{{ bytes(b.bytesMonth) }}/mwezi</span>
+            <b>{{ usd(b.usdMonth) }}/mw</b>
+          </button>
+          @if (open() === b.uid) {
+            <div class="dc-bbody">
+              <small>Ada {{ b.fee ?? '-' }} · amelipa mpaka {{ b.paidUntil ?? '-' }}</small>
+              @if (!dry()) {
+                <button type="button" class="dc-btn" [disabled]="busy()" (click)="check(b.uid)"><mat-icon>inventory_2</mat-icon> Angalia cha kuhamisha kwenye archive</button>
+              } @else {
+                <p><b>Kabla ya {{ dry()!['before'] }}:</b></p>
+                @for (e of entries(dry()!['rows']); track e[0]) { <p class="dc-line"><span>{{ table(e[0]) }}</span><span>{{ e[1] | number }}</span></p> }
+                @empty { <small>Hakuna data ya zamani ya kuhamisha.</small> }
+                @if (entries(dry()!['rows']).length) {
+                  <button type="button" class="dc-btn" [disabled]="busy()" (click)="archive(b.uid)"><mat-icon>archive</mat-icon> Hamisha sasa</button>
+                }
+              }
+              <button type="button" class="dc-btn ghost" (click)="oldTotals(b.uid)"><mat-icon>history</mat-icon> Ripoti za zamani (archive)</button>
+              @if (old(); as o) {
+                @if (!o['months']?.length) { <small>Branch hii haina data kwenye archive bado.</small> }
+                @else {
+                  <h4>Kwa mwezi</h4>
+                  @for (m of o['months']; track m.month) { <p class="dc-line"><span>{{ m.month }} · {{ m.bills }} bill</span><b>{{ m.amount | number }}</b></p> }
+                  <h4>Bidhaa zilizouzwa zaidi</h4>
+                  @for (i of o['items'].slice(0, 15); track $index) { <p class="dc-line"><span>{{ i.name }} × {{ i.quantity }}</span><b>{{ i.amount | number }}</b></p> }
+                  <h4>Wahudumu</h4>
+                  @for (s of o['staff'].slice(0, 20); track $index) { <p class="dc-line"><span>{{ s.name }} (kamisheni {{ s.commission | number }})</span><b>{{ s.amount | number }}</b></p> }
+                }
+              }
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="dc-card">
+      <h3>Archive</h3>
+      <small>Kila kilichohamishwa - kinaweza kurudishwa.</small>
+      @for (b of d['batches']; track b.uid) {
+        <div class="dc-batch">
+          <div>
+            <b>{{ b.branchName }} · kabla ya {{ b.cutoff }}</b>
+            <small>{{ reason(b.reason) }} · {{ b.bills }} bill · rekodi {{ b.rows | number }} · faili {{ bytes(b.fileBytes) }}</small>
+          </div>
+          @if (b.restoredAt) { <em class="pill good">Imerudishwa</em> }
+          @else { <button type="button" class="dc-btn ghost" [disabled]="busy()" (click)="restore(b)">Rudisha</button> }
+        </div>
+      } @empty { <small>Bado hakuna kilichohamishwa.</small> }
+    </div>
+  </section>
+}

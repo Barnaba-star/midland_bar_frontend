@@ -1753,3 +1753,5 @@
 .tk-rider { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; font-weight: 800; font-size: 13px; color: #1f7a3a; }
 .tk-rider mat-icon { font-size: 18px; width: 18px; height: 18px; }
 .tk-rider.add { border: 0; background: transparent; color: #8a7d6b; cursor: pointer; padding: 0; font: inherit; font-weight: 700; font-size: 13px; text-transform: uppercase; }
+
+.duty-hint { flex-basis: 100%; font-size: 12px; opacity: .8; }

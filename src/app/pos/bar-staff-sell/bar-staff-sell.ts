@@ -110,6 +110,9 @@ export class BarStaffSell implements OnInit, OnDestroy {
         if (res?.data && this.staff) {
           this.staff = { ...this.staff, onDuty: res.data.onDuty === true };
           this.alertService.show('success', on ? 'Zamu imeanza - wateja wanakuona kazini' : 'Zamu imeisha - wateja wanaona uko nje');
+          // On zamu their bills show; off, they go (owner, 2026-12-07).
+          if (!on) { this.bills = []; this.selectedUid = null; }
+          this.refresh(true);
         } else if (res?.message) this.alertService.show('error', res.message);
         this.cdr.markForCheck();
       },

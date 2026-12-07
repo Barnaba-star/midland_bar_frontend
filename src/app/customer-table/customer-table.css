@@ -497,3 +497,10 @@
 .ct-pphotos img { flex: 0 0 82%; max-width: 340px; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 16px; border: 2px solid #f5a524; scroll-snap-align: center; }
 .ct-pphotos img:only-child { flex-basis: 100%; }
 .ct-pnone { margin: 0 auto 8px; }
+
+.ct-pfollow { margin: 0 0 6px; font-weight: 800; color: #f6ecdc; }
+.ct-psocial { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.ct-soc { flex: 1 1 30%; min-width: 96px; text-align: center; padding: 12px 8px; border-radius: 12px; font-weight: 800; color: #fff; text-decoration: none; }
+.ct-soc.ig { background: linear-gradient(45deg, #f09433, #dc2743 50%, #bc1888); }
+.ct-soc.tt { background: #000; border: 1px solid #25f4ee; box-shadow: inset 0 0 0 1px #fe2c55; }
+.ct-soc.fb { background: #1877f2; }

@@ -335,6 +335,7 @@
           <div class="duty-bar" [class.on]="staff.onDuty">
             <span class="duty-dot"></span>
             <b>{{ staff.onDuty ? 'Uko kazini' : 'Uko nje ya zamu' }}</b>
+            @if (!staff.onDuty) { <small class="duty-hint">Anza zamu ndipo ufungue bill na uone bill zako.</small> }
             @if (staff.onDuty) {
               <button type="button" class="duty-btn off" [disabled]="dutyBusy" (click)="setDuty(false)">
                 <mat-icon>logout</mat-icon>{{ dutySure ? 'Bonyeza tena kumaliza' : 'Namaliza zamu' }}
@@ -423,7 +424,7 @@
                 <small>Tshs {{ total | number }}</small>
               </span>
             </button>
-            <button type="button" class="big-btn open" [hidden]="handoverSent" [disabled]="opening" (click)="openBill()">
+            <button type="button" class="big-btn open" [hidden]="handoverSent" [disabled]="opening || !staff?.onDuty" (click)="openBill()">
               <mat-icon>add</mat-icon>
               <span class="big-text"><b>{{ 'SALES_PAGE.OPEN_BILL' | translate }}</b></span>
             </button>

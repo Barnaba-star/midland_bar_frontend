@@ -284,6 +284,14 @@
                   <span class="ct-wface big ct-pnone" aria-hidden="true">{{ initials(w.name) }}</span>
                   <p class="ct-sub">{{ t('profileNoPhotos') }}</p>
                 }
+                @if (socials(w).length) {
+                  <p class="ct-pfollow">{{ t('followMe') }}</p>
+                  <div class="ct-psocial">
+                    @for (s of socials(w); track s.key) {
+                      <a [class]="'ct-soc ' + s.key" [href]="s.url" target="_blank" rel="noopener noreferrer">{{ s.label }}</a>
+                    }
+                  </div>
+                }
                 <button type="button" class="ct-send" (click)="callFromProfile()">🙋 {{ t('profileCall') }}</button>
                 <button type="button" class="ct-link" (click)="sheet.set('waiter')">{{ t('profileBack') }}</button>
               }

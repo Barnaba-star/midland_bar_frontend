@@ -9,7 +9,7 @@ import { BrandWord } from '../Utils/component/brand-word/brand-word';
 interface MenuItem { uid: string; name: string; price: number; category?: string | null; description?: string | null; available?: boolean; offerPrice?: number | null; offerName?: string | null; }
 interface Info { wifiName?: string; wifiPassword?: string; hours?: string; phone?: string; note?: string; payMpesa?: string; payTigo?: string; payAirtel?: string; payHalo?: string; payBank?: string; }
 /** A waiter the customer can call by photo (owner, 2026-11-12). */
-interface Waiter { uid: string; name: string; photo?: string | null; photos?: string[] | null; }
+interface Waiter { uid: string; name: string; photo?: string | null; photos?: string[] | null; instagram?: string | null; tiktok?: string | null; facebook?: string | null; }
 interface TableView { tableName: string; tableNumber: number; branchName?: string; areaName?: string | null; menu: MenuItem[]; info?: Info; bill?: { code: string; staffName?: string | null; staffOnDuty?: boolean | null; open: boolean } | null; waiters?: Waiter[] | null; }
 interface BillCopy { code: string; staffName?: string; status: 'PENDING' | 'PAID' | string; lines: { name: string; qty: number; price: number; total: number; offer?: string | null }[]; total: number; paid: number; toPay: number; }
 interface Card { name?: string; lines: { label: string; value: string }[]; }
@@ -119,7 +119,7 @@ const T: Record<string, [string, string]> = {
   callWaiterShort: ['Mhudumu', 'Waiter'], feedbackShort: ['Maoni', 'Feedback'], pointsShort: ['Pointi', 'Points'],
   back: ['Rudi', 'Back'], pickGroup: ['Chagua unachotaka:', 'What would you like?'], kinds: ['aina', 'kinds'],
   pickWaiter: ['Mwite nani?', 'Call whom?'], pickWaiterText: ['Gusa picha ya mhudumu unayemtaka, au Yeyote.', "Tap the waiter you want, or Anyone."],
-  anyone: ['Yeyote', 'Anyone'], profileTitle: ['Mhudumu wako', 'Your waiter'], profileCall: ['Mwite', 'Call'], profileBack: ['Rudi', 'Back'], profileNoPhotos: ['Hajaweka picha bado.', 'No pictures yet.'], seeProfile: ['Gusa picha kuona wasifu wake.', 'Tap the picture to see their profile.'], waiterNamedOk: ['amejulishwa - anakuja.', 'has been told - on the way.'],
+  anyone: ['Yeyote', 'Anyone'], profileTitle: ['Mhudumu wako', 'Your waiter'], profileCall: ['Mwite', 'Call'], profileBack: ['Rudi', 'Back'], profileNoPhotos: ['Hajaweka picha bado.', 'No pictures yet.'], followMe: ['Mfuate', 'Follow'], seeProfile: ['Gusa picha kuona wasifu wake.', 'Tap the picture to see their profile.'], waiterNamedOk: ['amejulishwa - anakuja.', 'has been told - on the way.'],
 };
 const CATEGORY: Record<string, [string, string]> = { DRINK: ['Vinywaji', 'Drinks'], FOOD: ['Chakula', 'Food'], SHISHA: ['Shisha', 'Shisha'], POOL: ['Pool', 'Pool'], JUICE: ['Juisi', 'Juice'] };
 
@@ -520,6 +520,18 @@ export class CustomerTable {
     const w = this.profileOf();
     this.sheet.set('none');
     if (w) this.call('WAITER', w);
+  }
+
+  /** Their Instagram / TikTok / Facebook - only the platforms' own links (the server checks). */
+  socials(w: Waiter): { key: string; label: string; url: string }[] {
+    const ok = (u: string | null | undefined, host: string) => {
+      try { const h = new URL(u ?? '').hostname.toLowerCase(); return h === host || h.endsWith('.' + host); } catch { return false; }
+    };
+    return [
+      { key: 'ig', label: 'Instagram', url: w.instagram ?? '', host: 'instagram.com' },
+      { key: 'tt', label: 'TikTok', url: w.tiktok ?? '', host: 'tiktok.com' },
+      { key: 'fb', label: 'Facebook', url: w.facebook ?? '', host: 'facebook.com' },
+    ].filter((s) => ok(s.url, s.host)).map(({ key, label, url }) => ({ key, label, url }));
   }
 
   /** Their pictures (up to five), as full addresses. */

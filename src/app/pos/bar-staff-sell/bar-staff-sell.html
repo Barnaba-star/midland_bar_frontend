@@ -282,9 +282,10 @@
               <span>{{ 'STAFF_SELL_V2.FIND_DRINK' | translate }}</span>
             </button>
             @if (canLetColleague || tillStaff) {
-              <button type="button" class="top-btn colleague" [disabled]="sending" (click)="canLetColleague ? letColleagueSell() : switchStaff()">
-                <mat-icon>swap_horiz</mat-icon>
-                <span>{{ 'STAFF_SELL_PAGE.COLLEAGUE_BTN' | translate }}</span>
+              <!-- Ondoka in place of Mpishe mwenzako (owner, 2026-12-07): the next one signs in with their code. -->
+              <button type="button" class="top-btn colleague" [disabled]="sending" (click)="canLetColleague ? exitToPos() : switchStaff()">
+                <mat-icon>logout</mat-icon>
+                <span>{{ 'STAFF_SELL_PAGE.LEAVE_BTN' | translate }}</span>
               </button>
             }
           </div>

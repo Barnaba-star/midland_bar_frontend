@@ -2256,6 +2256,7 @@
     "BACK_TO_ORDERS": "Back to orders",
     "OPEN_CODE": "Open",
     "COLLEAGUE_BTN": "Let a colleague sell",
+    "LEAVE_BTN": "Sign out",
     "COLLEAGUE_TITLE": "Let a colleague sell",
     "COLLEAGUE_HINT": "Your colleague enters their code and PIN. {{name}}'s bills stay safe - come back with this same button.",
     "COLLEAGUE_CODE": "Code",

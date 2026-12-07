@@ -2256,6 +2256,7 @@
     "BACK_TO_ORDERS": "Rudi kwenye oda",
     "OPEN_CODE": "Fungua",
     "COLLEAGUE_BTN": "Mpishe mwenzako",
+    "LEAVE_BTN": "Ondoka",
     "COLLEAGUE_TITLE": "Mpishe mwenzako",
     "COLLEAGUE_HINT": "Mwenzako aingize code yake na PIN. Bili za {{name}} zinabaki salama - utarudi kwa kitufe hiki hiki.",
     "COLLEAGUE_CODE": "Code",

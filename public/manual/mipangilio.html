@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mwongozo - Mipangilio ya Jumla · BaronixTZ</title>
+<link rel="icon" href="/favicon-b.svg">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap');
+  :root { --ink:#1c1410; --muted:#6f6254; --amber:#e8a020; --amber-d:#b26a00; --line:#e8dcc8; --soft:#fbf6ee; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Inter, system-ui, sans-serif; color:var(--ink); background:#f3ece1; line-height:1.55; }
+  .page { max-width: 820px; margin: 0 auto; background:#fff; padding: 40px 48px 56px; }
+  .bar { position: sticky; top:0; display:flex; gap:10px; justify-content:flex-end; padding:10px 16px; background:var(--ink); z-index:2; }
+  .bar button { font: 800 15px Inter, sans-serif; border:0; border-radius:10px; padding:10px 18px; cursor:pointer; background:var(--amber); color:var(--ink); }
+  .bar a { color:#f3ece1; align-self:center; font-weight:600; text-decoration:none; margin-right:auto; }
+  h1, h2 { font-family: 'Bebas Neue', Impact, sans-serif; font-weight:400; letter-spacing:.5px; margin:0; }
+  h1 { font-size: 56px; line-height:1; }
+  h2 { font-size: 34px; margin-top: 34px; padding-top: 8px; border-top: 3px solid var(--amber); }
+  h3 { font-size: 19px; margin: 18px 0 4px; }
+  .cover { background: var(--ink); color:#f3ece1; border-radius: 18px; padding: 30px 32px; margin-bottom: 26px; }
+  .cover h1 { color: var(--amber); }
+  .cover p { margin: 8px 0 0; color:#d9ccb8; }
+  ol, ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  .tip, .warn { border-radius: 12px; padding: 12px 14px; margin: 12px 0; font-size: 15px; }
+  .tip { background: var(--soft); border-left: 5px solid var(--amber); }
+  .warn { background: #fdecea; border-left: 5px solid #b3261e; }
+  .btn { display:inline-block; font-weight:800; background:var(--amber); color:var(--ink); padding:1px 8px; border-radius:6px; font-size: 14px; white-space:nowrap; }
+  table { width:100%; border-collapse: collapse; margin: 10px 0; font-size: 15px; }
+  td, th { border:1px solid var(--line); padding: 8px 10px; text-align:left; vertical-align: top; }
+  th { background: var(--soft); }
+  .toc { columns: 2; font-size: 15px; }
+  .foot { margin-top: 40px; color: var(--muted); font-size: 13px; text-align:center; }
+  @media (max-width: 640px) { .page { padding: 24px 18px 40px; } h1 { font-size: 44px; } .toc { columns: 1; } }
+  @media print {
+    body { background:#fff; }
+    .bar { display:none; }
+    .page { padding: 0; max-width: none; }
+    h2 { break-before: auto; break-after: avoid; }
+    .tip, .warn, table, li { break-inside: avoid; }
+    .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page { size: A4; margin: 16mm 14mm; }
+  }
+</style>
+</head>
+<body>
+<div class="bar">
+  <a href="/app">&larr; Downloads</a>
+  <button onclick="window.print()">Print / Hifadhi PDF</button>
+</div>
+<div class="page">
+<div class="cover">
+  <h1>Mipangilio ya Jumla</h1>
+  <p><b>Mwongozo wa ofisi kuu (ROOT, Director, Admin, Staff)</b> - BaronixTZ (app na website)</p>
+  <p>Majukumu, matawi, watumiaji, Screen Access (Muonekano), Huduma na Malighafi (Kipimo, Malighafi, Kundi, Huduma, Mapishi), kamisheni, mipangilio ya mfumo na Hifadhi pamoja na Utunzaji wa data.</p>
+</div>
+<div class="toc">
+  <ol>
+    <li>Kufungua Mipangilio</li>
+    <li>Jukumu (roles)</li>
+    <li>Screen Access (Muonekano)</li>
+    <li>Tawi (matawi)</li>
+    <li>Watumiaji</li>
+    <li>Huduma na Malighafi - mpangilio wa kazi</li>
+    <li>Kipimo</li>
+    <li>Malighafi</li>
+    <li>Kundi</li>
+    <li>Huduma</li>
+    <li>Mapishi</li>
+    <li>Kamisheni (ofisi kuu)</li>
+    <li>Mipangilio ya mfumo (ROOT)</li>
+    <li>Hifadhi na Utunzaji wa data (ROOT)</li>
+    <li>Maswali ya kawaida</li>
+  </ol>
+</div>
+
+<h2>1. Kufungua Mipangilio</h2>
+<p>Kwenye Dashboard bonyeza kadi <span class="btn">Mipangilio</span>. Vichupo ni: <b>Jukumu, Tawi, Watumiaji, Huduma na Malighafi, Kamisheni, Screen Access, Ruhusa, Mipangilio, Hifadhi</b>. Kila mtu anaona vile jukumu lake linaruhusu.</p>
+<div class="tip">Mipangilio inahusu matawi yote. Mipangilio ya tawi moja iko POS &gt; Setting.</div>
+<div class="warn">Screen Access, Ruhusa, Mipangilio (ya mfumo) na Hifadhi ni za ROOT peke yake, isipokuwa ROOT akiwaruhusu wengine.</div>
+
+<h2>2. Jukumu (roles)</h2>
+<ul>
+  <li>Orodha ya majukumu: jina, msimbo, aina, hali.</li>
+  <li><span class="btn">Ongeza Jukumu</span>, au <b>Hariri</b>, <b>Tazama</b>, <b>Futa</b>.</li>
+  <li>Majukumu ya tawi: CEO, MANAGER, CASHIER, COUNTER, CHEF, STORE_KEEPER, ACCOUNTANT... Ofisi kuu: ROOT, DIRECTOR, STAFF, ADMIN.</li>
+</ul>
+
+<h2>3. Screen Access (Muonekano)</h2>
+<p>Hapa unaamua kila jukumu linaona menyu, vichupo na vitufe gani - kwenye website na simu.</p>
+<ol>
+  <li>Chagua jukumu upande wa kushoto (<b>Majukumu</b>).</li>
+  <li>Washa au zima kila menyu, kichupo na kitufe. Kila bonyezo linahifadhiwa hapo hapo (<i>Imehifadhiwa</i>).</li>
+  <li><span class="btn">Onyesha vyote</span> au <span class="btn">Ficha vyote</span> kwa haraka.</li>
+</ol>
+<div class="tip">Kilichozimwa hakionekani kwa mwenye jukumu hilo ndani ya sekunde 30. ROOT anaona kila kitu kila mara, kwa hiyo hayupo hapa.</div>
+<p><b>Ruhusa</b> ni tofauti: inaamua vitendo (kuhifadhi, kufuta, kulipa) kwa kila jukumu na moduli. Chagua jukumu na moduli, tiki ruhusa, <span class="btn">Hifadhi</span>. Jukumu linahitaji ruhusa sahihi ili ukurasa ufunguke na kufanya kazi.</p>
+
+<h2>4. Tawi (matawi)</h2>
+<ul>
+  <li><span class="btn">Sajili Tawi</span> - tawi jipya: jina, msimbo, mkoa, simu, anwani.</li>
+  <li>Orodha inaonyesha hali ya kila tawi; lililozuiwa linaandikwa <b>Limezuiwa</b> na sababu yake.</li>
+  <li>Kwenye <b>Zaidi</b> ya kila tawi: ongeza mtumiaji kwenye tawi, panga jukumu lake, tazama watumiaji wake, simamia malipo ya huduma (usajili).</li>
+</ul>
+
+<h2>5. Watumiaji</h2>
+<ul>
+  <li><span class="btn">Ongeza Mtumiaji</span>: jina, mawasiliano, tawi, jukumu.</li>
+  <li><b>Panga Jukumu</b> - badilisha jukumu lake. <b>Branch anazoweza kufanyia kazi</b> - matawi anayoweza kuingia.</li>
+  <li><b>Toa namba mpya ya kuingia</b> - namba mpya inaonekana hapa na inatumwa kwa SMS (<span class="btn">Tuma namba</span>).</li>
+  <li><b>Watumiaji Waliopo Mtandaoni</b> - wanaotumia mfumo sasa.</li>
+</ul>
+<div class="tip">Kila akaunti mpya inalazimika kubadilisha neno la siri inapoingia mara ya kwanza.</div>
+
+<h2>6. Huduma na Malighafi - mpangilio wa kazi</h2>
+<p>Sajili mara moja kwa matawi yote. Kila tawi litachagua vyake na kuweka bei zake. Fanya kwa mpangilio huu:</p>
+<table>
+  <tr><th>Hatua</th><th>Nini</th><th>Mfano</th></tr>
+  <tr><td>1. <b>Kipimo</b></td><td>Vipimo vya kununua, kugawanya na kuuza.</td><td>Kilo, Lita, Portion, Mshikaki, Nusu, Bakuli</td></tr>
+  <tr><td>2. <b>Malighafi</b></td><td>Vitu vya stoo vinavyonunuliwa, na vinatoa nini.</td><td>Nyama ya Ng'ombe: Kilo → Mshikaki, Portion</td></tr>
+  <tr><td>3. <b>Kundi</b></td><td>Makundi ya huduma.</td><td>Vinywaji, Chakula, Juisi, Shisha</td></tr>
+  <tr><td>4. <b>Huduma</b></td><td>Kinachouzwa, ndani ya kundi.</td><td>Castle Lite, Mshikaki Nyama</td></tr>
+  <tr><td>5. <b>Mapishi</b></td><td>Chakula kinachotengenezwa kwa vipimo.</td><td>Wali samaki: samaki 1 + wali sahani 1</td></tr>
+</table>
+<div class="tip">Website na app zina vitufe kwa mpangilio wa kazi: Kipimo, Malighafi, Kundi, Huduma, Mapishi.</div>
+
+<h2>7. Kipimo</h2>
+<ol>
+  <li>Fungua <b>Kipimo</b> (website: Vipimo), <span class="btn">Ongeza kipimo</span>.</li>
+  <li>Andika jina la kipimo (mf. Portion), <span class="btn">Hifadhi</span>.</li>
+</ol>
+<p>Kipimo kinachotumiwa na mapishi hakifutwi.</p>
+
+<h2>8. Malighafi</h2>
+<ol>
+  <li>Fungua <b>Malighafi</b>, <span class="btn">Ongeza malighafi</span>.</li>
+  <li>Andika jina (mf. Nyama ya Ng'ombe), maelezo (hiari), na <b>Inanunuliwa kwa</b> (mf. Kilo).</li>
+  <li><b>Inatoa nini</b>: kila mstari - kipimo kinachotoka (Mshikaki, Portion), vingapi kwa kawaida kwenye kilo 1 (hiari), na huduma kinachoenda (hiari).</li>
+  <li><span class="btn">Hifadhi</span>. Matawi yanafuata yenyewe.</li>
+</ol>
+<div class="tip">Idadi ya kawaida inasaidia mfumo kuonya jikoni wakikata vipande vikubwa au vidogo mno.</div>
+
+<h2>9. Kundi</h2>
+<ol>
+  <li>Fungua <b>Kundi</b> kisha <span class="btn">Ongeza kundi</span>.</li>
+  <li>Andika <b>Jina la kundi</b> na chagua <b>Aina ya kundi</b>.</li>
+  <li>Aina inaamua ripoti na commission: Vinywaji na Juisi zina kreti/chupa na bei ya kununua; nyingine zina bei ya kuuza tu.</li>
+</ol>
+<p>Kundi lenye huduma halifutwi. Gusa kundi kuona huduma zake.</p>
+
+<h2>10. Huduma</h2>
+<ol>
+  <li>Fungua <b>Huduma</b>, chagua kundi, <span class="btn">Ongeza huduma</span>.</li>
+  <li>Vinywaji: jina, brand, ladha, maelezo ya ladha, kinauzwa kwa (chupa/kopo), kinanunuliwa kwa (kreti/katoni), chupa ngapi kwenye kreti, barcode ya chupa na kreti (hiari).</li>
+  <li><span class="btn">Hifadhi</span>.</li>
+</ol>
+<div class="tip"><span class="btn">Pakia Excel</span> inaongeza vinywaji vingi kwa mara moja kutoka faili .xlsx. Vilivyokuwepo tayari vinarukwa.</div>
+
+<h2>11. Mapishi</h2>
+<ol>
+  <li>Fungua <b>Mapishi</b>, <span class="btn">Ongeza</span>.</li>
+  <li>Chagua vipimo vyake na kiasi cha kila kimoja kwa sahani moja.</li>
+  <li>Kila uuzaji unapunguza vipimo hivi stoo. Tawi litachagua na kuweka bei ya kuuza tu.</li>
+</ol>
+
+<h2>12. Kamisheni (ofisi kuu)</h2>
+<ul>
+  <li>Kamisheni ya wafanyakazi wa ofisi kuu kutoka malipo ya usajili ya matawi waliyosajili.</li>
+  <li>Chagua mwezi na mwaka: zilizoingia, kiwango, kamisheni, imelipwa, inadaiwa.</li>
+  <li>Ona matawi yake yaliyolipa; bonyeza <b>Lipa</b> kurekodi kamisheni kama imelipwa.</li>
+</ul>
+
+<h2>13. Mipangilio ya mfumo (ROOT)</h2>
+<ul>
+  <li><b>Kamisheni na usajili</b>: kiwango cha kamisheni (%), bei ya kawaida ya mpango, urefu wa mpango (siku), majaribio ya bure, siku za neema, malipo ya chini kabisa, fungu la ROOT na la wakurugenzi.</li>
+  <li><b>Usalama</b>: urefu wa kikao (masaa).</li>
+  <li><b>Matunzo</b>: makosa yanahifadhiwa siku ngapi na yanafutwa baada ya siku ngapi.</li>
+  <li><b>Stock</b>: tahadhari ya stock (pack) - chini ya hapo huduma inaonyeshwa nyekundu kuwa inaisha.</li>
+</ul>
+<p>Bonyeza <span class="btn">Hifadhi</span>. Mabadiliko yanahusu mfumo mzima.</p>
+
+<h2>14. Hifadhi na Utunzaji wa data (ROOT)</h2>
+<h3>Utunzaji wa data</h3>
+<p>Juu ya ukurasa wa <b>Hifadhi</b> (app: Mipangilio &gt; <b>Utunzaji wa data</b>):</p>
+<ul>
+  <li><b>Database yako</b>: ukubwa sasa, unaongezeka kwa mwezi kiasi gani, gharama sasa kwa mwezi.</li>
+  <li><b>Usafi wa kila usiku</b>: saa 8:15 usiku mfumo unafuta rekodi za muda tu (mf. simu za meza za zamani) - kamwe si mauzo wala pesa. <span class="btn">Safisha sasa</span> kuufanya mara moja.</li>
+  <li><b>Kila branch</b>: ukubwa na gharama ya kila tawi, na alama <b>Haijalipa</b> / <b>Kwenye archive</b>.</li>
+</ul>
+<h3>Archive ya data ya zamani</h3>
+<ul>
+  <li>Data ya zamani inahifadhiwa kwenye faili, jumla zake zinabaki kwenye ripoti, na inaweza kurudishwa.</li>
+  <li>Pesa (mapato, matumizi, cash-up, kamisheni, manunuzi) haihamishwi kamwe.</li>
+  <li>Bofya branch: <span class="btn">Angalia cha kuhamisha kwenye archive</span>, kisha <span class="btn">Hamisha sasa</span>. <b>Ripoti za zamani (archive)</b> zinaonyesha kilichohamishwa; <span class="btn">Rudisha</span> kinarudisha.</li>
+  <li>Branch ikilipa tena, data yake inarudishwa yenyewe usiku huo.</li>
+</ul>
+<div class="warn"><b>Archive ya kiotomatiki IMEZIMWA</b> mpaka ROOT aiwashe. Ukiiwasha (tiki), inafanya kazi kila tarehe 1 ya mwezi saa 9 usiku. Chagua pia <i>Data ya karibu inabaki kwa</i> (miezi) na <i>Branch isiyolipa: archive baada ya</i> (miezi, au Kamwe).</div>
+<h3>Ukubwa wa majedwali na kufuta kwa kipindi</h3>
+<ul>
+  <li>Jedwali la ukubwa wa kila jedwali la database. <span class="btn">Onyesha upya</span>.</li>
+  <li><b>Futa rekodi za tawi kwa kipindi</b>: chagua tawi, Kuanzia na Mpaka. <span class="btn">Hesabu kwanza</span> - hakuna kinachofutwa mpaka uthibitishe.</li>
+</ul>
+
+<h2>15. Maswali ya kawaida</h2>
+<table>
+  <tr><th>Tatizo</th><th>Fanya hivi</th></tr>
+  <tr><td>Mtumiaji haoni menyu</td><td>Angalia Screen Access ya jukumu lake, na Ruhusa zake.</td></tr>
+  <tr><td>Tawi halioni malighafi mpya</td><td>Matawi yanafuata yenyewe; mtumiaji afungue upya ukurasa.</td></tr>
+  <tr><td>Siwezi kufuta kundi</td><td>Kundi lina huduma. Hamisha au futa huduma kwanza.</td></tr>
+  <tr><td>Siwezi kufuta kipimo</td><td>Kipimo kinatumiwa na mapishi.</td></tr>
+  <tr><td>Archive haifanyi kazi yenyewe</td><td>Archive ya kiotomatiki imezimwa mpaka ROOT aiwashe kwenye Utunzaji wa data.</td></tr>
+</table>
+
+<p class="foot">BaronixTZ · Mwongozo wa Mipangilio ya Jumla · toleo la Desemba 2026 · www.baronixtz.com</p>
+</div>
+</body>
+</html>

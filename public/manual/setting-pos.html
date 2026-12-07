@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mwongozo - Setting ya POS · BaronixTZ</title>
+<link rel="icon" href="/favicon-b.svg">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap');
+  :root { --ink:#1c1410; --muted:#6f6254; --amber:#e8a020; --amber-d:#b26a00; --line:#e8dcc8; --soft:#fbf6ee; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Inter, system-ui, sans-serif; color:var(--ink); background:#f3ece1; line-height:1.55; }
+  .page { max-width: 820px; margin: 0 auto; background:#fff; padding: 40px 48px 56px; }
+  .bar { position: sticky; top:0; display:flex; gap:10px; justify-content:flex-end; padding:10px 16px; background:var(--ink); z-index:2; }
+  .bar button { font: 800 15px Inter, sans-serif; border:0; border-radius:10px; padding:10px 18px; cursor:pointer; background:var(--amber); color:var(--ink); }
+  .bar a { color:#f3ece1; align-self:center; font-weight:600; text-decoration:none; margin-right:auto; }
+  h1, h2 { font-family: 'Bebas Neue', Impact, sans-serif; font-weight:400; letter-spacing:.5px; margin:0; }
+  h1 { font-size: 56px; line-height:1; }
+  h2 { font-size: 34px; margin-top: 34px; padding-top: 8px; border-top: 3px solid var(--amber); }
+  h3 { font-size: 19px; margin: 18px 0 4px; }
+  .cover { background: var(--ink); color:#f3ece1; border-radius: 18px; padding: 30px 32px; margin-bottom: 26px; }
+  .cover h1 { color: var(--amber); }
+  .cover p { margin: 8px 0 0; color:#d9ccb8; }
+  ol, ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  .tip, .warn { border-radius: 12px; padding: 12px 14px; margin: 12px 0; font-size: 15px; }
+  .tip { background: var(--soft); border-left: 5px solid var(--amber); }
+  .warn { background: #fdecea; border-left: 5px solid #b3261e; }
+  .btn { display:inline-block; font-weight:800; background:var(--amber); color:var(--ink); padding:1px 8px; border-radius:6px; font-size: 14px; white-space:nowrap; }
+  table { width:100%; border-collapse: collapse; margin: 10px 0; font-size: 15px; }
+  td, th { border:1px solid var(--line); padding: 8px 10px; text-align:left; vertical-align: top; }
+  th { background: var(--soft); }
+  .toc { columns: 2; font-size: 15px; }
+  .foot { margin-top: 40px; color: var(--muted); font-size: 13px; text-align:center; }
+  @media (max-width: 640px) { .page { padding: 24px 18px 40px; } h1 { font-size: 44px; } .toc { columns: 1; } }
+  @media print {
+    body { background:#fff; }
+    .bar { display:none; }
+    .page { padding: 0; max-width: none; }
+    h2 { break-before: auto; break-after: avoid; }
+    .tip, .warn, table, li { break-inside: avoid; }
+    .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page { size: A4; margin: 16mm 14mm; }
+  }
+</style>
+</head>
+<body>
+<div class="bar">
+  <a href="/app">&larr; Downloads</a>
+  <button onclick="window.print()">Print / Hifadhi PDF</button>
+</div>
+<div class="page">
+<div class="cover">
+  <h1>Setting ya POS</h1>
+  <p><b>Mwongozo wa CEO na meneja</b> - BaronixTZ (app na website)</p>
+  <p>Mipangilio ya tawi: Watumiaji, Huduma, Commission, na chini ya Zaidi - mgawanyo wa Mengineyo, TRA na kanuni, Maeneo &amp; Bei, Store za Mizigo, Meza &amp; QR na Burudani TV.</p>
+</div>
+<div class="toc">
+  <ol>
+    <li>Kufungua Setting</li>
+    <li>Watumiaji</li>
+    <li>Huduma</li>
+    <li>Kamisheni (Commission)</li>
+    <li>Zaidi: Matumizi ya Mengineyo</li>
+    <li>Zaidi: Tawi - TRA na kanuni</li>
+    <li>Zaidi: Maeneo &amp; Bei</li>
+    <li>Zaidi: Store za Mizigo</li>
+    <li>Zaidi: Meza &amp; QR</li>
+    <li>Zaidi: Burudani TV</li>
+    <li>Maswali ya kawaida</li>
+  </ol>
+</div>
+
+<h2>1. Kufungua Setting</h2>
+<p>Website: menyu <span class="btn">Mipangilio</span> kwenye POS. App: kigae <span class="btn">Setting</span>.</p>
+<p>Vichupo vitatu viko wazi: <b>Watumiaji</b>, <b>Huduma</b>, <b>Kamisheni</b> (app: Commission). Vingine viko chini ya <span class="btn">Zaidi</span>.</p>
+<div class="tip">Hii ni Setting ya tawi lako tu. Mipangilio ya matawi yote ni <b>Mipangilio ya jumla</b> (ofisi kuu).</div>
+
+<h2>2. Watumiaji</h2>
+<p>Watumiaji ni wenye login (username na neno la siri): cashier, meneja, counter, mpishi, mtunza store... Wahudumu wanaouza kwa code wako kwenye <b>Watumishi</b>.</p>
+<ul>
+  <li><span class="btn">Ongeza Mtumiaji</span> - ongeza mtumiaji kwenye tawi hili.</li>
+  <li><span class="btn">Weka role</span> - chagua role anazoshikilia.</li>
+  <li><span class="btn">Ondoa ufikiaji</span> / <span class="btn">Rudisha ufikiaji</span> - mzuie asiingie, au mruhusu tena. Aliyezuiwa anaandikwa <i>Hana ufikiaji</i>.</li>
+  <li><span class="btn">Kabidhi store</span> - tiki store anazoshika (anaweza kuwa na zaidi ya moja). Anauza kutoka store zake tu.</li>
+</ul>
+<div class="tip">Kila akaunti mpya inabadilisha neno la siri mara ya kwanza inapoingia.</div>
+
+<h2>3. Huduma</h2>
+<p>Kuongeza na kusimamia huduma za kuuza na bei zake. Angalia mwongozo wa <b>Huduma za Tawi</b>.</p>
+
+<h2>4. Kamisheni (Commission)</h2>
+<p>Kila mauzo yanagawanywa kwenye mafungu 11 kwa asilimia: <b>Mhudumu, Mmiliki, TRA, Matengenezo, Dharura, Mkopo, Kodi, Luku, Maji, Manunuzi, Mengineyo</b>.</p>
+<ol>
+  <li>Fungua kichupo <span class="btn">Kamisheni</span>. Tafuta huduma.</li>
+  <li>Huduma isiyo na commission inaandikwa <i>Haijawekwa</i> - bonyeza <span class="btn">Weka</span>. Iliyowekwa: <span class="btn">Hariri</span> au <span class="btn">Futa</span>.</li>
+  <li>Andika asilimia ya kila fungu. Chini ya kila moja unaona kiasi kwa Tshs kwa bei ya kuuza.</li>
+  <li>Fungu la <b>Manunuzi</b>: kama bei ya kununua inajulikana, mfumo unapendekeza asilimia - bonyeza <b>Tumia X%</b>.</li>
+  <li>Angalia <b>Jumla</b> (lengo ni 100%), kisha <span class="btn">Hifadhi Kamisheni</span>.</li>
+</ol>
+<div class="warn">Ukiona <i>Inauzwa chini ya au sawa na gharama ya kununua - hakuna faida</i>, panga upya bei ya kuuza.</div>
+<p>Kitufe <i>X hazina commission - weka sasa</i> kinaonyesha huduma zinazokosa commission tu.</p>
+
+<h2>5. Zaidi: Matumizi ya Mengineyo</h2>
+<p>CEO tu. Fungu la Mengineyo linagawanywa kwenye vitu unavyoweka (mf. Internet ofisini).</p>
+<ol>
+  <li><span class="btn">Ongeza kitu</span>: jina na sehemu yake ya Mengineyo. Au tumia <i>Ongeza haraka</i>.</li>
+  <li>Hifadhi. Unaanza kutumika kwa mauzo yajayo.</li>
+  <li>Kila kitu kinaonekana kwenye <b>Ripoti &gt; Ripoti ya Mengineyo</b>.</li>
+</ol>
+
+<h2>6. Zaidi: Tawi - TRA na kanuni</h2>
+<p>CEO tu.</p>
+<ul>
+  <li><b>TRA</b>: TIN, VRN na namba ya EFD/VFD - zinaonekana kwenye kila risiti.</li>
+  <li><b>Punguzo</b>: <i>Cashier anaweza kupunguza hadi (%)</i>. Zaidi ya hapo ni Manager au CEO.</li>
+  <li><b>Taarifa za wizi</b>: cash-up pungufu kwa kiasi gani, vitu vingapi vimeondolewa kwenye zamu moja, zamu wazi zaidi ya saa ngapi. Ikivuka, CEO anapata taarifa.</li>
+</ul>
+
+<h2>7. Zaidi: Maeneo &amp; Bei</h2>
+<ol>
+  <li>Andika jina la eneo jipya (mf. VIP), bonyeza <span class="btn">Ongeza eneo</span>.</li>
+  <li><b>Kawaida</b> ni bei ya kawaida ya kila huduma - ipo tayari.</li>
+  <li>Kwenye jedwali la <b>Bei kwa kila eneo</b>, weka bei ya kila huduma kwa kila eneo, au <span class="btn">Weka kwa zote</span>.</li>
+  <li>Mhudumu akifungua bili ataulizwa mteja yuko wapi; meza ya QR inachukua eneo lake.</li>
+</ol>
+
+<h2>8. Zaidi: Store za Mizigo</h2>
+<p>Sajili kila sehemu mizigo inapohifadhiwa (mf. Stoo ya Bar, Freezer). <b>Main Store</b> ipo tayari na haifutwi. <span class="btn">Ongeza store</span>: jina, mahali ilipo, maelezo. Kugawa stock: Store &gt; Simamia Store &gt; Gawa kwa store.</p>
+
+<h2>9. Zaidi: Meza &amp; QR</h2>
+<ol>
+  <li>Andika <b>Idadi ya meza</b>, bonyeza <span class="btn">Hifadhi</span>.</li>
+  <li>Kila meza inaweza kupewa jina na <b>Eneo</b>.</li>
+  <li><span class="btn">Chapisha</span> QR uweke kila meza. Mteja akiscan anaona menyu na bei, anaweza kumwita mhudumu, kuomba bill, kuagiza na kusema <b>Nimelipa</b>.</li>
+  <li><b>Taarifa kwa wateja</b>: WiFi, saa, simu, matukio na Lipa namba - <span class="btn">Hifadhi taarifa</span>.</li>
+  <li><span class="btn">Kadi mpya</span> (bonyeza tena kuthibitisha) inatengeneza kadi mpya ya QR ya meza hiyo - chapisha na uweke mezani.</li>
+  <li><span class="btn">Fungua dirisha la mteja</span> kuona kile mteja anachoona.</li>
+</ol>
+
+<h2>10. Zaidi: Burudani TV</h2>
+<p>Link ya TV ya bar, ujumbe unaopita chini, na ofa zinazoendelea. Maelezo yako kwenye mwongozo wa <b>Ofa na Burudani</b>.</p>
+
+<h2>11. Maswali ya kawaida</h2>
+<table>
+  <tr><th>Tatizo</th><th>Fanya hivi</th></tr>
+  <tr><td>Sioni Setting</td><td>Ni kwa CEO, meneja na ofisi kuu. Muulize CEO.</td></tr>
+  <tr><td>Sioni Tawi: TRA na kanuni</td><td>Ni CEO (na Director) tu.</td></tr>
+  <tr><td>Mtumiaji hawezi kuingia</td><td>Angalia kama amezuiwa (Hana ufikiaji) na kama ana role.</td></tr>
+  <tr><td>Commission jumla si 100%</td><td>Ongeza au punguza asilimia mpaka jumla ifike 100%.</td></tr>
+  <tr><td>QR ya meza haifanyi kazi</td><td>Huenda imebadilishwa kwa Kadi mpya. Chapisha QR ya sasa.</td></tr>
+</table>
+
+<p class="foot">BaronixTZ · Mwongozo wa Setting ya POS · toleo la Desemba 2026 · www.baronixtz.com</p>
+</div>
+</body>
+</html>

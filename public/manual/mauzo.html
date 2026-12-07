@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mwongozo - Mauzo · BaronixTZ</title>
+<link rel="icon" href="/favicon-b.svg">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap');
+  :root { --ink:#1c1410; --muted:#6f6254; --amber:#e8a020; --amber-d:#b26a00; --line:#e8dcc8; --soft:#fbf6ee; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Inter, system-ui, sans-serif; color:var(--ink); background:#f3ece1; line-height:1.55; }
+  .page { max-width: 820px; margin: 0 auto; background:#fff; padding: 40px 48px 56px; }
+  .bar { position: sticky; top:0; display:flex; gap:10px; justify-content:flex-end; padding:10px 16px; background:var(--ink); z-index:2; }
+  .bar button { font: 800 15px Inter, sans-serif; border:0; border-radius:10px; padding:10px 18px; cursor:pointer; background:var(--amber); color:var(--ink); }
+  .bar a { color:#f3ece1; align-self:center; font-weight:600; text-decoration:none; margin-right:auto; }
+  h1, h2 { font-family: 'Bebas Neue', Impact, sans-serif; font-weight:400; letter-spacing:.5px; margin:0; }
+  h1 { font-size: 56px; line-height:1; }
+  h2 { font-size: 34px; margin-top: 34px; padding-top: 8px; border-top: 3px solid var(--amber); }
+  h3 { font-size: 19px; margin: 18px 0 4px; }
+  .cover { background: var(--ink); color:#f3ece1; border-radius: 18px; padding: 30px 32px; margin-bottom: 26px; }
+  .cover h1 { color: var(--amber); }
+  .cover p { margin: 8px 0 0; color:#d9ccb8; }
+  ol, ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  .tip, .warn { border-radius: 12px; padding: 12px 14px; margin: 12px 0; font-size: 15px; }
+  .tip { background: var(--soft); border-left: 5px solid var(--amber); }
+  .warn { background: #fdecea; border-left: 5px solid #b3261e; }
+  .btn { display:inline-block; font-weight:800; background:var(--amber); color:var(--ink); padding:1px 8px; border-radius:6px; font-size: 14px; white-space:nowrap; }
+  table { width:100%; border-collapse: collapse; margin: 10px 0; font-size: 15px; }
+  td, th { border:1px solid var(--line); padding: 8px 10px; text-align:left; vertical-align: top; }
+  th { background: var(--soft); }
+  .toc { columns: 2; font-size: 15px; }
+  .foot { margin-top: 40px; color: var(--muted); font-size: 13px; text-align:center; }
+  @media (max-width: 640px) { .page { padding: 24px 18px 40px; } h1 { font-size: 44px; } .toc { columns: 1; } }
+  @media print {
+    body { background:#fff; }
+    .bar { display:none; }
+    .page { padding: 0; max-width: none; }
+    h2 { break-before: auto; break-after: avoid; }
+    .tip, .warn, table, li { break-inside: avoid; }
+    .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page { size: A4; margin: 16mm 14mm; }
+  }
+</style>
+</head>
+<body>
+<div class="bar">
+  <a href="/app">&larr; Downloads</a>
+  <button onclick="window.print()">Print / Hifadhi PDF</button>
+</div>
+<div class="page">
+<div class="cover">
+  <h1>Mauzo</h1>
+  <p><b>Mwongozo wa cashier, meneja na CEO</b> - BaronixTZ (app na website)</p>
+  <p>Kufungua bill, eneo la mteja, kuongeza huduma, kulipa (pamoja na malipo ya simu), risiti, refund, punguzo, ofa na kuuza bila mtandao.</p>
+</div>
+<div class="toc">
+  <ol>
+    <li>Vichupo vya Mauzo</li>
+    <li>Fungua shift kwanza</li>
+    <li>Kufungua bill na eneo la mteja</li>
+    <li>Bili za kila mhudumu</li>
+    <li>Kuongeza huduma kwenye bill</li>
+    <li>Kuondoa au kurudisha kitu kwenye bill</li>
+    <li>Punguzo kwenye bill</li>
+    <li>Kulipa bill</li>
+    <li>Ofa za wateja wakati wa kulipa</li>
+    <li>Malipo kwa simu (Lipa kwa simu / Nimelipa)</li>
+    <li>Kuhamisha bill kwa mhudumu mwingine</li>
+    <li>Risiti</li>
+    <li>Historia ya Mauzo</li>
+    <li>Refund - kurudisha pesa</li>
+    <li>Kuuza bila mtandao</li>
+    <li>Maswali ya kawaida</li>
+  </ol>
+</div>
+
+<h2>1. Vichupo vya Mauzo</h2>
+<p>Fungua menyu <span class="btn">Mauzo</span>. Website ina vichupo hivi juu; app ina <b>Mauzo Mapya</b> na <b>Historia</b>, na vitufe vya <b>Refund</b> na <b>Malipo ya Simu</b> juu kulia.</p>
+<table>
+  <tr><th>Kichupo</th><th>Kazi yake</th></tr>
+  <tr><td><b>Mauzo Mapya</b></td><td>Bili zinazoendelea: kufungua, kuongeza, kulipa.</td></tr>
+  <tr><td><b>Historia ya Mauzo</b></td><td>Mauzo ya kipindi ulichochagua, muhtasari wa malipo, risiti.</td></tr>
+  <tr><td><b>Malipo ya Simu</b></td><td>Bili zilizoandikwa kuwa zimelipwa kwa simu - za kulinganisha na ujumbe wa M-Pesa / Tigo Pesa.</td></tr>
+  <tr><td><b>Refund</b></td><td>Pesa iliyorudishwa kwenye bili zilizolipwa, na maombi yanayosubiri idhini.</td></tr>
+</table>
+
+<h2>2. Fungua shift kwanza</h2>
+<ol>
+  <li>Juu ya Mauzo Mapya kuna mstari wa shift. Ukiona <i>Hakuna shift</i>, bonyeza <span class="btn">Fungua shift</span>.</li>
+  <li>Sasa kitufe <span class="btn">+ Fungua Bill</span> kinafanya kazi.</li>
+  <li>Mwisho wa kazi: <span class="btn">Funga shift</span> kisha fanya cash-up (Ripoti &gt; Kufunga Zamu).</li>
+</ol>
+
+<h2>3. Kufungua bill na eneo la mteja</h2>
+<ol>
+  <li>Bonyeza <span class="btn">+ Fungua Bill</span>.</li>
+  <li>Andika jina la utani la mteja ukitaka (si lazima) - linaonekana kwenye kifaa hiki tu.</li>
+  <li>Kama tawi lina maeneo (mf. VIP, Garden), utaulizwa <b>Mteja yuko wapi?</b> - chagua <b>Kawaida</b> au eneo lake. Bei zinafuata eneo hilo.</li>
+  <li>Bill inapata code ya herufi za jina lako na namba, mf. <b>BC-1</b>.</li>
+</ol>
+<div class="tip">Mteja akihama eneo, kwenye kadi ya bill chagua eneo jipya kwenye kisanduku cha eneo (<b>Badilisha eneo</b>). Inafanya kazi kwa bili ambazo hazijalipwa.</div>
+<p>Bill tupu (bila kitu) inaweza kufutwa kwa kitufe <span class="btn">Futa</span> kwenye kadi yake, kama una ruhusa.</p>
+
+<h2>4. Bili za kila mhudumu</h2>
+<ul>
+  <li>Juu ya bili kuna majina ya wahudumu (chips) na idadi ya bili zao; <span class="btn">Wote</span> inaonyesha zote, <b>Bila mhudumu</b> ni bili zisizo na mhudumu.</li>
+  <li>Bonyeza jina la mhudumu - inauliza <b>Unataka kufanya nini?</b>:
+    <ul>
+      <li><span class="btn">Bili zake</span> - onyesha bili zake zilizo wazi.</li>
+      <li><b>Muhtasari wa makabidhiano</b> - cash na pesa za simu anazotakiwa kukabidhi.</li>
+      <li><b>Upungufu</b> - amekabidhi pungufu: andika alichokabidhi na maelezo, kisha <span class="btn">Rekodi upungufu</span>. Upungufu unakatwa kwenye kamisheni yake.</li>
+      <li><span class="btn">Chapisha zote</span> - bili zake zote kwenye risiti moja.</li>
+    </ul>
+  </li>
+  <li>Alama ya ndege (Ametuma) inaonyesha mhudumu ametuma makabidhiano.</li>
+</ul>
+<div class="warn">Makabidhiano na upungufu vinahitaji shift iliyo wazi.</div>
+
+<h2>5. Kuongeza huduma kwenye bill</h2>
+<ol>
+  <li>Kwenye kadi ya bill bonyeza <span class="btn">Ongeza Huduma</span>.</li>
+  <li>Gusa herufi ya kwanza ya kinywaji au chakula (mf. C), au andika jina kutafuta.</li>
+  <li>Chagua huduma, andika <b>Ngapi?</b>. Kwa vinywaji unaweza kuchagua <b>Baridi</b> au <b>Moto</b>.</li>
+  <li>Bonyeza <span class="btn">Ongeza kwenye bill</span>.</li>
+</ol>
+<p>Dirisha linaonyesha kilichopo stoo (mf. <i>Vimebaki 3 tu stoo</i>). Kikiisha, kinaandikwa <b>Kimeisha</b> na hakiuziki.</p>
+<div class="tip"><span class="btn">Tazama Ndani</span> inaonyesha vilivyomo kwenye bill, jumla, na vitufe vya kulipa, kurudisha, punguzo na kuchapisha.</div>
+
+<h2>6. Kuondoa au kurudisha kitu kwenye bill</h2>
+<ul>
+  <li>Fungua <b>Tazama Ndani</b>. Kwenye kitu, chagua <b>Ondoa kwenye bill</b> na uandike sababu. Kinarudi store na kuondolewa kwenye bill, mgawanyo na kamisheni. Uondoaji unarekodiwa kwa jina lako.</li>
+  <li>Kwa oda zilizotoka counter/jikoni: <b>Rudisha</b> - andika ngapi zinarudi. Zinarudi counter/jikoni; wakishazipokea zinatoka kwenye bill na kurudi store.</li>
+</ul>
+
+<h2>7. Punguzo kwenye bill</h2>
+<ol>
+  <li>Fungua <span class="btn">Tazama Ndani</span>, bonyeza <span class="btn">Toa punguzo</span>.</li>
+  <li>Andika <b>Asilimia (%)</b> au <b>Kiasi (Tshs)</b> na <b>Sababu (lazima)</b>.</li>
+  <li>Hifadhi. Jumla ya bill inashuka.</li>
+</ol>
+<div class="warn">Cashier anaweza kupunguza hadi asilimia aliyoweka CEO (Mipangilio &gt; Tawi: TRA na kanuni). Zaidi ya hapo ni Manager au CEO tu.</div>
+
+<h2>8. Kulipa bill</h2>
+<ol>
+  <li>Fungua <span class="btn">Tazama Ndani</span>, bonyeza <span class="btn">Lipa</span>. Dirisha <b>Lipa bill ...</b> linafunguka.</li>
+  <li>Chagua njia ya malipo: <b>Taslimu (Cash)</b>, <b>M-Pesa</b>, <b>Tigo Pesa (Mixx)</b>, <b>Airtel Money</b>, <b>HaloPesa</b>, <b>Benki</b> - na <b>Ofa (bure)</b> kama mteja ana ofa (inahitaji mtandao).</li>
+  <li>Kwa cash, andika <b>Pesa aliyotoa</b> (si lazima) - mfumo unaonyesha <b>Chenji</b>.</li>
+  <li>Mteja akilipa kwa njia mbili, bonyeza <span class="btn">Gawanya malipo</span> na uweke kiasi cha kila njia. <span class="btn">Weka kilichobaki hapa</span> inajaza kilichobaki.</li>
+  <li>Bonyeza <span class="btn">Thibitisha malipo · Tshs ...</span>. Bill inaondoka kwenye orodha ya wazi.</li>
+</ol>
+<div class="tip">Malipo yote lazima yalingane na bill. Kama mhudumu aliandika kuwa mteja amelipa kwa simu, dirisha linaanza na njia hiyo na kuonyesha <i>Imeandikwa imelipwa ... - hakikisha pesa imeingia</i>.</div>
+
+<h2>9. Ofa za wateja wakati wa kulipa</h2>
+<ul>
+  <li>Bill ikifika kiasi kilichowekwa kwenye <b>Ofa ya wateja wa kudumu</b>, mfumo unauliza <b>mteja ana code (PIN)?</b></li>
+  <li><span class="btn">Ndiyo</span>: mteja aandike namba yake ya simu na PIN yake. Bili inahesabiwa kwenye ofa yake.</li>
+  <li>Mteja mpya ajisajili: jina, namba ya simu na PIN atakayoikumbuka. Hataki? <span class="btn">Ruka - hataki kujisajili</span>.</li>
+  <li>Ukiona <b>MTEJA ANA OFA!</b> - ofa yake inakatwa kwenye bili; atalipa kilichobaki tu.</li>
+</ul>
+<p>Happy hour na ofa za bidhaa zinaingia zenyewe kwenye bei (angalia mwongozo wa Ofa na Burudani).</p>
+
+<h2>10. Malipo kwa simu (Lipa kwa simu / Nimelipa)</h2>
+<h3>Mhudumu ameandika malipo ya simu</h3>
+<ul>
+  <li>Kwenye kadi ya bill kuna kitufe cha <b>Njia ya malipo</b>. Kikiwa <i>Taslimu</i> ni cash. Kama ni simu kinaonyesha njia, jina lililolipa na namba ya muamala.</li>
+  <li>Hii ni taarifa kwa cashier tu - bili inabaki haijalipwa mpaka cashier apokee malipo.</li>
+</ul>
+<h3>Mteja amebonyeza "Nimelipa" kwenye QR</h3>
+<ol>
+  <li>Kadi ya kijani <b>imelipa</b> inatokea chini kulia na namba ya muamala (ref).</li>
+  <li>Hakiki kwenye simu ya bar kuwa pesa imeingia.</li>
+  <li>Bonyeza <span class="btn">Thibitisha</span> - dirisha la kulipa linafunguka tayari na njia na kiasi. Thibitisha malipo.</li>
+  <li>Pesa haijaingia? <span class="btn">Kataa</span> na andika sababu (mf. <i>hela haijaingia</i>) - mteja ataiona.</li>
+</ol>
+<h3>Kichupo cha Malipo ya Simu</h3>
+<p>Orodha ya bili zote zilizoandikwa kulipwa kwa simu, na <b>Imepokelewa</b> au <b>Bado</b>. Tafuta kwa jina, namba ya muamala au bili, na linganisha kila jina na ujumbe wa M-Pesa / Tigo Pesa.</p>
+
+<h2>11. Kuhamisha bill kwa mhudumu mwingine</h2>
+<ol>
+  <li>Kwenye kadi ya bill bonyeza <span class="btn">Hamisha bill</span>.</li>
+  <li><b>Nani anachukua bill?</b> - chagua mhudumu, andika sababu (si lazima), bonyeza <span class="btn">Hamisha</span>.</li>
+  <li>Bill na commission yake vinahamia kwake.</li>
+</ol>
+
+<h2>12. Risiti</h2>
+<ul>
+  <li>Kwenye <b>Tazama Ndani</b> bonyeza <span class="btn">Chapisha</span> kuchapisha bill (hata kabla ya kulipwa - inaandikwa <i>BILL (HAIJALIPWA)</i>).</li>
+  <li>Bili zilizolipwa: <b>Historia ya Mauzo</b> &gt; <span class="btn">Risiti</span>.</li>
+  <li>Risiti inaonyesha eneo, aliyehudumia, aliyepokea malipo, punguzo, ofa, pesa aliyotoa na chenji.</li>
+</ul>
+<div class="tip">Kuchapisha moja kwa moja bila kuchagua printer (Windows): weka printer ya risiti kuwa <b>Default printer</b>, kisha fuata maelekezo yaliyo kwenye dirisha la risiti kuhusu shortcut ya Google Chrome.</div>
+
+<h2>13. Historia ya Mauzo</h2>
+<ol>
+  <li>Chagua kipindi: Leo, Jana, Wiki hii, Wiki iliyopita, Mwezi huu, Mwezi uliopita, Mwaka huu, Mwaka uliopita - au chagua tarehe.</li>
+  <li><b>MUHTASARI WA MALIPO</b> unaonyesha jumla kwa kila njia ya malipo.</li>
+  <li><b>Orodha ya Mauzo</b>: kila bill, tarehe, njia, hali na kiasi; vitufe <b>Tazama</b> na <b>Risiti</b>.</li>
+</ol>
+
+<h2>14. Refund - kurudisha pesa</h2>
+<ol>
+  <li>Historia ya Mauzo &gt; bili iliyolipwa &gt; <span class="btn">Tazama</span>.</li>
+  <li>Kwenye kitu, bonyeza <span class="btn">Rudisha pesa</span>, andika ngapi na sababu.</li>
+  <li>Kitu kinarudi stoo, mgawanyo unapunguzwa, na pesa inatoka kwenye cash-up yako.</li>
+</ol>
+<div class="warn">Cashier: Manager au CEO ataidhinisha kwanza. Maombi yanaonekana kwenye kichupo <b>Refund</b> &gt; <i>Zinasubiri idhini</i>, na vitufe <span class="btn">Idhinisha</span> na <span class="btn">Kataa</span>.</div>
+
+<h2>15. Kuuza bila mtandao</h2>
+<ul>
+  <li>Mtandao ukikatika, endelea kuuza. Shift, bili, kuongeza, kuondoa na kulipa vinahifadhiwa kwenye kifaa na vinatumwa mtandao ukirudi - kwa mpangilio na muda yalivyofanyika.</li>
+  <li>Juu kuna alama ya mtandao. Kwenye app, iguse kuona <b>YANASUBIRI</b> na kitufe <b>Tuma sasa</b>; yaliyokataliwa yanaonekana kama <b>YALIYOKATALIWA</b> - yarudie kwa mkono kama bado yanahitajika.</li>
+  <li>Ofa, refund, cash-up na ripoti zinahitaji internet.</li>
+  <li>Counter/jikoni wataona oda zilizouzwa bila mtandao kama <b>Zilizouzwa offline - zikague</b>.</li>
+</ul>
+
+<h2>16. Maswali ya kawaida</h2>
+<table>
+  <tr><th>Tatizo</th><th>Fanya hivi</th></tr>
+  <tr><td>Fungua Bill imezimwa</td><td>Shift haijafunguliwa, au imefungwa ikisubiri cash-up. Angalia mstari wa shift.</td></tr>
+  <tr><td>Kitu kinaandikwa Kimeisha</td><td>Stock imeisha. Mwambie mtunza store aongeze stock, au jikoni wagawanye malighafi.</td></tr>
+  <tr><td>Siwezi kulipa bill</td><td>Bill haina kitu, au kuna oda bado hazijapokelewa counter/jikoni.</td></tr>
+  <tr><td>Siwezi kutoa punguzo kubwa</td><td>Umezidi asilimia ya cashier. Mwite Manager au CEO.</td></tr>
+  <tr><td>Njia ya Ofa haionekani</td><td>Ofa inahitaji mtandao na ruhusa. Angalia mtandao.</td></tr>
+  <tr><td>Malipo ya simu hayaonekani</td><td>Angalia kichupo Malipo ya Simu, chagua kipindi sahihi.</td></tr>
+</table>
+
+<p class="foot">BaronixTZ · Mwongozo wa Mauzo · toleo la Desemba 2026 · www.baronixtz.com</p>
+</div>
+</body>
+</html>

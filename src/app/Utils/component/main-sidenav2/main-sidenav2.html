@@ -125,6 +125,11 @@
         <mat-icon>{{ isDarkMode ? 'light_mode' : 'dark_mode' }}</mat-icon>
       </button>
 
+      <!-- MWONGOZO: the manual of the window open now (owner, 2026-12-07) -->
+      <a class="icon-btn manual-link" [href]="manualHref()" target="_blank" rel="noopener" matTooltip="Mwongozo wa dirisha hili">
+        <mat-icon>menu_book</mat-icon>
+      </a>
+
       <!-- ONLINE / OFFLINE, and sales waiting to reach the server -->
       <app-connectivity-badge></app-connectivity-badge>
 

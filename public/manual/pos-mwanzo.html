@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mwongozo - POS Mwanzo · BaronixTZ</title>
+<link rel="icon" href="/favicon-b.svg">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap');
+  :root { --ink:#1c1410; --muted:#6f6254; --amber:#e8a020; --amber-d:#b26a00; --line:#e8dcc8; --soft:#fbf6ee; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Inter, system-ui, sans-serif; color:var(--ink); background:#f3ece1; line-height:1.55; }
+  .page { max-width: 820px; margin: 0 auto; background:#fff; padding: 40px 48px 56px; }
+  .bar { position: sticky; top:0; display:flex; gap:10px; justify-content:flex-end; padding:10px 16px; background:var(--ink); z-index:2; }
+  .bar button { font: 800 15px Inter, sans-serif; border:0; border-radius:10px; padding:10px 18px; cursor:pointer; background:var(--amber); color:var(--ink); }
+  .bar a { color:#f3ece1; align-self:center; font-weight:600; text-decoration:none; margin-right:auto; }
+  h1, h2 { font-family: 'Bebas Neue', Impact, sans-serif; font-weight:400; letter-spacing:.5px; margin:0; }
+  h1 { font-size: 56px; line-height:1; }
+  h2 { font-size: 34px; margin-top: 34px; padding-top: 8px; border-top: 3px solid var(--amber); }
+  h3 { font-size: 19px; margin: 18px 0 4px; }
+  .cover { background: var(--ink); color:#f3ece1; border-radius: 18px; padding: 30px 32px; margin-bottom: 26px; }
+  .cover h1 { color: var(--amber); }
+  .cover p { margin: 8px 0 0; color:#d9ccb8; }
+  ol, ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  .tip, .warn { border-radius: 12px; padding: 12px 14px; margin: 12px 0; font-size: 15px; }
+  .tip { background: var(--soft); border-left: 5px solid var(--amber); }
+  .warn { background: #fdecea; border-left: 5px solid #b3261e; }
+  .btn { display:inline-block; font-weight:800; background:var(--amber); color:var(--ink); padding:1px 8px; border-radius:6px; font-size: 14px; white-space:nowrap; }
+  table { width:100%; border-collapse: collapse; margin: 10px 0; font-size: 15px; }
+  td, th { border:1px solid var(--line); padding: 8px 10px; text-align:left; vertical-align: top; }
+  th { background: var(--soft); }
+  .toc { columns: 2; font-size: 15px; }
+  .foot { margin-top: 40px; color: var(--muted); font-size: 13px; text-align:center; }
+  @media (max-width: 640px) { .page { padding: 24px 18px 40px; } h1 { font-size: 44px; } .toc { columns: 1; } }
+  @media print {
+    body { background:#fff; }
+    .bar { display:none; }
+    .page { padding: 0; max-width: none; }
+    h2 { break-before: auto; break-after: avoid; }
+    .tip, .warn, table, li { break-inside: avoid; }
+    .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page { size: A4; margin: 16mm 14mm; }
+  }
+</style>
+</head>
+<body>
+<div class="bar">
+  <a href="/app">&larr; Downloads</a>
+  <button onclick="window.print()">Print / Hifadhi PDF</button>
+</div>
+<div class="page">
+<div class="cover">
+  <h1>POS - Mwanzo</h1>
+  <p><b>Mwongozo wa CEO, meneja na msimamizi</b> - BaronixTZ (app na website)</p>
+  <p>Ukurasa wa kwanza baada ya kuingia, menyu za POS, namba za leo, chati za mapato na mstari wa shift.</p>
+</div>
+<div class="toc">
+  <ol>
+    <li>Baada ya kuingia: kadi za Dashboard</li>
+    <li>Menyu za POS</li>
+    <li>Vigae vya namba (Mwanzo)</li>
+    <li>Chati za Mwanzo</li>
+    <li>Mstari wa shift</li>
+    <li>Simu za meza na oda za wateja</li>
+    <li>Maswali ya kawaida</li>
+  </ol>
+</div>
+
+<h2>1. Baada ya kuingia: kadi za Dashboard</h2>
+<p>Ukiingia (website au app) unaona <b>Karibu, jina lako</b> na kadi zenye namba 01, 02, 03... Kila kadi inaonekana tu kama jukumu (role) lako linairuhusu.</p>
+<table>
+  <tr><th>Kadi</th><th>Inafungua nini</th></tr>
+  <tr><td><b>POS</b></td><td>Kazi ya kila siku ya bar: kufungua bill, kuuza, malipo, stock na ripoti.</td></tr>
+  <tr><td><b>Mauzo ya Wahudumu</b></td><td>Mhudumu anaandika code yake na kuuza kwenye bill zake (angalia mwongozo wa Mauzo ya Wahudumu).</td></tr>
+  <tr><td><b>Oda za Wahudumu</b></td><td>Counter na jikoni wanapokea oda kabla vinywaji/chakula havijatoka.</td></tr>
+  <tr><td><b>Mipangilio</b></td><td>Ofisi kuu: watumiaji, matawi, majukumu, Huduma na Malighafi.</td></tr>
+  <tr><td><b>Admin</b></td><td>Ofisi kuu: ujumbe wa matawi, maelekezo, makosa, malipo.</td></tr>
+</table>
+<p>Bonyeza <span class="btn">Fungua</span> kwenye kadi unayotaka. Kitufe cha kutoka (<b>Toka</b>) kiko juu kulia.</p>
+<div class="tip">Cashier hana ukurasa wa Mwanzo - akiingia POS anapelekwa moja kwa moja kwenye <b>Mauzo</b>. Mtunza store anapelekwa kwenye <b>Store</b>.</div>
+
+<h2>2. Menyu za POS</h2>
+<p>Kwenye website menyu ziko pembeni kushoto. Kwenye app ni vigae (tiles) kwenye skrini ya POS. Kila mtu anaona menyu za jukumu lake tu.</p>
+<table>
+  <tr><th>Menyu (website)</th><th>Kigae (app)</th><th>Kazi yake</th></tr>
+  <tr><td>Nyumbani</td><td>Mwanzo</td><td>Namba za leo na chati (sehemu ya 3 na 4).</td></tr>
+  <tr><td>Watumishi</td><td>Wafanyakazi</td><td>Wahudumu: code, PIN, eneo, QR (mwongozo wa Wahudumu).</td></tr>
+  <tr><td>Huduma</td><td>Huduma</td><td>Orodha ya huduma za tawi na bei zake.</td></tr>
+  <tr><td>Store</td><td>Store</td><td>Stoo ya Bar: stock, kuongeza, kurekebisha, kugawanya, kuhesabu, wasambazaji.</td></tr>
+  <tr><td>Mauzo</td><td>Mauzo</td><td>Kufungua bill, kuongeza, kulipa, historia, malipo ya simu, refund.</td></tr>
+  <tr><td>Ofa na Burudani</td><td>Ofa na Burudani</td><td>Ofa, Happy hour, ofa za wateja, Jack Point, Burudani TV.</td></tr>
+  <tr><td>Ripoti</td><td>Ripoti</td><td>Mapato, matumizi, commission, cash-up, faida.</td></tr>
+  <tr><td>Mipangilio</td><td>Setting</td><td>Mipangilio ya tawi: watumiaji, huduma, commission, maeneo, meza na QR.</td></tr>
+  <tr><td>Ujumbe na Msaada</td><td>Ujumbe na Msaada</td><td>Kutuma ujumbe kwa BaronixTZ na kusoma maelekezo.</td></tr>
+</table>
+<div class="tip">Meneja na cashier wanaona menyu ya Ripoti kwa jina <b>Matumizi &amp; Kufunga Zamu</b> (website) au <b>Matumizi</b> (app).</div>
+<p>Kwenye app, kigae kinaweza kuwa na <b>namba nyekundu</b> - ni vitu vinavyosubiri kazi (mf. bili, store, maoni ya wateja). CEO, meneja na mhasibu ndio wanaziona.</p>
+
+<h2>3. Vigae vya namba (Mwanzo)</h2>
+<p>Fungua <span class="btn">Nyumbani</span> (website) au kigae <span class="btn">Mwanzo</span> (app). Juu kuna jina la tawi lako, kisha namba hizi:</p>
+<table>
+  <tr><th>Kigae</th><th>Maana yake</th></tr>
+  <tr><td><b>Mapato ya leo</b></td><td>Pesa iliyoingia leo (TZS), na mshale juu/chini wenye asilimia <i>ikilinganishwa na jana</i>.</td></tr>
+  <tr><td><b>Bili hazijalipwa</b></td><td>Idadi ya bili zilizo wazi na jumla ya pesa yake. Kigae kinawaka rangi kukiwa na bili zinazosubiri.</td></tr>
+  <tr><td><b>Huduma za leo</b></td><td>Idadi ya huduma (vinywaji, chakula...) zilizouzwa leo.</td></tr>
+  <tr><td><b>Vituo vilivyo wazi</b></td><td>Vituo vilivyo wazi kati ya vyote, mf. 2 / 3.</td></tr>
+</table>
+<div class="tip">Vigae hivi ni vya kusoma tu. Kufanya kazi kwenye bili, nenda <b>Mauzo</b>; kuona stock, nenda <b>Store</b>.</div>
+
+<h2>4. Chati za Mwanzo</h2>
+<p>Chini ya vigae kuna chati. Zinaonekana kwa wenye kuruhusiwa kuona pesa (CEO, meneja na ofisi kuu).</p>
+<ul>
+  <li><b>Mapato, siku 30 zilizopita</b> - mstari wa mapato kila siku. Website: peleka kipanya juu ya siku kuona tarehe na kiasi.</li>
+  <li><b>Mapato kwa huduma</b> (mwezi huu) - huduma zilizoleta pesa nyingi; zilizobaki zinajumlishwa kama <i>Nyingine</i>.</li>
+  <li><b>Pesa inamfikia nani</b> (mwezi huu) - duara: Wafanyakazi, Mmiliki, na Gharama za uendeshaji.</li>
+  <li><b>Pesa inakwenda wapi</b> (mwezi huu) - mafungu ya commission: Mfanyakazi, Mmiliki, Stock, TRA, Kodi, Umeme, Maji, Matengenezo, Dharura, Mkopo, Mengineyo.</li>
+  <li><b>Stock na manunuzi</b> (wiki hii) - pesa iliyotengwa kwa manunuzi, iliyolipwa, na inayodaiwa, kwa kila bidhaa.</li>
+</ul>
+<p>Ikiwa hakuna mauzo bado, chati inaonyesha <i>Bado hakuna kilichorekodiwa.</i></p>
+
+<h2>5. Mstari wa shift</h2>
+<p>Mstari wa shift uko juu ya ukurasa wa <b>Mauzo</b> (na kwenye Mauzo ya Wahudumu). Unaonyesha hali ya shift yako:</p>
+<table>
+  <tr><th>Hali</th><th>Maana / Fanya nini</th></tr>
+  <tr><td><b>Hakuna shift</b></td><td>Huna shift iliyo wazi. Bonyeza <span class="btn">Fungua shift</span> ili uanze kuuza. Kitufe cha <span class="btn">+ Fungua Bill</span> kimezimwa mpaka shift ifunguliwe.</td></tr>
+  <tr><td><b>Wazi</b></td><td><i>Shift iko wazi tangu saa...</i>. Unaweza kuuza. Ukimaliza kazi bonyeza <span class="btn">Funga shift</span>, kisha <span class="btn">Ndiyo, funga</span>.</td></tr>
+  <tr><td><b>Inasubiri cash-up</b></td><td><i>Shift yako imefungwa</i>. Fanya cash-up kwanza - bonyeza <span class="btn">Nenda Cash-up</span> - kisha ufungue shift mpya.</td></tr>
+</table>
+<div class="warn">Ukishafunga shift huwezi kuuza tena mpaka umefanya cash-up yake na kufungua shift mpya.</div>
+<p>Kama mtu mwingine amefungua shift, mstari unaonyesha <i>Imefunguliwa na (jina) tangu (saa)</i>.</p>
+
+<h2>6. Simu za meza na oda za wateja</h2>
+<p>Juu ya kila ukurasa wa POS, chini kulia, zinatokea kadi za wateja wanaotumia QR ya meza:</p>
+<ul>
+  <li><b>inaita mhudumu</b> / <b>inaomba bill</b> - nenda mezani, kisha bonyeza <span class="btn">Nimeenda</span>.</li>
+  <li><b>imelipa</b> (Nimelipa) - hakiki pesa kwenye simu ya bar, kisha <span class="btn">Thibitisha</span> (au <span class="btn">Nimehakiki</span>) au <span class="btn">Kataa</span> kwa sababu.</li>
+  <li><b>imeagiza</b> - oda ya mteja: bonyeza <span class="btn">Pokea</span>, chagua mhudumu, kisha <span class="btn">Peleka</span>; au <span class="btn">Kataa</span> kwa sababu (mteja ataiona).</li>
+</ul>
+<p>Oda au simu mpya ikija, skrini inaonyesha <b>MTEJA ANAKUHITAJI!</b> na kengele. Bonyeza <span class="btn">GUSA KUZIMA</span>.</p>
+
+<h2>7. Maswali ya kawaida</h2>
+<table>
+  <tr><th>Tatizo</th><th>Fanya hivi</th></tr>
+  <tr><td>Sioni menyu fulani</td><td>Jukumu lako halijaruhusiwa kuiona. Muulize CEO au ofisi kuu (Mipangilio &gt; Screen Access).</td></tr>
+  <tr><td>Mapato ya leo ni 0</td><td>Hakuna bili iliyolipwa leo bado, au tawi limechaguliwa tofauti. Angalia jina la tawi juu.</td></tr>
+  <tr><td>Siwezi kufungua bill</td><td>Shift haijafunguliwa. Bonyeza <b>Fungua shift</b> kwenye mstari wa shift (Mauzo).</td></tr>
+  <tr><td>Chati hazionekani</td><td>Chati zinaonekana kwa wanaoruhusiwa kuona pesa tu (CEO, meneja, ofisi kuu).</td></tr>
+  <tr><td>Nataka kuingia tawi jingine</td><td>Toka, kisha ingia tena na uchague tawi.</td></tr>
+</table>
+
+<p class="foot">BaronixTZ · Mwongozo wa POS Mwanzo · toleo la Desemba 2026 · www.baronixtz.com</p>
+</div>
+</body>
+</html>

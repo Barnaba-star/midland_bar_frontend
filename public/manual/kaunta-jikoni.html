@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mwongozo - Kaunta na Jikoni · BaronixTZ</title>
+<link rel="icon" href="/favicon-b.svg">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap');
+  :root { --ink:#1c1410; --muted:#6f6254; --amber:#e8a020; --amber-d:#b26a00; --line:#e8dcc8; --soft:#fbf6ee; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Inter, system-ui, sans-serif; color:var(--ink); background:#f3ece1; line-height:1.55; }
+  .page { max-width: 820px; margin: 0 auto; background:#fff; padding: 40px 48px 56px; }
+  .bar { position: sticky; top:0; display:flex; gap:10px; justify-content:flex-end; padding:10px 16px; background:var(--ink); z-index:2; }
+  .bar button { font: 800 15px Inter, sans-serif; border:0; border-radius:10px; padding:10px 18px; cursor:pointer; background:var(--amber); color:var(--ink); }
+  .bar a { color:#f3ece1; align-self:center; font-weight:600; text-decoration:none; margin-right:auto; }
+  h1, h2 { font-family: 'Bebas Neue', Impact, sans-serif; font-weight:400; letter-spacing:.5px; margin:0; }
+  h1 { font-size: 56px; line-height:1; }
+  h2 { font-size: 34px; margin-top: 34px; padding-top: 8px; border-top: 3px solid var(--amber); }
+  h3 { font-size: 19px; margin: 18px 0 4px; }
+  .cover { background: var(--ink); color:#f3ece1; border-radius: 18px; padding: 30px 32px; margin-bottom: 26px; }
+  .cover h1 { color: var(--amber); }
+  .cover p { margin: 8px 0 0; color:#d9ccb8; }
+  ol, ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  .tip, .warn { border-radius: 12px; padding: 12px 14px; margin: 12px 0; font-size: 15px; }
+  .tip { background: var(--soft); border-left: 5px solid var(--amber); }
+  .warn { background: #fdecea; border-left: 5px solid #b3261e; }
+  .btn { display:inline-block; font-weight:800; background:var(--amber); color:var(--ink); padding:1px 8px; border-radius:6px; font-size: 14px; white-space:nowrap; }
+  table { width:100%; border-collapse: collapse; margin: 10px 0; font-size: 15px; }
+  td, th { border:1px solid var(--line); padding: 8px 10px; text-align:left; vertical-align: top; }
+  th { background: var(--soft); }
+  .toc { columns: 2; font-size: 15px; }
+  .foot { margin-top: 40px; color: var(--muted); font-size: 13px; text-align:center; }
+  @media (max-width: 640px) { .page { padding: 24px 18px 40px; } h1 { font-size: 44px; } .toc { columns: 1; } }
+  @media print {
+    body { background:#fff; }
+    .bar { display:none; }
+    .page { padding: 0; max-width: none; }
+    h2 { break-before: auto; break-after: avoid; }
+    .tip, .warn, table, li { break-inside: avoid; }
+    .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page { size: A4; margin: 16mm 14mm; }
+  }
+</style>
+</head>
+<body>
+<div class="bar">
+  <a href="/app">&larr; Downloads</a>
+  <button onclick="window.print()">Print / Hifadhi PDF</button>
+</div>
+<div class="page">
+<div class="cover">
+  <h1>Kaunta na Jikoni</h1>
+  <p><b>Mwongozo wa counter, jikoni (mpishi) na msimamizi</b> - BaronixTZ (app na website)</p>
+  <p>Oda za Wahudumu: kupokea au kukataa oda, mabadilisho na marudisho, sauti ya oda mpya, ripoti na kuhesabu store yako.</p>
+</div>
+<div class="toc">
+  <ol>
+    <li>Kufungua Oda za Wahudumu</li>
+    <li>Oda inavyofika</li>
+    <li>Kupokea oda</li>
+    <li>Kukataa oda</li>
+    <li>Mabadilisho na marudisho</li>
+    <li>Sauti na kengele ya oda mpya</li>
+    <li>Oda zilizouzwa bila mtandao</li>
+    <li>Ripoti ya kituo</li>
+    <li>Hesabu store (makabidhiano ya store)</li>
+    <li>Jikoni: kugawanya malighafi</li>
+    <li>Maswali ya kawaida</li>
+  </ol>
+</div>
+
+<h2>1. Kufungua Oda za Wahudumu</h2>
+<ol>
+  <li>Ingia kwa username na neno la siri lako.</li>
+  <li>Counter/jikoni wanaingia moja kwa moja kwenye <b>Oda za Wahudumu</b>. CEO na meneja wanabonyeza kadi <span class="btn">Oda za Wahudumu</span> kwenye Dashboard.</li>
+  <li>Juu unaona idadi ya oda zinazosubiri, na vitufe: sauti, <span class="btn">Ripoti</span>, <span class="btn">Hesabu store</span>, <span class="btn">Kugawanya malighafi</span> (kwa wenye ruhusa), <span class="btn">Bili zangu</span> (kwa wanaouza hapa) na <b>Toka</b>.</li>
+</ol>
+<div class="tip">Kama unashika vituo vingi (mf. counter na jikoni), juu kuna vichupo vya <b>Vituo</b>: <span class="btn">Zote</span> au kituo kimoja na idadi ya oda zake.</div>
+
+<h2>2. Oda inavyofika</h2>
+<ul>
+  <li>Mhudumu akibonyeza <b>Tuma</b> kwenye bill yake, oda inakuja hapa kama tiketi: code ya bill, jina la mhudumu, kituo, saa ilipotumwa na dakika ilizosubiri.</li>
+  <li>Kila mstari: idadi × jina la huduma, <b>Moto</b>/<b>Baridi</b> kama mteja alichagua, na bei.</li>
+  <li>Chini: <b>Jumla</b> ya oda.</li>
+  <li>Hakuna oda? Unaona <i>Hakuna oda inayosubiri</i>.</li>
+</ul>
+<div class="warn">Oda ikiwa bado haijapokelewa, haijaingia kwenye bill wala stock. Bill yenye oda zinazosubiri haiwezi kulipwa.</div>
+
+<h2>3. Kupokea oda</h2>
+<ol>
+  <li>Andaa vitu vya tiketi.</li>
+  <li>Bonyeza <span class="btn">Pokea</span>. Vitu vinaingia kwenye bill ya mhudumu, stock inapungua, na kamisheni inahesabiwa.</li>
+  <li>Mpe mhudumu vinywaji/chakula.</li>
+</ol>
+<div class="tip">Pokea ndipo vinywaji vitoke. Usitoe kitu ambacho hujakipokea kwenye mfumo.</div>
+
+<h2>4. Kukataa oda</h2>
+<ol>
+  <li>Bonyeza <span class="btn">Kataa</span>.</li>
+  <li>Andika <b>Sababu</b> (lazima), mf. <i>kimeisha</i>.</li>
+  <li>Oda inarudi kwa mhudumu na haiingii kwenye bill.</li>
+</ol>
+
+<h2>5. Mabadilisho na marudisho</h2>
+<ul>
+  <li>Tiketi yenye alama <b>Badilisho</b>: <i>Mhudumu anarudisha bidhaa - ipokee, mpe nyingine</i>.</li>
+  <li>Mistari inaandikwa <b>Rudisha</b> (anachorudisha) na <b>Mpe</b> (anachopewa). Maelezo ya mteja yanaonekana chini.</li>
+  <li>Pokea kitu kinachorudishwa, mpe kipya, kisha bonyeza <span class="btn">Pokea badilisho</span>. Bill inabadilika hapo tu.</li>
+  <li>Badilisho lisilokubalika: <span class="btn">Kataa</span> na sababu.</li>
+</ul>
+
+<h2>6. Sauti na kengele ya oda mpya</h2>
+<ul>
+  <li>Kitufe cha spika juu kinawasha/kuzima sauti.</li>
+  <li>Ukiona <i>Sauti imezimwa - bonyeza hapa ili oda mpya zilie</i>, bonyeza ujumbe huo mara moja (browser inahitaji ubonyeze kwanza).</li>
+  <li>Kwenye kompyuta, bonyeza <i>Ruhusu taarifa</i> - kompyuta italia oda mpya hata ukiwa kwenye ukurasa mwingine.</li>
+  <li>Oda za wateja kutoka QR ya meza zinatokea chini kulia na kengele <b>MTEJA ANAKUHITAJI!</b> - bonyeza <span class="btn">GUSA KUZIMA</span>.</li>
+</ul>
+
+<h2>7. Oda zilizouzwa bila mtandao</h2>
+<p>Kama bill iliongezewa vitu wakati hakuna internet, vinakuja kama <b>Zilizouzwa offline - zikague</b>. Hivi viliingia kwenye bill bila wewe kuviona.</p>
+<ol>
+  <li>Angalia kila moja: code ya bill, mhudumu, vitu, saa na jumla.</li>
+  <li>Bonyeza <span class="btn">Nimekagua</span>.</li>
+</ol>
+
+<h2>8. Ripoti ya kituo</h2>
+<p>Bonyeza <span class="btn">Ripoti</span>. Chagua kipindi. Unaona:</p>
+<ul>
+  <li><b>Vilivyotoka (mauzo)</b> - vitu vilivyouzwa na kituo chako.</li>
+  <li><b>Store yako - kilichobaki</b> - kama umekabidhiwa store; idadi kama <i>2 Kreti + 4</i>.</li>
+  <li><b>Kila store: kabidhiwa, uzwa, baki</b> - Kabidhiwa = kilichogawiwa kwa store hiyo; Imeuzwa = kilichouzwa na mtunza store wake; Imebaki = kilichopo mwisho wa kipindi.</li>
+</ul>
+
+<h2>9. Hesabu store (makabidhiano ya store)</h2>
+<ol>
+  <li>Bonyeza <span class="btn">Hesabu store</span>. Mfumo unaonyesha kilichopo kwenye store yako kwa kila bidhaa.</li>
+  <li>Hesabu kwa macho na uandike ulichokiona (kreti na chupa/vipande).</li>
+  <li>Andika maelezo kwa meneja (si lazima).</li>
+  <li>Bonyeza <span class="btn">Tuma makabidhiano</span>.</li>
+</ol>
+<div class="tip">Kutuma hakubadilishi stock. Meneja anaona makabidhiano yako kwenye Ripoti &gt; Makabidhiano ya Store na anaweza kuyathibitisha - hapo ndipo stock inarekebishwa.</div>
+
+<h2>10. Jikoni: kugawanya malighafi</h2>
+<p>Mpishi mwenye ruhusa anaona <span class="btn">Kugawanya malighafi</span>. Hapo anaandika kiasi alichopewa (mf. kilo 3 za nyama) na vipande vilivyotoka (Mshikaki, Portion...). Hatua kamili ziko kwenye mwongozo wa <b>Stoo ya Bar</b>, sehemu ya Kugawanya malighafi.</p>
+
+<h2>11. Maswali ya kawaida</h2>
+<table>
+  <tr><th>Tatizo</th><th>Fanya hivi</th></tr>
+  <tr><td>Oda hazilii</td><td>Bonyeza ujumbe wa sauti juu, washa spika, na ruhusu taarifa kwenye kompyuta.</td></tr>
+  <tr><td>Sioni kitufe cha Pokea</td><td>Login yako haina ruhusa ya kupokea oda. Mwone meneja.</td></tr>
+  <tr><td>Mhudumu anasema oda haijafika</td><td>Hakikisha alibonyeza Tuma kwenye bill. Angalia kichupo Zote.</td></tr>
+  <tr><td>Kitu kimeisha jikoni</td><td>Kataa oda kwa sababu <i>kimeisha</i>, kisha mwambie msimamizi aongeze stock au ugawanye mzigo mpya.</td></tr>
+  <tr><td>Hesabu yangu ina tofauti</td><td>Tuma makabidhiano kama ulivyohesabu - meneja atahakiki na kuthibitisha.</td></tr>
+</table>
+
+<p class="foot">BaronixTZ · Mwongozo wa Kaunta na Jikoni · toleo la Desemba 2026 · www.baronixtz.com</p>
+</div>
+</body>
+</html>

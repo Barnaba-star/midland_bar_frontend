@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miongozo ya BaronixTZ</title>
+<link rel="icon" href="/favicon-b.svg">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap');
+  :root { --ink:#1c1410; --muted:#6f6254; --amber:#e8a020; --amber-d:#b26a00; --line:#e8dcc8; --soft:#fbf6ee; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Inter, system-ui, sans-serif; color:var(--ink); background:#f3ece1; line-height:1.55; }
+  .page { max-width: 820px; margin: 0 auto; background:#fff; padding: 40px 48px 56px; }
+  .bar { position: sticky; top:0; display:flex; gap:10px; justify-content:flex-end; padding:10px 16px; background:var(--ink); z-index:2; }
+  .bar button { font: 800 15px Inter, sans-serif; border:0; border-radius:10px; padding:10px 18px; cursor:pointer; background:var(--amber); color:var(--ink); }
+  .bar a { color:#f3ece1; align-self:center; font-weight:600; text-decoration:none; margin-right:auto; }
+  h1, h2 { font-family: 'Bebas Neue', Impact, sans-serif; font-weight:400; letter-spacing:.5px; margin:0; }
+  h1 { font-size: 56px; line-height:1; }
+  h2 { font-size: 34px; margin-top: 34px; padding-top: 8px; border-top: 3px solid var(--amber); }
+  h3 { font-size: 19px; margin: 18px 0 4px; }
+  .cover { background: var(--ink); color:#f3ece1; border-radius: 18px; padding: 30px 32px; margin-bottom: 26px; }
+  .cover h1 { color: var(--amber); }
+  .cover p { margin: 8px 0 0; color:#d9ccb8; }
+  ol, ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  .tip, .warn { border-radius: 12px; padding: 12px 14px; margin: 12px 0; font-size: 15px; }
+  .tip { background: var(--soft); border-left: 5px solid var(--amber); }
+  .warn { background: #fdecea; border-left: 5px solid #b3261e; }
+  .btn { display:inline-block; font-weight:800; background:var(--amber); color:var(--ink); padding:1px 8px; border-radius:6px; font-size: 14px; white-space:nowrap; }
+  table { width:100%; border-collapse: collapse; margin: 10px 0; font-size: 15px; }
+  td, th { border:1px solid var(--line); padding: 8px 10px; text-align:left; vertical-align: top; }
+  th { background: var(--soft); }
+  .toc { columns: 2; font-size: 15px; }
+  .foot { margin-top: 40px; color: var(--muted); font-size: 13px; text-align:center; }
+  @media (max-width: 640px) { .page { padding: 24px 18px 40px; } h1 { font-size: 44px; } .toc { columns: 1; } }
+  @media print {
+    body { background:#fff; }
+    .bar { display:none; }
+    .page { padding: 0; max-width: none; }
+    h2 { break-before: auto; break-after: avoid; }
+    .tip, .warn, table, li { break-inside: avoid; }
+    .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page { size: A4; margin: 16mm 14mm; }
+  }
+  .cards { display:grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap:14px; margin: 18px 0; }
+  .card { display:block; text-decoration:none; color:var(--ink); background:var(--soft); border:1px solid var(--line); border-left:5px solid var(--amber); border-radius:14px; padding:14px 16px; }
+  .card:hover { border-color: var(--amber); }
+  .card b { display:block; font-family:'Bebas Neue', Impact, sans-serif; font-weight:400; font-size:26px; letter-spacing:.5px; color:var(--amber-d); }
+  .card span { display:block; font-size:14px; color:var(--muted); margin-top:4px; }
+  .card i { display:block; font-style:normal; font-size:13px; font-weight:600; margin-top:8px; }
+  @media print { .card { break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<div class="bar">
+  <a href="/app">&larr; Downloads</a>
+  <button onclick="window.print()">Print / Hifadhi PDF</button>
+</div>
+<div class="page">
+
+<div class="cover">
+  <h1>Miongozo ya BaronixTZ</h1>
+  <p><b>Miongozo yote ya mfumo</b> - BaronixTZ (app na website)</p>
+  <p>Chagua mwongozo wa dirisha unalotumia. Kila mwongozo unaweza kuchapishwa au kuhifadhiwa kama PDF kwa kitufe cha "Print / Hifadhi PDF" juu.</p>
+</div>
+
+<div class="cards">
+  <a class="card" href="/manual/pos-mwanzo.html"><b>POS Mwanzo</b><span>Dashboard, menyu za POS, namba za leo, chati na mstari wa shift.</span><i>Kwa: CEO, meneja</i></a>
+  <a class="card" href="/manual/mauzo.html"><b>Mauzo</b><span>Kufungua bill, eneo, kuongeza, kulipa, malipo ya simu, risiti, refund, punguzo, bila mtandao.</span><i>Kwa: Cashier, meneja</i></a>
+  <a class="card" href="/manual/mauzo-ya-wahudumu.html"><b>Mauzo ya Wahudumu</b><span>Code na PIN, zamu, bill zako, oda, makabidhiano na kamisheni yako.</span><i>Kwa: Wahudumu</i></a>
+  <a class="card" href="/manual/kaunta-jikoni.html"><b>Kaunta na Jikoni</b><span>Kupokea na kukataa oda, mabadilisho, sauti, ripoti na hesabu ya store.</span><i>Kwa: Counter, mpishi</i></a>
+  <a class="card" href="/manual/stoo.html"><b>Stoo ya Bar</b><span>Stock, Ongeza Stock, Rekebisha, Gawa kwa store, kugawanya malighafi, hesabu, wasambazaji.</span><i>Kwa: Mtunza store, mpishi, meneja</i></a>
+  <a class="card" href="/manual/huduma.html"><b>Huduma za Tawi</b><span>Huduma za mfumo au Andika mwenyewe, vipimo na bei za Kawaida/VIP.</span><i>Kwa: CEO, meneja</i></a>
+  <a class="card" href="/manual/setting-pos.html"><b>Setting ya POS</b><span>Watumiaji, Huduma, Commission, maeneo, store, Meza &amp; QR, TRA na kanuni.</span><i>Kwa: CEO, meneja</i></a>
+  <a class="card" href="/manual/wahudumu.html"><b>Wahudumu</b><span>Kusajili wahudumu, code, PIN, QR, eneo, upungufu na kulipa kamisheni.</span><i>Kwa: CEO, meneja</i></a>
+  <a class="card" href="/manual/ripoti.html"><b>Ripoti</b><span>Kila ripoti, vipindi, cash-up, idhini ya CEO na kuchapisha.</span><i>Kwa: CEO, meneja, mhasibu, cashier</i></a>
+  <a class="card" href="/manual/ofa-burudani.html"><b>Ofa na Burudani</b><span>Ofa, Happy hour, ofa za wateja, Jack Point, Burudani TV na Chemsha Bongo.</span><i>Kwa: CEO, meneja</i></a>
+  <a class="card" href="/manual/mipangilio.html"><b>Mipangilio ya Jumla</b><span>Majukumu, Screen Access, matawi, watumiaji, Huduma na Malighafi, Hifadhi.</span><i>Kwa: Ofisi kuu</i></a>
+  <a class="card" href="/manual/admin.html"><b>Admin</b><span>Ujumbe wa matawi, maelekezo, makosa, matawi yanayoisha, malipo, payroll.</span><i>Kwa: Ofisi kuu</i></a>
+</div>
+
+<div class="tip">Kwenye app ya BaronixTZ, alama ya kitabu juu ya skrini inafungua mwongozo wa dirisha hilo moja kwa moja.</div>
+
+<p class="foot">BaronixTZ · Miongozo ya BaronixTZ · toleo la Desemba 2026 · www.baronixtz.com</p>
+</div>
+</body>
+</html>

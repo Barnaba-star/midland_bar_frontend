@@ -32,6 +32,17 @@
   th { background: var(--soft); }
   .toc { columns: 2; font-size: 15px; }
   .foot { margin-top: 40px; color: var(--muted); font-size: 13px; text-align:center; }
+
+  /* Picha za skrini zenye mishale / namba (2026-12-07) */
+  figure.shot { margin: 14px 0 20px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--soft); break-inside: avoid; }
+  figure.shot img { display: block; width: 100%; height: auto; }
+  figure.shot.phone { max-width: 340px; margin-left: auto; margin-right: auto; }
+  figure.shot figcaption { padding: 10px 14px 12px; font-size: 14px; border-top: 1px solid var(--line); background: #fff; }
+  figure.shot figcaption b { display: block; margin-bottom: 4px; }
+  figure.shot ol.co { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 14px; }
+  figure.shot ol.co li { margin: 0; display: flex; gap: 7px; align-items: baseline; }
+  figure.shot ol.co i { font-style: normal; flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #e0262f; color: #fff; font-size: 12px; font-weight: 800; }
+  @media print { figure.shot { -webkit-print-color-adjust: exact; print-color-adjust: exact; } figure.shot ol.co i { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
   @media (max-width: 640px) { .page { padding: 24px 18px 40px; } h1 { font-size: 44px; } .toc { columns: 1; } }
   @media print {
     body { background:#fff; }
@@ -77,6 +88,7 @@
   <li>Counter/jikoni wanaingia moja kwa moja kwenye <b>Oda za Wahudumu</b>. CEO na meneja wanabonyeza kadi <span class="btn">Oda za Wahudumu</span> kwenye Dashboard.</li>
   <li>Juu unaona idadi ya oda zinazosubiri, na vitufe: sauti, <span class="btn">Ripoti</span>, <span class="btn">Hesabu store</span>, <span class="btn">Kugawanya malighafi</span> (kwa wenye ruhusa), <span class="btn">Bili zangu</span> (kwa wanaouza hapa) na <b>Toka</b>.</li>
 </ol>
+<figure class="shot"><img src="img/kaunta-oda.jpg" alt="Oda za Wahudumu (counter / jikoni)" loading="lazy"><figcaption><b>Oda za Wahudumu (counter / jikoni)</b><ol class="co"><li><i>1</i>Washa sauti</li><li><i>2</i>Ruhusu taarifa</li><li><i>3</i>Ripoti ya kituo</li><li><i>4</i>Hesabu store</li></ol></figcaption></figure>
 <div class="tip">Kama unashika vituo vingi (mf. counter na jikoni), juu kuna vichupo vya <b>Vituo</b>: <span class="btn">Zote</span> au kituo kimoja na idadi ya oda zake.</div>
 
 <h2>2. Oda inavyofika</h2>
@@ -85,6 +97,7 @@
   <li>Kila mstari: idadi × jina la huduma, <b>Moto</b>/<b>Baridi</b> kama mteja alichagua, na bei.</li>
   <li>Chini: <b>Jumla</b> ya oda.</li>
   <li>Hakuna oda? Unaona <i>Hakuna oda inayosubiri</i>.</li>
+  <li>Mhudumu akichagua counter / store (mf. <b>Counter VIP</b>), tiketi ina alama ya bluu yenye jina la store. Oda hiyo inaonekana kwa aliyekabidhiwa store hiyo tu (Setting &gt; Watumiaji &gt; Kabidhi store). Meneja na CEO wanaona zote; store isiyo na mtunza inaonekana kwa counter zote.</li>
 </ul>
 <div class="warn">Oda ikiwa bado haijapokelewa, haijaingia kwenye bill wala stock. Bill yenye oda zinazosubiri haiwezi kulipwa.</div>
 

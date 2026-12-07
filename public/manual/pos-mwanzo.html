@@ -32,6 +32,17 @@
   th { background: var(--soft); }
   .toc { columns: 2; font-size: 15px; }
   .foot { margin-top: 40px; color: var(--muted); font-size: 13px; text-align:center; }
+
+  /* Picha za skrini zenye mishale / namba (2026-12-07) */
+  figure.shot { margin: 14px 0 20px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--soft); break-inside: avoid; }
+  figure.shot img { display: block; width: 100%; height: auto; }
+  figure.shot.phone { max-width: 340px; margin-left: auto; margin-right: auto; }
+  figure.shot figcaption { padding: 10px 14px 12px; font-size: 14px; border-top: 1px solid var(--line); background: #fff; }
+  figure.shot figcaption b { display: block; margin-bottom: 4px; }
+  figure.shot ol.co { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 14px; }
+  figure.shot ol.co li { margin: 0; display: flex; gap: 7px; align-items: baseline; }
+  figure.shot ol.co i { font-style: normal; flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #e0262f; color: #fff; font-size: 12px; font-weight: 800; }
+  @media print { figure.shot { -webkit-print-color-adjust: exact; print-color-adjust: exact; } figure.shot ol.co i { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
   @media (max-width: 640px) { .page { padding: 24px 18px 40px; } h1 { font-size: 44px; } .toc { columns: 1; } }
   @media print {
     body { background:#fff; }
@@ -69,6 +80,7 @@
 
 <h2>1. Baada ya kuingia: kadi za Dashboard</h2>
 <p>Ukiingia (website au app) unaona <b>Karibu, jina lako</b> na kadi zenye namba 01, 02, 03... Kila kadi inaonekana tu kama jukumu (role) lako linairuhusu.</p>
+<figure class="shot"><img src="img/mwanzo-dashboard.jpg" alt="Dashboard baada ya kuingia" loading="lazy"><figcaption><b>Dashboard baada ya kuingia</b><ol class="co"><li><i>1</i>Kazi ya kila siku</li><li><i>2</i>Wahudumu wanauza hapa</li><li><i>3</i>Counter / jikoni</li><li><i>4</i>Mwongozo</li></ol></figcaption></figure>
 <table>
   <tr><th>Kadi</th><th>Inafungua nini</th></tr>
   <tr><td><b>POS</b></td><td>Kazi ya kila siku ya bar: kufungua bill, kuuza, malipo, stock na ripoti.</td></tr>
@@ -82,6 +94,7 @@
 
 <h2>2. Menyu za POS</h2>
 <p>Kwenye website menyu ziko pembeni kushoto. Kwenye app ni vigae (tiles) kwenye skrini ya POS. Kila mtu anaona menyu za jukumu lake tu.</p>
+<figure class="shot"><img src="img/mwanzo-pos.jpg" alt="POS: menyu, vigae na Mwongozo" loading="lazy"><figcaption><b>POS: menyu, vigae na Mwongozo</b><ol class="co"><li><i>1</i>Menyu za POS</li><li><i>2</i>Vigae vya leo</li><li><i>3</i>Bili zilizo wazi</li><li><i>4</i>Mwongozo wa dirisha hili</li><li><i>5</i>Tawi lako</li></ol></figcaption></figure>
 <table>
   <tr><th>Menyu (website)</th><th>Kigae (app)</th><th>Kazi yake</th></tr>
   <tr><td>Nyumbani</td><td>Mwanzo</td><td>Namba za leo na chati (sehemu ya 3 na 4).</td></tr>

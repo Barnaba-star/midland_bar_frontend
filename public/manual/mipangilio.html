@@ -32,6 +32,17 @@
   th { background: var(--soft); }
   .toc { columns: 2; font-size: 15px; }
   .foot { margin-top: 40px; color: var(--muted); font-size: 13px; text-align:center; }
+
+  /* Picha za skrini zenye mishale / namba (2026-12-07) */
+  figure.shot { margin: 14px 0 20px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--soft); break-inside: avoid; }
+  figure.shot img { display: block; width: 100%; height: auto; }
+  figure.shot.phone { max-width: 340px; margin-left: auto; margin-right: auto; }
+  figure.shot figcaption { padding: 10px 14px 12px; font-size: 14px; border-top: 1px solid var(--line); background: #fff; }
+  figure.shot figcaption b { display: block; margin-bottom: 4px; }
+  figure.shot ol.co { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 14px; }
+  figure.shot ol.co li { margin: 0; display: flex; gap: 7px; align-items: baseline; }
+  figure.shot ol.co i { font-style: normal; flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #e0262f; color: #fff; font-size: 12px; font-weight: 800; }
+  @media print { figure.shot { -webkit-print-color-adjust: exact; print-color-adjust: exact; } figure.shot ol.co i { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
   @media (max-width: 640px) { .page { padding: 24px 18px 40px; } h1 { font-size: 44px; } .toc { columns: 1; } }
   @media print {
     body { background:#fff; }
@@ -77,6 +88,7 @@
 
 <h2>1. Kufungua Mipangilio</h2>
 <p>Kwenye Dashboard bonyeza kadi <span class="btn">Mipangilio</span>. Vichupo ni: <b>Jukumu, Tawi, Watumiaji, Huduma na Malighafi, Kamisheni, Screen Access, Ruhusa, Mipangilio, Hifadhi</b>. Kila mtu anaona vile jukumu lake linaruhusu.</p>
+<figure class="shot"><img src="img/mip-menyu.jpg" alt="Menyu ya Mipangilio (ofisi kuu)" loading="lazy"><figcaption><b>Menyu ya Mipangilio (ofisi kuu)</b><ol class="co"><li><i>1</i>Jukumu - roles na ruhusa zake</li><li><i>2</i>Tawi - matawi, plan, kuzuia</li><li><i>3</i>Watumiaji - akaunti za watu</li><li><i>4</i>Huduma na Malighafi - Kipimo, Malighafi, Kundi, Huduma, Mapishi</li><li><i>5</i>Kamisheni - mgawanyo wa ofisi kuu</li><li><i>6</i>Screen Access - menyu/vitufe kwa kila jukumu</li><li><i>7</i>Mipangilio ya mfumo (ROOT)</li><li><i>8</i>Hifadhi na utunzaji wa data (ROOT)</li><li><i>9</i>Ongeza jukumu jipya</li><li><i>10</i>Hariri jukumu</li></ol></figcaption></figure>
 <div class="tip">Mipangilio inahusu matawi yote. Mipangilio ya tawi moja iko POS &gt; Setting.</div>
 <div class="warn">Screen Access, Ruhusa, Mipangilio (ya mfumo) na Hifadhi ni za ROOT peke yake, isipokuwa ROOT akiwaruhusu wengine.</div>
 

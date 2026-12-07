@@ -32,6 +32,17 @@
   th { background: var(--soft); }
   .toc { columns: 2; font-size: 15px; }
   .foot { margin-top: 40px; color: var(--muted); font-size: 13px; text-align:center; }
+
+  /* Picha za skrini zenye mishale / namba (2026-12-07) */
+  figure.shot { margin: 14px 0 20px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--soft); break-inside: avoid; }
+  figure.shot img { display: block; width: 100%; height: auto; }
+  figure.shot.phone { max-width: 340px; margin-left: auto; margin-right: auto; }
+  figure.shot figcaption { padding: 10px 14px 12px; font-size: 14px; border-top: 1px solid var(--line); background: #fff; }
+  figure.shot figcaption b { display: block; margin-bottom: 4px; }
+  figure.shot ol.co { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 14px; }
+  figure.shot ol.co li { margin: 0; display: flex; gap: 7px; align-items: baseline; }
+  figure.shot ol.co i { font-style: normal; flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #e0262f; color: #fff; font-size: 12px; font-weight: 800; }
+  @media print { figure.shot { -webkit-print-color-adjust: exact; print-color-adjust: exact; } figure.shot ol.co i { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
   @media (max-width: 640px) { .page { padding: 24px 18px 40px; } h1 { font-size: 44px; } .toc { columns: 1; } }
   @media print {
     body { background:#fff; }
@@ -83,6 +94,7 @@
   <li>Andika <b>code yako</b> (tarakimu 4). Code haionekani kwa wengine.</li>
   <li>Kwenye simu iliyosajiliwa unaweza kuingia moja kwa moja kwa <b>code + PIN</b> yako.</li>
 </ol>
+<figure class="shot phone"><img src="img/wh-code.jpg" alt="Andika code yako" loading="lazy"><figcaption><b>Andika code yako</b><ol class="co"><li><i>1</i>Code yako (tarakimu 4)</li><li><i>2</i>Fungua</li></ol></figcaption></figure>
 <div class="tip">Code yako ni yako peke yako. Usimpe mtu - mauzo yote ya bill zako yanaingia kwenye kamisheni yako.</div>
 
 <h2>2. Kuanza zamu</h2>
@@ -91,6 +103,7 @@
   <li>Bila kuanza zamu huwezi kuona <b>bill zangu</b> wala kufungua bill mpya.</li>
   <li>Ukishaanza zamu, jina na picha yako vinaonekana kwa wateja wanaoscan QR ya meza.</li>
 </ol>
+<figure class="shot phone"><img src="img/wh-nyumbani.jpg" alt="Skrini yako baada ya kuingia" loading="lazy"><figcaption><b>Skrini yako baada ya kuingia</b><ol class="co"><li><i>1</i>Zamu: anza / maliza</li><li><i>2</i>Ondoka</li><li><i>3</i>Tafuta kinywaji</li><li><i>4</i>Bili zako</li><li><i>5</i>Bill mpya</li><li><i>6</i>Makabidhiano</li><li><i>7</i>Kamisheni</li></ol></figcaption></figure>
 
 <h2>3. Kufungua bill</h2>
 <ol>
@@ -99,15 +112,19 @@
   <li>Bill inapata code ya herufi za jina lako na namba, mf. <b>JM-1</b>.</li>
   <li>Unaweza kuandika <b>jina la mteja</b> kwenye bill ili usichanganye bill nyingi.</li>
 </ol>
+<figure class="shot phone"><img src="img/wh-bill.jpg" alt="Bill uliyochagua" loading="lazy"><figcaption><b>Bill uliyochagua</b><ol class="co"><li><i>1</i>Bodaboda</li><li><i>2</i>Ongeza huduma</li><li><i>3</i>Njia ya malipo</li><li><i>4</i>QR ya bill</li><li><i>5</i>Hamisha</li></ol></figcaption></figure>
 <div class="tip">Mteja akihama eneo (mf. kutoka Kawaida kwenda VIP), badilisha eneo kwenye bill - bei za vitu vipya zinafuata eneo jipya.</div>
 
 <h2>4. Kuongeza huduma na kutuma oda</h2>
 <ol>
   <li>Kwenye bill, bonyeza <span class="btn">Ongeza Huduma</span> au <b>Tafuta kinywaji</b>.</li>
   <li>Chagua huduma na idadi. Chakula kinauzwa kwa vipimo vyake (mf. Nyama Portion, Nyama Mshikaki).</li>
+  <li>Kama bar ina counter / store zaidi ya moja, utaulizwa <b>Kutoka counter gani?</b> - kila store inaonyesha ngapi zipo. Chagua unakochukua; oda itaonekana kwa mtunza store huyo tu (na itaandikwa jina la store kwenye tiketi).</li>
   <li>Bonyeza <span class="btn">Tuma</span> - oda inaenda counter au jikoni kulingana na huduma.</li>
   <li>Hali ya kila kitu inaonekana kwenye bill: <i>Haijatumwa bado</i>, <i>Imetumwa - inasubiri kupokelewa</i>, au imepokelewa.</li>
 </ol>
+<figure class="shot phone"><img src="img/wh-ongeza.jpg" alt="Ongeza huduma" loading="lazy"><figcaption><b>Ongeza huduma</b><ol class="co"><li><i>1</i>Baridi au moto</li><li><i>2</i>Ngapi?</li><li><i>3</i>Ongeza</li></ol></figcaption></figure>
+<figure class="shot phone"><img src="img/wh-counter.jpg" alt="Kutoka counter gani?" loading="lazy"><figcaption><b>Kutoka counter gani?</b><ol class="co"><li><i>1</i>Chagua counter / store</li></ol></figcaption></figure>
 <div class="warn">Kitu kikiisha store (mf. portion zote zimeuzwa), mfumo hautakubali kukiuza mpaka stock iongezwe au jikoni wagawanye mzigo mpya.</div>
 
 <h2>5. Kurudisha au kubadilisha</h2>
@@ -153,6 +170,7 @@
   <li>Mpaka cashier abonyeze <b>Nimepokea</b>, bill zako zimefungwa - huwezi kuongeza wala kubadilisha. Ukikosea, bonyeza <b>Rudisha makabidhiano</b>.</li>
   <li>Ukikabidhi pungufu, cashier anarekodi <b>upungufu</b> - unakatwa kwenye kamisheni yako.</li>
 </ol>
+<div class="tip">Bili tupu (hazina kitu chochote) zinafutwa zenyewe ukituma makabidhiano, cashier akipokea, na ukibonyeza <b>Namaliza zamu</b> - kwa hiyo <b>Chagua bill</b> inabaki safi.</div>
 
 <h2>11. Kamisheni yangu na Jack Point</h2>
 <ul>
@@ -165,6 +183,7 @@
 <ol>
   <li>Hakikisha bill zako zote zimelipwa au zimehamishwa, na makabidhiano yamepokelewa.</li>
   <li>Bonyeza <span class="btn">Namaliza zamu</span>. Bill zako zinafichwa mpaka uanze zamu tena.</li>
+  <li>Unaondoka kwenye simu au kompyuta hii? Bonyeza <span class="btn">Ondoka</span> juu kulia. Oda ulizoandika zinatumwa kwanza; mwenzako anaingia kwa code na PIN yake.</li>
 </ol>
 
 <h2>13. Mipangilio yako</h2>

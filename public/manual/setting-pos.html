@@ -32,6 +32,17 @@
   th { background: var(--soft); }
   .toc { columns: 2; font-size: 15px; }
   .foot { margin-top: 40px; color: var(--muted); font-size: 13px; text-align:center; }
+
+  /* Picha za skrini zenye mishale / namba (2026-12-07) */
+  figure.shot { margin: 14px 0 20px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--soft); break-inside: avoid; }
+  figure.shot img { display: block; width: 100%; height: auto; }
+  figure.shot.phone { max-width: 340px; margin-left: auto; margin-right: auto; }
+  figure.shot figcaption { padding: 10px 14px 12px; font-size: 14px; border-top: 1px solid var(--line); background: #fff; }
+  figure.shot figcaption b { display: block; margin-bottom: 4px; }
+  figure.shot ol.co { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 14px; }
+  figure.shot ol.co li { margin: 0; display: flex; gap: 7px; align-items: baseline; }
+  figure.shot ol.co i { font-style: normal; flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #e0262f; color: #fff; font-size: 12px; font-weight: 800; }
+  @media print { figure.shot { -webkit-print-color-adjust: exact; print-color-adjust: exact; } figure.shot ol.co i { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
   @media (max-width: 640px) { .page { padding: 24px 18px 40px; } h1 { font-size: 44px; } .toc { columns: 1; } }
   @media print {
     body { background:#fff; }
@@ -73,6 +84,7 @@
 
 <h2>1. Kufungua Setting</h2>
 <p>Website: menyu <span class="btn">Mipangilio</span> kwenye POS. App: kigae <span class="btn">Setting</span>.</p>
+<figure class="shot"><img src="img/setting-vichupo.jpg" alt="Setting: vichupo na vitufe" loading="lazy"><figcaption><b>Setting: vichupo na vitufe</b><ol class="co"><li><i>1</i>Watumiaji</li><li><i>2</i>Huduma na bei</li><li><i>3</i>Kamisheni</li><li><i>4</i>Zaidi</li><li><i>5</i>Ongeza huduma</li><li><i>6</i>Hariri bei</li></ol></figcaption></figure>
 <p>Vichupo vitatu viko wazi: <b>Watumiaji</b>, <b>Huduma</b>, <b>Kamisheni</b> (app: Commission). Vingine viko chini ya <span class="btn">Zaidi</span>.</p>
 <div class="tip">Hii ni Setting ya tawi lako tu. Mipangilio ya matawi yote ni <b>Mipangilio ya jumla</b> (ofisi kuu).</div>
 
@@ -82,7 +94,7 @@
   <li><span class="btn">Ongeza Mtumiaji</span> - ongeza mtumiaji kwenye tawi hili.</li>
   <li><span class="btn">Weka role</span> - chagua role anazoshikilia.</li>
   <li><span class="btn">Ondoa ufikiaji</span> / <span class="btn">Rudisha ufikiaji</span> - mzuie asiingie, au mruhusu tena. Aliyezuiwa anaandikwa <i>Hana ufikiaji</i>.</li>
-  <li><span class="btn">Kabidhi store</span> - tiki store anazoshika (anaweza kuwa na zaidi ya moja). Anauza kutoka store zake tu.</li>
+  <li><span class="btn">Kabidhi store</span> - tiki store anazoshika (anaweza kuwa na zaidi ya moja). Anauza kutoka store zake tu, na anaona oda ambazo wahudumu wameelekeza kwenye store yake (<b>Kutoka counter gani?</b>).</li>
 </ul>
 <div class="tip">Kila akaunti mpya inabadilisha neno la siri mara ya kwanza inapoingia.</div>
 
@@ -91,6 +103,7 @@
 
 <h2>4. Kamisheni (Commission)</h2>
 <p>Kila mauzo yanagawanywa kwenye mafungu 11 kwa asilimia: <b>Mhudumu, Mmiliki, TRA, Matengenezo, Dharura, Mkopo, Kodi, Luku, Maji, Manunuzi, Mengineyo</b>.</p>
+<figure class="shot"><img src="img/setting-kamisheni.jpg" alt="Kamisheni ya kila huduma" loading="lazy"><figcaption><b>Kamisheni ya kila huduma</b><ol class="co"><li><i>1</i>Ambazo bado</li><li><i>2</i>Weka mgawanyo</li><li><i>3</i>Badilisha</li></ol></figcaption></figure>
 <ol>
   <li>Fungua kichupo <span class="btn">Kamisheni</span>. Tafuta huduma.</li>
   <li>Huduma isiyo na commission inaandikwa <i>Haijawekwa</i> - bonyeza <span class="btn">Weka</span>. Iliyowekwa: <span class="btn">Hariri</span> au <span class="btn">Futa</span>.</li>
@@ -103,6 +116,7 @@
 
 <h2>5. Zaidi: Matumizi ya Mengineyo</h2>
 <p>CEO tu. Fungu la Mengineyo linagawanywa kwenye vitu unavyoweka (mf. Internet ofisini).</p>
+<figure class="shot"><img src="img/setting-zaidi.jpg" alt="Menyu ya Zaidi" loading="lazy"><figcaption><b>Menyu ya Zaidi</b><ol class="co"><li><i>1</i>Matumizi</li><li><i>2</i>TRA na kanuni</li><li><i>3</i>VIP / Garden</li><li><i>4</i>Store za mizigo</li><li><i>5</i>QR za meza</li><li><i>6</i>TV</li></ol></figcaption></figure>
 <ol>
   <li><span class="btn">Ongeza kitu</span>: jina na sehemu yake ya Mengineyo. Au tumia <i>Ongeza haraka</i>.</li>
   <li>Hifadhi. Unaanza kutumika kwa mauzo yajayo.</li>

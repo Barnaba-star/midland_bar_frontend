@@ -32,6 +32,17 @@
   th { background: var(--soft); }
   .toc { columns: 2; font-size: 15px; }
   .foot { margin-top: 40px; color: var(--muted); font-size: 13px; text-align:center; }
+
+  /* Picha za skrini zenye mishale / namba (2026-12-07) */
+  figure.shot { margin: 14px 0 20px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--soft); break-inside: avoid; }
+  figure.shot img { display: block; width: 100%; height: auto; }
+  figure.shot.phone { max-width: 340px; margin-left: auto; margin-right: auto; }
+  figure.shot figcaption { padding: 10px 14px 12px; font-size: 14px; border-top: 1px solid var(--line); background: #fff; }
+  figure.shot figcaption b { display: block; margin-bottom: 4px; }
+  figure.shot ol.co { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 14px; }
+  figure.shot ol.co li { margin: 0; display: flex; gap: 7px; align-items: baseline; }
+  figure.shot ol.co i { font-style: normal; flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #e0262f; color: #fff; font-size: 12px; font-weight: 800; }
+  @media print { figure.shot { -webkit-print-color-adjust: exact; print-color-adjust: exact; } figure.shot ol.co i { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
   @media (max-width: 640px) { .page { padding: 24px 18px 40px; } h1 { font-size: 44px; } .toc { columns: 1; } }
   @media print {
     body { background:#fff; }
@@ -69,6 +80,7 @@
 
 <h2>1. Kufungua Ofa na Burudani</h2>
 <p>Website: menyu <span class="btn">Ofa na Burudani</span>. App: kigae <span class="btn">Ofa na Burudani</span>. Kuna vichupo vitatu: <b>Ofa na Happy hour</b>, <b>Jack Point</b>, <b>Burudani TV</b>.</p>
+<figure class="shot"><img src="img/ofa-vichupo.jpg" alt="Ofa na Burudani" loading="lazy"><figcaption><b>Ofa na Burudani</b><ol class="co"><li><i>1</i>Ofa</li><li><i>2</i>Jack Point</li><li><i>3</i>TV</li><li><i>4</i>Ofa ya wateja wa kudumu</li><li><i>5</i>Ongeza ofa / happy hour</li></ol></figcaption></figure>
 
 <h2>2. Ofa na Happy hour</h2>
 <ol>
@@ -101,6 +113,7 @@
 
 <h2>4. Jack Point (mchezo wa wahudumu)</h2>
 <p>Commission ya mhudumu ikifikia lengo kila siku, wiki au mwezi, mara kadhaa mfululizo, anashinda zawadi.</p>
+<figure class="shot"><img src="img/ofa-jack.jpg" alt="Jack Point" loading="lazy"><figcaption><b>Jack Point</b></figcaption></figure>
 <ol>
   <li><span class="btn">Jack Point mpya</span>: jina (mf. <i>Wiki nne za moto</i>), maelezo, <b>Kipindi</b>, <b>Lengo (Tshs)</b>, <b>Mfululizo</b>.</li>
   <li>Zawadi: <b>Bonus ya pesa</b>, <b>Siku za mapumziko zenye malipo</b>, au <b>Zawadi nyingine</b> (mf. kreti ya soda).</li>
@@ -116,6 +129,7 @@
   <li>Andika <b>Ujumbe unaopita chini ya TV</b> (mf. ofa ya leo), <span class="btn">Hifadhi</span>.</li>
   <li>TV inaonyesha ofa zinazoendelea, ujumbe huu, na Chemsha Bongo ikiendelea.</li>
 </ol>
+<figure class="shot"><img src="img/ofa-tv.jpg" alt="Burudani TV na Chemsha Bongo" loading="lazy"><figcaption><b>Burudani TV na Chemsha Bongo</b></figcaption></figure>
 <div class="warn"><span class="btn">Link mpya</span> inatengeneza link mpya - ya zamani inaacha kufanya kazi. Weka link mpya kwenye TV.</div>
 
 <h2>6. Chemsha Bongo</h2>

@@ -32,6 +32,17 @@
   th { background: var(--soft); }
   .toc { columns: 2; font-size: 15px; }
   .foot { margin-top: 40px; color: var(--muted); font-size: 13px; text-align:center; }
+
+  /* Picha za skrini zenye mishale / namba (2026-12-07) */
+  figure.shot { margin: 14px 0 20px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--soft); break-inside: avoid; }
+  figure.shot img { display: block; width: 100%; height: auto; }
+  figure.shot.phone { max-width: 340px; margin-left: auto; margin-right: auto; }
+  figure.shot figcaption { padding: 10px 14px 12px; font-size: 14px; border-top: 1px solid var(--line); background: #fff; }
+  figure.shot figcaption b { display: block; margin-bottom: 4px; }
+  figure.shot ol.co { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 14px; }
+  figure.shot ol.co li { margin: 0; display: flex; gap: 7px; align-items: baseline; }
+  figure.shot ol.co i { font-style: normal; flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #e0262f; color: #fff; font-size: 12px; font-weight: 800; }
+  @media print { figure.shot { -webkit-print-color-adjust: exact; print-color-adjust: exact; } figure.shot ol.co i { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
   @media (max-width: 640px) { .page { padding: 24px 18px 40px; } h1 { font-size: 44px; } .toc { columns: 1; } }
   @media print {
     body { background:#fff; }
@@ -75,6 +86,7 @@
 
 <h2>1. Kufungua Store</h2>
 <p>Fungua menyu <span class="btn">Store</span>. Ukurasa unaitwa <b>Stoo ya Bar</b> na una vichupo (kila mtu anaona vya jukumu lake):</p>
+<figure class="shot"><img src="img/stoo-vichupo.jpg" alt="Vichupo vya Store" loading="lazy"><figcaption><b>Vichupo vya Store</b><ol class="co"><li><i>1</i>Bidhaa na stock</li><li><i>2</i>Zilizoingia / kutoka</li><li><i>3</i>Jikoni</li><li><i>4</i>Hesabu stock</li><li><i>5</i>Wasambazaji</li><li><i>6</i>Stika za barcode</li></ol></figcaption></figure>
 <table>
   <tr><th>Kichupo</th><th>Kazi yake</th></tr>
   <tr><td><b>Simamia Store</b></td><td>Kilichopo, kuongeza stock, kurekebisha, historia, kugawa kwa store.</td></tr>
@@ -92,6 +104,7 @@
   <li>Kila bidhaa inaonyesha kilichopo (mf. <i>3 Kreti + 5</i>) na hali: <b>Kipo</b>, <b>Kinaisha</b> (rangi nyekundu) au <b>Kimeisha</b>.</li>
   <li>Tafuta kwa jina, code au maelezo (mf. <i>ginger</i>).</li>
 </ul>
+<figure class="shot"><img src="img/stoo-bidhaa.jpg" alt="Vitufe vya kila bidhaa" loading="lazy"><figcaption><b>Vitufe vya kila bidhaa</b><ol class="co"><li><i>1</i>Ongeza stock</li><li><i>2</i>Rekebisha</li><li><i>3</i>Gawa kwa store</li><li><i>4</i>Historia</li><li><i>5</i>Tafuta</li></ol></figcaption></figure>
 <div class="tip">Ndani ya <b>Malighafi</b> kwenye app zinaonekana pia malighafi za Mipangilio ambazo bado hazijaingia store (<i>bado haijaingia store</i>). Igusa ili uweke stock yake ya kwanza kwa kipimo inachonunuliwa (mf. Kilo).</div>
 <p>Bidhaa mpya ya kuuza inasajiliwa kwenye <b>Setting &gt; Huduma</b>, kisha inaonekana hapa.</p>
 
@@ -150,6 +163,7 @@
 
 <h2>9. Kugawanya malighafi</h2>
 <p>Malighafi inayonunuliwa kwa kilo au lita (nyama, mahindi ya bisi, matunda ya juisi) inaingia store kwa Ongeza Stock. Hapa unachukua kiasi unachotumia na kuhesabu vipande vilivyotoka - idadi hiyo inakuwa stock ya kila kipande, na mauzo yanatoa humo.</p>
+<figure class="shot"><img src="img/stoo-kugawanya.jpg" alt="Kugawanya malighafi" loading="lazy"><figcaption><b>Kugawanya malighafi</b><ol class="co"><li><i>1</i>Ongeza malighafi</li><li><i>2</i>Gawanya</li><li><i>3</i>Vipande</li></ol></figcaption></figure>
 <h3>Kumpa mpishi mzigo</h3>
 <ol>
   <li>Fungua kichupo <b>Kugawanya malighafi</b>. Zinaonekana malighafi zenye stock (mf. <i>Store ina 20 Kilo</i>).</li>
@@ -172,6 +186,7 @@
   <li>Juu unaona <i>Umehesabu X kati ya Y · Z zina tofauti</i>.</li>
   <li>Bonyeza <span class="btn">Hifadhi hesabu</span>, kisha <span class="btn">Ndiyo, hifadhi</span>. Bidhaa zenye tofauti zinarekebishwa kwenye stock.</li>
 </ol>
+<figure class="shot"><img src="img/stoo-hesabu.jpg" alt="Hesabu Stock" loading="lazy"><figcaption><b>Hesabu Stock</b><ol class="co"><li><i>1</i>Anza kuhesabu</li><li><i>2</i>Upotevu</li></ol></figcaption></figure>
 <p>Hesabu zilizopita na upotevu wa kila bidhaa ziko kwenye <b>Ripoti &gt; Upotevu wa Stock</b>.</p>
 
 <h2>11. Wasambazaji</h2>

@@ -32,6 +32,17 @@
   th { background: var(--soft); }
   .toc { columns: 2; font-size: 15px; }
   .foot { margin-top: 40px; color: var(--muted); font-size: 13px; text-align:center; }
+
+  /* Picha za skrini zenye mishale / namba (2026-12-07) */
+  figure.shot { margin: 14px 0 20px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--soft); break-inside: avoid; }
+  figure.shot img { display: block; width: 100%; height: auto; }
+  figure.shot.phone { max-width: 340px; margin-left: auto; margin-right: auto; }
+  figure.shot figcaption { padding: 10px 14px 12px; font-size: 14px; border-top: 1px solid var(--line); background: #fff; }
+  figure.shot figcaption b { display: block; margin-bottom: 4px; }
+  figure.shot ol.co { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 14px; }
+  figure.shot ol.co li { margin: 0; display: flex; gap: 7px; align-items: baseline; }
+  figure.shot ol.co i { font-style: normal; flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #e0262f; color: #fff; font-size: 12px; font-weight: 800; }
+  @media print { figure.shot { -webkit-print-color-adjust: exact; print-color-adjust: exact; } figure.shot ol.co i { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
   @media (max-width: 640px) { .page { padding: 24px 18px 40px; } h1 { font-size: 44px; } .toc { columns: 1; } }
   @media print {
     body { background:#fff; }
@@ -72,6 +83,7 @@
 
 <h2>1. Kufungua Ripoti</h2>
 <p>Website: menyu <span class="btn">Ripoti</span>. App: kigae <span class="btn">Ripoti</span>. Meneja na cashier wanaiona kwa jina <b>Matumizi &amp; Kufunga Zamu</b> (app: <b>Matumizi</b>).</p>
+<figure class="shot"><img src="img/ripoti-vichupo.jpg" alt="Vichupo na vipindi vya Ripoti" loading="lazy"><figcaption><b>Vichupo na vipindi vya Ripoti</b><ol class="co"><li><i>1</i>Mapato &amp; matumizi</li><li><i>2</i>Manunuzi</li><li><i>3</i>Wahudumu</li><li><i>4</i>Store</li><li><i>5</i>Zaidi: kufunga zamu...</li><li><i>6</i>Chagua kipindi</li></ol></figcaption></figure>
 <ul>
   <li>Ripoti nne ziko wazi: <b>Mapato &amp; Matumizi</b>, <b>Manunuzi</b>, <b>Ripoti ya Watumishi</b>, <b>Ripoti ya Store</b>.</li>
   <li>Nyingine ziko chini ya <span class="btn">Zaidi</span> (website) au <b>Ripoti nyingine</b> (app).</li>
@@ -130,6 +142,7 @@
   <tr><td><b>Makabidhiano ya Store</b></td><td>Hesabu za store zilizotumwa na counter/jikoni; meneja anazithibitisha na stock inarekebishwa.</td></tr>
   <tr><td><b>Maoni ya Wateja</b></td><td>Pongezi, ushauri na malalamiko kutoka QR ya meza; {b('Nimesoma')}, Futa.</td></tr>
 </table>
+<figure class="shot"><img src="img/ripoti-zaidi.jpg" alt="Zaidi: ripoti nyingine" loading="lazy"><figcaption><b>Zaidi: ripoti nyingine</b><ol class="co"><li><i>1</i>Ripoti nyingine</li></ol></figcaption></figure>
 
 <h2>9. Kuchapisha au kuhifadhi PDF</h2>
 <ul>

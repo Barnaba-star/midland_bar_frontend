@@ -9,7 +9,7 @@ import { BrandWord } from '../Utils/component/brand-word/brand-word';
 interface MenuItem { uid: string; name: string; price: number; category?: string | null; description?: string | null; available?: boolean; offerPrice?: number | null; offerName?: string | null; }
 interface Info { wifiName?: string; wifiPassword?: string; hours?: string; phone?: string; note?: string; payMpesa?: string; payTigo?: string; payAirtel?: string; payHalo?: string; payBank?: string; }
 /** A waiter the customer can call by photo (owner, 2026-11-12). */
-interface Waiter { uid: string; name: string; photo?: string | null; }
+interface Waiter { uid: string; name: string; photo?: string | null; photos?: string[] | null; }
 interface TableView { tableName: string; tableNumber: number; branchName?: string; areaName?: string | null; menu: MenuItem[]; info?: Info; bill?: { code: string; staffName?: string | null; staffOnDuty?: boolean | null; open: boolean } | null; waiters?: Waiter[] | null; }
 interface BillCopy { code: string; staffName?: string; status: 'PENDING' | 'PAID' | string; lines: { name: string; qty: number; price: number; total: number; offer?: string | null }[]; total: number; paid: number; toPay: number; }
 interface Card { name?: string; lines: { label: string; value: string }[]; }
@@ -119,7 +119,7 @@ const T: Record<string, [string, string]> = {
   callWaiterShort: ['Mhudumu', 'Waiter'], feedbackShort: ['Maoni', 'Feedback'], pointsShort: ['Pointi', 'Points'],
   back: ['Rudi', 'Back'], pickGroup: ['Chagua unachotaka:', 'What would you like?'], kinds: ['aina', 'kinds'],
   pickWaiter: ['Mwite nani?', 'Call whom?'], pickWaiterText: ['Gusa picha ya mhudumu unayemtaka, au Yeyote.', "Tap the waiter you want, or Anyone."],
-  anyone: ['Yeyote', 'Anyone'], waiterNamedOk: ['amejulishwa - anakuja.', 'has been told - on the way.'],
+  anyone: ['Yeyote', 'Anyone'], profileTitle: ['Mhudumu wako', 'Your waiter'], profileCall: ['Mwite', 'Call'], profileBack: ['Rudi', 'Back'], profileNoPhotos: ['Hajaweka picha bado.', 'No pictures yet.'], seeProfile: ['Gusa picha kuona wasifu wake.', 'Tap the picture to see their profile.'], waiterNamedOk: ['amejulishwa - anakuja.', 'has been told - on the way.'],
 };
 const CATEGORY: Record<string, [string, string]> = { DRINK: ['Vinywaji', 'Drinks'], FOOD: ['Chakula', 'Food'], SHISHA: ['Shisha', 'Shisha'], POOL: ['Pool', 'Pool'], JUICE: ['Juisi', 'Juice'] };
 
@@ -148,7 +148,9 @@ export class CustomerTable {
   readonly search = signal('');
   readonly category = signal<string>('ALL');
   readonly called = signal<Record<string, boolean>>({});
-  readonly sheet = signal<'none' | 'feedback' | 'card' | 'cart' | 'pay' | 'bill' | 'waiter' | 'item' | 'move' | 'quiz'>('none');
+  readonly sheet = signal<'none' | 'feedback' | 'card' | 'cart' | 'pay' | 'bill' | 'waiter' | 'item' | 'move' | 'quiz' | 'profile'>('none');
+  /** The waiter whose profile is open (bill QR, owner 2026-12-07). */
+  readonly profileOf = signal<Waiter | null>(null);
   /** The bill the customer looked up by its number (owner, 2026-11-10). */
   readonly bill = signal<BillCopy | null>(null);
   readonly billError = signal('');
@@ -502,10 +504,28 @@ export class CustomerTable {
     else this.call('WAITER');
   }
 
-  /** A tile in the picker: that waiter, or null for Yeyote. */
+  /** A tile in the picker: that waiter, or null for Yeyote. On a bill's QR: their profile first (owner, 2026-12-07). */
   pickWaiter(w: Waiter | null): void {
+    if (w && this.view()?.bill) {
+      this.profileOf.set(w);
+      this.sheet.set('profile');
+      return;
+    }
     this.sheet.set('none');
     this.call('WAITER', w);
+  }
+
+  /** From the profile: call them. */
+  callFromProfile(): void {
+    const w = this.profileOf();
+    this.sheet.set('none');
+    if (w) this.call('WAITER', w);
+  }
+
+  /** Their pictures (up to five), as full addresses. */
+  profilePhotos(w: Waiter): string[] {
+    const list = w.photos?.length ? w.photos : w.photo ? [w.photo] : [];
+    return list.map((p) => this.photoUrl({ ...w, photo: p })!).filter(Boolean);
   }
 
   photoUrl(w: Waiter): string | null {

@@ -490,3 +490,10 @@
 /* Zamu: the waiter's own on / off (owner, 2026-12-05) */
 .ct-duty { display: inline-block; margin-left: 8px; padding: 2px 10px; border-radius: 999px; font-style: normal; font-size: 12px; font-weight: 700; background: rgba(120, 120, 120, .18); color: inherit; opacity: .85; }
 .ct-duty.on { background: #2e7d32; color: #fff; opacity: 1; }
+
+/* A waiter's profile from a bill's QR: their five pictures (owner, 2026-12-07) */
+.ct-pname { margin: 0 0 12px; font-size: 20px; font-weight: 800; color: #f5a524; }
+.ct-pphotos { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; margin-bottom: 14px; }
+.ct-pphotos img { flex: 0 0 82%; max-width: 340px; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 16px; border: 2px solid #f5a524; scroll-snap-align: center; }
+.ct-pphotos img:only-child { flex-basis: 100%; }
+.ct-pnone { margin: 0 auto 8px; }

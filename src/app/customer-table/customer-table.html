@@ -270,9 +270,27 @@
                 </button>
               }
             }
+            @case ('profile') {
+              @if (profileOf(); as w) {
+                <h2>{{ t('profileTitle') }}</h2>
+                <p class="ct-pname">{{ w.name }}</p>
+                @if (profilePhotos(w).length) {
+                  <div class="ct-pphotos">
+                    @for (p of profilePhotos(w); track p) {
+                      <img [src]="p" [alt]="w.name" loading="lazy" />
+                    }
+                  </div>
+                } @else {
+                  <span class="ct-wface big ct-pnone" aria-hidden="true">{{ initials(w.name) }}</span>
+                  <p class="ct-sub">{{ t('profileNoPhotos') }}</p>
+                }
+                <button type="button" class="ct-send" (click)="callFromProfile()">🙋 {{ t('profileCall') }}</button>
+                <button type="button" class="ct-link" (click)="sheet.set('waiter')">{{ t('profileBack') }}</button>
+              }
+            }
             @case ('waiter') {
               <h2>{{ t('pickWaiter') }}</h2>
-              <p class="ct-sub">{{ t('pickWaiterText') }}</p>
+              <p class="ct-sub">{{ view()?.bill ? t('seeProfile') : t('pickWaiterText') }}</p>
               <div class="ct-waiters">
                 <!-- A bill's QR: only that bill's waiter, no "anyone" (owner, 2026-12-07). -->
                 @if (!view()?.bill) {

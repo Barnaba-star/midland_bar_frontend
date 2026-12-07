@@ -155,3 +155,4 @@ h1 {
   font-size: 14px;
 }
 .footer a { color: var(--cream); text-decoration: none; }
+.old-phone { margin-top: 6px; } .old-phone a { color: inherit; font-weight: 700; text-decoration: underline; }

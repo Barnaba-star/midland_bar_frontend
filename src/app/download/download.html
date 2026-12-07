@@ -19,7 +19,12 @@
         {{ 'DOWNLOAD.BUTTON' | translate }}
         <span class="size">{{ main().mb }} MB</span>
       </a>
-      <p class="meta">{{ 'DOWNLOAD.VERSION' | translate: { v: version() } }} · {{ 'DOWNLOAD.ALL_PHONES' | translate }}</p>
+      @if (old(); as o) {
+        <p class="meta">{{ 'DOWNLOAD.VERSION' | translate: { v: version() } }}</p>
+        <p class="meta old-phone">Simu ya zamani? Ikikataa kuweka app, <a [href]="o.href" download>pakua hii ({{ o.mb }} MB)</a>.</p>
+      } @else {
+        <p class="meta">{{ 'DOWNLOAD.VERSION' | translate: { v: version() } }} · {{ 'DOWNLOAD.ALL_PHONES' | translate }}</p>
+      }
     </div>
 
     <ol class="steps">

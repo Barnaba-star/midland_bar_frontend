@@ -274,10 +274,13 @@
               <h2>{{ t('pickWaiter') }}</h2>
               <p class="ct-sub">{{ t('pickWaiterText') }}</p>
               <div class="ct-waiters">
-                <button type="button" class="ct-wtile" (click)="pickWaiter(null)">
-                  <span class="ct-wface any" aria-hidden="true">🙋</span>
-                  <span class="ct-wname">{{ t('anyone') }}</span>
-                </button>
+                <!-- A bill's QR: only that bill's waiter, no "anyone" (owner, 2026-12-07). -->
+                @if (!view()?.bill) {
+                  <button type="button" class="ct-wtile" (click)="pickWaiter(null)">
+                    <span class="ct-wface any" aria-hidden="true">🙋</span>
+                    <span class="ct-wname">{{ t('anyone') }}</span>
+                  </button>
+                }
                 @for (w of waiters(); track w.uid) {
                   <button type="button" class="ct-wtile" (click)="pickWaiter(w)">
                     @if (photoUrl(w) && !brokenPhotos()[w.uid]) {

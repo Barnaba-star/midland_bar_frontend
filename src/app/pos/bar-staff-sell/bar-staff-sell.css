@@ -1761,3 +1761,21 @@
 
 /* Weka kwenye simu (owner, 2026-12-07) */
 .install-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 14px; min-height: 48px; border: 2px dashed #c47a00; border-radius: 14px; background: #fff6e5; color: #8a5200; font: inherit; font-weight: 800; font-size: 15px; text-transform: uppercase; cursor: pointer; }
+
+/* Bill actions as clear tiles, two a row, every word showing (owner, 2026-12-08) */
+.tk-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.tk-links .tk-link { justify-content: flex-start; min-height: 54px; padding: 10px 12px; border: 1.5px solid #ecd9bd; background: #fffaf2; border-radius: 14px; font-size: 14px; line-height: 1.2; text-align: left; white-space: normal; }
+.tk-links .tk-link mat-icon { flex: none; }
+.tk-links .tk-link select { font-size: 14px; width: 100%; white-space: normal; }
+.tk-links .tk-link.red { border-color: #f3c4c4; background: #fff5f5; }
+.tk-links .tk-link:first-child { grid-column: 1 / -1; }
+.tk-rider.add { margin-top: 6px; padding: 4px 10px; border: 1.5px dashed #c9b796; border-radius: 99px; color: #6b5d48; }
+/* Bill head: code, total, close on one row; nickname and agent each a full row below (owner, 2026-12-08) */
+.tk-head { flex-wrap: wrap; row-gap: 6px; }
+.tk-head .tk-who { display: contents; }
+.tk-head .tk-code-row { order: 1; flex: 1; min-width: 0; }
+.tk-head .tk-total { order: 2; }
+.tk-head .tk-close { order: 3; }
+.tk-head .tk-nick { order: 4; flex: 1 0 100%; margin-top: 2px; }
+.tk-head .tk-nick input { width: 100%; }
+.tk-head .tk-rider { order: 5; flex: 0 0 auto; }

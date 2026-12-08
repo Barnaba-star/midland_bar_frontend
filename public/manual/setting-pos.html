@@ -43,6 +43,14 @@
   figure.shot ol.co li { margin: 0; display: flex; gap: 7px; align-items: baseline; }
   figure.shot ol.co i { font-style: normal; flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #e0262f; color: #fff; font-size: 12px; font-weight: 800; }
   @media print { figure.shot { -webkit-print-color-adjust: exact; print-color-adjust: exact; } figure.shot ol.co i { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+  /* Video fupi za hatua kwa hatua (2026-12-08) */
+  figure.clip { margin: 6px auto 22px; max-width: 340px; border: 2px solid #e0262f; border-radius: 14px; overflow: hidden; background: #fff; break-inside: avoid; }
+  figure.clip.wide { max-width: 100%; }
+  figure.clip img { display: block; width: 100%; height: auto; }
+  figure.clip figcaption { padding: 8px 12px; font-size: 14px; font-weight: 700; background: #1c1410; color: #fff; display: flex; gap: 8px; align-items: center; }
+  figure.clip figcaption span { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #e0262f; font-size: 11px; }
+  @media print { figure.clip { display: none; } }
   @media (max-width: 640px) { .page { padding: 24px 18px 40px; } h1 { font-size: 44px; } .toc { columns: 1; } }
   @media print {
     body { background:#fff; }
@@ -85,11 +93,15 @@
 <h2>1. Kufungua Setting</h2>
 <p>Website: menyu <span class="btn">Mipangilio</span> kwenye POS. App: kigae <span class="btn">Setting</span>.</p>
 <figure class="shot"><img src="img/setting-vichupo.jpg" alt="Setting: vichupo na vitufe" loading="lazy"><figcaption><b>Setting: vichupo na vitufe</b><ol class="co"><li><i>1</i>Watumiaji</li><li><i>2</i>Huduma na bei</li><li><i>3</i>Kamisheni</li><li><i>4</i>Zaidi</li><li><i>5</i>Ongeza huduma</li><li><i>6</i>Hariri bei</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-set-fungua.webp" alt="Video: Kufungua Setting" loading="lazy"><figcaption><span>▶</span>Video fupi: Kufungua Setting</figcaption></figure>
 <p>Vichupo vitatu viko wazi: <b>Watumiaji</b>, <b>Huduma</b>, <b>Kamisheni</b> (app: Commission). Vingine viko chini ya <span class="btn">Zaidi</span>.</p>
 <div class="tip">Hii ni Setting ya tawi lako tu. Mipangilio ya matawi yote ni <b>Mipangilio ya jumla</b> (ofisi kuu).</div>
 
 <h2>2. Watumiaji</h2>
 <p>Watumiaji ni wenye login (username na neno la siri): cashier, meneja, counter, mpishi, mtunza store... Wahudumu wanaouza kwa code wako kwenye <b>Watumishi</b>.</p>
+<figure class="shot"><img src="img/set-watumiaji.jpg" alt="Watumiaji: vitufe vya kila mtumiaji" loading="lazy"><figcaption><b>Watumiaji: vitufe vya kila mtumiaji</b><ol class="co"><li><i>1</i>Ongeza mtumiaji</li><li><i>2</i>Kabidhi store</li><li><i>3</i>Weka role</li><li><i>4</i>Ondoa ufikiaji</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-set-watumiaji.webp" alt="Video: Watumiaji: vitufe vya kila mtumiaji" loading="lazy"><figcaption><span>▶</span>Video fupi: Watumiaji: vitufe vya kila mtumiaji</figcaption></figure>
+<figure class="shot"><img src="img/set-kabidhi.jpg" alt="Kabidhi store" loading="lazy"><figcaption><b>Kabidhi store</b><ol class="co"><li><i>1</i>Tiki store zake</li><li><i>2</i>Hifadhi</li></ol></figcaption></figure>
 <ul>
   <li><span class="btn">Ongeza Mtumiaji</span> - ongeza mtumiaji kwenye tawi hili.</li>
   <li><span class="btn">Weka role</span> - chagua role anazoshikilia.</li>
@@ -100,10 +112,14 @@
 
 <h2>3. Huduma</h2>
 <p>Kuongeza na kusimamia huduma za kuuza na bei zake. Angalia mwongozo wa <b>Huduma za Tawi</b>.</p>
+<figure class="shot"><img src="img/set-huduma.jpg" alt="Huduma za tawi" loading="lazy"><figcaption><b>Huduma za tawi</b><ol class="co"><li><i>1</i>Makundi</li><li><i>2</i>Ongeza huduma</li><li><i>3</i>Hariri bei</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-set-huduma.webp" alt="Video: Huduma za tawi" loading="lazy"><figcaption><span>▶</span>Video fupi: Huduma za tawi</figcaption></figure>
 
 <h2>4. Kamisheni (Commission)</h2>
 <p>Kila mauzo yanagawanywa kwenye mafungu 11 kwa asilimia: <b>Mhudumu, Mmiliki, TRA, Matengenezo, Dharura, Mkopo, Kodi, Luku, Maji, Manunuzi, Mengineyo</b>.</p>
 <figure class="shot"><img src="img/setting-kamisheni.jpg" alt="Kamisheni ya kila huduma" loading="lazy"><figcaption><b>Kamisheni ya kila huduma</b><ol class="co"><li><i>1</i>Ambazo bado</li><li><i>2</i>Weka mgawanyo</li><li><i>3</i>Badilisha</li></ol></figcaption></figure>
+<figure class="shot"><img src="img/set-kamisheni-weka.jpg" alt="Weka kamisheni ya huduma" loading="lazy"><figcaption><b>Weka kamisheni ya huduma</b><ol class="co"><li><i>1</i>Asilimia ya kila fungu</li><li><i>2</i>Manunuzi (pendekezo la mfumo)</li><li><i>3</i>Jumla (lengo 100%)</li><li><i>4</i>Hifadhi kamisheni</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-set-kamisheni.webp" alt="Video: Weka kamisheni ya huduma" loading="lazy"><figcaption><span>▶</span>Video fupi: Weka kamisheni ya huduma</figcaption></figure>
 <ol>
   <li>Fungua kichupo <span class="btn">Kamisheni</span>. Tafuta huduma.</li>
   <li>Huduma isiyo na commission inaandikwa <i>Haijawekwa</i> - bonyeza <span class="btn">Weka</span>. Iliyowekwa: <span class="btn">Hariri</span> au <span class="btn">Futa</span>.</li>
@@ -117,6 +133,8 @@
 <h2>5. Zaidi: Matumizi ya Mengineyo</h2>
 <p>CEO tu. Fungu la Mengineyo linagawanywa kwenye vitu unavyoweka (mf. Internet ofisini).</p>
 <figure class="shot"><img src="img/setting-zaidi.jpg" alt="Menyu ya Zaidi" loading="lazy"><figcaption><b>Menyu ya Zaidi</b><ol class="co"><li><i>1</i>Matumizi</li><li><i>2</i>TRA na kanuni</li><li><i>3</i>VIP / Garden</li><li><i>4</i>Store za mizigo</li><li><i>5</i>QR za meza</li><li><i>6</i>TV</li></ol></figcaption></figure>
+<figure class="shot"><img src="img/set-mengineyo.jpg" alt="Matumizi ya Mengineyo" loading="lazy"><figcaption><b>Matumizi ya Mengineyo</b><ol class="co"><li><i>1</i>Ongeza haraka</li><li><i>2</i>Ongeza zote</li><li><i>3</i>Sehemu ya kila kitu (%)</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-set-mengineyo.webp" alt="Video: Matumizi ya Mengineyo" loading="lazy"><figcaption><span>▶</span>Video fupi: Matumizi ya Mengineyo</figcaption></figure>
 <ol>
   <li><span class="btn">Ongeza kitu</span>: jina na sehemu yake ya Mengineyo. Au tumia <i>Ongeza haraka</i>.</li>
   <li>Hifadhi. Unaanza kutumika kwa mauzo yajayo.</li>
@@ -125,6 +143,8 @@
 
 <h2>6. Zaidi: Tawi - TRA na kanuni</h2>
 <p>CEO tu.</p>
+<figure class="shot"><img src="img/set-tra.jpg" alt="Tawi: TRA na kanuni" loading="lazy"><figcaption><b>Tawi: TRA na kanuni</b><ol class="co"><li><i>1</i>TRA: TIN, VRN, EFD</li><li><i>2</i>Punguzo la cashier</li><li><i>3</i>Taarifa za wizi</li><li><i>4</i>Hifadhi</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-set-tra.webp" alt="Video: Tawi: TRA na kanuni" loading="lazy"><figcaption><span>▶</span>Video fupi: Tawi: TRA na kanuni</figcaption></figure>
 <ul>
   <li><b>TRA</b>: TIN, VRN na namba ya EFD/VFD - zinaonekana kwenye kila risiti.</li>
   <li><b>Punguzo</b>: <i>Cashier anaweza kupunguza hadi (%)</i>. Zaidi ya hapo ni Manager au CEO.</li>
@@ -138,9 +158,13 @@
   <li>Kwenye jedwali la <b>Bei kwa kila eneo</b>, weka bei ya kila huduma kwa kila eneo, au <span class="btn">Weka kwa zote</span>.</li>
   <li>Mhudumu akifungua bili ataulizwa mteja yuko wapi; meza ya QR inachukua eneo lake.</li>
 </ol>
+<figure class="shot"><img src="img/set-maeneo.jpg" alt="Maeneo &amp; Bei" loading="lazy"><figcaption><b>Maeneo &amp; Bei</b><ol class="co"><li><i>1</i>Ongeza eneo (VIP)</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-set-maeneo.webp" alt="Video: Maeneo &amp; Bei" loading="lazy"><figcaption><span>▶</span>Video fupi: Maeneo &amp; Bei</figcaption></figure>
 
 <h2>8. Zaidi: Store za Mizigo</h2>
 <p>Sajili kila sehemu mizigo inapohifadhiwa (mf. Stoo ya Bar, Freezer). <b>Main Store</b> ipo tayari na haifutwi. <span class="btn">Ongeza store</span>: jina, <b>kundi</b>, mahali ilipo, maelezo. Kugawa stock: Store &gt; Simamia Store &gt; Gawa kwa store.</p>
+<figure class="shot"><img src="img/set-store.jpg" alt="Store mpya: jina na kundi" loading="lazy"><figcaption><b>Store mpya: jina na kundi</b><ol class="co"><li><i>1</i>Jina (Counter 2)</li><li><i>2</i>Kundi: Counter, Shisha, Pool...</li><li><i>3</i>Hifadhi</li><li><i>4</i>Store na kundi lake</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-set-store.webp" alt="Video: Store mpya: jina na kundi" loading="lazy"><figcaption><span>▶</span>Video fupi: Store mpya: jina na kundi</figcaption></figure>
 <div class="tip"><b>Kundi</b> ni aina ya sehemu: <b>Counter</b>, <b>Shisha</b>, <b>Pool table</b>, <b>Jikoni</b>, <b>Juisi</b> au <b>Biss</b>. Mfano: Counter 1 na Counter 2 (kundi Counter), Shisha 1 na Shisha 2 (kundi Shisha). Kundi likiwa na sehemu <b>mbili au zaidi</b>, mhudumu akiongeza kitu cha kundi hilo anaulizwa kwanza <b>ipi</b> (Kutoka counter gani? / Shisha ipi? / Pool table ipi?), kisha oda inaenda kwa aliyekabidhiwa sehemu hiyo tu. Kumkabidhi mtu sehemu yake: Watumiaji &gt; <span class="btn">Kabidhi store</span>. Kundi lenye sehemu moja tu haliulizi.</div>
 
 <h2>9. Zaidi: Meza &amp; QR</h2>
@@ -152,9 +176,13 @@
   <li><span class="btn">Kadi mpya</span> (bonyeza tena kuthibitisha) inatengeneza kadi mpya ya QR ya meza hiyo - chapisha na uweke mezani.</li>
   <li><span class="btn">Fungua dirisha la mteja</span> kuona kile mteja anachoona.</li>
 </ol>
+<figure class="shot"><img src="img/set-meza.jpg" alt="Meza &amp; QR" loading="lazy"><figcaption><b>Meza &amp; QR</b><ol class="co"><li><i>1</i>Idadi ya meza</li><li><i>2</i>Taarifa kwa wateja</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-set-meza.webp" alt="Video: Meza &amp; QR" loading="lazy"><figcaption><span>▶</span>Video fupi: Meza &amp; QR</figcaption></figure>
 
 <h2>10. Zaidi: Burudani TV</h2>
 <p>Link ya TV ya bar, ujumbe unaopita chini, na ofa zinazoendelea. Maelezo yako kwenye mwongozo wa <b>Ofa na Burudani</b>.</p>
+<figure class="shot"><img src="img/set-tv.jpg" alt="Burudani TV" loading="lazy"><figcaption><b>Burudani TV</b><ol class="co"><li><i>1</i>Link ya TV</li><li><i>2</i>Link mpya</li><li><i>3</i>Ujumbe wa TV</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-set-tv.webp" alt="Video: Burudani TV" loading="lazy"><figcaption><span>▶</span>Video fupi: Burudani TV</figcaption></figure>
 
 <h2>11. Maswali ya kawaida</h2>
 <table>

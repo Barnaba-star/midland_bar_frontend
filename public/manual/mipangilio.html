@@ -43,6 +43,14 @@
   figure.shot ol.co li { margin: 0; display: flex; gap: 7px; align-items: baseline; }
   figure.shot ol.co i { font-style: normal; flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #e0262f; color: #fff; font-size: 12px; font-weight: 800; }
   @media print { figure.shot { -webkit-print-color-adjust: exact; print-color-adjust: exact; } figure.shot ol.co i { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+  /* Video fupi za hatua kwa hatua (2026-12-08) */
+  figure.clip { margin: 6px auto 22px; max-width: 340px; border: 2px solid #e0262f; border-radius: 14px; overflow: hidden; background: #fff; break-inside: avoid; }
+  figure.clip.wide { max-width: 100%; }
+  figure.clip img { display: block; width: 100%; height: auto; }
+  figure.clip figcaption { padding: 8px 12px; font-size: 14px; font-weight: 700; background: #1c1410; color: #fff; display: flex; gap: 8px; align-items: center; }
+  figure.clip figcaption span { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #e0262f; font-size: 11px; }
+  @media print { figure.clip { display: none; } }
   @media (max-width: 640px) { .page { padding: 24px 18px 40px; } h1 { font-size: 44px; } .toc { columns: 1; } }
   @media print {
     body { background:#fff; }
@@ -89,6 +97,7 @@
 <h2>1. Kufungua Mipangilio</h2>
 <p>Kwenye Dashboard bonyeza kadi <span class="btn">Mipangilio</span>. Vichupo ni: <b>Jukumu, Tawi, Watumiaji, Huduma na Malighafi, Kamisheni, Screen Access, Ruhusa, Mipangilio, Hifadhi</b>. Kila mtu anaona vile jukumu lake linaruhusu.</p>
 <figure class="shot"><img src="img/mip-menyu.jpg" alt="Menyu ya Mipangilio (ofisi kuu)" loading="lazy"><figcaption><b>Menyu ya Mipangilio (ofisi kuu)</b><ol class="co"><li><i>1</i>Jukumu - roles na ruhusa zake</li><li><i>2</i>Tawi - matawi, plan, kuzuia</li><li><i>3</i>Watumiaji - akaunti za watu</li><li><i>4</i>Huduma na Malighafi - Kipimo, Malighafi, Kundi, Huduma, Mapishi</li><li><i>5</i>Kamisheni - mgawanyo wa ofisi kuu</li><li><i>6</i>Screen Access - menyu/vitufe kwa kila jukumu</li><li><i>7</i>Mipangilio ya mfumo (ROOT)</li><li><i>8</i>Hifadhi na utunzaji wa data (ROOT)</li><li><i>9</i>Ongeza jukumu jipya</li><li><i>10</i>Hariri jukumu</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-mip-fungua.webp" alt="Video: Kufungua Mipangilio" loading="lazy"><figcaption><span>▶</span>Video fupi: Kufungua Mipangilio</figcaption></figure>
 <div class="tip">Mipangilio inahusu matawi yote. Mipangilio ya tawi moja iko POS &gt; Setting.</div>
 <div class="warn">Screen Access, Ruhusa, Mipangilio (ya mfumo) na Hifadhi ni za ROOT peke yake, isipokuwa ROOT akiwaruhusu wengine.</div>
 
@@ -98,9 +107,14 @@
   <li><span class="btn">Ongeza Jukumu</span>, au <b>Hariri</b>, <b>Tazama</b>, <b>Futa</b>.</li>
   <li>Majukumu ya tawi: CEO, MANAGER, CASHIER, COUNTER, CHEF, STORE_KEEPER, ACCOUNTANT... Ofisi kuu: ROOT, DIRECTOR, STAFF, ADMIN.</li>
 </ul>
+<figure class="shot"><img src="img/mip-jukumu.jpg" alt="Majukumu" loading="lazy"><figcaption><b>Majukumu</b><ol class="co"><li><i>1</i>Ongeza jukumu</li><li><i>2</i>Aina: tawi au ofisi kuu</li><li><i>3</i>Tazama</li><li><i>4</i>Hariri</li><li><i>5</i>Futa</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-mip-jukumu.webp" alt="Video: Majukumu" loading="lazy"><figcaption><span>▶</span>Video fupi: Majukumu</figcaption></figure>
 
 <h2>3. Screen Access (Muonekano)</h2>
 <p>Hapa unaamua kila jukumu linaona menyu, vichupo na vitufe gani - kwenye website na simu.</p>
+<figure class="shot"><img src="img/mip-screen.jpg" alt="Screen Access" loading="lazy"><figcaption><b>Screen Access</b><ol class="co"><li><i>1</i>Chagua jukumu</li><li><i>2</i>Jukumu unalobadilisha</li><li><i>3</i>Onyesha vyote</li><li><i>4</i>Ficha vyote</li><li><i>5</i>Washa / zima kila menyu</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-mip-screen.webp" alt="Video: Screen Access" loading="lazy"><figcaption><span>▶</span>Video fupi: Screen Access</figcaption></figure>
+<figure class="shot"><img src="img/mip-ruhusa.jpg" alt="Ruhusa" loading="lazy"><figcaption><b>Ruhusa</b><ol class="co"><li><i>1</i>Chagua jukumu</li><li><i>2</i>Chagua moduli</li><li><i>3</i>Tafuta ruhusa</li></ol></figcaption></figure>
 <ol>
   <li>Chagua jukumu upande wa kushoto (<b>Majukumu</b>).</li>
   <li>Washa au zima kila menyu, kichupo na kitufe. Kila bonyezo linahifadhiwa hapo hapo (<i>Imehifadhiwa</i>).</li>
@@ -115,6 +129,8 @@
   <li>Orodha inaonyesha hali ya kila tawi; lililozuiwa linaandikwa <b>Limezuiwa</b> na sababu yake.</li>
   <li>Kwenye <b>Zaidi</b> ya kila tawi: ongeza mtumiaji kwenye tawi, panga jukumu lake, tazama watumiaji wake, simamia malipo ya huduma (usajili).</li>
 </ul>
+<figure class="shot"><img src="img/mip-tawi.jpg" alt="Matawi" loading="lazy"><figcaption><b>Matawi</b><ol class="co"><li><i>1</i>Sajili tawi jipya</li><li><i>2</i>Hali (hai / limezuiwa)</li><li><i>3</i>Zaidi: watumiaji, jukumu, malipo</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-mip-tawi.webp" alt="Video: Matawi" loading="lazy"><figcaption><span>▶</span>Video fupi: Matawi</figcaption></figure>
 
 <h2>5. Watumiaji</h2>
 <ul>
@@ -123,10 +139,14 @@
   <li><b>Toa namba mpya ya kuingia</b> - namba mpya inaonekana hapa na inatumwa kwa SMS (<span class="btn">Tuma namba</span>).</li>
   <li><b>Watumiaji Waliopo Mtandaoni</b> - wanaotumia mfumo sasa.</li>
 </ul>
+<figure class="shot"><img src="img/mip-watumiaji.jpg" alt="Watumiaji" loading="lazy"><figcaption><b>Watumiaji</b><ol class="co"><li><i>1</i>Ongeza mtumiaji</li><li><i>2</i>Walio mtandaoni sasa</li><li><i>3</i>Jukumu lake</li><li><i>4</i>Tawi lake</li><li><i>5</i>Tafuta mtumiaji</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-mip-watumiaji.webp" alt="Video: Watumiaji" loading="lazy"><figcaption><span>▶</span>Video fupi: Watumiaji</figcaption></figure>
 <div class="tip">Kila akaunti mpya inalazimika kubadilisha neno la siri inapoingia mara ya kwanza.</div>
 
 <h2>6. Huduma na Malighafi - mpangilio wa kazi</h2>
 <p>Sajili mara moja kwa matawi yote. Kila tawi litachagua vyake na kuweka bei zake. Fanya kwa mpangilio huu:</p>
+<figure class="shot"><img src="img/mip-catalog.jpg" alt="Huduma na Malighafi: vichupo kwa mpangilio" loading="lazy"><figcaption><b>Huduma na Malighafi: vichupo kwa mpangilio</b><ol class="co"><li><i>1</i>1. Kipimo</li><li><i>2</i>2. Malighafi</li><li><i>3</i>3. Kundi</li><li><i>4</i>4. Huduma</li><li><i>5</i>5. Mapishi</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-mip-catalog.webp" alt="Video: Huduma na Malighafi: vichupo kwa mpangilio" loading="lazy"><figcaption><span>▶</span>Video fupi: Huduma na Malighafi: vichupo kwa mpangilio</figcaption></figure>
 <table>
   <tr><th>Hatua</th><th>Nini</th><th>Mfano</th></tr>
   <tr><td>1. <b>Kipimo</b></td><td>Vipimo vya kununua, kugawanya na kuuza.</td><td>Kilo, Lita, Portion, Mshikaki, Nusu, Bakuli</td></tr>
@@ -142,6 +162,8 @@
   <li>Fungua <b>Kipimo</b> (website: Vipimo), <span class="btn">Ongeza kipimo</span>.</li>
   <li>Andika jina la kipimo (mf. Portion), <span class="btn">Hifadhi</span>.</li>
 </ol>
+<figure class="shot"><img src="img/mip-kipimo.jpg" alt="Kipimo" loading="lazy"><figcaption><b>Kipimo</b><ol class="co"><li><i>1</i>Andika jina la kipimo</li><li><i>2</i>Ongeza kipimo</li><li><i>3</i>Kichupo cha Kipimo</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-mip-kipimo.webp" alt="Video: Kipimo" loading="lazy"><figcaption><span>▶</span>Video fupi: Kipimo</figcaption></figure>
 <p>Kipimo kinachotumiwa na mapishi hakifutwi.</p>
 
 <h2>8. Malighafi</h2>
@@ -151,6 +173,8 @@
   <li><b>Inatoa nini</b>: kila mstari - kipimo kinachotoka (Mshikaki, Portion), vingapi kwa kawaida kwenye kilo 1 (hiari), na huduma kinachoenda (hiari).</li>
   <li><span class="btn">Hifadhi</span>. Matawi yanafuata yenyewe.</li>
 </ol>
+<figure class="shot"><img src="img/mip-malighafi.jpg" alt="Malighafi" loading="lazy"><figcaption><b>Malighafi</b><ol class="co"><li><i>1</i>Ongeza malighafi</li><li><i>2</i>Inanunuliwa kwa → inatoa nini</li><li><i>3</i>Hariri</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-mip-malighafi.webp" alt="Video: Malighafi" loading="lazy"><figcaption><span>▶</span>Video fupi: Malighafi</figcaption></figure>
 <div class="tip">Idadi ya kawaida inasaidia mfumo kuonya jikoni wakikata vipande vikubwa au vidogo mno.</div>
 
 <h2>9. Kundi</h2>
@@ -159,6 +183,8 @@
   <li>Andika <b>Jina la kundi</b> na chagua <b>Aina ya kundi</b>.</li>
   <li>Aina inaamua ripoti na commission: Vinywaji na Juisi zina kreti/chupa na bei ya kununua; nyingine zina bei ya kuuza tu.</li>
 </ol>
+<figure class="shot"><img src="img/mip-kundi.jpg" alt="Kundi" loading="lazy"><figcaption><b>Kundi</b><ol class="co"><li><i>1</i>Ongeza kundi</li><li><i>2</i>Aina ya kundi</li><li><i>3</i>Hariri</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-mip-kundi.webp" alt="Video: Kundi" loading="lazy"><figcaption><span>▶</span>Video fupi: Kundi</figcaption></figure>
 <p>Kundi lenye huduma halifutwi. Gusa kundi kuona huduma zake.</p>
 
 <h2>10. Huduma</h2>
@@ -167,6 +193,8 @@
   <li>Vinywaji: jina, brand, ladha, maelezo ya ladha, kinauzwa kwa (chupa/kopo), kinanunuliwa kwa (kreti/katoni), chupa ngapi kwenye kreti, barcode ya chupa na kreti (hiari).</li>
   <li><span class="btn">Hifadhi</span>.</li>
 </ol>
+<figure class="shot"><img src="img/mip-hudumacat.jpg" alt="Huduma" loading="lazy"><figcaption><b>Huduma</b><ol class="co"><li><i>1</i>Chagua kundi</li><li><i>2</i>Ongeza huduma</li><li><i>3</i>Pakia Excel (nyingi kwa mara moja)</li><li><i>4</i>Tafuta jina au barcode</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-mip-huduma.webp" alt="Video: Huduma" loading="lazy"><figcaption><span>▶</span>Video fupi: Huduma</figcaption></figure>
 <div class="tip"><span class="btn">Pakia Excel</span> inaongeza vinywaji vingi kwa mara moja kutoka faili .xlsx. Vilivyokuwepo tayari vinarukwa.</div>
 
 <h2>11. Mapishi</h2>
@@ -175,6 +203,8 @@
   <li>Chagua vipimo vyake na kiasi cha kila kimoja kwa sahani moja.</li>
   <li>Kila uuzaji unapunguza vipimo hivi stoo. Tawi litachagua na kuweka bei ya kuuza tu.</li>
 </ol>
+<figure class="shot"><img src="img/mip-mapishi.jpg" alt="Mapishi" loading="lazy"><figcaption><b>Mapishi</b><ol class="co"><li><i>1</i>Ongeza mapishi</li><li><i>2</i>Vipimo vya kila sahani</li><li><i>3</i>Hariri</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-mip-mapishi.webp" alt="Video: Mapishi" loading="lazy"><figcaption><span>▶</span>Video fupi: Mapishi</figcaption></figure>
 
 <h2>12. Kamisheni (ofisi kuu)</h2>
 <ul>
@@ -182,6 +212,8 @@
   <li>Chagua mwezi na mwaka: zilizoingia, kiwango, kamisheni, imelipwa, inadaiwa.</li>
   <li>Ona matawi yake yaliyolipa; bonyeza <b>Lipa</b> kurekodi kamisheni kama imelipwa.</li>
 </ul>
+<figure class="shot"><img src="img/mip-kamisheni.jpg" alt="Kamisheni (ofisi kuu)" loading="lazy"><figcaption><b>Kamisheni (ofisi kuu)</b><ol class="co"><li><i>1</i>Mfanyakazi</li><li><i>2</i>Kamisheni yake</li><li><i>3</i>Imelipwa / inadaiwa</li><li><i>4</i>Matawi yake yaliyolipa</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-mip-kamisheni.webp" alt="Video: Kamisheni (ofisi kuu)" loading="lazy"><figcaption><span>▶</span>Video fupi: Kamisheni (ofisi kuu)</figcaption></figure>
 
 <h2>13. Mipangilio ya mfumo (ROOT)</h2>
 <ul>
@@ -190,9 +222,13 @@
   <li><b>Matunzo</b>: makosa yanahifadhiwa siku ngapi na yanafutwa baada ya siku ngapi.</li>
   <li><b>Stock</b>: tahadhari ya stock (pack) - chini ya hapo huduma inaonyeshwa nyekundu kuwa inaisha.</li>
 </ul>
+<figure class="shot"><img src="img/mip-mfumo.jpg" alt="Mipangilio ya mfumo" loading="lazy"><figcaption><b>Mipangilio ya mfumo</b><ol class="co"><li><i>1</i>Kamisheni na usajili</li><li><i>2</i>Kiwango cha kamisheni (%)</li><li><i>3</i>Majaribio ya bure (siku)</li><li><i>4</i>Vipengele: usalama, stock, matunzo</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-mip-mfumo.webp" alt="Video: Mipangilio ya mfumo" loading="lazy"><figcaption><span>▶</span>Video fupi: Mipangilio ya mfumo</figcaption></figure>
 <p>Bonyeza <span class="btn">Hifadhi</span>. Mabadiliko yanahusu mfumo mzima.</p>
 
 <h2>14. Hifadhi na Utunzaji wa data (ROOT)</h2>
+<figure class="shot"><img src="img/mip-hifadhi.jpg" alt="Hifadhi na utunzaji wa data" loading="lazy"><figcaption><b>Hifadhi na utunzaji wa data</b><ol class="co"><li><i>1</i>Database: ukubwa na gharama</li><li><i>2</i>Archive ya kiotomatiki</li><li><i>3</i>Usafi wa kila usiku</li><li><i>4</i>Safisha sasa</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-mip-hifadhi.webp" alt="Video: Hifadhi na utunzaji wa data" loading="lazy"><figcaption><span>▶</span>Video fupi: Hifadhi na utunzaji wa data</figcaption></figure>
 <h3>Utunzaji wa data</h3>
 <p>Juu ya ukurasa wa <b>Hifadhi</b> (app: Mipangilio &gt; <b>Utunzaji wa data</b>):</p>
 <ul>

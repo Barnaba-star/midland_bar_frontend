@@ -652,6 +652,9 @@ export class BarStaffSell implements OnInit, OnDestroy {
 
   selectBill(bill: SalesOpened): void {
     this.selectedUid = bill.uid ?? null;
+    // What is on the bill shows at once - nothing hidden behind a tap (owner, 2026-12-08).
+    this.linesOpenFor = bill.uid ?? null;
+    this.loadLines(bill);
     this.pickerOpen = false;
     this.pickerSearch = '';
   }
@@ -801,7 +804,9 @@ export class BarStaffSell implements OnInit, OnDestroy {
       width: '460px',
       maxWidth: '95vw',
       autoFocus: false,
-      data: { staffUid: this.staff.uid, name: this.staff.name },
+      data: { staffUid: this.staff.uid, name: this.staff.name, jackGames: this.jackGames, jackWin: this.jackWin, jackWinTo: this.jackWinTo },
+    }).afterClosed().subscribe((r) => {
+      if (r === 'pin') this.changeMyPin();
     });
   }
 

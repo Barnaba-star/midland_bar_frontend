@@ -37,7 +37,7 @@
       }
       @if (info.toCodes && info.toCodes[period] > 0) {
         <section class="mc-codes">
-          <p class="mc-codes-head"><mat-icon>two_wheeler</mat-icon><b>Imeenda kwa code za bodaboda</b><strong>{{ info.toCodes[period] | number }}</strong></p>
+          <p class="mc-codes-head"><mat-icon>handshake</mat-icon><b>Imeenda kwa agents</b><strong>{{ info.toCodes[period] | number }}</strong></p>
           <small>Nusu ya commission ya bill walizoleta - haipo kwenye "Umepata".</small>
           @if (period === 'month') {
             @for (r of info.toCodes.riders; track r.code) {
@@ -66,4 +66,43 @@
       <p class="mc-note">{{ 'MY_COMMISSION.NO_DAYS' | translate }}</p>
     }
   }
+
+  <!-- Jack Point and Badilisha PIN, moved here from the main screen (owner, 2026-12-08). -->
+          
+          @if (data.jackGames?.length || data.jackWin) {
+            <div class="jack-fold" [class.open]="jackOpen">
+              <button type="button" class="jack-head" (click)="jackOpen = !jackOpen">
+                <mat-icon class="jack-icon">emoji_events</mat-icon>
+                <span>Jack Point</span>
+                <mat-icon class="jack-caret">{{ jackOpen ? 'expand_less' : 'expand_more' }}</mat-icon>
+              </button>
+              @if (jackOpen) {
+                <div class="jack-games">
+                  @if (data.jackWin) {
+                    <strong class="jack-won">
+                      @if (data.jackWin.status === 'QUALIFIED') {
+                        {{ 'JACK_POINT.MY_WON' | translate }} · {{ data.jackWin.jackPointName }}
+                      } @else {
+                        {{ 'JACK_POINT.MY_APPROVED' | translate: { from: data.jackWin.leaveFrom, to: data.jackWinTo } }} · {{ data.jackWin.jackPointName }}
+                      }
+                    </strong>
+                  }
+                  @for (g of data.jackGames; track g.jackPointUid) {
+                    <div class="jack-game">
+                      <span class="jack-name" [attr.title]="g.description || null">{{ g.name }}</span>
+                      <span class="jack-dots">@for (on of dots(g); track $index) { <i [class.on]="on"></i> }</span>
+                      <small>{{ 'JACK_POINT.MY_STREAK_' + (g.period || 'WEEK') | translate: { streak: g.streak, weeks: g.weeks } }}
+                        · {{ 'JACK_POINT.MY_NOW_' + (g.period || 'WEEK') | translate: { got: (g.thisWeek | number), target: (g.weeklyTarget | number) } }}</small>
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+          }
+
+
+  <button type="button" class="mc-pin" (click)="ref.close('pin')">
+    <mat-icon>lock_reset</mat-icon>
+    <span>{{ 'STAFF_SELL_PAGE.CHANGE_PIN' | translate }}</span>
+  </button>
 </div>

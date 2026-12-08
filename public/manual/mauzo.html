@@ -43,6 +43,14 @@
   figure.shot ol.co li { margin: 0; display: flex; gap: 7px; align-items: baseline; }
   figure.shot ol.co i { font-style: normal; flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #e0262f; color: #fff; font-size: 12px; font-weight: 800; }
   @media print { figure.shot { -webkit-print-color-adjust: exact; print-color-adjust: exact; } figure.shot ol.co i { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+  /* Video fupi za hatua kwa hatua (2026-12-08) */
+  figure.clip { margin: 6px auto 22px; max-width: 340px; border: 2px solid #e0262f; border-radius: 14px; overflow: hidden; background: #fff; break-inside: avoid; }
+  figure.clip.wide { max-width: 100%; }
+  figure.clip img { display: block; width: 100%; height: auto; }
+  figure.clip figcaption { padding: 8px 12px; font-size: 14px; font-weight: 700; background: #1c1410; color: #fff; display: flex; gap: 8px; align-items: center; }
+  figure.clip figcaption span { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #e0262f; font-size: 11px; }
+  @media print { figure.clip { display: none; } }
   @media (max-width: 640px) { .page { padding: 24px 18px 40px; } h1 { font-size: 44px; } .toc { columns: 1; } }
   @media print {
     body { background:#fff; }
@@ -90,6 +98,7 @@
 <h2>1. Vichupo vya Mauzo</h2>
 <p>Fungua menyu <span class="btn">Mauzo</span>. Website ina vichupo hivi juu; app ina <b>Mauzo Mapya</b> na <b>Historia</b>, na vitufe vya <b>Refund</b> na <b>Malipo ya Simu</b> juu kulia.</p>
 <figure class="shot"><img src="img/mauzo-vichupo.jpg" alt="Vichupo vya Mauzo" loading="lazy"><figcaption><b>Vichupo vya Mauzo</b><ol class="co"><li><i>1</i>Bili zinazoendelea</li><li><i>2</i>Zilizolipwa</li><li><i>3</i>Malipo ya simu</li><li><i>4</i>Refund</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-ma-vichupo.webp" alt="Video: Vichupo vya Mauzo" loading="lazy"><figcaption><span>▶</span>Video fupi: Vichupo vya Mauzo</figcaption></figure>
 <table>
   <tr><th>Kichupo</th><th>Kazi yake</th></tr>
   <tr><td><b>Mauzo Mapya</b></td><td>Bili zinazoendelea: kufungua, kuongeza, kulipa.</td></tr>
@@ -105,6 +114,7 @@
   <li>Mwisho wa kazi: <span class="btn">Funga shift</span> kisha fanya cash-up (Ripoti &gt; Kufunga Zamu).</li>
 </ol>
 <figure class="shot"><img src="img/mauzo-shift.jpg" alt="Mstari wa shift na bili za wahudumu" loading="lazy"><figcaption><b>Mstari wa shift na bili za wahudumu</b><ol class="co"><li><i>1</i>Fungua / Funga shift</li><li><i>2</i>Fungua bill mpya</li><li><i>3</i>Bili za wote</li><li><i>4</i>Gusa jina la mhudumu</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-ma-shift.webp" alt="Video: Shift na Fungua bill" loading="lazy"><figcaption><span>▶</span>Video fupi: Shift na Fungua bill</figcaption></figure>
 
 <h2>3. Kufungua bill na eneo la mteja</h2>
 <ol>
@@ -114,6 +124,7 @@
   <li>Bill inapata code ya herufi za jina lako na namba, mf. <b>BC-1</b>.</li>
 </ol>
 <figure class="shot"><img src="img/mauzo-fungua.jpg" alt="Fungua Bill" loading="lazy"><figcaption><b>Fungua Bill</b><ol class="co"><li><i>1</i>Jina la utani (si lazima)</li><li><i>2</i>Fungua</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-ma-fungua.webp" alt="Video: Kufungua bill" loading="lazy"><figcaption><span>▶</span>Video fupi: Kufungua bill</figcaption></figure>
 <div class="tip">Mteja akihama eneo, kwenye kadi ya bill chagua eneo jipya kwenye kisanduku cha eneo (<b>Badilisha eneo</b>). Inafanya kazi kwa bili ambazo hazijalipwa.</div>
 <p>Bill tupu (bila kitu) inaweza kufutwa kwa kitufe <span class="btn">Futa</span> kwenye kadi yake, kama una ruhusa.</p>
 
@@ -128,6 +139,7 @@
       <li><span class="btn">Chapisha zote</span> - bili zake zote kwenye risiti moja.</li>
     </ul>
 <figure class="shot"><img src="img/mauzo-mhudumu.jpg" alt="Ukigusa jina la mhudumu" loading="lazy"><figcaption><b>Ukigusa jina la mhudumu</b><ol class="co"><li><i>1</i>Onyesha bili zake</li><li><i>2</i>Risiti moja ya bili zote</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-ma-mhudumu.webp" alt="Video: Ukigusa jina la mhudumu" loading="lazy"><figcaption><span>▶</span>Video fupi: Ukigusa jina la mhudumu</figcaption></figure>
   </li>
   <li>Alama ya ndege (Ametuma) inaonyesha mhudumu ametuma makabidhiano.</li>
 </ul>
@@ -142,6 +154,7 @@
 </ol>
 <figure class="shot"><img src="img/mauzo-kadi.jpg" alt="Kadi ya bill" loading="lazy"><figcaption><b>Kadi ya bill</b><ol class="co"><li><i>1</i>Jina la mteja (wewe tu)</li><li><i>2</i>Njia ya malipo</li><li><i>3</i>Ongeza huduma</li><li><i>4</i>Tazama ndani / Lipa</li></ol></figcaption></figure>
 <figure class="shot"><img src="img/mauzo-ongeza.jpg" alt="Ongeza Huduma: andika jina au gusa herufi" loading="lazy"><figcaption><b>Ongeza Huduma: andika jina au gusa herufi</b><ol class="co"><li><i>1</i>Andika jina</li><li><i>2</i>Au gusa herufi ya kwanza</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-ma-ongeza.webp" alt="Video: Kuongeza huduma" loading="lazy"><figcaption><span>▶</span>Video fupi: Kuongeza huduma</figcaption></figure>
 
 <p>Dirisha linaonyesha kilichopo stoo (mf. <i>Vimebaki 3 tu stoo</i>). Kikiisha, kinaandikwa <b>Kimeisha</b> na hakiuziki.</p>
 <div class="tip"><span class="btn">Tazama Ndani</span> inaonyesha vilivyomo kwenye bill, jumla, na vitufe vya kulipa, kurudisha, punguzo na kuchapisha.</div>
@@ -151,6 +164,8 @@
   <li>Fungua <b>Tazama Ndani</b>. Kwenye kitu, chagua <b>Ondoa kwenye bill</b> na uandike sababu. Kinarudi store na kuondolewa kwenye bill, mgawanyo na kamisheni. Uondoaji unarekodiwa kwa jina lako.</li>
   <li>Kwa oda zilizotoka counter/jikoni: <b>Rudisha</b> - andika ngapi zinarudi. Zinarudi counter/jikoni; wakishazipokea zinatoka kwenye bill na kurudi store.</li>
 </ul>
+<figure class="shot"><img src="img/ma-ondoa.jpg" alt="Ondoa kitu kwenye bill" loading="lazy"><figcaption><b>Ondoa kitu kwenye bill</b><ol class="co"><li><i>1</i>Ngapi</li><li><i>2</i>Sababu (lazima)</li><li><i>3</i>Ondoa</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-ma-ondoa.webp" alt="Video: Ondoa kitu kwenye bill" loading="lazy"><figcaption><span>▶</span>Video fupi: Ondoa kitu kwenye bill</figcaption></figure>
 
 <h2>7. Punguzo kwenye bill</h2>
 <ol>
@@ -159,6 +174,7 @@
   <li>Hifadhi. Jumla ya bill inashuka.</li>
 </ol>
 <figure class="shot"><img src="img/mauzo-ndani.jpg" alt="Tazama Ndani" loading="lazy"><figcaption><b>Tazama Ndani</b><ol class="co"><li><i>1</i>Toa punguzo</li><li><i>2</i>Chapisha bill</li><li><i>3</i>Lipa</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-ma-punguzo.webp" alt="Video: Toa punguzo" loading="lazy"><figcaption><span>▶</span>Video fupi: Toa punguzo</figcaption></figure>
 <div class="warn">Cashier anaweza kupunguza hadi asilimia aliyoweka CEO (Mipangilio &gt; Tawi: TRA na kanuni). Zaidi ya hapo ni Manager au CEO tu.</div>
 
 <h2>8. Kulipa bill</h2>
@@ -170,6 +186,7 @@
   <li>Bonyeza <span class="btn">Thibitisha malipo · Tshs ...</span>. Bill inaondoka kwenye orodha ya wazi.</li>
 </ol>
 <figure class="shot"><img src="img/mauzo-lipa.jpg" alt="Dirisha la kulipa" loading="lazy"><figcaption><b>Dirisha la kulipa</b><ol class="co"><li><i>1</i>Njia ya malipo</li><li><i>2</i>Pesa aliyotoa → chenji</li><li><i>3</i>Njia mbili</li><li><i>4</i>Thibitisha</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-ma-lipa.webp" alt="Video: Kulipa bill" loading="lazy"><figcaption><span>▶</span>Video fupi: Kulipa bill</figcaption></figure>
 <div class="tip">Malipo yote lazima yalingane na bill. Kama mhudumu aliandika kuwa mteja amelipa kwa simu, dirisha linaanza na njia hiyo na kuonyesha <i>Imeandikwa imelipwa ... - hakikisha pesa imeingia</i>.</div>
 
 <h2>9. Ofa za wateja wakati wa kulipa</h2>
@@ -179,10 +196,13 @@
   <li>Mteja mpya ajisajili: jina, namba ya simu na PIN atakayoikumbuka. Hataki? <span class="btn">Ruka - hataki kujisajili</span>.</li>
   <li>Ukiona <b>MTEJA ANA OFA!</b> - ofa yake inakatwa kwenye bili; atalipa kilichobaki tu.</li>
 </ul>
+<figure class="shot"><img src="img/ma-ofa.jpg" alt="Ofa wakati wa kulipa" loading="lazy"><figcaption><b>Ofa wakati wa kulipa</b><ol class="co"><li><i>1</i>Njia: hapa ipo Ofa (bure)</li><li><i>2</i>Kiasi cha kulipa</li><li><i>3</i>Thibitisha</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-ma-ofa.webp" alt="Video: Ofa wakati wa kulipa" loading="lazy"><figcaption><span>▶</span>Video fupi: Ofa wakati wa kulipa</figcaption></figure>
 <p>Happy hour na ofa za bidhaa zinaingia zenyewe kwenye bei (angalia mwongozo wa Ofa na Burudani).</p>
 
 <h2>10. Malipo kwa simu (Lipa kwa simu / Nimelipa)</h2>
 <figure class="shot"><img src="img/mauzo-simu.jpg" alt="Kichupo cha Malipo ya Simu" loading="lazy"><figcaption><b>Kichupo cha Malipo ya Simu</b><ol class="co"><li><i>1</i>Kipindi</li><li><i>2</i>Tafuta jina / ref</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-ma-simu.webp" alt="Video: Malipo ya simu" loading="lazy"><figcaption><span>▶</span>Video fupi: Malipo ya simu</figcaption></figure>
 <h3>Mhudumu ameandika malipo ya simu</h3>
 <ul>
   <li>Kwenye kadi ya bill kuna kitufe cha <b>Njia ya malipo</b>. Kikiwa <i>Taslimu</i> ni cash. Kama ni simu kinaonyesha njia, jina lililolipa na namba ya muamala.</li>
@@ -204,6 +224,8 @@
   <li><b>Nani anachukua bill?</b> - chagua mhudumu, andika sababu (si lazima), bonyeza <span class="btn">Hamisha</span>.</li>
   <li>Bill na commission yake vinahamia kwake.</li>
 </ol>
+<figure class="shot"><img src="img/ma-hamisha.jpg" alt="Hamisha bill" loading="lazy"><figcaption><b>Hamisha bill</b><ol class="co"><li><i>1</i>Hamisha bill</li><li><i>2</i>Njia ya malipo</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-ma-hamisha.webp" alt="Video: Hamisha bill" loading="lazy"><figcaption><span>▶</span>Video fupi: Hamisha bill</figcaption></figure>
 
 <h2>12. Risiti</h2>
 <ul>
@@ -211,6 +233,8 @@
   <li>Bili zilizolipwa: <b>Historia ya Mauzo</b> &gt; <span class="btn">Risiti</span>.</li>
   <li>Risiti inaonyesha eneo, aliyehudumia, aliyepokea malipo, punguzo, ofa, pesa aliyotoa na chenji.</li>
 </ul>
+<figure class="shot"><img src="img/ma-risiti.jpg" alt="Risiti" loading="lazy"><figcaption><b>Risiti</b><ol class="co"><li><i>1</i>Chapisha risiti</li><li><i>2</i>Jumla</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-ma-risiti.webp" alt="Video: Risiti" loading="lazy"><figcaption><span>▶</span>Video fupi: Risiti</figcaption></figure>
 <div class="tip">Kuchapisha moja kwa moja bila kuchagua printer (Windows): weka printer ya risiti kuwa <b>Default printer</b>, kisha fuata maelekezo yaliyo kwenye dirisha la risiti kuhusu shortcut ya Google Chrome.</div>
 
 <h2>13. Historia ya Mauzo</h2>
@@ -220,6 +244,7 @@
   <li><b>Orodha ya Mauzo</b>: kila bill, tarehe, njia, hali na kiasi; vitufe <b>Tazama</b> na <b>Risiti</b>.</li>
 </ol>
 <figure class="shot"><img src="img/mauzo-historia.jpg" alt="Historia ya Mauzo" loading="lazy"><figcaption><b>Historia ya Mauzo</b><ol class="co"><li><i>1</i>Chagua kipindi</li><li><i>2</i>Jumla kwa kila njia</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-ma-historia.webp" alt="Video: Historia ya Mauzo" loading="lazy"><figcaption><span>▶</span>Video fupi: Historia ya Mauzo</figcaption></figure>
 
 <h2>14. Refund - kurudisha pesa</h2>
 <ol>
@@ -228,6 +253,7 @@
   <li>Kitu kinarudi stoo, mgawanyo unapunguzwa, na pesa inatoka kwenye cash-up yako.</li>
 </ol>
 <figure class="shot"><img src="img/mauzo-refund.jpg" alt="Kichupo cha Refund" loading="lazy"><figcaption><b>Kichupo cha Refund</b><ol class="co"><li><i>1</i>Maombi ya kuidhinisha</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-ma-refund.webp" alt="Video: Refund" loading="lazy"><figcaption><span>▶</span>Video fupi: Refund</figcaption></figure>
 <div class="warn">Cashier: Manager au CEO ataidhinisha kwanza. Maombi yanaonekana kwenye kichupo <b>Refund</b> &gt; <i>Zinasubiri idhini</i>, na vitufe <span class="btn">Idhinisha</span> na <span class="btn">Kataa</span>.</div>
 
 <h2>15. Kuuza bila mtandao</h2>
@@ -237,6 +263,8 @@
   <li>Ofa, refund, cash-up na ripoti zinahitaji internet.</li>
   <li>Counter/jikoni wataona oda zilizouzwa bila mtandao kama <b>Zilizouzwa offline - zikague</b>.</li>
 </ul>
+<figure class="shot"><img src="img/ma-online.jpg" alt="Mtandao (ONLINE)" loading="lazy"><figcaption><b>Mtandao (ONLINE)</b><ol class="co"><li><i>1</i>Hali ya mtandao</li><li><i>2</i>Unaendelea kuuza</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-ma-online.webp" alt="Video: Mtandao (ONLINE)" loading="lazy"><figcaption><span>▶</span>Video fupi: Mtandao (ONLINE)</figcaption></figure>
 
 <h2>16. Maswali ya kawaida</h2>
 <table>

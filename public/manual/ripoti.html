@@ -43,6 +43,14 @@
   figure.shot ol.co li { margin: 0; display: flex; gap: 7px; align-items: baseline; }
   figure.shot ol.co i { font-style: normal; flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #e0262f; color: #fff; font-size: 12px; font-weight: 800; }
   @media print { figure.shot { -webkit-print-color-adjust: exact; print-color-adjust: exact; } figure.shot ol.co i { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+  /* Video fupi za hatua kwa hatua (2026-12-08) */
+  figure.clip { margin: 6px auto 22px; max-width: 340px; border: 2px solid #e0262f; border-radius: 14px; overflow: hidden; background: #fff; break-inside: avoid; }
+  figure.clip.wide { max-width: 100%; }
+  figure.clip img { display: block; width: 100%; height: auto; }
+  figure.clip figcaption { padding: 8px 12px; font-size: 14px; font-weight: 700; background: #1c1410; color: #fff; display: flex; gap: 8px; align-items: center; }
+  figure.clip figcaption span { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #e0262f; font-size: 11px; }
+  @media print { figure.clip { display: none; } }
   @media (max-width: 640px) { .page { padding: 24px 18px 40px; } h1 { font-size: 44px; } .toc { columns: 1; } }
   @media print {
     body { background:#fff; }
@@ -84,6 +92,7 @@
 <h2>1. Kufungua Ripoti</h2>
 <p>Website: menyu <span class="btn">Ripoti</span>. App: kigae <span class="btn">Ripoti</span>. Meneja na cashier wanaiona kwa jina <b>Matumizi &amp; Kufunga Zamu</b> (app: <b>Matumizi</b>).</p>
 <figure class="shot"><img src="img/ripoti-vichupo.jpg" alt="Vichupo na vipindi vya Ripoti" loading="lazy"><figcaption><b>Vichupo na vipindi vya Ripoti</b><ol class="co"><li><i>1</i>Mapato &amp; matumizi</li><li><i>2</i>Manunuzi</li><li><i>3</i>Wahudumu</li><li><i>4</i>Store</li><li><i>5</i>Zaidi: kufunga zamu...</li><li><i>6</i>Chagua kipindi</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-rip-fungua.webp" alt="Video: Kufungua Ripoti" loading="lazy"><figcaption><span>▶</span>Video fupi: Kufungua Ripoti</figcaption></figure>
 <ul>
   <li>Ripoti nne ziko wazi: <b>Mapato &amp; Matumizi</b>, <b>Manunuzi</b>, <b>Ripoti ya Watumishi</b>, <b>Ripoti ya Store</b>.</li>
   <li>Nyingine ziko chini ya <span class="btn">Zaidi</span> (website) au <b>Ripoti nyingine</b> (app).</li>
@@ -92,6 +101,8 @@
 
 <h2>2. Kuchagua kipindi</h2>
 <p>Ripoti nyingi zina vitufe vya kipindi: <b>Leo, Jana, Wiki Hii, Wiki Iliyopita, Mwezi Huu, Mwezi Uliopita, Mwaka Huu, Mwaka Uliopita</b> - au chagua tarehe (Kuanzia - Hadi). Namba zote kwenye ukurasa zinafuata kipindi hicho.</p>
+<figure class="shot"><img src="img/rip-kipindi.jpg" alt="Kuchagua kipindi" loading="lazy"><figcaption><b>Kuchagua kipindi</b><ol class="co"><li><i>1</i>Leo</li><li><i>2</i>Wiki hii</li><li><i>3</i>Mwezi huu</li><li><i>4</i>Mwaka huu</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-rip-kipindi.webp" alt="Video: Kuchagua kipindi" loading="lazy"><figcaption><span>▶</span>Video fupi: Kuchagua kipindi</figcaption></figure>
 
 <h2>3. Mapato &amp; Matumizi</h2>
 <ul>
@@ -99,6 +110,9 @@
   <li><b>Angalia mchanganuo</b> kuona miamala ya fungu.</li>
   <li><span class="btn">Tumia</span>: kutoa pesa kwenye fungu - kiasi, njia ya malipo na <i>Pesa hii imetumika kwa nini?</i></li>
 </ul>
+<figure class="shot"><img src="img/rip-mapato.jpg" alt="Mapato &amp; Matumizi" loading="lazy"><figcaption><b>Mapato &amp; Matumizi</b><ol class="co"><li><i>1</i>Salio la fungu</li><li><i>2</i>Tumia pesa ya fungu</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-rip-mapato.webp" alt="Video: Mapato &amp; Matumizi" loading="lazy"><figcaption><span>▶</span>Video fupi: Mapato &amp; Matumizi</figcaption></figure>
+<figure class="shot"><img src="img/rip-tumia.jpg" alt="Tumia: kutoa pesa ya fungu" loading="lazy"><figcaption><b>Tumia: kutoa pesa ya fungu</b><ol class="co"><li><i>1</i>Kiasi</li><li><i>2</i>Njia ya malipo</li><li><i>3</i>Imetumika kwa nini</li></ol></figcaption></figure>
 <div class="warn">Chini ya CEO (cashier, mhasibu, meneja), <b>Tumia</b> inakuwa ombi: pesa haitoki mpaka CEO aidhinishe. Kitufe kando ya Tumia kinaonyesha <b>Inasubiri CEO</b>. CEO anabonyeza <span class="btn">Idhinisha</span> (gusa tena - pesa itatoka) au <span class="btn">Kataa</span>. Simu ya CEO inalia ombi likiingia.</div>
 
 <h2>4. Manunuzi</h2>
@@ -107,6 +121,8 @@
   <li><span class="btn">LIPA</span> / <b>Lipa Manunuzi</b>: chagua chanzo cha pesa, kiasi (kuna <i>Kiasi cha Haraka</i>), njia ya malipo na maelezo, kisha <span class="btn">Fanya Malipo</span>.</li>
   <li>Mapishi: pesa ya manunuzi imegawanywa kwa kila kipimo.</li>
 </ul>
+<figure class="shot"><img src="img/rip-manunuzi.jpg" alt="Lipa Manunuzi" loading="lazy"><figcaption><b>Lipa Manunuzi</b><ol class="co"><li><i>1</i>Kiasi</li><li><i>2</i>Fanya malipo</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-rip-manunuzi.webp" alt="Video: Lipa Manunuzi" loading="lazy"><figcaption><span>▶</span>Video fupi: Lipa Manunuzi</figcaption></figure>
 <div class="tip">Kama Tumia, Lipa Manunuzi chini ya CEO inasubiri idhini ya CEO.</div>
 
 <h2>5. Ripoti ya Watumishi</h2>
@@ -114,9 +130,13 @@
   <li>Kamisheni ya kila mhudumu kwa kipindi: commission, Jack Point, upungufu, imelipwa, <b>Anastahili</b>.</li>
   <li><span class="btn">LIPA</span>: weka kiasi, njia ya malipo, maelezo (hiari), <span class="btn">Thibitisha Malipo</span>.</li>
 </ul>
+<figure class="shot"><img src="img/rip-watumishi.jpg" alt="Ripoti ya Watumishi" loading="lazy"><figcaption><b>Ripoti ya Watumishi</b><ol class="co"><li><i>1</i>Upungufu</li><li><i>2</i>Anastahili</li><li><i>3</i>Lipa</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-rip-watumishi.webp" alt="Video: Ripoti ya Watumishi" loading="lazy"><figcaption><span>▶</span>Video fupi: Ripoti ya Watumishi</figcaption></figure>
 
 <h2>6. Ripoti ya Store</h2>
 <p>Kwa kila bidhaa: vipande vilivyonunuliwa, gharama ya manunuzi, vipande vilivyouzwa, thamani ya mauzo, gharama ya vilivyouzwa, <b>faida ghafi</b>, marekebisho/upotevu, na kilichopo sasa na thamani yake.</p>
+<figure class="shot"><img src="img/rip-store.jpg" alt="Ripoti ya Store" loading="lazy"><figcaption><b>Ripoti ya Store</b><ol class="co"><li><i>1</i>Kilichouzwa</li><li><i>2</i>Faida ghafi</li><li><i>3</i>Kilichopo sasa</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-rip-store.webp" alt="Video: Ripoti ya Store" loading="lazy"><figcaption><span>▶</span>Video fupi: Ripoti ya Store</figcaption></figure>
 
 <h2>7. Kufunga Zamu (cash-up)</h2>
 <ol>
@@ -125,6 +145,8 @@
   <li>Hesabu pesa na salio la kila njia, andika <b>Kiasi ulichonacho</b>. Mfumo unaonyesha <b>Tofauti</b>.</li>
   <li>Andika maelezo (hiari, mf. sababu ya upungufu), bonyeza <span class="btn">Wasilisha cash-up</span>, kisha <span class="btn">Ndiyo, wasilisha</span>.</li>
 </ol>
+<figure class="shot"><img src="img/rip-zamu.jpg" alt="Kufunga Zamu" loading="lazy"><figcaption><b>Kufunga Zamu</b><ol class="co"><li><i>1</i>Zamu yangu (cash-up)</li><li><i>2</i>Funga shift kwanza</li><li><i>3</i>Zilizoondolewa</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-rip-zamu.webp" alt="Video: Kufunga Zamu" loading="lazy"><figcaption><span>▶</span>Video fupi: Kufunga Zamu</figcaption></figure>
 <div class="warn">Cash-up haiwezi kubadilishwa baada ya kuwasilisha. Baada yake unaweza kufungua shift mpya.</div>
 <p>Pia ndani: <b>Cash-up zilizofanyika</b> (kila cashier: kilichotakiwa, alichohesabu, tofauti), shift zote, na <b>Zilizoondolewa kwenye bill</b> (nani, lini, kwa nini).</p>
 
@@ -140,9 +162,10 @@
   <tr><td><b>Ofa za Wateja</b></td><td>Bili kubwa za wateja wa kudumu, ofa walizopata na walizotumia.</td></tr>
   <tr><td><b>Mauzo kwa Eneo</b></td><td>Kawaida, VIP, Garden... kila eneo limeuza kiasi gani.</td></tr>
   <tr><td><b>Makabidhiano ya Store</b></td><td>Hesabu za store zilizotumwa na counter/jikoni; meneja anazithibitisha na stock inarekebishwa.</td></tr>
-  <tr><td><b>Maoni ya Wateja</b></td><td>Pongezi, ushauri na malalamiko kutoka QR ya meza; {b('Nimesoma')}, Futa.</td></tr>
+  <tr><td><b>Maoni ya Wateja</b></td><td>Pongezi, ushauri na malalamiko kutoka QR ya meza; <span class="btn">Nimesoma</span>, <span class="btn">Futa</span>.</td></tr>
 </table>
 <figure class="shot"><img src="img/ripoti-zaidi.jpg" alt="Zaidi: ripoti nyingine" loading="lazy"><figcaption><b>Zaidi: ripoti nyingine</b><ol class="co"><li><i>1</i>Ripoti nyingine</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-rip-zaidi.webp" alt="Video: Ripoti nyingine" loading="lazy"><figcaption><span>▶</span>Video fupi: Ripoti nyingine</figcaption></figure>
 
 <h2>9. Kuchapisha au kuhifadhi PDF</h2>
 <ul>

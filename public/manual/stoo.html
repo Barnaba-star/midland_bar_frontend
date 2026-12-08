@@ -43,6 +43,14 @@
   figure.shot ol.co li { margin: 0; display: flex; gap: 7px; align-items: baseline; }
   figure.shot ol.co i { font-style: normal; flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #e0262f; color: #fff; font-size: 12px; font-weight: 800; }
   @media print { figure.shot { -webkit-print-color-adjust: exact; print-color-adjust: exact; } figure.shot ol.co i { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+  /* Video fupi za hatua kwa hatua (2026-12-08) */
+  figure.clip { margin: 6px auto 22px; max-width: 340px; border: 2px solid #e0262f; border-radius: 14px; overflow: hidden; background: #fff; break-inside: avoid; }
+  figure.clip.wide { max-width: 100%; }
+  figure.clip img { display: block; width: 100%; height: auto; }
+  figure.clip figcaption { padding: 8px 12px; font-size: 14px; font-weight: 700; background: #1c1410; color: #fff; display: flex; gap: 8px; align-items: center; }
+  figure.clip figcaption span { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #e0262f; font-size: 11px; }
+  @media print { figure.clip { display: none; } }
   @media (max-width: 640px) { .page { padding: 24px 18px 40px; } h1 { font-size: 44px; } .toc { columns: 1; } }
   @media print {
     body { background:#fff; }
@@ -87,6 +95,7 @@
 <h2>1. Kufungua Store</h2>
 <p>Fungua menyu <span class="btn">Store</span>. Ukurasa unaitwa <b>Stoo ya Bar</b> na una vichupo (kila mtu anaona vya jukumu lake):</p>
 <figure class="shot"><img src="img/stoo-vichupo.jpg" alt="Vichupo vya Store" loading="lazy"><figcaption><b>Vichupo vya Store</b><ol class="co"><li><i>1</i>Bidhaa na stock</li><li><i>2</i>Zilizoingia / kutoka</li><li><i>3</i>Jikoni</li><li><i>4</i>Hesabu stock</li><li><i>5</i>Wasambazaji</li><li><i>6</i>Stika za barcode</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-stoo-vichupo.webp" alt="Video: Vichupo vya Store" loading="lazy"><figcaption><span>▶</span>Video fupi: Vichupo vya Store</figcaption></figure>
 <table>
   <tr><th>Kichupo</th><th>Kazi yake</th></tr>
   <tr><td><b>Simamia Store</b></td><td>Kilichopo, kuongeza stock, kurekebisha, historia, kugawa kwa store.</td></tr>
@@ -105,6 +114,7 @@
   <li>Tafuta kwa jina, code au maelezo (mf. <i>ginger</i>).</li>
 </ul>
 <figure class="shot"><img src="img/stoo-bidhaa.jpg" alt="Vitufe vya kila bidhaa" loading="lazy"><figcaption><b>Vitufe vya kila bidhaa</b><ol class="co"><li><i>1</i>Ongeza stock</li><li><i>2</i>Rekebisha</li><li><i>3</i>Gawa kwa store</li><li><i>4</i>Historia</li><li><i>5</i>Tafuta</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-stoo-simamia.webp" alt="Video: Simamia Store" loading="lazy"><figcaption><span>▶</span>Video fupi: Simamia Store</figcaption></figure>
 <div class="tip">Ndani ya <b>Malighafi</b> kwenye app zinaonekana pia malighafi za Mipangilio ambazo bado hazijaingia store (<i>bado haijaingia store</i>). Igusa ili uweke stock yake ya kwanza kwa kipimo inachonunuliwa (mf. Kilo).</div>
 <p>Bidhaa mpya ya kuuza inasajiliwa kwenye <b>Setting &gt; Huduma</b>, kisha inaonekana hapa.</p>
 
@@ -113,8 +123,10 @@
   <li>Gusa bidhaa, kisha <span class="btn">Ongeza Stock</span>.</li>
   <li>Andika <b>Idadi ya kreti/katoni</b> zilizofika na <b>Vipande vya ziada</b> (si lazima). Mfumo unaonyesha <i>Jumla: ... vipande → stock itakuwa ...</i></li>
   <li><b>Bei na msambazaji</b>: bei ya kreti moja (au kipande kimoja) ya mzigo huu, msambazaji, na maelezo (si lazima).</li>
-  <li>Hifadhi. Unaona <i>Stock imeongezwa kwenye ...</i></li>
+  <li><span class="btn">Wasilisha</span> (app: Hifadhi). Unaona <i>Stock imeongezwa kwenye ...</i></li>
 </ol>
+<figure class="shot"><img src="img/stoo-ongeza.jpg" alt="Ongeza Stock" loading="lazy"><figcaption><b>Ongeza Stock</b><ol class="co"><li><i>1</i>Kreti / katoni zilizofika</li><li><i>2</i>Vipande vya ziada</li><li><i>3</i>Bei ya mzigo huu</li><li><i>4</i>Msambazaji</li><li><i>5</i>Wasilisha</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-stoo-ongeza.webp" alt="Video: Ongeza Stock" loading="lazy"><figcaption><span>▶</span>Video fupi: Ongeza Stock</figcaption></figure>
 <div class="tip">Kwenye app unaweza kubonyeza <b>Scan kuongeza</b>: kila scan ya barcode inaongeza kipande 1.</div>
 
 <h2>4. Rekebisha stock</h2>
@@ -129,10 +141,14 @@
   <li>Chagua <b>Sababu</b>: Kimeharibika, Kimevunjika, Kupungua uzito, Kimepotea, Matumizi ya ndani, au Nyingine.</li>
   <li>Andika maelezo, kisha <span class="btn">Hifadhi marekebisho</span>.</li>
 </ol>
+<figure class="shot"><img src="img/stoo-rekebisha.jpg" alt="Rekebisha stock" loading="lazy"><figcaption><b>Rekebisha stock</b><ol class="co"><li><i>1</i>Punguza</li><li><i>2</i>Hesabu ya mkono</li><li><i>3</i>Sababu</li><li><i>4</i>Hifadhi marekebisho</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-stoo-rekebisha.webp" alt="Video: Rekebisha stock" loading="lazy"><figcaption><span>▶</span>Video fupi: Rekebisha stock</figcaption></figure>
 <div class="warn">Huwezi kupunguza zaidi ya kilichopo stoo. Sababu "Nyingine" inahitaji maelezo.</div>
 
 <h2>5. Gawa kwa store</h2>
 <p>Kama tawi lina store zaidi ya moja (mf. counter, jikoni, freezer), unagawa stock ya bidhaa kati yake.</p>
+<figure class="shot"><img src="img/stoo-gawa.jpg" alt="Gawa kwa store" loading="lazy"><figcaption><b>Gawa kwa store</b><ol class="co"><li><i>1</i>Store ya kugawia</li><li><i>2</i>Kiasi (kreti + vipande)</li><li><i>3</i>Hifadhi mgawanyo</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-stoo-gawa.webp" alt="Video: Gawa kwa store" loading="lazy"><figcaption><span>▶</span>Video fupi: Gawa kwa store</figcaption></figure>
 <ol>
   <li>Gusa bidhaa, kisha <span class="btn">Gawa kwa store</span>. Unaona jumla iliyopo (mf. 20 Kreti).</li>
   <li>Tiki store, weka kiasi chake (kreti + vipande).</li>
@@ -142,6 +158,8 @@
 
 <h2>6. Historia ya bidhaa</h2>
 <p>Gusa bidhaa, kisha <span class="btn">Historia</span>. Unaona:</p>
+<figure class="shot"><img src="img/stoo-historia.jpg" alt="Historia ya bidhaa" loading="lazy"><figcaption><b>Historia ya bidhaa</b><ol class="co"><li><i>1</i>Mizigo iliyopokelewa</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-stoo-historia.webp" alt="Video: Historia ya bidhaa" loading="lazy"><figcaption><span>▶</span>Video fupi: Historia ya bidhaa</figcaption></figure>
 <ul>
   <li><b>Iliyopokelewa</b> - kila mzigo uliopokelewa, idadi na bei.</li>
   <li><b>Marekebisho</b> - kila marekebisho na hesabu ya mkono, na stock baada yake.</li>
@@ -153,6 +171,8 @@
   <li><span class="btn">Stika za barcode</span>: chagua bidhaa (au <span class="btn">Chagua zote</span>), chagua karatasi <b>A4</b> au <b>Roli 50×30</b> na idadi ya nakala, kisha <span class="btn">Tengeneza na chapisha</span>.</li>
   <li>Bidhaa zisizo na barcode zinapewa mpya na mfumo; zenye barcode zinachapishwa ile ile.</li>
 </ul>
+<figure class="shot"><img src="img/stoo-stika.jpg" alt="Stika za barcode" loading="lazy"><figcaption><b>Stika za barcode</b><ol class="co"><li><i>1</i>Chagua bidhaa</li><li><i>2</i>Karatasi</li><li><i>3</i>Tengeneza na chapisha</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-stoo-stika.webp" alt="Video: Stika za barcode" loading="lazy"><figcaption><span>▶</span>Video fupi: Stika za barcode</figcaption></figure>
 
 <h2>8. Zilizotumika</h2>
 <ol>
@@ -160,10 +180,13 @@
   <li>Chagua kipindi: Leo, Siku 7, Mwezi huu, au tarehe (Kuanzia - Hadi).</li>
   <li>Kwa kila bidhaa: <b>Iliyonunuliwa</b>, gharama ya manunuzi, <b>Iliyotumika</b>, thamani ya mauzo, marekebisho na <b>Kilichopo sasa</b>.</li>
 </ol>
+<figure class="shot"><img src="img/stoo-zilizotumika.jpg" alt="Zilizotumika" loading="lazy"><figcaption><b>Zilizotumika</b><ol class="co"><li><i>1</i>Kipindi</li><li><i>2</i>Tarehe</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-stoo-zilizotumika.webp" alt="Video: Zilizotumika" loading="lazy"><figcaption><span>▶</span>Video fupi: Zilizotumika</figcaption></figure>
 
 <h2>9. Kugawanya malighafi</h2>
 <p>Malighafi inayonunuliwa kwa kilo au lita (nyama, mahindi ya bisi, matunda ya juisi) inaingia store kwa Ongeza Stock. Hapa unachukua kiasi unachotumia na kuhesabu vipande vilivyotoka - idadi hiyo inakuwa stock ya kila kipande, na mauzo yanatoa humo.</p>
 <figure class="shot"><img src="img/stoo-kugawanya.jpg" alt="Kugawanya malighafi" loading="lazy"><figcaption><b>Kugawanya malighafi</b><ol class="co"><li><i>1</i>Ongeza malighafi</li><li><i>2</i>Gawanya</li><li><i>3</i>Vipande</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-stoo-kugawanya.webp" alt="Video: Kugawanya malighafi" loading="lazy"><figcaption><span>▶</span>Video fupi: Kugawanya malighafi</figcaption></figure>
 <h3>Kumpa mpishi mzigo</h3>
 <ol>
   <li>Fungua kichupo <b>Kugawanya malighafi</b>. Zinaonekana malighafi zenye stock (mf. <i>Store ina 20 Kilo</i>).</li>
@@ -187,6 +210,7 @@
   <li>Bonyeza <span class="btn">Hifadhi hesabu</span>, kisha <span class="btn">Ndiyo, hifadhi</span>. Bidhaa zenye tofauti zinarekebishwa kwenye stock.</li>
 </ol>
 <figure class="shot"><img src="img/stoo-hesabu.jpg" alt="Hesabu Stock" loading="lazy"><figcaption><b>Hesabu Stock</b><ol class="co"><li><i>1</i>Anza kuhesabu</li><li><i>2</i>Upotevu</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-stoo-hesabu.webp" alt="Video: Hesabu Stock" loading="lazy"><figcaption><span>▶</span>Video fupi: Hesabu Stock</figcaption></figure>
 <p>Hesabu zilizopita na upotevu wa kila bidhaa ziko kwenye <b>Ripoti &gt; Upotevu wa Stock</b>.</p>
 
 <h2>11. Wasambazaji</h2>
@@ -197,6 +221,8 @@
   <li><b>Pokea mzigo</b>: mzigo ukifika, store inaongezeka yenyewe.</li>
   <li><span class="btn">Lipa</span>: malipo yanatoka kwenye Manunuzi ya bidhaa za mzigo huo (mzigo wa zamani kwanza). Ukitiki <i>Pesa inatoka droo</i>, inaingia kwenye cash-up yako.</li>
 </ul>
+<figure class="shot"><img src="img/stoo-wasambazaji.jpg" alt="Wasambazaji" loading="lazy"><figcaption><b>Wasambazaji</b><ol class="co"><li><i>1</i>Msambazaji mpya</li><li><i>2</i>Order mpya</li><li><i>3</i>Lipa</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-stoo-wasambazaji.webp" alt="Video: Wasambazaji" loading="lazy"><figcaption><span>▶</span>Video fupi: Wasambazaji</figcaption></figure>
 
 <h2>12. Store za Mizigo</h2>
 <ol>
@@ -205,6 +231,8 @@
   <li><span class="btn">Ongeza store</span>: jina (mf. Stoo ya Bar), mahali ilipo (mf. Nyuma ya kaunta), maelezo. <span class="btn">Hifadhi</span>.</li>
   <li>Store ikiondolewa, kiasi chake kinarudi Main Store.</li>
 </ol>
+<figure class="shot"><img src="img/stoo-mizigo.jpg" alt="Store za Mizigo" loading="lazy"><figcaption><b>Store za Mizigo</b><ol class="co"><li><i>1</i>Ongeza store</li><li><i>2</i>Main Store (haifutwi)</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-stoo-mizigo.webp" alt="Video: Store za Mizigo" loading="lazy"><figcaption><span>▶</span>Video fupi: Store za Mizigo</figcaption></figure>
 
 <h2>13. Maswali ya kawaida</h2>
 <table>

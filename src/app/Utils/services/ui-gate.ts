@@ -13,7 +13,8 @@ export function uiGate(ui: string, away: string | ((auth: Authentication) => str
     const auth = inject(Authentication);
     const router = inject(Router);
     if (auth.uiStrict()) {
-      return auth.canSee(ui) ? true : router.createUrlTree([typeof away === 'string' ? away : away(auth)]);
+      // 'A|B': any one of the ticks opens it (Jack Point sits in Ofa na Burudani, owner 2026-12-08).
+      return ui.split('|').some((u) => auth.canSee(u)) ? true : router.createUrlTree([typeof away === 'string' ? away : away(auth)]);
     }
     for (const g of legacy) {
       const r = g(route, state);

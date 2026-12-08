@@ -426,3 +426,12 @@
   font-size: 12px;
   color: #7a6f60;
 }
+
+/* Phones: A-Z, 0-9 and # all on screen at once, six a row - no scrolling to find the numbers (owner, 2026-12-08) */
+@media (max-width: 600px) {
+  .letter-grid { grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .letter-btn { height: 40px; font-size: 19px; border-radius: 10px; }
+  .letter-btn small { top: 2px; right: 4px; font-size: 10px; }
+  .hint { padding: 2px 0 0; margin: 0; }
+  .letter-grid { margin-top: 2px; }
+}

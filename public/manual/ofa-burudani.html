@@ -43,6 +43,14 @@
   figure.shot ol.co li { margin: 0; display: flex; gap: 7px; align-items: baseline; }
   figure.shot ol.co i { font-style: normal; flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #e0262f; color: #fff; font-size: 12px; font-weight: 800; }
   @media print { figure.shot { -webkit-print-color-adjust: exact; print-color-adjust: exact; } figure.shot ol.co i { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+  /* Video fupi za hatua kwa hatua (2026-12-08) */
+  figure.clip { margin: 6px auto 22px; max-width: 340px; border: 2px solid #e0262f; border-radius: 14px; overflow: hidden; background: #fff; break-inside: avoid; }
+  figure.clip.wide { max-width: 100%; }
+  figure.clip img { display: block; width: 100%; height: auto; }
+  figure.clip figcaption { padding: 8px 12px; font-size: 14px; font-weight: 700; background: #1c1410; color: #fff; display: flex; gap: 8px; align-items: center; }
+  figure.clip figcaption span { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #e0262f; font-size: 11px; }
+  @media print { figure.clip { display: none; } }
   @media (max-width: 640px) { .page { padding: 24px 18px 40px; } h1 { font-size: 44px; } .toc { columns: 1; } }
   @media print {
     body { background:#fff; }
@@ -81,6 +89,7 @@
 <h2>1. Kufungua Ofa na Burudani</h2>
 <p>Website: menyu <span class="btn">Ofa na Burudani</span>. App: kigae <span class="btn">Ofa na Burudani</span>. Kuna vichupo vitatu: <b>Ofa na Happy hour</b>, <b>Jack Point</b>, <b>Burudani TV</b>.</p>
 <figure class="shot"><img src="img/ofa-vichupo.jpg" alt="Ofa na Burudani" loading="lazy"><figcaption><b>Ofa na Burudani</b><ol class="co"><li><i>1</i>Ofa</li><li><i>2</i>Jack Point</li><li><i>3</i>TV</li><li><i>4</i>Ofa ya wateja wa kudumu</li><li><i>5</i>Ongeza ofa / happy hour</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-ofa-vichupo.webp" alt="Video: Vichupo vya Ofa na Burudani" loading="lazy"><figcaption><span>▶</span>Video fupi: Vichupo vya Ofa na Burudani</figcaption></figure>
 
 <h2>2. Ofa na Happy hour</h2>
 <ol>
@@ -96,6 +105,8 @@
   <li>Siku ofa inafanya kazi (zenye ✓), na <b>Saa</b> (Kuanzia - Hadi) au <b>Siku nzima</b>. Mf. 22:00 hadi 02:00 inavuka usiku wa manane.</li>
   <li>Tiki <b>Mara moja tu kwa bili</b> ukitaka. Washa <b>Ofa inatumika</b>, kisha <span class="btn">Hifadhi</span>.</li>
 </ol>
+<figure class="shot"><img src="img/ofa-ongeza.jpg" alt="Ongeza ofa" loading="lazy"><figcaption><b>Ongeza ofa</b><ol class="co"><li><i>1</i>Jina la ofa</li><li><i>2</i>Aina ya ofa</li><li><i>3</i>Saa / siku nzima</li><li><i>4</i>Siku</li><li><i>5</i>Washa</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-ofa-ongeza.webp" alt="Video: Ongeza ofa" loading="lazy"><figcaption><span>▶</span>Video fupi: Ongeza ofa</figcaption></figure>
 <div class="tip">Bei zinashuka zenyewe kwa siku na saa ulizochagua. Ofa inaingia kwenye vitu vinavyoongezwa baada ya kuihifadhi. Tumia <b>Jaribu ofa</b> kuona bei itakavyokuwa.</div>
 
 <h2>3. Ofa ya wateja wa kudumu</h2>
@@ -104,6 +115,8 @@
   <li>Andika <b>Bili ya angalau (Tshs)</b>, <b>Idadi ya bili</b> na <b>Ofa atakayopata (Tshs)</b>. Washa, kisha <span class="btn">Hifadhi</span>.</li>
   <li>Mfano: bili 5 za 50,000 au zaidi ndani ya mwezi = ofa ya 20,000 mpaka mwisho wa mwezi.</li>
 </ol>
+<figure class="shot"><img src="img/ofa-kudumu.jpg" alt="Ofa ya wateja wa kudumu" loading="lazy"><figcaption><b>Ofa ya wateja wa kudumu</b><ol class="co"><li><i>1</i>Bili ya angalau</li><li><i>2</i>Idadi ya bili</li><li><i>3</i>Ofa atakayopata</li><li><i>4</i>Hifadhi</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-ofa-kudumu.webp" alt="Video: Ofa ya wateja wa kudumu" loading="lazy"><figcaption><span>▶</span>Video fupi: Ofa ya wateja wa kudumu</figcaption></figure>
 <ul>
   <li>Bili ikifika kiasi hicho, cashier anaulizwa kama mteja ana code. Mteja anajisajili kwa jina, simu na PIN.</li>
   <li>Bili zinahesabiwa ndani ya mwezi wa kalenda; kila tarehe 1 wote wanaanza upya. Ziara zinahesabiwa bili ikilipwa tu.</li>
@@ -114,6 +127,7 @@
 <h2>4. Jack Point (mchezo wa wahudumu)</h2>
 <p>Commission ya mhudumu ikifikia lengo kila siku, wiki au mwezi, mara kadhaa mfululizo, anashinda zawadi.</p>
 <figure class="shot"><img src="img/ofa-jack.jpg" alt="Jack Point" loading="lazy"><figcaption><b>Jack Point</b></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-ofa-jack.webp" alt="Video: Jack Point mpya" loading="lazy"><figcaption><span>▶</span>Video fupi: Jack Point mpya</figcaption></figure>
 <ol>
   <li><span class="btn">Jack Point mpya</span>: jina (mf. <i>Wiki nne za moto</i>), maelezo, <b>Kipindi</b>, <b>Lengo (Tshs)</b>, <b>Mfululizo</b>.</li>
   <li>Zawadi: <b>Bonus ya pesa</b>, <b>Siku za mapumziko zenye malipo</b>, au <b>Zawadi nyingine</b> (mf. kreti ya soda).</li>
@@ -130,6 +144,7 @@
   <li>TV inaonyesha ofa zinazoendelea, ujumbe huu, na Chemsha Bongo ikiendelea.</li>
 </ol>
 <figure class="shot"><img src="img/ofa-tv.jpg" alt="Burudani TV na Chemsha Bongo" loading="lazy"><figcaption><b>Burudani TV na Chemsha Bongo</b></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-ofa-tv.webp" alt="Video: Burudani TV" loading="lazy"><figcaption><span>▶</span>Video fupi: Burudani TV</figcaption></figure>
 <div class="warn"><span class="btn">Link mpya</span> inatengeneza link mpya - ya zamani inaacha kufanya kazi. Weka link mpya kwenye TV.</div>
 
 <h2>6. Chemsha Bongo</h2>
@@ -140,6 +155,8 @@
   <li><span class="btn">Swali linalofuata</span>, mwisho <span class="btn">Maliza na tangaza mshindi</span>.</li>
   <li>Mshindi akija, POS inaonyesha kadi ya mshindi - bonyeza <span class="btn">Nimemwita</span> ukimpa zawadi.</li>
 </ol>
+<figure class="shot"><img src="img/ofa-bongo.jpg" alt="Chemsha Bongo" loading="lazy"><figcaption><b>Chemsha Bongo</b><ol class="co"><li><i>1</i>Maswali ya mtandaoni</li><li><i>2</i>Maswali yangu</li><li><i>3</i>Idadi ya maswali</li><li><i>4</i>Tengeneza mchezo</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-ofa-bongo.webp" alt="Video: Chemsha Bongo" loading="lazy"><figcaption><span>▶</span>Video fupi: Chemsha Bongo</figcaption></figure>
 
 <h2>7. Maswali ya kawaida</h2>
 <table>

@@ -3653,7 +3653,7 @@
     "STAFF_AREA_SAVED": "Waiter's area saved"
   },
   "STAFF_TICKET": {
-    "NICK_PH": "Add the customer's name",
+    "NICK_PH": "Add the customer's nickname",
     "FROZEN": "This bill was sent for handover - nothing can be done until the cashier receives it.",
     "METHOD": "Payment method",
     "ON_BILL": "On the bill",

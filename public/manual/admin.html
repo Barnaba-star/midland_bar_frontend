@@ -43,6 +43,14 @@
   figure.shot ol.co li { margin: 0; display: flex; gap: 7px; align-items: baseline; }
   figure.shot ol.co i { font-style: normal; flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #e0262f; color: #fff; font-size: 12px; font-weight: 800; }
   @media print { figure.shot { -webkit-print-color-adjust: exact; print-color-adjust: exact; } figure.shot ol.co i { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+  /* Video fupi za hatua kwa hatua (2026-12-08) */
+  figure.clip { margin: 6px auto 22px; max-width: 340px; border: 2px solid #e0262f; border-radius: 14px; overflow: hidden; background: #fff; break-inside: avoid; }
+  figure.clip.wide { max-width: 100%; }
+  figure.clip img { display: block; width: 100%; height: auto; }
+  figure.clip figcaption { padding: 8px 12px; font-size: 14px; font-weight: 700; background: #1c1410; color: #fff; display: flex; gap: 8px; align-items: center; }
+  figure.clip figcaption span { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #e0262f; font-size: 11px; }
+  @media print { figure.clip { display: none; } }
   @media (max-width: 640px) { .page { padding: 24px 18px 40px; } h1 { font-size: 44px; } .toc { columns: 1; } }
   @media print {
     body { background:#fff; }
@@ -84,6 +92,7 @@
 <h2>1. Kufungua Admin</h2>
 <p>Kwenye Dashboard bonyeza kadi <span class="btn">Admin</span>. Mipangilio ni jinsi mfumo unavyopangwa; Admin ni kuendesha - kusoma matawi yanachosema na kuwachapishia.</p>
 <figure class="shot"><img src="img/admin-menyu.jpg" alt="Menyu ya Admin" loading="lazy"><figcaption><b>Menyu ya Admin</b><ol class="co"><li><i>1</i>Ujumbe wa matawi - jibu maswali ya POS</li><li><i>2</i>Maelekezo kwa matawi</li><li><i>3</i>Makosa ya mfumo</li><li><i>4</i>Kumbukumbu za matendo (audit)</li><li><i>5</i>Matawi yanayoisha muda</li><li><i>6</i>Malipo ya subscription</li><li><i>7</i>Payroll</li><li><i>8</i>Mikoa</li><li><i>9</i>Chuja: Mpya / Inashughulikiwa / Imefungwa</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-adm-fungua.webp" alt="Video: Kufungua Admin" loading="lazy"><figcaption><span>▶</span>Video fupi: Kufungua Admin</figcaption></figure>
 <div class="tip">Malipo na Payroll ni za ROOT na Director tu. Mikoa ni ya ROOT (au aliyeruhusiwa).</div>
 
 <h2>2. Ujumbe wa matawi</h2>
@@ -92,6 +101,8 @@
   <li>Chuja kwa hali (mf. <b>Inatusubiri</b>) au tafuta kwa tawi au maneno.</li>
   <li>Fungua ujumbe, andika jibu - tawi litaliona kwenye skrini yake.</li>
 </ul>
+<figure class="shot"><img src="img/admin-ujumbe.jpg" alt="Ujumbe wa matawi" loading="lazy"><figcaption><b>Ujumbe wa matawi</b><ol class="co"><li><i>1</i>Mpya</li><li><i>2</i>Inashughulikiwa</li><li><i>3</i>Imefungwa</li><li><i>4</i>Zote</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-adm-ujumbe.webp" alt="Video: Ujumbe wa matawi" loading="lazy"><figcaption><span>▶</span>Video fupi: Ujumbe wa matawi</figcaption></figure>
 
 <h2>3. Maelekezo</h2>
 <ul>
@@ -99,6 +110,8 @@
   <li><span class="btn">Andika jipya</span>: kichwa, maandishi, video/faili. Rasimu inaonekana hapa tu mpaka uchapishe.</li>
   <li><b>Hariri</b> au <b>Futa</b>.</li>
 </ul>
+<figure class="shot"><img src="img/admin-maelekezo.jpg" alt="Maelekezo" loading="lazy"><figcaption><b>Maelekezo</b><ol class="co"><li><i>1</i>Andika maelekezo mapya</li><li><i>2</i>Matawi yanaona hapa (POS > Msaada)</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-adm-maelekezo.webp" alt="Video: Maelekezo" loading="lazy"><figcaption><span>▶</span>Video fupi: Maelekezo</figcaption></figure>
 
 <h2>4. Makosa</h2>
 <ul>
@@ -106,6 +119,8 @@
   <li>Chuja: Saa 24 / Siku 7 zilizopita, vyanzo, viwango. <span class="btn">Angalia</span> kuona kosa zima.</li>
   <li><span class="btn">Futa</span> au <span class="btn">Futa yote</span> ukishashughulikia.</li>
 </ul>
+<figure class="shot"><img src="img/admin-makosa.jpg" alt="Makosa" loading="lazy"><figcaption><b>Makosa</b><ol class="co"><li><i>1</i>Kiwango</li><li><i>2</i>Chanzo</li><li><i>3</i>Chuja chanzo / kiwango</li><li><i>4</i>Onyesha upya</li><li><i>5</i>Futa yote</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-adm-makosa.webp" alt="Video: Makosa" loading="lazy"><figcaption><span>▶</span>Video fupi: Makosa</figcaption></figure>
 
 <h2>5. Kumbukumbu za Matendo</h2>
 <ul>
@@ -113,12 +128,16 @@
   <li>Chuja kwa kipindi na matokeo; <span class="btn">Angalia</span> kwa undani.</li>
   <li><span class="btn">Futa za zamani</span> - zilizozidi siku 90.</li>
 </ul>
+<figure class="shot"><img src="img/admin-audit.jpg" alt="Kumbukumbu za matendo" loading="lazy"><figcaption><b>Kumbukumbu za matendo</b><ol class="co"><li><i>1</i>Nani</li><li><i>2</i>Alifanya nini</li><li><i>3</i>Imefanikiwa / imeshindikana</li><li><i>4</i>Chuja matokeo</li><li><i>5</i>Futa za zamani (siku 90+)</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-adm-audit.webp" alt="Video: Kumbukumbu za matendo" loading="lazy"><figcaption><span>▶</span>Video fupi: Kumbukumbu za matendo</figcaption></figure>
 
 <h2>6. Matawi yanayoisha</h2>
 <ul>
   <li>Matawi ambayo usajili wake umekwisha au unakaribia kuisha: tarehe ya kuisha, siku zilizobaki, bei, alisajiliwa na nani, simu.</li>
   <li>Chuja: <b>Ndani ya siku 7</b> au <b>Yamekwisha isha</b>. Wapigie kabla hawajazuiwa.</li>
 </ul>
+<figure class="shot"><img src="img/admin-expiring.jpg" alt="Matawi yanayoisha" loading="lazy"><figcaption><b>Matawi yanayoisha</b><ol class="co"><li><i>1</i>Tarehe ya kuisha</li><li><i>2</i>Siku zilizobaki</li><li><i>3</i>Simu - wapigie</li><li><i>4</i>Onyesha upya</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-adm-expiring.webp" alt="Video: Matawi yanayoisha" loading="lazy"><figcaption><span>▶</span>Video fupi: Matawi yanayoisha</figcaption></figure>
 
 <h2>7. Malipo</h2>
 <ul>
@@ -126,6 +145,8 @@
   <li><b>Salio la Snippe</b> na <b>Hakiki na Snippe</b> kwa malipo ambayo bado hayajakamilika.</li>
   <li><b>Mgawanyo wa mapato</b>: Staff, Commission na wengine kwa mwezi.</li>
 </ul>
+<figure class="shot"><img src="img/admin-malipo.jpg" alt="Malipo" loading="lazy"><figcaption><b>Malipo</b><ol class="co"><li><i>1</i>Yaliyoingia</li><li><i>2</i>Yasiyotatuliwa (hakiki Snippe)</li><li><i>3</i>Mgawanyo wa mapato</li><li><i>4</i>Reference ya malipo</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-adm-malipo.webp" alt="Video: Malipo" loading="lazy"><figcaption><span>▶</span>Video fupi: Malipo</figcaption></figure>
 
 <h2>8. Payroll</h2>
 <ol>
@@ -133,6 +154,8 @@
   <li>Kila mtu: benki, jina la akaunti, namba ya akaunti, kiasi cha kulipwa.</li>
   <li><span class="btn">Chapisha</span> - orodha ya malipo yenye sahihi (Imeandaliwa na / Imeidhinishwa na) uipeleke benki.</li>
 </ol>
+<figure class="shot"><img src="img/admin-payroll.jpg" alt="Payroll" loading="lazy"><figcaption><b>Payroll</b><ol class="co"><li><i>1</i>Chagua mwezi na mwaka</li><li><i>2</i>Chapisha orodha ya malipo</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-adm-payroll.webp" alt="Video: Payroll" loading="lazy"><figcaption><span>▶</span>Video fupi: Payroll</figcaption></figure>
 <div class="warn">Kama taarifa za benki hazijakamilika, mfumo unataja majina. Wao wenyewe waweke benki, jina na namba ya akaunti kwenye profile zao.</div>
 
 <h2>9. Mikoa</h2>
@@ -140,6 +163,8 @@
   <li>Mikoa ambayo matawi yamesajiliwa, na code inayotumika kuyapa namba.</li>
   <li><span class="btn">Ongeza mkoa</span>: jina la mkoa na code. <b>Hariri</b> au <b>Futa</b>.</li>
 </ul>
+<figure class="shot"><img src="img/admin-mikoa.jpg" alt="Mikoa" loading="lazy"><figcaption><b>Mikoa</b><ol class="co"><li><i>1</i>Ongeza mkoa</li><li><i>2</i>Code ya mkoa</li><li><i>3</i>Hariri</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-adm-mikoa.webp" alt="Video: Mikoa" loading="lazy"><figcaption><span>▶</span>Video fupi: Mikoa</figcaption></figure>
 
 <h2>10. Maswali ya kawaida</h2>
 <table>

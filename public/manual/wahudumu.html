@@ -43,6 +43,14 @@
   figure.shot ol.co li { margin: 0; display: flex; gap: 7px; align-items: baseline; }
   figure.shot ol.co i { font-style: normal; flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #e0262f; color: #fff; font-size: 12px; font-weight: 800; }
   @media print { figure.shot { -webkit-print-color-adjust: exact; print-color-adjust: exact; } figure.shot ol.co i { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+  /* Video fupi za hatua kwa hatua (2026-12-08) */
+  figure.clip { margin: 6px auto 22px; max-width: 340px; border: 2px solid #e0262f; border-radius: 14px; overflow: hidden; background: #fff; break-inside: avoid; }
+  figure.clip.wide { max-width: 100%; }
+  figure.clip img { display: block; width: 100%; height: auto; }
+  figure.clip figcaption { padding: 8px 12px; font-size: 14px; font-weight: 700; background: #1c1410; color: #fff; display: flex; gap: 8px; align-items: center; }
+  figure.clip figcaption span { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #e0262f; font-size: 11px; }
+  @media print { figure.clip { display: none; } }
   @media (max-width: 640px) { .page { padding: 24px 18px 40px; } h1 { font-size: 44px; } .toc { columns: 1; } }
   @media print {
     body { background:#fff; }
@@ -86,12 +94,14 @@
 <h2>1. Kufungua Watumishi</h2>
 <p>Website: menyu <span class="btn">Watumishi</span>. App: kigae <span class="btn">Wafanyakazi</span>.</p>
 <figure class="shot"><img src="img/wahudumu-orodha.jpg" alt="Orodha ya wahudumu" loading="lazy"><figcaption><b>Orodha ya wahudumu</b><ol class="co"><li><i>1</i>Sajili mhudumu mpya</li><li><i>2</i>Orodha ya wahudumu</li><li><i>3</i>Tafuta kwa jina au simu</li><li><i>4</i>Code yake (imefichwa)</li><li><i>5</i>Hajaweka PIN bado</li></ol></figcaption></figure>
+<figure class="shot"><img src="img/whd-vitendo.jpg" alt="Vitendo vya kila mhudumu" loading="lazy"><figcaption><b>Vitendo vya kila mhudumu</b><ol class="co"><li><i>1</i>Tazama</li><li><i>2</i>Hariri</li><li><i>3</i>QR</li><li><i>4</i>Code mpya</li><li><i>5</i>Futa</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-whd-fungua.webp" alt="Video: Vitendo vya kila mhudumu" loading="lazy"><figcaption><span>▶</span>Video fupi: Vitendo vya kila mhudumu</figcaption></figure>
 <p>Orodha inaonyesha jina, simu, kundi/jukumu, code, hali (Hai), eneo lake na vitendo. Tafuta kwa jina au simu.</p>
 <div class="tip">Mhudumu si mtumiaji wa mfumo - anaingia kwa <b>code + PIN</b> tu na kuona bill zake. Cashier, meneja na wengine wenye login wako kwenye Setting &gt; Watumiaji.</div>
 
 <h2>2. Kusajili mhudumu mpya</h2>
 <ol>
-  <li>Bonyeza <span class="btn">Ongeza Mhudumu Mpya</span> (app: <span class="btn">Ongeza</span>).</li>
+  <li>Bonyeza <span class="btn">Sajili mhudumu</span> (app: <span class="btn">Ongeza</span>).</li>
   <li>Jaza jina la kwanza, la kati (si lazima) na la mwisho, jinsia, tarehe ya kuzaliwa, namba ya simu.</li>
   <li>Kundi: Mhudumu wa meza, Bartender, Cashier, Mpishi, Msafi, Mlinzi...</li>
   <li><b>Code</b>: tarakimu 4, isiyotumiwa na mhudumu mwingine yeyote (mf. 2458).</li>
@@ -99,6 +109,7 @@
   <li>Hifadhi.</li>
 </ol>
 <figure class="shot"><img src="img/wahudumu-sajili.jpg" alt="Fomu ya kusajili mhudumu" loading="lazy"><figcaption><b>Fomu ya kusajili mhudumu</b><ol class="co"><li><i>1</i>Jina la kwanza</li><li><i>2</i>Jina la mwisho</li><li><i>3</i>Namba ya simu</li><li><i>4</i>Kundi (mhudumu, counter...)</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-whd-sajili.webp" alt="Video: Kusajili mhudumu" loading="lazy"><figcaption><span>▶</span>Video fupi: Kusajili mhudumu</figcaption></figure>
 <div class="warn">Mhudumu asiye na PIN anaandikwa <b>Hana PIN</b> na hawezi kuingia kwa code mpaka awekewe PIN (Hariri).</div>
 
 <h2>3. Code na PIN - akisahau</h2>
@@ -107,6 +118,9 @@
   <li><b>Amesahau</b>: bonyeza <span class="btn">Code na PIN mpya</span> (app: <i>Amesahau? Tuma code na PIN mpya</i>), kisha <span class="btn">Tengeneza mpya</span>. Code na PIN za zamani zinafutwa; unaona mpya za mara moja. Akiingia nazo ataweka zake za kudumu.</li>
   <li>Mhudumu akibonyeza <b>Badilisha PIN</b> au <b>Nimesahau code yangu</b> kwenye skrini yake, wewe (meneja) unaidhinisha kwa login yako.</li>
 </ul>
+<figure class="shot"><img src="img/whd-hariri.jpg" alt="Hariri: code mpya na PIN mpya" loading="lazy"><figcaption><b>Hariri: code mpya na PIN mpya</b><ol class="co"><li><i>1</i>Code mpya</li><li><i>2</i>PIN mpya</li></ol></figcaption></figure>
+<figure class="shot"><img src="img/whd-code.jpg" alt="Code na PIN mpya (amesahau)" loading="lazy"><figcaption><b>Code na PIN mpya (amesahau)</b><ol class="co"><li><i>1</i>Tengeneza code na PIN mpya</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-whd-code.webp" alt="Video: Code na PIN mpya (amesahau)" loading="lazy"><figcaption><span>▶</span>Video fupi: Code na PIN mpya (amesahau)</figcaption></figure>
 
 <h2>4. Simu na kompyuta za kuuza</h2>
 <ul>
@@ -124,9 +138,13 @@
   <li>Mhudumu ascan QR hii kwa simu yake. Inafungua kamisheni na bili zake, na anaweza kuiweka kwenye simu kama app yenye jina lake.</li>
   <li>QR ni yake peke yake. Ikivuja: <span class="btn">Badilisha QR</span> - ya zamani inaacha kufanya kazi.</li>
 </ol>
+<figure class="shot"><img src="img/whd-qr.jpg" alt="QR ya mhudumu" loading="lazy"><figcaption><b>QR ya mhudumu</b><ol class="co"><li><i>1</i>Chapisha</li><li><i>2</i>Nakili kiungo</li><li><i>3</i>Badilisha QR</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-whd-qr.webp" alt="Video: QR ya mhudumu" loading="lazy"><figcaption><span>▶</span>Video fupi: QR ya mhudumu</figcaption></figure>
 
 <h2>7. Picha na wasifu wake</h2>
 <p>Mhudumu anaweka mwenyewe picha zake (hadi 5), nickname na link za mitandao kwenye mipangilio ya skrini yake ya mauzo. Wateja wanaziona wakiscan QR ya meza au bill.</p>
+<figure class="shot phone"><img src="img/wh-picha.jpg" alt="Skrini ya mhudumu: picha zake" loading="lazy"><figcaption><b>Skrini ya mhudumu: picha zake</b><ol class="co"><li><i>1</i>Picha zako (hadi 5)</li><li><i>2</i>Badilisha PIN</li></ol></figcaption></figure>
+<figure class="clip"><img src="vid/v-wh-picha.webp" alt="Video: Skrini ya mhudumu: picha zake" loading="lazy"><figcaption><span>▶</span>Video fupi: Skrini ya mhudumu: picha zake</figcaption></figure>
 
 <h2>8. Zamu ya mhudumu</h2>
 <ul>
@@ -134,6 +152,8 @@
   <li>Walio zamuni wanaonekana kwa wateja kwenye QR ya meza.</li>
   <li>Mauzo yanahitaji shift ya cashier iliyo wazi kwenye tawi.</li>
 </ul>
+<figure class="shot phone"><img src="img/wh-maliza.jpg" alt="Skrini ya mhudumu: zamu" loading="lazy"><figcaption><b>Skrini ya mhudumu: zamu</b><ol class="co"><li><i>1</i>Namaliza zamu</li><li><i>2</i>Ondoka (mwenzako aingie)</li></ol></figcaption></figure>
+<figure class="clip"><img src="vid/v-wh-zamu.webp" alt="Video: Skrini ya mhudumu: zamu" loading="lazy"><figcaption><span>▶</span>Video fupi: Skrini ya mhudumu: zamu</figcaption></figure>
 
 <h2>9. Makabidhiano na upungufu</h2>
 <ol>
@@ -141,6 +161,8 @@
   <li><b>Muhtasari wa makabidhiano</b> - cash na pesa za simu anazotakiwa kukabidhi; pokea pesa.</li>
   <li>Amekabidhi pungufu? <b>Upungufu</b>: andika alichokabidhi na maelezo, kisha <span class="btn">Rekodi upungufu</span>. Unakatwa kwenye kamisheni yake.</li>
 </ol>
+<figure class="shot"><img src="img/whd-makab.jpg" alt="Mauzo: gusa jina la mhudumu" loading="lazy"><figcaption><b>Mauzo: gusa jina la mhudumu</b><ol class="co"><li><i>1</i>Muhtasari wa makabidhiano</li><li><i>2</i>Upungufu</li><li><i>3</i>Chapisha bili zote</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-whd-makab.webp" alt="Video: Mauzo: gusa jina la mhudumu" loading="lazy"><figcaption><span>▶</span>Video fupi: Mauzo: gusa jina la mhudumu</figcaption></figure>
 
 <h2>10. Kulipa kamisheni</h2>
 <ol>
@@ -148,6 +170,8 @@
   <li>Kwa kila mhudumu: kamisheni, upungufu, imelipwa, <b>Anastahili</b> / iliyobaki.</li>
   <li>Bonyeza <span class="btn">LIPA</span>. Andika kiasi, njia ya malipo na maelezo (hiari), kisha <span class="btn">Thibitisha Malipo</span>.</li>
 </ol>
+<figure class="shot"><img src="img/rip-watumishi.jpg" alt="Ripoti ya Watumishi: Lipa" loading="lazy"><figcaption><b>Ripoti ya Watumishi: Lipa</b><ol class="co"><li><i>1</i>Upungufu</li><li><i>2</i>Anastahili</li><li><i>3</i>Lipa</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-whd-lipa.webp" alt="Video: Ripoti ya Watumishi: Lipa" loading="lazy"><figcaption><span>▶</span>Video fupi: Ripoti ya Watumishi: Lipa</figcaption></figure>
 <div class="tip">Huwezi kulipa zaidi ya anachostahili. Bonasi za Jack Point zinaongezwa kwenye kamisheni yake.</div>
 
 <h2>11. Kumwondoa mhudumu</h2>
@@ -156,6 +180,8 @@
   <li>Haiwezekani kama ana bill ambazo hazijalipwa au order ambazo hazijapokelewa - zifunge kwanza.</li>
   <li>Kama ana role ya kuingia kwenye mfumo, CEO amvue role kwanza.</li>
 </ul>
+<figure class="shot"><img src="img/whd-vitendo.jpg" alt="Futa mhudumu" loading="lazy"><figcaption><b>Futa mhudumu</b><ol class="co"><li><i>1</i>Tazama</li><li><i>2</i>Hariri</li><li><i>3</i>QR</li><li><i>4</i>Code mpya</li><li><i>5</i>Futa</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-whd-futa.webp" alt="Video: Futa mhudumu" loading="lazy"><figcaption><span>▶</span>Video fupi: Futa mhudumu</figcaption></figure>
 
 <h2>12. Maswali ya kawaida</h2>
 <table>
@@ -164,7 +190,7 @@
   <tr><td>Mhudumu hawezi kuingia</td><td>Hana PIN, au code imefungwa kwa makosa ya PIN - mpe PIN mpya kwa Hariri.</td></tr>
   <tr><td>Kifaa hakijasajiliwa</td><td>Meneja au cashier aingie kwenye kifaa hicho mara moja.</td></tr>
   <tr><td>Siwezi kumfuta</td><td>Ana bill au order wazi, au ana role ya mfumo.</td></tr>
-  <tr><td>Kamisheni hailingani</td><td>Angalia bili zilizohamishwa, code za bodaboda, upungufu na malipo kwenye Ripoti ya Watumishi.</td></tr>
+  <tr><td>Kamisheni hailingani</td><td>Angalia bili zilizohamishwa, code za agents, upungufu na malipo kwenye Ripoti ya Watumishi.</td></tr>
 </table>
 
 <p class="foot">BaronixTZ · Mwongozo wa Usimamizi wa Wahudumu · toleo la Desemba 2026 · www.baronixtz.com</p>

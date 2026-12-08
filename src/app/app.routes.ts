@@ -220,7 +220,7 @@ export const routes: Routes = [
       {
         // Jack Point, the waiters' game: CEO, MANAGER, ACCOUNTANT (MANAGE_JACK_POINT on the backend).
         path: 'jackPoint',
-        canActivate: [uiGate('MENU_JACK_POINT', '/pos', posNoStoreKeeperGuard)],
+        canActivate: [uiGate('MENU_JACK_POINT|MENU_BURUDANI', '/pos', posNoStoreKeeperGuard)],
         loadComponent:()=>import('./pos/jack-point/jack-point').then(m=>m.JackPointPage)
       },
       {

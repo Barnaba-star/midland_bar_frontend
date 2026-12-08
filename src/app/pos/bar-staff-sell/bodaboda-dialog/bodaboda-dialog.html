@@ -1,9 +1,9 @@
 <div class="bb">
   <header class="bb-head">
-    <h2>Bodaboda - bill {{ bill.salesCode }}</h2>
+    <h2>Agent - bill {{ bill.salesCode }}</h2>
     <button type="button" class="bb-x" (click)="ref.close()" aria-label="Funga"><mat-icon>close</mat-icon></button>
   </header>
-  <p class="bb-sub">Aliyemleta mteja anapata nusu ya commission yako kwenye bill hii.</p>
+  <p class="bb-sub">Agent wako ni mtu anayekuletea / kukukabidhi mteja (mf. bodaboda, dalali). Anapata nusu ya commission yako kwenye bill hii.</p>
 
   @if (found(); as f) {
     <div class="bb-card">
@@ -13,10 +13,10 @@
       @if (f.existing === false) { <p>Msajili mpya - mwambie aikariri code hii, ni yake kwa kudumu.</p> }
       @if (f.existing === true) { <p>Namba hii ilishasajiliwa - hii ndiyo code yake.</p> }
     </div>
-    <button type="button" class="bb-main" [disabled]="busy()" (click)="attach()"><mat-icon>two_wheeler</mat-icon> Weka kwenye bill {{ bill.salesCode }}</button>
+    <button type="button" class="bb-main" [disabled]="busy()" (click)="attach()"><mat-icon>handshake</mat-icon> Weka kwenye bill {{ bill.salesCode }}</button>
     <button type="button" class="bb-link" [disabled]="busy()" (click)="found.set(null)">Si yeye</button>
   } @else if (!register()) {
-    <label class="bb-field">Code ya bodaboda
+    <label class="bb-field">Code ya agent
       <input class="bb-codein" [(ngModel)]="code" placeholder="mfano B4821" maxlength="10" (keyup.enter)="lookUp()" autofocus />
     </label>
     <button type="button" class="bb-main" [disabled]="busy()" (click)="lookUp()">Tafuta</button>

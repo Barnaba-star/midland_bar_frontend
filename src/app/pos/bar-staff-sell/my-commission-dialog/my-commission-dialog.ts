@@ -32,7 +32,11 @@ interface MyCommission {
 export class MyCommissionDialog implements OnInit {
   private http = inject(HttpClient);
   private cdr = inject(ChangeDetectorRef);
-  readonly data = inject<{ staffUid: string; name: string }>(MAT_DIALOG_DATA);
+  readonly data = inject<{ staffUid: string; name: string; jackGames?: any[]; jackWin?: any; jackWinTo?: string }>(MAT_DIALOG_DATA);
+  jackOpen = true;
+  dots(g: { weeks: number; streak: number }): boolean[] {
+    return Array.from({ length: g.weeks }, (_, i) => i < g.streak);
+  }
   readonly ref = inject(MatDialogRef<MyCommissionDialog>);
 
   loading = true;

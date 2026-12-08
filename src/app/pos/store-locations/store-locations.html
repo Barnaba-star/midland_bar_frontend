@@ -4,7 +4,8 @@
       <mat-icon>warehouse</mat-icon>
       <div>
         <h3>Store za kuhifadhia mizigo</h3>
-        <p>Sajili kila sehemu mizigo inapohifadhiwa (mfano Stoo ya Bar, Freezer). <b>Main Store</b> ipo tayari kwa kila branch na haifutwi.</p>
+        <p>Sajili kila sehemu mizigo inapohifadhiwa (mfano Stoo ya Bar, Freezer). <b>Main Store</b> ipo tayari kwa kila branch na haifutwi.
+          Chagua <b>kundi</b> lake (Counter, Shisha, Pool...): kundi likiwa na sehemu mbili au zaidi, mhudumu ataulizwa oda iende ipi, na itaonekana kwa aliyekabidhiwa sehemu hiyo tu.</p>
       </div>
     </div>
     @if (canSave && editing() === null) {
@@ -16,7 +17,17 @@
     <form class="sl-form" (ngSubmit)="save()">
       <h4>{{ editing() ? 'Badilisha store' : 'Store mpya' }}</h4>
       <label><span>Jina la store *</span>
-        <input name="name" maxlength="60" [(ngModel)]="draft.name" placeholder="mfano Stoo ya Bar" required /></label>
+        <input name="name" maxlength="60" [(ngModel)]="draft.name" placeholder="mfano Counter 1, Shisha 2" required /></label>
+      <div class="wide sl-kundi">
+        <span>Kundi *</span>
+        <div class="sl-kundi-row">
+          @for (k of kundi; track k.code) {
+            <button type="button" [class.on]="draft.station === k.code" (click)="draft.station = k.code">
+              <mat-icon>{{ k.icon }}</mat-icon>{{ k.name }}
+            </button>
+          }
+        </div>
+      </div>
       <label><span>Mahali ilipo</span>
         <input name="place" maxlength="120" [(ngModel)]="draft.place" placeholder="mfano Nyuma ya kaunta" /></label>
       <label class="wide"><span>Maelezo</span>
@@ -33,7 +44,8 @@
       <div class="sl-card" [class.main]="s.mainStore">
         <mat-icon class="sl-icon">{{ s.mainStore ? 'home_work' : 'inventory_2' }}</mat-icon>
         <div class="sl-body">
-          <div class="sl-name">{{ s.name }} @if (s.mainStore) { <span class="sl-badge">Default</span> }</div>
+          <div class="sl-name">{{ s.name }} @if (s.mainStore) { <span class="sl-badge">Default</span> }
+            <span class="sl-kundi-tag"><mat-icon>{{ kundiOf(s.station).icon }}</mat-icon>{{ kundiOf(s.station).name }}</span></div>
           @if (s.place) { <div class="sl-meta"><mat-icon>place</mat-icon>{{ s.place }}</div> }
           @if (s.description) { <div class="sl-desc">{{ s.description }}</div> }
           @if (confirmDelete() === s.uid) { <div class="sl-warn">Bonyeza tena kuthibitisha kuiondoa.</div> }

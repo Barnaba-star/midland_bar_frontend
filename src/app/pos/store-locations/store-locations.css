@@ -31,3 +31,13 @@
 .sl-btns button.del { color: #c0392b; }
 .sl-btns button.del.sure { background: #c0392b; color: #fff; }
 @media (max-width: 560px) { .sl { padding: 8px; } }
+
+/* Kundi (owner, 2026-12-08) */
+.sl-kundi { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; }
+.sl-kundi > span { font-size: 12px; color: var(--color-text-muted, #7a6f60); }
+.sl-kundi-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.sl-kundi-row button { display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0 14px; border-radius: 22px; border: 1px solid var(--color-border, #d8cdb9); background: var(--color-bg, #fff); color: var(--color-text); font: inherit; font-weight: 700; cursor: pointer; }
+.sl-kundi-row button.on { background: #c47a00; border-color: #c47a00; color: #fff; }
+.sl-kundi-row mat-icon { width: 18px; height: 18px; font-size: 18px; }
+.sl-kundi-tag { display: inline-flex; align-items: center; gap: 3px; margin-left: 6px; padding: 2px 8px; border-radius: 10px; background: #e8f0fe; color: #1a56c4; font-size: 12px; font-weight: 700; vertical-align: middle; }
+.sl-kundi-tag mat-icon { width: 14px; height: 14px; font-size: 14px; }

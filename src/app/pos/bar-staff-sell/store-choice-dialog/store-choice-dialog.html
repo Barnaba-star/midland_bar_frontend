@@ -1,13 +1,13 @@
 <div class="sc">
   <div class="sc-head">
-    <h2>Kutoka counter gani?</h2>
+    <h2>{{ question }}</h2>
     <button type="button" class="sc-x" (click)="ref.close()" aria-label="Funga"><mat-icon>close</mat-icon></button>
   </div>
-  <p class="sc-sub">{{ data.quantity }} × {{ data.item }} - oda itaenda kwa mtunza store utakayechagua tu.</p>
+  <p class="sc-sub">{{ data.quantity }} × {{ data.item }} - oda itaenda kwa aliyekabidhiwa sehemu utakayochagua tu.</p>
   <div class="sc-list">
     @for (s of data.stores; track s.uid) {
       <button type="button" class="sc-store" [class.empty]="s.quantity === 0" (click)="pick(s)">
-        <mat-icon>{{ s.mainStore ? 'warehouse' : 'storefront' }}</mat-icon>
+        <mat-icon>{{ s.mainStore ? 'warehouse' : icon }}</mat-icon>
         <span class="sc-name">{{ s.name }}</span>
         @if (s.quantity !== undefined && s.quantity !== null) {
           <span class="sc-qty">{{ s.quantity === 0 ? 'Hakuna' : s.quantity + ' zipo' }}</span>

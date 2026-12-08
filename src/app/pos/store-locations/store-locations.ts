@@ -12,9 +12,27 @@ export interface StoreLocation {
   place?: string | null;
   description?: string | null;
   mainStore?: boolean;
+  /** Its kundi: COUNTER, SHISHER, POOL, CHEF, JUICE, BISS (owner, 2026-12-08). */
+  station?: string | null;
 }
 
-interface Draft { name: string; place: string; description: string; }
+interface Draft { name: string; station: string; place: string; description: string; }
+
+/**
+ * The kundi a store belongs to (owner, 2026-12-08): two of one kundi (Counter 1,
+ * Counter 2, Shisha 1, Shisha 2) and a waiter is asked which one an order goes to.
+ */
+export const STORE_KUNDI: { code: string; name: string; icon: string; hint: string }[] = [
+  { code: 'COUNTER', name: 'Counter', icon: 'local_bar', hint: 'Vinywaji' },
+  { code: 'SHISHER', name: 'Shisha', icon: 'smoking_rooms', hint: 'Shisha' },
+  { code: 'POOL', name: 'Pool table', icon: 'sports_esports', hint: 'Michezo ya pool' },
+  { code: 'CHEF', name: 'Jikoni', icon: 'restaurant', hint: 'Chakula' },
+  { code: 'JUICE', name: 'Juisi', icon: 'blender', hint: 'Juisi fresh' },
+  { code: 'BISS', name: 'Biss', icon: 'coffee', hint: 'Biss' },
+];
+export function kundiOf(code?: string | null) {
+  return STORE_KUNDI.find((k) => k.code === (code || 'COUNTER')) ?? STORE_KUNDI[0];
+}
 
 /**
  * POS Setting > Zaidi > Store (owner, 2026-12-05): where the branch keeps its
@@ -40,6 +58,8 @@ export class StoreLocations {
   readonly editing = signal<string | null>(null);
   readonly confirmDelete = signal<string | null>(null);
   draft: Draft = this.blank();
+  readonly kundi = STORE_KUNDI;
+  readonly kundiOf = kundiOf;
 
   readonly canSave = this.auth.hasPermission('SAVE_STORE') || this.auth.hasRole('ROOT');
   readonly canDelete = this.auth.hasPermission('DELETE_STORE') || this.auth.hasRole('ROOT');
@@ -49,7 +69,7 @@ export class StoreLocations {
   }
 
   private blank(): Draft {
-    return { name: '', place: '', description: '' };
+    return { name: '', station: 'COUNTER', place: '', description: '' };
   }
 
   load(): void {
@@ -63,7 +83,7 @@ export class StoreLocations {
   }
 
   startEdit(s: StoreLocation): void {
-    this.draft = { name: s.name, place: s.place ?? '', description: s.description ?? '' };
+    this.draft = { name: s.name, station: s.station || 'COUNTER', place: s.place ?? '', description: s.description ?? '' };
     this.confirmDelete.set(null);
     this.editing.set(s.uid);
   }

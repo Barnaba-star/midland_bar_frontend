@@ -18,9 +18,10 @@
         <span class="sup-count">{{ orders.length }}</span>
       }
     </div>
-    <button type="button" class="bar-btn icon" (click)="toggleSound()"
+    <button type="button" class="bar-btn" (click)="toggleSound()"
       [attr.aria-label]="(sound ? 'SUPERVISOR_PAGE.SOUND_OFF' : 'SUPERVISOR_PAGE.SOUND_ON') | translate">
       <mat-icon>{{ sound ? 'volume_up' : 'volume_off' }}</mat-icon>
+      <span>{{ sound ? 'Sauti imewashwa' : 'Sauti imezimwa' }}</span>
     </button>
     <button type="button" class="bar-btn" (click)="showReport = true">
       <mat-icon>bar_chart</mat-icon>
@@ -42,10 +43,11 @@
         <span>{{ 'SUPERVISOR_PAGE.MY_BILLS' | translate }}</span>
       </button>
     }
-    <a class="bar-btn icon" href="/manual/kaunta-jikoni.html" target="_blank" rel="noopener" aria-label="Mwongozo" title="Mwongozo"><mat-icon>menu_book</mat-icon></a>
+    <a class="bar-btn" href="/manual/kaunta-jikoni.html" aria-label="Mwongozo" title="Mwongozo"><mat-icon>menu_book</mat-icon><span>Mwongozo</span></a>
     <span class="sup-user">{{ userName }}</span>
-    <button type="button" class="bar-btn icon" (click)="logout()" [attr.aria-label]="'MENU.LOGOUT' | translate">
+    <button type="button" class="bar-btn" (click)="logout()" [attr.aria-label]="'MENU.LOGOUT' | translate">
       <mat-icon>logout</mat-icon>
+      <span>Toka</span>
     </button>
   </header>
 

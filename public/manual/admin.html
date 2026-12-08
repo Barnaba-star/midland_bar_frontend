@@ -57,7 +57,7 @@
 </head>
 <body>
 <div class="bar">
-  <a href="/app">&larr; Downloads</a>
+  <a href="/admin" onclick="var r=document.referrer;if(r&&r.indexOf(location.origin)===0){if(history.length>1){history.back();}else{location.href=r;}return false;}">&larr; Rudi</a>
   <button onclick="window.print()">Print / Hifadhi PDF</button>
 </div>
 <div class="page">

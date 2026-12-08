@@ -17,7 +17,7 @@
       <span class="module-name">{{ 'STAFF_SELL_PAGE.TITLE' | translate }}</span>
     </div>
     <!-- Mwongozo wa mhudumu - read, print or save as PDF (owner, 2026-12-07). -->
-    <a class="manual-btn" href="/manual/mauzo-ya-wahudumu.html" target="_blank" rel="noopener" title="Mwongozo">
+    <a class="manual-btn" href="/manual/mauzo-ya-wahudumu.html" title="Mwongozo">
       <mat-icon>menu_book</mat-icon><span>Mwongozo</span>
     </a>
   </header>
@@ -515,6 +515,7 @@
             </button>
             <button type="button" class="row-action view" (click)="refresh()">
               <mat-icon>refresh</mat-icon>
+              <span>Onyesha upya</span>
             </button>
           </div>
           @if (showInstall) {

@@ -43,6 +43,13 @@
   figure.shot ol.co li { margin: 0; display: flex; gap: 7px; align-items: baseline; }
   figure.shot ol.co i { font-style: normal; flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #e0262f; color: #fff; font-size: 12px; font-weight: 800; }
   @media print { figure.shot { -webkit-print-color-adjust: exact; print-color-adjust: exact; } figure.shot ol.co i { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+  /* Video fupi za hatua kwa hatua (2026-12-08) */
+  figure.clip { margin: 6px auto 22px; max-width: 340px; border: 2px solid #e0262f; border-radius: 14px; overflow: hidden; background: #fff; break-inside: avoid; }
+  figure.clip img { display: block; width: 100%; height: auto; }
+  figure.clip figcaption { padding: 8px 12px; font-size: 14px; font-weight: 700; background: #1c1410; color: #fff; display: flex; gap: 8px; align-items: center; }
+  figure.clip figcaption span { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #e0262f; font-size: 11px; }
+  @media print { figure.clip { display: none; } }
   @media (max-width: 640px) { .page { padding: 24px 18px 40px; } h1 { font-size: 44px; } .toc { columns: 1; } }
   @media print {
     body { background:#fff; }
@@ -57,7 +64,7 @@
 </head>
 <body>
 <div class="bar">
-  <a href="/app">&larr; Downloads</a>
+  <a href="/staff-sell" onclick="var r=document.referrer;if(r&&r.indexOf(location.origin)===0){if(history.length>1){history.back();}else{location.href=r;}return false;}">&larr; Rudi</a>
   <button onclick="window.print()">Print / Hifadhi PDF</button>
 </div>
 <div class="page">
@@ -95,6 +102,7 @@
   <li>Kwenye simu iliyosajiliwa unaweza kuingia moja kwa moja kwa <b>code + PIN</b> yako.</li>
 </ol>
 <figure class="shot phone"><img src="img/wh-code.jpg" alt="Andika code yako" loading="lazy"><figcaption><b>Andika code yako</b><ol class="co"><li><i>1</i>Code yako (tarakimu 4)</li><li><i>2</i>Fungua</li></ol></figcaption></figure>
+<figure class="clip"><img src="vid/v-wh-ingia.webp" alt="Video: Kuingia kwa code" loading="lazy"><figcaption><span>▶</span>Video fupi: Kuingia kwa code</figcaption></figure>
 <div class="tip">Code yako ni yako peke yako. Usimpe mtu - mauzo yote ya bill zako yanaingia kwenye kamisheni yako.</div>
 
 <div class="tip"><b>Weka kwenye simu (bila APK):</b> kwenye skrini ya code au chini ya bili zako bonyeza <span class="btn">Weka kwenye simu</span>.
@@ -111,6 +119,7 @@ Ikoni ya <b>Wahudumu</b> inakaa kwenye skrini; ukiigusa inafunguka moja kwa moja
   <li>Ukishaanza zamu, jina na picha yako vinaonekana kwa wateja wanaoscan QR ya meza.</li>
 </ol>
 <figure class="shot phone"><img src="img/wh-nyumbani.jpg" alt="Skrini yako baada ya kuingia" loading="lazy"><figcaption><b>Skrini yako baada ya kuingia</b><ol class="co"><li><i>1</i>Zamu: anza / maliza</li><li><i>2</i>Ondoka</li><li><i>3</i>Tafuta kinywaji</li><li><i>4</i>Bili zako</li><li><i>5</i>Bill mpya</li><li><i>6</i>Makabidhiano</li><li><i>7</i>Kamisheni</li></ol></figcaption></figure>
+<figure class="clip"><img src="vid/v-wh-zamu.webp" alt="Video: Kuanza zamu" loading="lazy"><figcaption><span>▶</span>Video fupi: Kuanza zamu</figcaption></figure>
 
 <h2>3. Kufungua bill</h2>
 <ol>
@@ -120,6 +129,7 @@ Ikoni ya <b>Wahudumu</b> inakaa kwenye skrini; ukiigusa inafunguka moja kwa moja
   <li>Unaweza kuandika <b>jina la mteja</b> kwenye bill ili usichanganye bill nyingi.</li>
 </ol>
 <figure class="shot phone"><img src="img/wh-bill.jpg" alt="Bill uliyochagua" loading="lazy"><figcaption><b>Bill uliyochagua</b><ol class="co"><li><i>1</i>Bodaboda</li><li><i>2</i>Ongeza huduma</li><li><i>3</i>Njia ya malipo</li><li><i>4</i>QR ya bill</li><li><i>5</i>Hamisha</li></ol></figcaption></figure>
+<figure class="clip"><img src="vid/v-wh-fungua.webp" alt="Video: Kufungua bill" loading="lazy"><figcaption><span>▶</span>Video fupi: Kufungua bill</figcaption></figure>
 <div class="tip">Mteja akihama eneo (mf. kutoka Kawaida kwenda VIP), badilisha eneo kwenye bill - bei za vitu vipya zinafuata eneo jipya.</div>
 
 <h2>4. Kuongeza huduma na kutuma oda</h2>
@@ -132,14 +142,18 @@ Ikoni ya <b>Wahudumu</b> inakaa kwenye skrini; ukiigusa inafunguka moja kwa moja
 </ol>
 <figure class="shot phone"><img src="img/wh-ongeza.jpg" alt="Ongeza huduma" loading="lazy"><figcaption><b>Ongeza huduma</b><ol class="co"><li><i>1</i>Baridi au moto</li><li><i>2</i>Ngapi?</li><li><i>3</i>Ongeza</li></ol></figcaption></figure>
 <figure class="shot phone"><img src="img/wh-counter.jpg" alt="Kutoka counter gani?" loading="lazy"><figcaption><b>Kutoka counter gani?</b><ol class="co"><li><i>1</i>Chagua counter / store</li></ol></figcaption></figure>
+<figure class="clip"><img src="vid/v-wh-ongeza.webp" alt="Video: Kuongeza huduma na kutuma oda" loading="lazy"><figcaption><span>▶</span>Video fupi: Kuongeza huduma na kutuma oda</figcaption></figure>
+
 <div class="warn">Kitu kikiisha store (mf. portion zote zimeuzwa), mfumo hautakubali kukiuza mpaka stock iongezwe au jikoni wagawanye mzigo mpya.</div>
 
 <h2>5. Kurudisha au kubadilisha</h2>
 <ul>
-  <li><b>Rudisha</b>: kitu hakikutumika - andika sababu, kipeleke counter/jikoni.</li>
+  <li><b>Rudisha</b>: kitu hakikutumika - gusa <span class="btn">Vitu</span> kwenye bill, kisha <span class="btn">Rudisha</span> kwenye kitu hicho; ombi linaenda counter/jikoni - kipeleke huko.</li>
   <li><b>Badilisha</b>: mteja anataka kingine - rudisha cha zamani, chukua kipya.</li>
   <li>Ombi linasubiri counter/jikoni wakubali kabla bill haijabadilika.</li>
 </ul>
+<figure class="shot phone"><img src="img/wh-rudisha.jpg" alt="Badilisha au Rudisha kitu" loading="lazy"><figcaption><b>Badilisha au Rudisha kitu</b><ol class="co"><li><i>1</i>Gusa kuona vitu vya bill</li><li><i>2</i>Badilisha kwa kingine</li><li><i>3</i>Rudisha (hakikutumika)</li></ol></figcaption></figure>
+<figure class="clip"><img src="vid/v-wh-rudisha.webp" alt="Video: Kurudisha au kubadilisha" loading="lazy"><figcaption><span>▶</span>Video fupi: Kurudisha au kubadilisha</figcaption></figure>
 
 <h2>6. QR ya bill na wasifu wako</h2>
 <ul>
@@ -147,6 +161,8 @@ Ikoni ya <b>Wahudumu</b> inakaa kwenye skrini; ukiigusa inafunguka moja kwa moja
   <li>Mteja akigusa jina lako anaona <b>wasifu wako</b>: picha zako 5, nickname, na link za Instagram, TikTok na Facebook.</li>
   <li>QR ya <b>meza</b> inaonyesha wahudumu wote walio zamuni.</li>
 </ul>
+<figure class="shot phone"><img src="img/wh-qr.jpg" alt="QR ya bill" loading="lazy"><figcaption><b>QR ya bill</b><ol class="co"><li><i>1</i>Mteja ascan hii</li><li><i>2</i>Chapisha QR</li></ol></figcaption></figure>
+<figure class="clip"><img src="vid/v-wh-qr.webp" alt="Video: QR ya bill" loading="lazy"><figcaption><span>▶</span>Video fupi: QR ya bill</figcaption></figure>
 
 <h2>7. Code ya bodaboda</h2>
 <ol>
@@ -154,6 +170,8 @@ Ikoni ya <b>Wahudumu</b> inakaa kwenye skrini; ukiigusa inafunguka moja kwa moja
   <li>Mara ya kwanza: <b>Msajili</b> kwa jina kama kwenye kitambulisho na namba ya simu - anapata code ya kudumu.</li>
   <li>Nusu ya kamisheni yako kwenye bill hiyo inaenda kwa bodaboda.</li>
 </ol>
+<figure class="shot phone"><img src="img/wh-boda.jpg" alt="Code ya bodaboda" loading="lazy"><figcaption><b>Code ya bodaboda</b><ol class="co"><li><i>1</i>Andika code (B4821)</li><li><i>2</i>Tafuta</li><li><i>3</i>Mara ya kwanza: msajili</li></ol></figcaption></figure>
+<figure class="clip"><img src="vid/v-wh-boda.webp" alt="Video: Code ya bodaboda" loading="lazy"><figcaption><span>▶</span>Video fupi: Code ya bodaboda</figcaption></figure>
 
 <h2>8. Malipo na risiti</h2>
 <ul>
@@ -161,6 +179,8 @@ Ikoni ya <b>Wahudumu</b> inakaa kwenye skrini; ukiigusa inafunguka moja kwa moja
   <li>Mteja akilipa kwa simu: andika jina/kumbukumbu ya aliyelipa kwenye bill - cashier anathibitisha.</li>
   <li><span class="btn">Risiti</span> inachapisha au kuonyesha risiti ya bill.</li>
 </ul>
+<figure class="shot phone"><img src="img/wh-njia.jpg" alt="Njia ya malipo" loading="lazy"><figcaption><b>Njia ya malipo</b><ol class="co"><li><i>1</i>Cash</li><li><i>2</i>Simu (M-Pesa, Mixx, Airtel...)</li></ol></figcaption></figure>
+<figure class="clip"><img src="vid/v-wh-njia.webp" alt="Video: Njia ya malipo" loading="lazy"><figcaption><span>▶</span>Video fupi: Njia ya malipo</figcaption></figure>
 <div class="tip">Bill isiyo na alama ya "amelipa kwa simu" inahesabiwa kama <b>cash</b> wakati wa makabidhiano.</div>
 
 <h2>9. Kuhamisha bill kwa mwenzako</h2>
@@ -169,6 +189,8 @@ Ikoni ya <b>Wahudumu</b> inakaa kwenye skrini; ukiigusa inafunguka moja kwa moja
   <li>Chagua mhudumu anayechukua, andika sababu (mf. <i>anatoka zamu</i>).</li>
   <li>Bill na kamisheni yake vinahamia kwake na code mpya ya herufi zake.</li>
 </ol>
+<figure class="shot phone"><img src="img/wh-hamisha.jpg" alt="Hamisha bill kwa mwenzako" loading="lazy"><figcaption><b>Hamisha bill kwa mwenzako</b><ol class="co"><li><i>1</i>Chagua mwenzako</li></ol></figcaption></figure>
+<figure class="clip"><img src="vid/v-wh-hamisha.webp" alt="Video: Kuhamisha bill" loading="lazy"><figcaption><span>▶</span>Video fupi: Kuhamisha bill</figcaption></figure>
 
 <h2>10. Makabidhiano</h2>
 <ol>
@@ -177,6 +199,8 @@ Ikoni ya <b>Wahudumu</b> inakaa kwenye skrini; ukiigusa inafunguka moja kwa moja
   <li>Mpaka cashier abonyeze <b>Nimepokea</b>, bill zako zimefungwa - huwezi kuongeza wala kubadilisha. Ukikosea, bonyeza <b>Rudisha makabidhiano</b>.</li>
   <li>Ukikabidhi pungufu, cashier anarekodi <b>upungufu</b> - unakatwa kwenye kamisheni yako.</li>
 </ol>
+<figure class="shot phone"><img src="img/wh-makab.jpg" alt="Muhtasari wa makabidhiano" loading="lazy"><figcaption><b>Muhtasari wa makabidhiano</b><ol class="co"><li><i>1</i>Cash ya kukabidhi</li><li><i>2</i>Iliyolipwa kwa simu</li><li><i>3</i>Bill ambazo hazijalipwa</li><li><i>4</i>Tuma kwa makabidhiano</li></ol></figcaption></figure>
+<figure class="clip"><img src="vid/v-wh-makab.webp" alt="Video: Makabidhiano" loading="lazy"><figcaption><span>▶</span>Video fupi: Makabidhiano</figcaption></figure>
 <div class="tip">Bili tupu (hazina kitu chochote) zinafutwa zenyewe ukituma makabidhiano, cashier akipokea, na ukibonyeza <b>Namaliza zamu</b> - kwa hiyo <b>Chagua bill</b> inabaki safi.</div>
 
 <h2>11. Kamisheni yangu na Jack Point</h2>
@@ -185,6 +209,8 @@ Ikoni ya <b>Wahudumu</b> inakaa kwenye skrini; ukiigusa inafunguka moja kwa moja
   <li>Inaonyesha pia kiasi kilichoenda kwa <b>code za bodaboda</b>.</li>
   <li><b>Jack Point</b>: ukifikia lengo la kamisheni kila wiki kwa wiki kadhaa mfululizo, unashinda zawadi (bonasi au siku za mapumziko) - meneja anathibitisha.</li>
 </ul>
+<figure class="shot phone"><img src="img/wh-kamisheni.jpg" alt="Kamisheni yangu" loading="lazy"><figcaption><b>Kamisheni yangu</b><ol class="co"><li><i>1</i>Unachodai bado</li><li><i>2</i>Leo / wiki / mwezi</li><li><i>3</i>Upungufu</li><li><i>4</i>Kila siku</li></ol></figcaption></figure>
+<figure class="clip"><img src="vid/v-wh-kamisheni.webp" alt="Video: Kamisheni yangu" loading="lazy"><figcaption><span>▶</span>Video fupi: Kamisheni yangu</figcaption></figure>
 
 <h2>12. Kumaliza zamu</h2>
 <ol>
@@ -192,9 +218,13 @@ Ikoni ya <b>Wahudumu</b> inakaa kwenye skrini; ukiigusa inafunguka moja kwa moja
   <li>Bonyeza <span class="btn">Namaliza zamu</span>. Bill zako zinafichwa mpaka uanze zamu tena.</li>
   <li>Unaondoka kwenye simu au kompyuta hii? Bonyeza <span class="btn">Ondoka</span> juu kulia. Oda ulizoandika zinatumwa kwanza; mwenzako anaingia kwa code na PIN yake.</li>
 </ol>
+<figure class="shot phone"><img src="img/wh-maliza.jpg" alt="Namaliza zamu na Ondoka" loading="lazy"><figcaption><b>Namaliza zamu na Ondoka</b><ol class="co"><li><i>1</i>Namaliza zamu</li><li><i>2</i>Ondoka (mwenzako aingie)</li></ol></figcaption></figure>
+<figure class="clip"><img src="vid/v-wh-maliza.webp" alt="Video: Kumaliza zamu" loading="lazy"><figcaption><span>▶</span>Video fupi: Kumaliza zamu</figcaption></figure>
 
 <h2>13. Mipangilio yako</h2>
 <p>Gusa alama ya mipangilio kwenye skrini yako ya mauzo:</p>
+<figure class="shot phone"><img src="img/wh-picha.jpg" alt="Picha zako na PIN" loading="lazy"><figcaption><b>Picha zako na PIN</b><ol class="co"><li><i>1</i>Picha zako (hadi 5)</li><li><i>2</i>Badilisha PIN</li></ol></figcaption></figure>
+<figure class="clip"><img src="vid/v-wh-picha.webp" alt="Video: Picha na PIN" loading="lazy"><figcaption><span>▶</span>Video fupi: Picha na PIN</figcaption></figure>
 <ul>
   <li><b>Picha zako</b> - hadi 5; ya kwanza ndiyo mteja anaiona akikuita kwa QR.</li>
   <li><b>Wasifu kwa wateja</b> - <b>nickname</b> (inaonekana kwenye wasifu tu; bill na risiti zinabaki na jina lako halisi) na link za Instagram, TikTok, Facebook.</li>
@@ -206,6 +236,8 @@ Ikoni ya <b>Wahudumu</b> inakaa kwenye skrini; ukiigusa inafunguka moja kwa moja
   <li><b>Badilisha PIN</b>: kwenye skrini yako, meneja anaidhinisha.</li>
   <li><b>Umesahau code/PIN?</b> bonyeza kiungo husika kwenye ukurasa wa kuingia - meneja anakuwekea upya.</li>
 </ul>
+<figure class="shot phone"><img src="img/wh-sahau.jpg" alt="Umesahau code au PIN" loading="lazy"><figcaption><b>Umesahau code au PIN</b><ol class="co"><li><i>1</i>Nimesahau code</li><li><i>2</i>Umesahau PIN?</li></ol></figcaption></figure>
+<figure class="clip"><img src="vid/v-wh-sahau.webp" alt="Video: Ukisahau code au PIN" loading="lazy"><figcaption><span>▶</span>Video fupi: Ukisahau code au PIN</figcaption></figure>
 
 <h2>15. Maswali ya kawaida</h2>
 <table>

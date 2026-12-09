@@ -1,3 +1,4 @@
+import { loadAlarmPrefs } from '../../services/alarm-prefs';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { DecimalPipe } from '@angular/common';
@@ -241,13 +242,17 @@ export class TableCalls {
     const already = this.alarm().length > 0;
     this.alarm.set([...this.alarm(), ...lines].slice(-6));
     if (already) return;
-    this.playSound();
-    this.vibrate();
-    this.alarmTimers.push(setInterval(() => this.vibrate(), 3000));
+    // The waiter's own choices (Mipangilio, owner 2026-12-09); the screen always flashes.
+    const prefs = loadAlarmPrefs();
+    if (prefs.sound) this.playSound();
+    if (prefs.vibrate) {
+      this.vibrate();
+      this.alarmTimers.push(setInterval(() => this.vibrate(), 3000));
+    }
     this.oldTitle = document.title;
     let t = false;
     this.alarmTimers.push(setInterval(() => { t = !t; document.title = t ? '🔔 MTEJA ANAKUHITAJI!' : this.oldTitle; }, 900));
-    void this.startTorch();
+    if (prefs.torch) void this.startTorch();
     this.alarmStop = setTimeout(() => this.stopAlarm(), 180_000);
   }
 

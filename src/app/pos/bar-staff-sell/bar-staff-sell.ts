@@ -1,3 +1,4 @@
+import { StaffSettingsDialog, StaffSocial } from './staff-settings-dialog/staff-settings-dialog';
 import { TableCalls } from '../../Utils/component/table-calls/table-calls';
 import { counterLoginToken, isCounterSession, returnFromCounterSession } from './counter-session';
 import { BrandWord } from '../../Utils/component/brand-word/brand-word';
@@ -796,6 +797,27 @@ export class BarStaffSell implements OnInit, OnDestroy {
 
   /** A staff member who forgot their PIN sets a new one, a manager approving. */
   /** The staff member's own commission (owner, 2026-11-11). */
+  /** Nickname and social links customers see on the bill QR. */
+  social: StaffSocial = {};
+
+  /** Mipangilio, as the app (owner, 2026-12-09): what customers see, and how this phone rings. */
+  openSettings(): void {
+    if (!this.staff) {
+      return;
+    }
+    this.dialog.open(StaffSettingsDialog, {
+      width: '460px',
+      maxWidth: '95vw',
+      autoFocus: false,
+      data: { staffCode: this.staff.staffCode, social: this.social },
+    }).afterClosed().subscribe((r) => {
+      if (r?.social) {
+        this.social = r.social;
+        this.cdr.markForCheck();
+      }
+    });
+  }
+
   openMyCommission(): void {
     if (!this.staff) {
       return;
@@ -906,6 +928,8 @@ export class BarStaffSell implements OnInit, OnDestroy {
           return;
         }
         this.staff = res.data.staff;
+        const st: any = res.data.staff ?? {};
+        this.social = { nickname: st.nickname, instagram: st.instagram, tiktok: st.tiktok, facebook: st.facebook };
         this.setPhotos(this.photosOf(res.data.staff));
         this.bills = res.data.bills ?? [];
         this.handoverSent = res.data.handoverSent === true;

@@ -1,0 +1,27 @@
+<div class="ss-head">
+  <h2>Mipangilio</h2>
+  <button type="button" class="ss-close" (click)="ref.close()"><mat-icon>close</mat-icon><span>Funga</span></button>
+</div>
+
+<mat-dialog-content class="ss-body">
+  <section>
+    <h3><mat-icon>badge</mat-icon> Wasifu kwa wateja</h3>
+    <p class="ss-hint">Mteja akiscan QR ya bill na kugusa picha yako, anaona profile yako: picha, nickname na mitandao yako ili akufuate. Kwenye bill na risiti jina lako halisi linabaki.</p>
+    <label>Nickname<input [(ngModel)]="nickname" maxlength="30" placeholder="mfano Kibonge" /></label>
+    <p class="ss-hint">Andika jina (&#64;juma) au bandika link ya ukurasa wako.</p>
+    <label>Instagram<input [(ngModel)]="instagram" placeholder="@jina au instagram.com/jina" autocomplete="off" /></label>
+    <label>TikTok<input [(ngModel)]="tiktok" placeholder="@jina au tiktok.com/@jina" autocomplete="off" /></label>
+    <label>Facebook<input [(ngModel)]="facebook" placeholder="jina au facebook.com/jina" autocomplete="off" /></label>
+    @if (error) { <p class="ss-error">{{ error }}</p> }
+    <button type="button" class="ss-save" [disabled]="saving" (click)="save()"><mat-icon>check</mat-icon><span>{{ saving ? 'Inahifadhi...' : 'Hifadhi' }}</span></button>
+  </section>
+
+  <section>
+    <h3><mat-icon>notifications_active</mat-icon> Mteja akiagiza au akikuita</h3>
+    <p class="ss-hint">Chagua simu yako ikujulishe vipi. Skrini itawaka kila mara.</p>
+    <label class="ss-switch"><input type="checkbox" [checked]="prefs.sound" (change)="setPref('sound', $any($event.target).checked)" /><span><b>Mlio</b><small>Alarm inalia mpaka uguse skrini</small></span></label>
+    <label class="ss-switch"><input type="checkbox" [checked]="prefs.vibrate" (change)="setPref('vibrate', $any($event.target).checked)" /><span><b>Vibration</b><small>Simu inatetemeka</small></span></label>
+    <label class="ss-switch"><input type="checkbox" [checked]="prefs.torch" (change)="setPref('torch', $any($event.target).checked)" /><span><b>Tochi</b><small>Taa ya simu inawaka-zima</small></span></label>
+    @if (allOff) { <p class="ss-error">Vyote vimezimwa: utaona skrini tu.</p> }
+  </section>
+</mat-dialog-content>

@@ -1786,3 +1786,8 @@
 .tk-head .tk-nick { order: 4; flex: 1 0 100%; margin-top: 2px; }
 .tk-head .tk-nick input { width: 100%; }
 .tk-head .tk-rider { order: 5; flex: 0 0 auto; }
+
+/* Mipangilio, as the app (owner, 2026-12-09). */
+.settings-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 46px; margin-top: 10px;
+  border-radius: 999px; border: 1px solid #e3d9c8; background: transparent; color: inherit; font-weight: 700; font-size: 15px; cursor: pointer; text-transform: uppercase; }
+.settings-btn mat-icon { width: 20px; height: 20px; font-size: 20px; }

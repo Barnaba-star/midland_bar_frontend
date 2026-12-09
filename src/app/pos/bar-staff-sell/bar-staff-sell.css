@@ -1793,3 +1793,26 @@
 .settings-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 46px; margin-top: 10px;
   border-radius: 999px; border: 1px solid #e3d9c8; background: transparent; color: inherit; font-weight: 700; font-size: 15px; cursor: pointer; text-transform: uppercase; }
 .settings-btn mat-icon { width: 20px; height: 20px; font-size: 20px; }
+
+/* Every tappable thing on the bill looks like a button (owner, 2026-12-09):
+   nickname and agent are full boxes, the line toggle has a frame,
+   Badilisha / Rudisha are framed pills. Same as the app. */
+.tk-head .tk-nick {
+  flex: 1 0 100%; margin-top: 6px; min-height: 48px; padding: 0 14px; gap: 8px;
+  border: 1.5px solid #e8a020; background: #fff; border-radius: 14px; box-sizing: border-box;
+}
+.tk-head .tk-nick input { font-size: 14px; }
+.tk-head .tk-nick.set { border-color: #7c3aed; }
+.tk-head .tk-nick.set input { background: transparent; color: #7c3aed; padding: 0; width: 100%; }
+.tk-head .tk-rider { flex: 1 0 100%; box-sizing: border-box; min-height: 48px; padding: 0 14px; gap: 8px; margin-top: 0;
+  border: 1.5px solid #86c99a; background: #effaf2; border-radius: 14px; }
+.tk-head .tk-rider.add { border: 1.5px solid #e8a020; background: #fff; color: #b8640a; font-size: 14px; font-weight: 800; justify-content: flex-start; }
+.tk-toggle { border: 1.5px solid #ecd9bd; background: #fffaf2; border-radius: 12px; padding: 10px 12px; margin-top: 6px; }
+.tk-line { padding: 5px 0; flex-wrap: wrap; }
+.tk-mini { border: 1.5px solid #e8a020; background: #fff7e8; border-radius: 99px; padding: 6px 12px; min-height: 34px; font-size: 12px; text-transform: uppercase; }
+.tk-mini.red { border-color: #f1a5a5; background: #fff1f1; }
+.tk-mini:disabled { opacity: .5; }
+.tk-head .tk-nick, .tk-head .tk-rider { width: 100%; max-width: 100%; min-width: 0; flex: 0 0 100%; }
+.tk-head .tk-nick input { min-width: 0; flex: 1; }
+/* The head is padded 8px on the right (for the close X); the boxes line up with the body's 20px. */
+.tk-head .tk-nick, .tk-head .tk-rider { flex-basis: calc(100% - 12px); width: calc(100% - 12px); max-width: calc(100% - 12px); }

@@ -6,7 +6,8 @@
   <header class="module-bar">
     <!-- A waiter on the till's keypad never sees the way back to POS: that is
          for the manager, once the keypad is empty again. -->
-    @if (showExit) {
+    <!-- Once Ondoka is on the page, no second way out up here - as the app (owner, 2026-12-09). -->
+    @if (showExit && !(staff && canLetColleague)) {
       <button type="button" class="exit-btn" (click)="exitToPos()">
         <mat-icon>{{ ownSession && !counterSession ? 'logout' : 'arrow_back' }}</mat-icon>
         <span>{{ (counterSession ? 'STAFF_SELL_PAGE.BACK_TO_ORDERS' : ownSession ? 'STAFF_SELL_PAGE.SIGN_OUT' : 'STAFF_SELL_PAGE.EXIT') | translate }}</span>

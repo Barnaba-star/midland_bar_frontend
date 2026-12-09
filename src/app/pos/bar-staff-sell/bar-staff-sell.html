@@ -149,15 +149,15 @@
                   <!-- What is on the bill: a count, tap to see the lines. -->
                   <div class="tk-sec">
                     <span class="tk-sec-title"><i></i>{{ 'STAFF_TICKET.ON_BILL' | translate }}</span>
-                    <button type="button" class="tk-toggle" (click)="toggleLines(bill)">
+                    <!-- Always open - what is on the bill is never hidden (owner, 2026-12-09). -->
+                    <div class="tk-toggle tk-count">
                       <span>
                         @if (!billLines[bill.uid!]) { {{ 'STAFF_TICKET.LOADING' | translate }} }
                         @else if (!lineCount(bill)) { {{ 'STAFF_TICKET.EMPTY' | translate }} }
-                        @else { {{ (linesOpenFor === bill.uid ? 'STAFF_TICKET.COUNT_HIDE' : 'STAFF_TICKET.COUNT_SHOW') | translate: { n: lineCount(bill) } }} }
+                        @else { {{ lineCount(bill) }} VITU }
                       </span>
-                      <mat-icon>{{ linesOpenFor === bill.uid ? 'expand_less' : 'expand_more' }}</mat-icon>
-                    </button>
-                    @if (linesOpenFor === bill.uid) {
+                    </div>
+                    @if (true) {
                       @for (line of billLines[bill.uid!] ?? []; track line.uid) {
                         <div class="tk-line">
                           <span class="tk-line-name">{{ (line.quantity || 1) - (line.freeUnits || 0) }} × {{ line.serviceName }}@if (line.freeUnits) { <b class="tk-free">+ {{ line.freeUnits }} {{ 'RECEIPT.FREE_WORD' | translate }}</b> }</span>

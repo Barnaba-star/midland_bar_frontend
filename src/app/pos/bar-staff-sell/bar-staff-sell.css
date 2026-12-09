@@ -1816,3 +1816,4 @@
 .tk-head .tk-nick input { min-width: 0; flex: 1; }
 /* The head is padded 8px on the right (for the close X); the boxes line up with the body's 20px. */
 .tk-head .tk-nick, .tk-head .tk-rider { flex-basis: calc(100% - 12px); width: calc(100% - 12px); max-width: calc(100% - 12px); }
+.tk-toggle.tk-count { cursor: default; border: 0; background: transparent; padding: 2px 0; margin-top: 2px; color: #7a5a2e; font-size: 13px; }

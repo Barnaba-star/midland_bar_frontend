@@ -119,7 +119,7 @@ const T: Record<string, [string, string]> = {
   callWaiterShort: ['Mhudumu', 'Waiter'], feedbackShort: ['Maoni', 'Feedback'], pointsShort: ['Pointi', 'Points'],
   back: ['Rudi', 'Back'], pickGroup: ['Chagua unachotaka:', 'What would you like?'], kinds: ['aina', 'kinds'],
   pickWaiter: ['Mwite nani?', 'Call whom?'], pickWaiterText: ['Gusa picha ya mhudumu unayemtaka, au Yeyote.', "Tap the waiter you want, or Anyone."],
-  anyone: ['Yeyote', 'Anyone'], profileTitle: ['Mhudumu wako', 'Your waiter'], profileCall: ['Mwite', 'Call'], profileBack: ['Rudi', 'Back'], profileNoPhotos: ['Hajaweka picha bado.', 'No pictures yet.'], followMe: ['Mfuate', 'Follow'], seeProfile: ['Gusa picha kuona wasifu wake.', 'Tap the picture to see their profile.'], waiterNamedOk: ['amejulishwa - anakuja.', 'has been told - on the way.'],
+  anyone: ['Yeyote', 'Anyone'], profileTitle: ['Mhudumu wako', 'Your waiter'], profileCall: ['Mwite', 'Call'], profileBack: ['Rudi', 'Back'], profileNoPhotos: ['Hajaweka picha bado.', 'No pictures yet.'], followMe: ['Mfuate', 'Follow'], followIg: ['Mfuate kwenye Instagram', 'Follow on Instagram'], openingIg: ['Inafungua Instagram ya mhudumu wako...', 'Opening your waiter\'s Instagram...'], seeProfile: ['Gusa picha kuona wasifu wake.', 'Tap the picture to see their profile.'], waiterNamedOk: ['amejulishwa - anakuja.', 'has been told - on the way.'],
 };
 const CATEGORY: Record<string, [string, string]> = { DRINK: ['Vinywaji', 'Drinks'], FOOD: ['Chakula', 'Food'], SHISHA: ['Shisha', 'Shisha'], POOL: ['Pool', 'Pool'], JUICE: ['Juisi', 'Juice'] };
 
@@ -310,6 +310,7 @@ export class CustomerTable {
           this.view.set(res.data);
           this.state.set('ready');
           if (res.data.bill) this.loadMyBill(false);
+          this.openIgOnce();
         } else {
           this.state.set('missing');
         }
@@ -520,6 +521,36 @@ export class CustomerTable {
     const w = this.profileOf();
     this.sheet.set('none');
     if (w) this.call('WAITER', w);
+  }
+
+  /** The bill's waiter's Instagram (bill QR only), for the big Follow button (owner, 2026-12-09). */
+  readonly billIg = computed(() => {
+    if (!this.billMode()) return null;
+    const w = this.waiters()[0];
+    if (!w) return null;
+    const ig = this.socials(w).find((s) => s.key === 'ig');
+    return ig ? { url: ig.url, name: w.nickname || w.name } : null;
+  });
+  readonly openingIg = signal(false);
+
+  /**
+   * The first scan of a bill on this phone opens the waiter's Instagram by itself
+   * (owner, 2026-12-09); the customer taps Follow there - no site can follow for them.
+   * Once per bill per phone, so coming back to order does not throw them out again.
+   */
+  private openIgOnce(): void {
+    const ig = this.billIg();
+    if (!ig) return;
+    const key = 'meza.ig.' + this.token;
+    try {
+      if (localStorage.getItem(key)) return;
+      localStorage.setItem(key, '1');
+    } catch { return; }
+    this.openingIg.set(true);
+    setTimeout(() => {
+      this.openingIg.set(false);
+      location.href = ig.url;
+    }, 1800);
   }
 
   /** Their Instagram / TikTok / Facebook - only the platforms' own links (the server checks). */

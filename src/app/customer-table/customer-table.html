@@ -39,6 +39,14 @@
       <!-- Kept simple for customers (owner, 2026-11-21): two big doors - Ongeza huduma and Bill yangu;
            the rest small underneath. The menu is its own screen, opened by group. -->
         <div class="ct-main">
+          <!-- The bill's waiter on Instagram: one big button (owner, 2026-12-09). -->
+          @if (billIg(); as ig) {
+            <a class="ct-ig" [href]="ig.url" target="_blank" rel="noopener">
+              <span class="ct-ig-ico" aria-hidden="true">📷</span>
+              <span class="ct-ig-text"><strong>{{ t('followIg') }}</strong><small>{{ ig.name }}@if (openingIg()) { · {{ t('openingIg') }} }</small></span>
+              <span class="ct-door-go" aria-hidden="true">›</span>
+            </a>
+          }
           @if (!billMode() || billOpen()) {
             <button type="button" class="ct-door primary" (click)="openMenu()">
               <span class="ct-door-ico" aria-hidden="true">🍽️</span>

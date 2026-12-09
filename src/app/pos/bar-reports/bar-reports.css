@@ -7892,3 +7892,6 @@
 .agent-bills .num { text-align: right; }
 .agent-bills tfoot td { font-weight: 800; }
 .ab-muted { opacity: .7; }
+
+/* Owner 2026-12-09: WhatsApp an agent his page */
+.action-btn.wa-btn { background: #e7f8ee; color: #128c4a; border: 1.5px solid #6cc895; }

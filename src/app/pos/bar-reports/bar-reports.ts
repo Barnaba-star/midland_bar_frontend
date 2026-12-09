@@ -44,6 +44,14 @@ import { StockPacksPipe } from '../../Utils/pipes/stock-packs.pipe';
 
 
 
+/** wa.me link with the agent's page (owner, 2026-12-09). */
+export function agentWhatsApp(phone: string | null | undefined, name: string, code: string, link: string): string {
+  let p = (phone || '').replace(/\D/g, '');
+  if (p.startsWith('0')) p = '255' + p.slice(1);
+  const text = `Habari ${name}. Code yako ya agent ni ${code}. Fuatilia bill zako na malipo yako hapa: ${link}`;
+  return `https://wa.me/${p}?text=${encodeURIComponent(text)}`;
+}
+
 @Component({
   selector: 'app-bar-reports',
   standalone: true,
@@ -925,6 +933,20 @@ toggleAgentBills(report: any) {
       this.agentBillRows = [];
       this.cdr.detectChanges();
     },
+  });
+}
+
+/** Owner 2026-12-09: WhatsApp the agent his own page, where he follows his bills and money. */
+sendAgentLink(report: any) {
+  const win = window.open('', '_blank');
+  this.barService.agentLink(report.uid).subscribe({
+    next: (res) => {
+      const d = res?.data;
+      if (!d?.link) { win?.close(); return; }
+      const url = agentWhatsApp(d.fullPhone, d.name, d.code, d.link);
+      if (win) win.location.href = url; else window.location.href = url;
+    },
+    error: () => win?.close(),
   });
 }
 

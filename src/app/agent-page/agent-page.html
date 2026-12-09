@@ -1,0 +1,63 @@
+<div class="ag">
+  <header class="ag-top">
+    <app-brand-word class="ag-brand" />
+    @if (view(); as v) { <span class="ag-branch">{{ v.branchName }}</span> }
+  </header>
+
+  @switch (state()) {
+    @case ('loading') { <p class="ag-msg">Inapakia...</p> }
+    @case ('missing') { <p class="ag-msg">Link hii haipo. Muulize mhudumu au mhasibu akupe link yako.</p> }
+    @case ('offline') {
+      <p class="ag-msg">Hakuna mtandao sasa hivi.</p>
+      <button type="button" class="ag-btn" (click)="load()">Jaribu tena</button>
+    }
+    @case ('ready') {
+      @if (view(); as v) {
+        <section class="ag-hello">
+          <p class="ag-kicker">Agent</p>
+          <h1>{{ v.name }}</h1>
+          <p class="ag-code">Code yako: <b>{{ v.code }}</b></p>
+        </section>
+
+        <section class="ag-owed">
+          <span>Unadai sasa</span>
+          <strong>Tsh {{ v.owed | number: '1.0-0' }}</strong>
+          <small>Chukua kwa mhasibu - ataona kiasi hiki hiki.</small>
+        </section>
+
+        <section class="ag-grid">
+          <div><span>Leo</span><b>Tsh {{ v.today | number: '1.0-0' }}</b></div>
+          <div><span>Wiki hii</span><b>Tsh {{ v.week | number: '1.0-0' }}</b></div>
+          <div><span>Mwezi huu</span><b>Tsh {{ v.month | number: '1.0-0' }}</b></div>
+          <div><span>Umeshalipwa</span><b>Tsh {{ v.paid | number: '1.0-0' }}</b></div>
+        </section>
+
+        <section class="ag-bills">
+          <h2>Bill zako <small>siku 30 · {{ v.bills.length }} @if (openCount(v)) { · {{ openCount(v) }} bado wazi }</small></h2>
+          @for (b of v.bills; track b.code + (b.day ?? '')) {
+            <div class="ag-bill" [class.open]="!b.paid">
+              <div class="ag-bill-l">
+                <strong>{{ b.code }}</strong>
+                <small>{{ day(b.day) }}@if (b.waiter) { · {{ b.waiter }} }</small>
+              </div>
+              <div class="ag-bill-r">
+                @if (b.paid) {
+                  <em class="ag-tag paid">Imelipwa</em>
+                  <b>Tsh {{ b.share | number: '1.0-0' }}</b>
+                } @else {
+                  <em class="ag-tag">Bado wazi</em>
+                  <small>Tsh {{ b.share | number: '1.0-0' }} ikilipwa</small>
+                }
+              </div>
+            </div>
+          } @empty {
+            <p class="ag-msg">Bado hujaingizwa kwenye bill yoyote siku 30 zilizopita.</p>
+          }
+        </section>
+
+        <button type="button" class="ag-btn" (click)="load()">Onyesha za sasa</button>
+        <p class="ag-foot">Ukileta mteja, mpe mhudumu code yako <b>{{ v.code }}</b> aiweke kwenye bill. Unapata nusu ya commission yake bill ikilipwa.</p>
+      }
+    }
+  }
+</div>

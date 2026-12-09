@@ -6,7 +6,7 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { environment } from '../../../Utils/enviroments/environment';
 import { SalesOpened } from '../../BarModel';
 
-interface Rider { uid: string; code: string; name: string; phone?: string; existing?: boolean; }
+interface Rider { uid: string; code: string; name: string; phone?: string; existing?: boolean; link?: string; fullPhone?: string; }
 
 /**
  * Bodaboda code on a bill (owner, 2026-12-07): the rider who brought the
@@ -76,5 +76,13 @@ export class BodabodaDialog {
       next: (r) => { this.busy.set(false); r?.data ? this.ref.close(r.data) : this.error.set(r?.message || 'Haikuwekwa'); },
       error: (e) => this.fail(e),
     });
+  }
+
+  /** A new agent gets his page by WhatsApp, free (owner, 2026-12-09). */
+  waLink(f: Rider): string {
+    let p = (f.fullPhone || '').replace(/\D/g, '');
+    if (p.startsWith('0')) p = '255' + p.slice(1);
+    const text = `Habari ${f.name}. Code yako ya agent ni ${f.code}. Fuatilia bill zako na malipo yako hapa: ${f.link}`;
+    return `https://wa.me/${p}?text=${encodeURIComponent(text)}`;
   }
 }

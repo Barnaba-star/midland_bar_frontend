@@ -127,6 +127,11 @@ export const routes: Routes = [
   loadComponent: () => import('./download/download').then(m => m.Download)
 },
 {
+  // An agent's own page from his SMS / WhatsApp link - public, no login (owner, 2026-12-09).
+  path: 'agent/:token',
+  loadComponent: () => import('./agent-page/agent-page').then(m => m.AgentPage)
+},
+{
   // The customers' window behind a table's QR card - public, no login (owner, 2026-11-09).
   path: 'meza/:token',
   loadComponent: () => import('./customer-table/customer-table').then(m => m.CustomerTable)

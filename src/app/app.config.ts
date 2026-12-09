@@ -18,7 +18,7 @@ import { Injectable } from '@angular/core';
 class PreloadUnlessCustomer implements PreloadingStrategy {
   private readonly all = new PreloadAllModules();
   preload(route: Route, load: () => Observable<unknown>): Observable<unknown> {
-    if (typeof location !== 'undefined' && (location.pathname.startsWith('/meza/') || location.pathname.startsWith('/tv/'))) return EMPTY;
+    if (typeof location !== 'undefined' && (location.pathname.startsWith('/meza/') || location.pathname.startsWith('/tv/') || location.pathname.startsWith('/agent/'))) return EMPTY;
     return this.all.preload(route, load);
   }
 }

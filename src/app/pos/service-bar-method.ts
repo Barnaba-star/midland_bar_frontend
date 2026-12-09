@@ -182,6 +182,11 @@ agentBills(uid: string, filter: string): Observable<Response<any[]>> {
   return this.http.get<Response<any[]>>(`${this.barURL}/bodaboda/${uid}/bills`, { params: { filter } });
 }
 
+/** Owner 2026-12-09: an agent's own page link and phone, to WhatsApp him. */
+agentLink(uid: string): Observable<Response<any>> {
+  return this.http.get<Response<any>>(`${this.barURL}/bodaboda/${uid}/link`);
+}
+
 /** Pays a staff member's total over the filter's range, oldest owed day first. */
 payStaffCommissionTotal(staffCommissionDTO: StaffCommissionDTO): Observable<Response<number>> {
   return this.http.post<Response<number>>(`${this.barURL}/payStaffCommissionTotal`, staffCommissionDTO);

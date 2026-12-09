@@ -477,12 +477,7 @@
             <span>{{ 'MY_COMMISSION.BUTTON' | translate }}</span>
           </button>
 
-          <div class="small-tools">
-            <button type="button" class="row-action view" (click)="refresh()">
-              <mat-icon>refresh</mat-icon>
-              <span>Onyesha upya</span>
-            </button>
-          </div>
+          <!-- Onyesha upya removed (owner, 2026-12-09): the screen refreshes itself. -->
           @if (showInstall) {
             <button type="button" class="install-btn" (click)="installApp()">
               <mat-icon>install_mobile</mat-icon>

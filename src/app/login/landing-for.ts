@@ -23,9 +23,9 @@ export function landingFor(hasRole: (role: string) => boolean): string {
   if (storeKeeperOnly(hasRole)) {
     return STORE_KEEPER_HOME;
   }
-  // The accountant (alone) starts on Jack Point; Reports and Madeni are beside it.
+  // The accountant (alone) starts on Reports (Jack Point removed, owner 2026-12-09).
   if (hasRole('ACCOUNTANT') && !['CEO', 'MANAGER', 'CASHIER'].some(hasRole)) {
-    return '/pos/jackPoint';
+    return '/pos/barReports';
   }
   // Cashier-only: a user who also holds CEO/MANAGER starts on the Dashboard.
   if (hasRole('CASHIER') && !['CEO', 'MANAGER'].some(hasRole)) {

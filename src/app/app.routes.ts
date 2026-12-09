@@ -218,10 +218,9 @@ export const routes: Routes = [
         redirectTo: '/pos/barStore?tab=suppliers'
       },
       {
-        // Jack Point, the waiters' game: CEO, MANAGER, ACCOUNTANT (MANAGE_JACK_POINT on the backend).
+        // Jack Point removed everywhere (owner, 2026-12-09); old links land on POS.
         path: 'jackPoint',
-        canActivate: [uiGate('MENU_JACK_POINT|MENU_BURUDANI', '/pos', posNoStoreKeeperGuard)],
-        loadComponent:()=>import('./pos/jack-point/jack-point').then(m=>m.JackPointPage)
+        redirectTo: '/pos'
       },
       {
         // Burudani TV, its own window (owner, 2026-11-28): CEO, MANAGER, main office.

@@ -912,7 +912,7 @@ export class BarStaffSell implements OnInit, OnDestroy {
         this.setOrders(res.data.orders);
         this.billLines = {};
         this.bills.forEach((b) => this.loadLines(b));
-        this.loadJackPoint(res.data.staff?.staffCode);
+        // Jack Point removed everywhere (owner, 2026-12-09): no progress is loaded.
         this.loadMyCommission();
         this.cdr.markForCheck();
         // No bill is opened for them: one left unused sat empty on the

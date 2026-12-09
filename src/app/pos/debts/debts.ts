@@ -30,8 +30,8 @@ export class Debts {
   readonly canLoyalty = this.auth.hasPermission('MANAGE_LOYALTY') || (!this.auth.uiStrict() && ['DIRECTOR', 'CEO', 'MANAGER', 'CASHIER'].some((r) => this.auth.hasRole(r)));
   /** Happy hour / offers: by permission (root passes it even without a ROOT role row), or by role. */
   readonly canOffers = this.auth.canSee('TAB_DEBTS_OFFERS', () => this.auth.hasPermission('MANAGE_PRICE_RULES') || ['ROOT', 'DIRECTOR', 'CEO', 'MANAGER'].some((r) => this.auth.hasRole(r)));
-  /** Jack Point is a tab here, not a menu item of its own (owner, 2026-11-12). */
-  readonly canJack = this.auth.canSee('TAB_DEBTS_JACK', () => this.auth.hasPermission('MANAGE_JACK_POINT'));
+  /** Jack Point removed everywhere (owner, 2026-12-09). */
+  readonly canJack = false;
   /** Burudani TV is a tab here too (owner, 2026-12-04) - one menu, not two. */
   readonly canBurudani = this.auth.canSee('MENU_BURUDANI', () => [...POS_FULL_ACCESS_ROLES, 'MANAGER'].some((r) => this.auth.hasRole(r)));
   /** Ofa itself: the old Ofa tick or permission. */

@@ -7879,3 +7879,16 @@
 /* Idhini ya CEO (owner, 2026-12-07) */
 .approval-btn { margin-right: 6px; background: #fff3d6 !important; color: #9a6200 !important; border-color: #e8b04a !important; }
 .approval-btn.ceo { background: #b3261e !important; color: #fff !important; border-color: #b3261e !important; }
+
+/* Owner 2026-12-09: Wahudumu | Agents */
+.who-tabs { display: flex; gap: 8px; margin: 0 0 12px; }
+.who-tabs button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 14px;
+  border-radius: 12px; border: 1px solid var(--border, #e3d9c8); background: var(--surface, #fff); font-weight: 700; cursor: pointer; color: inherit; }
+.who-tabs button.active { background: #1b1510; color: #f5b13d; border-color: #1b1510; }
+.bills-btn { margin-right: 6px; }
+.agent-bills-row td { background: var(--surface-2, #faf6ef); }
+.agent-bills { width: auto; min-width: 560px; max-width: 760px; border-collapse: collapse; font-size: 13px; }
+.agent-bills th, .agent-bills td { padding: 6px 10px; border-bottom: 1px solid var(--border, #eadfcd); text-align: left; }
+.agent-bills .num { text-align: right; }
+.agent-bills tfoot td { font-weight: 800; }
+.ab-muted { opacity: .7; }

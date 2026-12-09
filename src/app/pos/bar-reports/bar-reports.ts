@@ -879,6 +879,58 @@ totalElementsC = 0;
 totalPagesC = 0;
 
 commissionReports: any[] = [];
+/** Every row of the range; commissionReports is the waiters or the agents of it. */
+private allCommissions: any[] = [];
+/** Owner 2026-12-09: agents apart, so the accountant sees what each is owed when he comes for it. */
+agentsView = false;
+agentCount = 0;
+/** The agent whose bills are open under his row, and them. */
+billsOf: string | null = null;
+agentBillRows: any[] | null = null;
+
+agent(r: any): boolean {
+  return BarReports.isAgent(r);
+}
+
+static isAgent(r: any): boolean {
+  return r?.referrer === true || String(r?.barCategory || '').toLowerCase() === 'bodaboda';
+}
+
+private splitCommissions() {
+  this.agentCount = this.allCommissions.filter((r) => BarReports.isAgent(r)).length;
+  this.commissionReports = this.allCommissions.filter((r) => BarReports.isAgent(r) === this.agentsView);
+  this.totalElementsC = this.commissionReports.length;
+}
+
+showAgents(on: boolean) {
+  this.agentsView = on;
+  this.billsOf = null;
+  this.splitCommissions();
+  this.cdr.detectChanges();
+}
+
+toggleAgentBills(report: any) {
+  if (this.billsOf === report.uid) {
+    this.billsOf = null;
+    return;
+  }
+  this.billsOf = report.uid;
+  this.agentBillRows = null;
+  this.barService.agentBills(report.uid, this.selectedRange).subscribe({
+    next: (res) => {
+      this.agentBillRows = res.data ?? [];
+      this.cdr.detectChanges();
+    },
+    error: () => {
+      this.agentBillRows = [];
+      this.cdr.detectChanges();
+    },
+  });
+}
+
+agentBillsTotal(): number {
+  return (this.agentBillRows ?? []).reduce((t, r) => t + Number(r.amount || 0), 0);
+}
 
 /**
  * Every range - a day too, which can hold several rows for one person - shows
@@ -896,8 +948,9 @@ filterCommissions(range: string) {
     this.barService.findStaffCommissionTotals({ page: 0, size: 0, filter: range } as PageableParam).subscribe({
       next: (res) => {
         // uid = the staff member, so the table and Pay work on the total.
-        this.commissionReports = (res.data ?? []).map((r: any) => ({ ...r, uid: r.staffUid }));
-        this.totalElementsC = this.commissionReports.length;
+        this.allCommissions = (res.data ?? []).map((r: any) => ({ ...r, uid: r.staffUid }));
+        this.billsOf = null;
+        this.splitCommissions();
         this.totalPagesC = 1;
         this.cdr.detectChanges();
       },

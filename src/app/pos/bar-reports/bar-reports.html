@@ -708,7 +708,7 @@
 
                 <div>
                   <span class="section-label">{{ 'REPORTS_PAGE.STAFF_REPORT_LABEL' | translate }}</span>
-                  <h2>{{ 'REPORTS_PAGE.STAFF_COMMISSION_TITLE' | translate }}</h2>
+                  <h2>{{ agentsView ? 'KAMISHENI YA AGENTS' : ('REPORTS_PAGE.STAFF_COMMISSION_TITLE' | translate) }}</h2>
 
                   <span class="selected-period">
                     <mat-icon>date_range</mat-icon>
@@ -796,6 +796,16 @@
           <!-- =========================
              FILTERS
         ========================== -->
+          <!-- Owner 2026-12-09: agents (bodaboda, dalali) apart from the waiters -->
+          <div class="who-tabs">
+            <button type="button" [class.active]="!agentsView" (click)="showAgents(false)">
+              <mat-icon>badge</mat-icon><span>Wahudumu</span>
+            </button>
+            <button type="button" [class.active]="agentsView" (click)="showAgents(true)">
+              <mat-icon>handshake</mat-icon><span>Agents @if (agentCount) {({{ agentCount }})}</span>
+            </button>
+          </div>
+
           <div class="commission-filters">
             <!-- Today -->
             <button
@@ -946,11 +956,15 @@
                               {{ report.lastName | uppercase }}
                             </strong>
                             <!-- Commission from sales + Jack Point bonus = the total, so the two are never mixed up. -->
+                            @if (agent(report)) {
+                              <span class="staff-split"><span>Agent · {{ report.staffCode }} · {{ report.phoneNumber }}</span></span>
+                            } @else {
                             <span class="staff-split">
                               <span>{{ 'REPORTS_PAGE.SPLIT_COMMISSION' | translate }} <b>{{ salesCommissionOf(report) | number }}</b></span>
                               <span class="jp" [class.none]="!report.bonusAmount">+ {{ 'REPORTS_PAGE.SPLIT_JACK' | translate }} <b>{{ (report.bonusAmount || 0) | number }}</b></span>
                               <span class="sum">= {{ 'COMMON.TOTAL' | translate }} <b>{{ report.totalAmount | number }}</b></span>
                             </span>
+                            }
                           </div>
                         </div>
                       </td>
@@ -1017,6 +1031,12 @@
 
                       <!-- ACTION -->
                       <td class="actions-cell">
+                        @if (agent(report)) {
+                        <button type="button" class="action-btn bills-btn" (click)="toggleAgentBills(report)">
+                          <mat-icon>receipt_long</mat-icon>
+                          <span>Bill zake</span>
+                        </button>
+                        }
                         @if (canPayStaff) {
                         <button
                           type="button"
@@ -1033,6 +1053,27 @@
                       </td>
 
                     </tr>
+                    @if (billsOf === report.uid) {
+                      <tr class="agent-bills-row">
+                        <td colspan="10">
+                          @if (agentBillRows === null) {
+                            <span class="ab-muted">Inapakia bill...</span>
+                          } @else if (!agentBillRows.length) {
+                            <span class="ab-muted">Hakuna bill kwenye kipindi hiki.</span>
+                          } @else {
+                            <table class="agent-bills">
+                              <thead><tr><th>Bill</th><th>Siku</th><th>Mhudumu</th><th class="num">Hisa ya agent</th></tr></thead>
+                              <tbody>
+                                @for (b of agentBillRows; track b.billUid) {
+                                  <tr><td>{{ b.billCode }}</td><td>{{ b.day }}</td><td>{{ b.waiter }}</td><td class="num">Tshs {{ b.amount | number }}</td></tr>
+                                }
+                              </tbody>
+                              <tfoot><tr><td colspan="3">Bill {{ agentBillRows.length }} · Jumla</td><td class="num">Tshs {{ agentBillsTotal() | number }}</td></tr></tfoot>
+                            </table>
+                          }
+                        </td>
+                      </tr>
+                    }
                   }
                 </tbody>
               </table>

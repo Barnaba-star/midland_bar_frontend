@@ -13,7 +13,7 @@
 
 .dialog-header h2 {
   margin: 0;
-  font-size: 18px;
+  font-size: 28px;
   font-weight: 700;
   color: var(--color-text, #1d1812);
 }
@@ -255,6 +255,6 @@
 }
 
 .mf-due { margin: 6px 0 14px; padding: 14px 16px; border-radius: 14px; background: #f3ecff; display: grid; gap: 3px; }
-.mf-due span { font-size: 13px; font-weight: 700; color: #5b2bb5; }
-.mf-due strong { font-size: 28px; color: #5b2bb5; }
-.mf-due small { font-size: 12px; color: #555; }
+.mf-due span { font-size: 15px; font-weight: 700; color: #5b2bb5; }
+.mf-due strong { font-size: 24px; color: #5b2bb5; }
+.mf-due small { font-size: 13px; color: #555; }

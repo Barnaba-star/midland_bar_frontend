@@ -11,7 +11,15 @@
       <strong>{{ f.name }}</strong>
       @if (f.phone) { <span>{{ f.phone }}</span> }
       @if (f.existing === false) { <p>Msajili mpya - mwambie aikariri code hii, ni yake kwa kudumu.</p> }
-      @if (f.link) { <a class="bb-wa" [href]="waLink(f)" target="_blank" rel="noopener">Mtumie link yake kwa WhatsApp</a> }
+      @if (f.link) {
+        @if (qr(); as q) {
+          <div class="bb-qr">
+            <img [src]="q" alt="QR ya ukurasa wa agent" />
+            <small>Mwambie ai-scan kwa kamera ya simu yake - ukurasa wake unafunguka, kisha <b>Weka kwenye simu yako</b>.</small>
+          </div>
+        }
+        <a class="bb-wa" [href]="waLink(f)" target="_blank" rel="noopener">Mtumie link yake kwa WhatsApp</a>
+      }
       @if (f.existing === true) { <p>Namba hii ilishasajiliwa - hii ndiyo code yake.</p> }
     </div>
     <button type="button" class="bb-main" [disabled]="busy()" (click)="attach()"><mat-icon>handshake</mat-icon> Weka kwenye bill {{ bill.salesCode }}</button>

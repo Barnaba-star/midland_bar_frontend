@@ -132,6 +132,11 @@ export const routes: Routes = [
   loadComponent: () => import('./agent-page/agent-page').then(m => m.AgentPage)
 },
 {
+  // His own sign-in: code + phone (owner, 2026-12-10).
+  path: 'agent',
+  loadComponent: () => import('./agent-page/agent-page').then(m => m.AgentPage)
+},
+{
   // The customers' window behind a table's QR card - public, no login (owner, 2026-11-09).
   path: 'meza/:token',
   loadComponent: () => import('./customer-table/customer-table').then(m => m.CustomerTable)

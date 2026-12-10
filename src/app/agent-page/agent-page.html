@@ -6,7 +6,23 @@
 
   @switch (state()) {
     @case ('loading') { <p class="ag-msg">Inapakia...</p> }
-    @case ('missing') { <p class="ag-msg">Link hii haipo. Muulize mhudumu au mhasibu akupe link yako.</p> }
+    @case ('missing') {
+      <p class="ag-msg">Link hii haipo. Ingia kwa code yako na namba yako ya simu.</p>
+      <a class="ag-btn ag-a" href="/agent">Ingia</a>
+    }
+    @case ('login') {
+      <section class="ag-hello">
+        <p class="ag-kicker">Agent</p>
+        <h1>Ingia</h1>
+        <p class="ag-code">Andika code yako na namba ya simu uliyosajiliwa nayo.</p>
+      </section>
+      <form class="ag-form" (ngSubmit)="login()">
+        <label>Code yako<input name="code" [(ngModel)]="code" placeholder="mfano B5314" maxlength="10" autocomplete="off" class="ag-in ag-in-code" /></label>
+        <label>Namba yako ya simu<input name="phone" [(ngModel)]="phone" placeholder="0712345678" inputmode="tel" maxlength="16" class="ag-in" /></label>
+        @if (loginError()) { <p class="ag-err">{{ loginError() }}</p> }
+        <button type="submit" class="ag-main" [disabled]="busy()">{{ busy() ? 'Inaingia...' : 'Ingia' }}</button>
+      </form>
+    }
     @case ('offline') {
       <p class="ag-msg">Hakuna mtandao sasa hivi.</p>
       <button type="button" class="ag-btn" (click)="load()">Jaribu tena</button>
@@ -69,6 +85,17 @@
         </section>
 
         <button type="button" class="ag-btn" (click)="load()">Onyesha za sasa</button>
+        @if (!installed()) {
+          <button type="button" class="ag-main" (click)="install()">Weka kwenye simu yako</button>
+          @if (showSteps()) {
+            <ol class="ag-steps">
+              <li>Bonyeza menyu ya kivinjari (⋮ juu kulia, au ⎙ Share kwenye iPhone).</li>
+              <li>Chagua <b>Add to Home screen</b> / <b>Install app</b>.</li>
+              <li>Bonyeza <b>Add</b>. Itakaa kwenye simu kama app: BaronixTZ Agent.</li>
+            </ol>
+          }
+        }
+        <button type="button" class="ag-link" (click)="signOut()">Si wewe? Toka</button>
         <p class="ag-foot">Ukileta mteja, mpe mhudumu code yako <b>{{ v.code }}</b> aiweke kwenye bill. Unapata nusu ya commission yake bill ikilipwa.</p>
       }
     }

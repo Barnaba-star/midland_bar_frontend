@@ -1015,6 +1015,10 @@
                           <mat-icon>receipt_long</mat-icon>
                           <span>Bill zake</span>
                         </button>
+                        <button type="button" class="action-btn qr-btn" (click)="showAgentQr(report)">
+                          <mat-icon>qr_code_2</mat-icon>
+                          <span>QR yake</span>
+                        </button>
                         <button type="button" class="action-btn wa-btn" (click)="sendAgentLink(report)">
                           <mat-icon>send</mat-icon>
                           <span>Link yake (WhatsApp)</span>
@@ -2912,4 +2916,16 @@
       </div>
     </div>
   }
+}
+
+<!-- Owner 2026-12-10: an agent's page as a QR for him to scan -->
+@if (agentQr; as q) {
+  <div class="agent-qr-back" (click)="agentQr = null">
+    <div class="agent-qr-card" (click)="$event.stopPropagation()">
+      <h3>{{ q.name }} · {{ q.code }}</h3>
+      <img [src]="q.img" alt="QR ya agent" />
+      <p>Mwambie ai-scan kwa kamera ya simu yake. Ukurasa wake unafunguka - kisha abonyeze <b>Weka kwenye simu yako</b>.</p>
+      <button type="button" class="action-btn" (click)="agentQr = null">Funga</button>
+    </div>
+  </div>
 }

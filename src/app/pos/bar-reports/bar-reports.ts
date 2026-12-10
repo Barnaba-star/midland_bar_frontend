@@ -44,6 +44,8 @@ import { StockPacksPipe } from '../../Utils/pipes/stock-packs.pipe';
 
 
 
+import * as QRCode from 'qrcode';
+
 /** wa.me link with the agent's page (owner, 2026-12-09). */
 export function agentWhatsApp(phone: string | null | undefined, name: string, code: string, link: string): string {
   let p = (phone || '').replace(/\D/g, '');
@@ -932,6 +934,21 @@ toggleAgentBills(report: any) {
     error: () => {
       this.agentBillRows = [];
       this.cdr.detectChanges();
+    },
+  });
+}
+
+/** Owner 2026-12-10: the agent's page as a QR, for him to scan with his phone. */
+agentQr: { name: string; code: string; img: string } | null = null;
+showAgentQr(report: any) {
+  this.barService.agentLink(report.uid).subscribe({
+    next: (res) => {
+      const d = res?.data;
+      if (!d?.link) return;
+      QRCode.toDataURL(d.link, { margin: 1, width: 480, errorCorrectionLevel: 'M' }).then((img: string) => {
+        this.agentQr = { name: d.name, code: d.code, img };
+        this.cdr.detectChanges();
+      });
     },
   });
 }

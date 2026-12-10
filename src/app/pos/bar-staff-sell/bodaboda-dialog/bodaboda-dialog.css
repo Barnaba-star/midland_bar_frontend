@@ -18,3 +18,8 @@
 
 /* Owner 2026-12-09: WhatsApp a new agent his page */
 .bb-wa { display: flex; align-items: center; justify-content: center; margin-top: 10px; min-height: 44px; border-radius: 12px; border: 1.5px solid #6cc895; background: #e7f8ee; color: #128c4a; font-weight: 800; text-decoration: none; text-transform: uppercase; font-size: 13px; }
+
+/* Owner 2026-12-10: QR of the agent's page */
+.bb-qr { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 10px; }
+.bb-qr img { width: 200px; height: 200px; background: #fff; padding: 6px; border-radius: 10px; border: 1.5px solid #e8dcc8; }
+.bb-qr small { font-size: 12px; line-height: 1.4; }

@@ -67,10 +67,26 @@ mfumoSaving = false;
 mfumoMsg = '';
 private mfumoApi = inject(ServiceBarMethod);
 
+billMode: 'SUBSCRIPTION' | 'COMMISSION' = 'SUBSCRIPTION';
+billDays = 1;
+readonly payDayOptions = [1, 2, 3, 7, 14, 30];
+mfumoBillNow: any = null;
+
 openMfumo(item: any): void {
   this.mfumoFor = item;
   this.mfumoDraft = Number(item?.systemPercent) || 0;
+  this.billMode = item?.billingMode === 'COMMISSION' ? 'COMMISSION' : 'SUBSCRIPTION';
+  this.billDays = Number(item?.commissionPayDays) || 1;
   this.mfumoMsg = '';
+  this.mfumoBillNow = null;
+  // What the branch owes now, from the main office's list.
+  this.mfumoApi.mfumoBranches().subscribe({
+    next: (res) => {
+      this.mfumoBillNow = (res?.data ?? []).find((r: any) => r.branchUid === item.uid) ?? null;
+      this.cdr.detectChanges();
+    },
+    error: () => {},
+  });
   this.cdr.detectChanges();
 }
 
@@ -89,14 +105,37 @@ saveMfumo(): void {
       if (res?.data) {
         b.systemPercent = p;
         const behind = Number(res.data.needResplit) || 0;
-        this.alertService.show('success', `${b.branchName}: Mfumo ${p}%`);
-        if (behind) {
-          this.mfumoMsg = `Imehifadhiwa. Huduma ${behind} zimejaa 100% - CEO wa tawi apunguze mafungu yake hadi ${100 - p}% ili Mfumo uingie.`;
-        } else {
-          this.mfumoFor = null;
-        }
+        this.saveBilling(b, behind, p);
+        return;
       } else {
         this.mfumoMsg = res?.message || 'Imeshindikana';
+      }
+      this.cdr.detectChanges();
+    },
+    error: () => { this.mfumoSaving = false; this.mfumoMsg = 'Imeshindikana'; this.cdr.detectChanges(); },
+  });
+}
+
+/** Second step of Hifadhi: how the branch pays (owner, 2026-12-10). */
+private saveBilling(b: any, behind: number, p: number): void {
+  this.mfumoApi.mfumoBilling(b.uid, this.billMode, this.billMode === 'COMMISSION' ? this.billDays : undefined).subscribe({
+    next: (res) => {
+      this.mfumoSaving = false;
+      if (!res?.data) {
+        this.mfumoMsg = res?.message || 'Imeshindikana';
+        this.cdr.detectChanges();
+        return;
+      }
+      b.billingMode = res.data.mode === 'COMMISSION' ? 'COMMISSION' : null;
+      b.commissionPayDays = res.data.payDays;
+      b.closeSubscription = res.data.due;
+      this.mfumoBillNow = res.data;
+      const how = res.data.mode === 'COMMISSION' ? `commission kila siku ${res.data.payDays}` : 'kila mwezi';
+      this.alertService.show('success', `${b.branchName}: Mfumo ${p}% · ${how}`);
+      if (behind) {
+        this.mfumoMsg = `Imehifadhiwa. Huduma ${behind} zimejaa 100% - CEO wa tawi apunguze mafungu yake hadi ${100 - p}% ili Mfumo uingie.`;
+      } else {
+        this.mfumoFor = null;
       }
       this.cdr.detectChanges();
     },

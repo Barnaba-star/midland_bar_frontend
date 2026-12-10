@@ -1,4 +1,6 @@
-import { ChangeDetectorRef, Component, Inject, Optional, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectorRef, Component, Inject, Optional, ChangeDetectionStrategy, inject } from '@angular/core';
+import { DatePipe, DecimalPipe } from '@angular/common';
+import { ServiceBarMethod } from '../../../../pos/service-bar-method';
 import { FormsModule } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
@@ -13,6 +15,9 @@ interface NetworkOption {
 
 interface SubscribeDialogData {
   subscriptionAmount: number | null;
+  /** Paying by commission (owner, 2026-12-10): the Mfumo owed, no months. From the login screen. */
+  billingMode?: string | null;
+  owed?: number | null;
   /**
    * Present only when the dialog is opened from the login screen. There is no
    * token in that case, so the backend re-checks these instead.
@@ -29,7 +34,7 @@ const MINIMUM_PAYMENT_AMOUNT = 500;
 
 @Component({
   selector: 'app-subscribe-dialog-component',
-  imports: [MatIconModule, FormsModule, TranslatePipe],
+  imports: [MatIconModule, FormsModule, TranslatePipe, DatePipe, DecimalPipe],
   templateUrl: './subscribe-dialog-component.html',
   styleUrl: './subscribe-dialog-component.css',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -72,7 +77,35 @@ export class SubscribeDialogComponent {
     private translate: TranslateService,
     private cdr: ChangeDetectorRef,
     @Optional() @Inject(MAT_DIALOG_DATA) public data: SubscribeDialogData | null,
-  ) { }
+  ) {
+    if (data?.billingMode === 'COMMISSION') {
+      this.bill = { mode: 'COMMISSION', owed: Number(data.owed) || 0 };
+    } else if (!data?.credentials) {
+      // Signed in: ask how this branch pays and what it owes now.
+      this.barApi.mfumoBill().subscribe({
+        next: (res) => {
+          if (res?.data?.mode === 'COMMISSION') {
+            this.bill = res.data;
+            this.cdr.detectChanges();
+          }
+        },
+        error: () => {},
+      });
+    }
+  }
+
+  /** Set when the branch pays by commission: {mode, owed, due, payDays, percent}. */
+  bill: any = null;
+  private barApi = inject(ServiceBarMethod);
+
+  get onCommission(): boolean {
+    return this.bill?.mode === 'COMMISSION';
+  }
+
+  /** What one push will ask for: the owed Mfumo, at least the provider's minimum. */
+  get commissionCharge(): number {
+    return Math.max(Number(this.bill?.owed) || 0, MINIMUM_PAYMENT_AMOUNT);
+  }
 
   // Null when the branch has no plan configured, or when the dialog was
   // opened from somewhere that didn't pass it - in that case we can't check
@@ -96,7 +129,7 @@ export class SubscribeDialogComponent {
       !this.saving &&
       this.mobileNetwork.trim().length > 0 &&
       this.phoneNumber.trim().length >= 9 &&
-      !!this.months
+      (this.onCommission ? (Number(this.bill?.owed) || 0) > 0 : !!this.months)
     );
   }
 
@@ -118,7 +151,7 @@ export class SubscribeDialogComponent {
     // rejection text is raw English and would also be popped a second time
     // by StatusInterceptor, which shows a dialog for any response carrying a
     // message. More months is the way out, so say that.
-    if (this.belowMinimum) {
+    if (!this.onCommission && this.belowMinimum) {
       this.errorMessage = this.translate.instant('SUBSCRIBE_DIALOG.MIN_AMOUNT', {
         min: MINIMUM_PAYMENT_AMOUNT,
         total: this.totalAmount,
@@ -138,12 +171,12 @@ export class SubscribeDialogComponent {
           password: this.data.credentials.password,
           mobileNetwork: this.mobileNetwork,
           phoneNumber: this.phoneNumber.trim(),
-          months: this.months as number,
+          months: (this.onCommission ? 1 : this.months) as number,
         })
       : this.service.updateSubscription({
           mobileNetwork: this.mobileNetwork,
           phoneNumber: this.phoneNumber.trim(),
-          months: this.months as number,
+          months: (this.onCommission ? 1 : this.months) as number,
         });
 
     request$.subscribe({

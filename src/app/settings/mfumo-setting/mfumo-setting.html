@@ -23,7 +23,7 @@
     <p class="mf-muted">Inapakia…</p>
   } @else {
     <table class="mf-table">
-      <thead><tr><th>Tawi</th><th class="num">Mauzo</th><th class="num">Mfumo</th><th>Asilimia</th><th></th></tr></thead>
+      <thead><tr><th>Tawi</th><th class="num">Mauzo</th><th class="num">Mfumo</th><th>Asilimia</th><th>Analipa</th><th class="num">Anadaiwa</th><th></th></tr></thead>
       <tbody>
         @for (r of rows; track r.branchUid) {
           <tr>
@@ -31,10 +31,12 @@
             <td class="num">Tshs {{ r.sales | number }}</td>
             <td class="num mf-amt">Tshs {{ r.amount | number }}</td>
             <td><input type="number" min="0" max="50" class="mf-pct" [(ngModel)]="r.draft" /> %</td>
+            <td>{{ $any(r).mode === 'COMMISSION' ? 'Commission · kila siku ' + $any(r).payDays : 'Kila mwezi' }}</td>
+            <td class="num">@if ($any(r).mode === 'COMMISSION') { Tsh {{ $any(r).owed | number }} <small class="mf-muted">· {{ $any(r).due | date: 'dd/MM' }}</small> } @else { - }</td>
             <td><button type="button" class="mf-btn" [disabled]="r.saving || r.draft === r.percent" (click)="save(r)">{{ r.saving ? 'Inahifadhi…' : 'Hifadhi' }}</button></td>
           </tr>
         } @empty {
-          <tr><td colspan="5" class="mf-muted">Hakuna matawi</td></tr>
+          <tr><td colspan="7" class="mf-muted">Hakuna matawi</td></tr>
         }
       </tbody>
     </table>

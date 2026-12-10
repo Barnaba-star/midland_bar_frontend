@@ -264,7 +264,7 @@
       @if (canBlock && !isRootBranch(item)) {
         <button mat-menu-item type="button" (click)="openMfumo(item)">
           <mat-icon>percent</mat-icon>
-          <span>Commission ya Mfumo ({{ $any(item).systemPercent || 0 }}%)</span>
+          <span>Mfumo na malipo ({{ $any(item).systemPercent || 0 }}% · {{ $any(item).billingMode === 'COMMISSION' ? 'commission kila siku ' + ($any(item).commissionPayDays || 1) : 'kila mwezi' }})</span>
         </button>
       }
 
@@ -365,13 +365,42 @@
 @if (mfumoFor; as b) {
   <div class="mf-back" (click)="mfumoFor = null">
     <div class="mf-dlg" (click)="$event.stopPropagation()">
-      <h3>Commission ya Mfumo</h3>
+      <h3>Mfumo na malipo</h3>
       <p class="mf-branch">{{ b.branchName }}</p>
       <p class="mf-note">Asilimia ya kila mauzo ya tawi hili inayokuja kwa BaronixTZ. Ni fungu la 12 ndani ya 100% ya kila huduma; tawi linaliona kwenye POS Setting &gt; Commission bila kuweza kulibadilisha.</p>
       <label class="mf-row">Asilimia
         <input type="number" min="0" max="50" step="1" [(ngModel)]="mfumoDraft" />
         <span>%</span>
       </label>
+
+      <!-- How the branch pays BaronixTZ (owner, 2026-12-10). -->
+      <p class="mf-sec">Tawi hili litalipaje?</p>
+      <div class="mf-modes">
+        <button type="button" class="mf-mode" [class.on]="billMode === 'SUBSCRIPTION'" (click)="billMode = 'SUBSCRIPTION'">
+          <strong>Kila mwezi</strong>
+          <small>Bei ya kifurushi: Tsh {{ (b.subscriptionAmount || 0) | number }} kwa mwezi</small>
+        </button>
+        <button type="button" class="mf-mode" [class.on]="billMode === 'COMMISSION'" (click)="billMode = 'COMMISSION'">
+          <strong>Kwa commission</strong>
+          <small>Analipa Mfumo uliojikusanya kwenye mauzo yake</small>
+        </button>
+      </div>
+      @if (billMode === 'COMMISSION') {
+        <p class="mf-sec">Alipe kila baada ya siku ngapi?</p>
+        <div class="mf-days">
+          @for (d of payDayOptions; track d) {
+            <button type="button" [class.on]="billDays === d" (click)="billDays = d">{{ d === 1 ? 'Kila siku' : 'Siku ' + d }}</button>
+          }
+        </div>
+        @if (mfumoBillNow; as nb) {
+          @if (nb.mode === 'COMMISSION') {
+            <div class="mf-owed">
+              <span>Anadaiwa sasa</span><strong>Tsh {{ nb.owed | number }}</strong>
+              <small>Tangu {{ nb.since | date: 'dd/MM/yyyy' }} · alipe kabla ya {{ nb.due | date: 'dd/MM/yyyy' }}@if (nb.credit > 0) { · ziada Tsh {{ nb.credit | number }} }</small>
+            </div>
+          }
+        }
+      }
       @if (mfumoMsg) { <p class="mf-msg">{{ mfumoMsg }}</p> }
       <div class="mf-actions">
         <button type="button" class="mf-cancel" (click)="mfumoFor = null">Funga</button>

@@ -239,6 +239,8 @@ onSubmit(branchUID?: string) {
           this.loginError = this.translate.instant('LOGIN.EXPIRED_TITLE');
           this.expiredBranchName = body.branchName ?? '';
           this.expiredMonthlyAmount = body.monthlyAmount ?? null;
+          this.expiredBillingMode = body.billingMode ?? null;
+          this.expiredOwed = body.owed ?? null;
           this.subscriptionExpired = true;
           // A declined payment leaves the branch on FAILED and the date
           // untouched, so without saying so the screen just repeats "expired"
@@ -556,6 +558,8 @@ submitSetup(): void {
   }
   expiredBranchName = '';
   expiredMonthlyAmount: number | null = null;
+  expiredBillingMode: string | null = null;
+  expiredOwed: number | null = null;
 
   openSubscribeDialog(): void {
     const dialogRef = this.dialog.open(SubscribeDialogComponent, {
@@ -563,6 +567,8 @@ submitSetup(): void {
       maxWidth: '95vw',
       data: {
         subscriptionAmount: this.expiredMonthlyAmount,
+        billingMode: this.expiredBillingMode,
+        owed: this.expiredOwed,
         // No token exists yet, so the backend verifies these again.
         credentials: {
           username: String(this.loginForm.value.username ?? '').trim(),

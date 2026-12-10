@@ -195,6 +195,16 @@ mfumoBranches(from?: string, to?: string): Observable<Response<any[]>> {
   return this.http.get<Response<any[]>>(`${this.api}/mfumo/branches`, { params });
 }
 
+/** Owner 2026-12-10: how a branch pays - monthly, or the Mfumo gathered every N days. */
+mfumoBilling(branchUid: string, mode: 'SUBSCRIPTION' | 'COMMISSION', payDays?: number): Observable<Response<any>> {
+  return this.http.post<Response<any>>(`${this.api}/mfumo/billing/${branchUid}`, { mode, payDays });
+}
+
+/** The signed-in branch's bill: mode, owed, due. */
+mfumoBill(): Observable<Response<any>> {
+  return this.http.get<Response<any>>(`${this.api}/mfumo/bill`);
+}
+
 mfumoSet(branchUid: string, percent: number): Observable<Response<any>> {
   return this.http.post<Response<any>>(`${this.api}/mfumo/branch/${branchUid}`, { percent });
 }

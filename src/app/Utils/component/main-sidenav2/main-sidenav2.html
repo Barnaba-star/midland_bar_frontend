@@ -296,7 +296,12 @@
                   <span>{{ subscriptionBadgeLabel | translate }}</span>
                 </div>
 
-                @if (subscriptionEndDate) {
+                @if (billingMode === 'COMMISSION') {
+                  <!-- Paying by commission (owner, 2026-12-10) -->
+                  <span class="sub-status-date">
+                    Mfumo: Tsh {{ (mfumoOwed || 0).toLocaleString("en-US") }} · lipa kabla ya {{ subscriptionEndDate | date: 'dd/MM/yyyy' }}
+                  </span>
+                } @else if (subscriptionEndDate) {
                   <span class="sub-status-date">
                     {{ 'MENU.SUBSCRIPTION_VALID_UNTIL' | translate }} {{ subscriptionEndDate | date: 'dd/MM/yyyy' }}
                   </span>

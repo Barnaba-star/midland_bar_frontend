@@ -38,6 +38,16 @@
   </div>
 
 
+  @if (onCommission) {
+    <!-- Paying by commission (owner, 2026-12-10): the Mfumo gathered, not months. -->
+    <div class="mf-due">
+      <span>Commission ya Mfumo unayodaiwa</span>
+      <strong>Tsh {{ bill.owed | number }}</strong>
+      @if (bill.due) { <small>Lipa kabla ya {{ bill.due | date: 'dd/MM/yyyy' }}@if (bill.payDays) { · unalipa kila siku {{ bill.payDays }} } · Mfumo {{ bill.percent }}% ya mauzo</small> }
+      @if ((bill.owed || 0) > 0 && bill.owed < minimumAmount) { <small>Kiasi cha chini cha kulipa ni Tsh {{ minimumAmount }}; ziada itabaki kama akiba yako.</small> }
+      @if (!(bill.owed > 0)) { <small>Huna deni kwa sasa.</small> }
+    </div>
+  } @else {
   <div class="form-field">
     <label>{{ 'SUBSCRIBE_DIALOG.MONTHS' | translate }}</label>
     <div class="month-options">
@@ -58,6 +68,7 @@
       }
     </div>
   </div>
+  }
 
 
   @if (errorMessage) {

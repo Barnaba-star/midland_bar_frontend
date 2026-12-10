@@ -1,3 +1,4 @@
+import { ServiceBarMethod } from '../../../pos/service-bar-method';
 import { ConnectivityBadge } from '../../offline/connectivity-badge';
 import {
   ChangeDetectionStrategy,
@@ -8,8 +9,7 @@ import {
   Input,
   OnDestroy,
   OnInit,
-  ViewChild,
-} from '@angular/core';
+  ViewChild, inject } from '@angular/core';
 
 import { AsyncPipe, DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -88,6 +88,9 @@ export class MainSidenav2 implements OnInit, OnDestroy {
   // total against the provider's minimum BEFORE sending - below it, Snippe
   // answers with its own raw English text, which used to reach the customer.
   subscriptionAmount: number | null = null;
+  billingMode: string | null = null;
+  mfumoOwed = 0;
+  private barApiMf = inject(ServiceBarMethod);
   private subscriptionPollSub?: Subscription;
   private subscriptionPollPeriod = 0;
 
@@ -455,6 +458,15 @@ export class MainSidenav2 implements OnInit, OnDestroy {
 
         this.subscriptionAmount =
           res.data.subscriptionAmount ?? null;
+
+        // Paying by commission: what the branch owes now (owner, 2026-12-10).
+        this.billingMode = res.data.billingMode || null;
+        if (this.billingMode === 'COMMISSION') {
+          this.barApiMf.mfumoBill().subscribe({
+            next: (b) => { this.mfumoOwed = Number(b?.data?.owed) || 0; this.subscriptionEndDate = b?.data?.due || this.subscriptionEndDate; this.cdr.markForCheck(); },
+            error: () => {},
+          });
+        }
 
         this.cdr.markForCheck();
 

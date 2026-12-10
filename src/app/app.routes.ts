@@ -61,6 +61,12 @@ export const routes: Routes = [
         canActivate: [uiGate('TAB_SYS_STORAGE', settingsLandingRoute, settingsRootOnlyGuard)],
         loadComponent: () => import('./settings/storage-setting/storage-setting').then(m => m.StorageSetting)
       },
+      {
+        // Mfumo - BaronixTZ's commission per branch (owner, 2026-12-10).
+        path: 'mfumo',
+        canActivate: [uiGate('TAB_SYS_CONFIG', settingsLandingRoute, settingsRootOnlyGuard)],
+        loadComponent: () => import('./settings/mfumo-setting/mfumo-setting').then(m => m.MfumoSetting)
+      },
     ]
   },
   {

@@ -985,7 +985,22 @@ toggleCommissionMissing() {
   this.findCommissionPage();
 }
 
+/** Mfumo: BaronixTZ's share set by the main office; the 12th part, inside 100% (owner, 2026-12-10). */
+mfumoPct = 0;
+mfumoBehind = 0;
+loadMfumo() {
+  this.barService.mfumoMine().subscribe({
+    next: (res) => {
+      this.mfumoPct = Number(res?.data?.percent) || 0;
+      this.mfumoBehind = Number(res?.data?.needResplit) || 0;
+      this.cdr.detectChanges();
+    },
+    error: () => {},
+  });
+}
+
 findCommissionPage() {
+  this.loadMfumo();
   this.editingService = null;
   const params: PageableParam = {
     page: this.commissionPage,
@@ -1053,7 +1068,7 @@ closeSplitEditor() {
 }
 
 get draftTotal(): number {
-  return this.commissionBuckets.reduce((sum, b) => sum + (Number(this.splitDraft[b.key]) || 0), 0);
+  return this.mfumoPct + this.commissionBuckets.reduce((sum, b) => sum + (Number(this.splitDraft[b.key]) || 0), 0);
 }
 
 /** Tshs a percentage of the selling price comes to, on one unit. */

@@ -939,6 +939,8 @@ toggleAgentBills(report: any) {
 }
 
 /** Owner 2026-12-10: the agent's page as a QR, for him to scan with his phone. */
+/** Owner 2026-12-10: which agent row has its Zaidi menu open. */
+agentMenu: string | null = null;
 agentQr: { name: string; code: string; img: string } | null = null;
 showAgentQr(report: any) {
   this.barService.agentLink(report.uid).subscribe({

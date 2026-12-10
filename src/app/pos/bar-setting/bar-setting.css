@@ -2838,3 +2838,8 @@ mat-paginator {
 
 /* Store alizokabidhiwa (owner, 2026-12-05). */
 .store-badge { margin-top: 4px; background: #fff3dc; color: #8a5a00; }
+
+/* Mfumo - BaronixTZ's share, locked (owner, 2026-12-10) */
+.mfumo-field { background: #f3ecff; border-color: #b79cf0 !important; }
+.mfumo-field input { background: #ece4fb; color: #5b2bb5; font-weight: 800; }
+.mfumo-warn { margin: 10px 0; padding: 12px 14px; border-radius: 12px; background: #f3ecff; border-left: 5px solid #7c3aed; color: #3b1d7a; font-size: 14px; }

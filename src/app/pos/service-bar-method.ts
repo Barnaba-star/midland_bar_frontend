@@ -182,6 +182,23 @@ agentBills(uid: string, filter: string): Observable<Response<any[]>> {
   return this.http.get<Response<any[]>>(`${this.barURL}/bodaboda/${uid}/bills`, { params: { filter } });
 }
 
+/** Owner 2026-12-10: the branch's Mfumo % (BaronixTZ's share) and splits still without it. */
+mfumoMine(): Observable<Response<{ percent: number; needResplit: number }>> {
+  return this.http.get<Response<any>>(`${this.api}/mfumo/mine`);
+}
+
+/** Owner 2026-12-10: every branch's Mfumo % and amount (main office). */
+mfumoBranches(from?: string, to?: string): Observable<Response<any[]>> {
+  const params: any = {};
+  if (from) params.from = from;
+  if (to) params.to = to;
+  return this.http.get<Response<any[]>>(`${this.api}/mfumo/branches`, { params });
+}
+
+mfumoSet(branchUid: string, percent: number): Observable<Response<any>> {
+  return this.http.post<Response<any>>(`${this.api}/mfumo/branch/${branchUid}`, { percent });
+}
+
 /** Owner 2026-12-09: an agent's own page link and phone, to WhatsApp him. */
 agentLink(uid: string): Observable<Response<any>> {
   return this.http.get<Response<any>>(`${this.barURL}/bodaboda/${uid}/link`);

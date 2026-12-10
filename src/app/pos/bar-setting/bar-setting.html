@@ -730,6 +730,9 @@
   @case ('SALON.COMMISSION') {
     <div class="action-container123 commission-page">
 
+      @if (mfumoPct > 0 && mfumoBehind > 0) {
+          <div class="mfumo-warn">Mfumo (BaronixTZ) ni {{ mfumoPct }}%. Huduma {{ mfumoBehind }} bado hazina Mfumo kwa sababu mafungu yake yamejaa 100% - bonyeza <b>Hariri</b> kwenye kila moja, punguza mafungu hadi {{ 100 - mfumoPct }}%, kisha hifadhi.</div>
+        }
       <!-- SPLIT EDITOR: opens for the service chosen below -->
       @if (editingService) {
         <div class="split-card">
@@ -756,6 +759,17 @@
                   <span>%</span>
                 </div>
                 <small>Tshs {{ bucketAmount(splitDraft[bucket.key]) | number: '1.0-2' }}</small>
+              </label>
+            }
+            @if (mfumoPct > 0) {
+              <!-- Mfumo: set by the main office, cannot be changed here (owner, 2026-12-10). -->
+              <label class="split-field mfumo-field" title="Imewekwa na ofisi kuu">
+                <span class="split-label">{{ 'COMMISSION_BREAKDOWN.SYSTEM' | translate }}</span>
+                <div class="split-input">
+                  <input type="number" [value]="mfumoPct" disabled />
+                  <span>%</span>
+                </div>
+                <small>Tshs {{ bucketAmount(mfumoPct) | number: '1.0-2' }} · imewekwa na ofisi kuu</small>
               </label>
             }
           </div>

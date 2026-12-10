@@ -1,0 +1,43 @@
+<div class="mf-page">
+  <div class="mf-head">
+    <div>
+      <h2>Commission ya Mfumo (BaronixTZ)</h2>
+      <p>Asilimia ya kila mauzo inayokuja kwa mfumo. Ni fungu la 12 ndani ya 100% ya kila huduma. CEO wa tawi anaiona lakini hawezi kuibadilisha.</p>
+    </div>
+  </div>
+
+  <div class="mf-tools">
+    <label>Kuanzia <input type="date" [(ngModel)]="from" (change)="load()" /></label>
+    <label>Hadi <input type="date" [(ngModel)]="to" (change)="load()" /></label>
+    <span class="mf-gap"></span>
+    <label>Matawi yote <input type="number" min="0" max="50" [(ngModel)]="allPct" placeholder="%" class="mf-pct" /></label>
+    <button type="button" class="mf-btn" (click)="applyAll()" [disabled]="allPct == null">Weka kwa wote</button>
+  </div>
+
+  <div class="mf-cards">
+    <div class="mf-card"><span>Mauzo ya matawi</span><strong>Tshs {{ totalSales | number }}</strong></div>
+    <div class="mf-card main"><span>Mfumo umepata</span><strong>Tshs {{ totalAmount | number }}</strong></div>
+  </div>
+
+  @if (loading) {
+    <p class="mf-muted">Inapakia…</p>
+  } @else {
+    <table class="mf-table">
+      <thead><tr><th>Tawi</th><th class="num">Mauzo</th><th class="num">Mfumo</th><th>Asilimia</th><th></th></tr></thead>
+      <tbody>
+        @for (r of rows; track r.branchUid) {
+          <tr>
+            <td><strong>{{ r.branchName }}</strong></td>
+            <td class="num">Tshs {{ r.sales | number }}</td>
+            <td class="num mf-amt">Tshs {{ r.amount | number }}</td>
+            <td><input type="number" min="0" max="50" class="mf-pct" [(ngModel)]="r.draft" /> %</td>
+            <td><button type="button" class="mf-btn" [disabled]="r.saving || r.draft === r.percent" (click)="save(r)">{{ r.saving ? 'Inahifadhi…' : 'Hifadhi' }}</button></td>
+          </tr>
+        } @empty {
+          <tr><td colspan="5" class="mf-muted">Hakuna matawi</td></tr>
+        }
+      </tbody>
+    </table>
+    <p class="mf-muted">Kiasi kinahesabiwa tangu asilimia ilipowekwa; mauzo ya zamani hayabadiliki. Huduma ambazo mafungu yake yamejaa 100% hazipati Mfumo hadi CEO apunguze mafungu.</p>
+  }
+</div>

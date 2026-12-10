@@ -7904,5 +7904,12 @@
 .agent-qr-card p { margin: 0; font-size: 13px; line-height: 1.5; }
 
 /* Owner 2026-12-10: an agent's four buttons (Bill zake, QR, WhatsApp, Lipa) fit - two per row, never cut off */
-td.actions-cell:has(.qr-btn) { display: grid !important; grid-template-columns: max-content; gap: 5px; white-space: normal; justify-content: end; padding-right: 12px; }
-td.actions-cell:has(.qr-btn) .action-btn { width: 100%; min-width: 0; padding: 5px 10px; font-size: 12px; justify-content: flex-start; }
+
+/* Owner 2026-12-10: agent buttons folded under Zaidi; ID under the name */
+.agent-more { position: relative; display: inline-block; }
+.agent-more-menu { position: absolute; right: 0; top: calc(100% + 4px); z-index: 30; min-width: 210px; background: #fff; border: 1px solid #e3e3e3; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.18); padding: 6px; display: grid; gap: 2px; }
+.agent-more-menu button { display: flex; align-items: center; gap: 8px; border: 0; background: none; padding: 9px 10px; border-radius: 8px; font-size: 13px; font-weight: 600; text-align: left; cursor: pointer; color: #222; }
+.agent-more-menu button:hover { background: #fff4dc; }
+.agent-more-menu mat-icon { font-size: 18px; width: 18px; height: 18px; color: #b7791f; }
+.agent-id { display: block; margin-top: 3px; font-size: 12px; font-weight: 700; color: #1d6b3a; }
+.agent-id.missing { color: #c0392b; }

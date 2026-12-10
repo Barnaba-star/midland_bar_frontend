@@ -943,6 +943,7 @@
                             </strong>
                             @if (agent(report)) {
                               <span class="staff-split"><span>Agent · {{ report.staffCode }} · {{ report.phoneNumber }}</span></span>
+                              <span class="agent-id" [class.missing]="!report.idNumber">🪪 {{ report.idNumber ? 'Kitambulisho: ' + report.idNumber : 'Hana kitambulisho' }}</span>
                             }
                           </div>
                         </div>
@@ -1011,18 +1012,19 @@
                       <!-- ACTION -->
                       <td class="actions-cell">
                         @if (agent(report)) {
-                        <button type="button" class="action-btn bills-btn" (click)="toggleAgentBills(report)">
-                          <mat-icon>receipt_long</mat-icon>
-                          <span>Bill zake</span>
-                        </button>
-                        <button type="button" class="action-btn qr-btn" (click)="showAgentQr(report)">
-                          <mat-icon>qr_code_2</mat-icon>
-                          <span>QR yake</span>
-                        </button>
-                        <button type="button" class="action-btn wa-btn" (click)="sendAgentLink(report)">
-                          <mat-icon>send</mat-icon>
-                          <span>Link yake (WhatsApp)</span>
-                        </button>
+                        <!-- Owner 2026-12-10: the agent's three buttons folded under one, to save room. -->
+                        <div class="agent-more">
+                          <button type="button" class="action-btn more-btn" (click)="agentMenu = agentMenu === report.staffUid ? null : report.staffUid; $event.stopPropagation()">
+                            <span>Zaidi</span><mat-icon>{{ agentMenu === report.staffUid ? 'expand_less' : 'expand_more' }}</mat-icon>
+                          </button>
+                          @if (agentMenu === report.staffUid) {
+                            <div class="agent-more-menu" (click)="agentMenu = null">
+                              <button type="button" (click)="toggleAgentBills(report)"><mat-icon>receipt_long</mat-icon><span>Bill zake</span></button>
+                              <button type="button" (click)="showAgentQr(report)"><mat-icon>qr_code_2</mat-icon><span>QR yake</span></button>
+                              <button type="button" (click)="sendAgentLink(report)"><mat-icon>send</mat-icon><span>Link yake (WhatsApp)</span></button>
+                            </div>
+                          }
+                        </div>
                         }
                         @if (canPayStaff) {
                         <button

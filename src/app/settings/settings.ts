@@ -98,6 +98,13 @@ menuItems: SidenavItem[] = [
         icon: 'save',
         route: '/settings/storage', ui: 'TAB_SYS_STORAGE',
         roles: this.rootOnlyRoles
+      },
+      {
+        // Mfumo - BaronixTZ's commission per branch (owner, 2026-12-10).
+        label: 'SETTINGS_MENU.MFUMO',
+        icon: 'commission',
+        route: '/settings/mfumo', ui: 'TAB_SYS_CONFIG',
+        roles: this.rootOnlyRoles
       }
 ];
 

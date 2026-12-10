@@ -21,6 +21,8 @@ export class PotNamePipe implements PipeTransform {
     Rent: 'COMMISSION_BREAKDOWN.RENT',
     Loan: 'COMMISSION_BREAKDOWN.LOAN',
     'Stock Purchase': 'COMMISSION_BREAKDOWN.STOCK_PURCHASE',
+    // Mfumo - BaronixTZ's share (owner, 2026-12-10).
+    System: 'COMMISSION_BREAKDOWN.SYSTEM',
     // Not a pot: a staff member's handover shortage, shown among a shift's payouts.
     'Staff shortage': 'STAFF_LOSS.POT',
     'Refund': 'SALES.REFUNDS',

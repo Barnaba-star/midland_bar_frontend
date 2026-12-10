@@ -112,6 +112,8 @@ export interface CommissionDTO{
     waterPercent?:number;
     lukuPercent?:number;
     stockPurchasePercent?:number;
+    /** Mfumo, read-only (owner, 2026-12-10). */
+    systemPercent?:number;
 }
 /**
  * One row of Setting > Commission: a service and its split (bucket fields

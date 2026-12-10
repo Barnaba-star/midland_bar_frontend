@@ -260,6 +260,14 @@
         <span>{{ 'NODE_SETTING_PAGE.MENU_VIEW_USER' | translate }}</span>
       </button>
 
+      <!-- Mfumo: BaronixTZ's commission for this branch, main office only (owner, 2026-12-10). -->
+      @if (canBlock && !isRootBranch(item)) {
+        <button mat-menu-item type="button" (click)="openMfumo(item)">
+          <mat-icon>percent</mat-icon>
+          <span>Commission ya Mfumo ({{ $any(item).systemPercent || 0 }}%)</span>
+        </button>
+      }
+
       <!-- Block / Unblock: main office only, never the ROOT branch. -->
       @if (canBlock && !isRootBranch(item)) {
         <button
@@ -351,4 +359,24 @@
   }
 
 
+}
+
+<!-- Owner 2026-12-10: Mfumo % for one branch; the branch sees it read-only on every service. -->
+@if (mfumoFor; as b) {
+  <div class="mf-back" (click)="mfumoFor = null">
+    <div class="mf-dlg" (click)="$event.stopPropagation()">
+      <h3>Commission ya Mfumo</h3>
+      <p class="mf-branch">{{ b.branchName }}</p>
+      <p class="mf-note">Asilimia ya kila mauzo ya tawi hili inayokuja kwa BaronixTZ. Ni fungu la 12 ndani ya 100% ya kila huduma; tawi linaliona kwenye POS Setting &gt; Commission bila kuweza kulibadilisha.</p>
+      <label class="mf-row">Asilimia
+        <input type="number" min="0" max="50" step="1" [(ngModel)]="mfumoDraft" />
+        <span>%</span>
+      </label>
+      @if (mfumoMsg) { <p class="mf-msg">{{ mfumoMsg }}</p> }
+      <div class="mf-actions">
+        <button type="button" class="mf-cancel" (click)="mfumoFor = null">Funga</button>
+        <button type="button" class="mf-save" [disabled]="mfumoSaving" (click)="saveMfumo()">{{ mfumoSaving ? 'Inahifadhi…' : 'Hifadhi' }}</button>
+      </div>
+    </div>
+  </div>
 }

@@ -1,3 +1,5 @@
+import { FormsModule } from '@angular/forms';
+import { ServiceBarMethod } from '../../pos/service-bar-method';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { TitleAction } from "../../Utils/component/title/title.component";
 import { FormField } from '../../Utils/models/form-field';
@@ -40,7 +42,7 @@ import { ActivationCodeDialogComponent } from '../../Utils/component/dialogs/act
 
 @Component({
   selector: 'app-node-setting',
-  imports: [MatIconModule,  MatStepperModule,  MatCardModule, Title2, CommonModule, MatPaginator, TranslatePipe, MatTooltipModule, MatMenuModule, SearchBoxComponent],
+  imports: [MatIconModule,  MatStepperModule,  MatCardModule, Title2, CommonModule, MatPaginator, TranslatePipe, MatTooltipModule, MatMenuModule, SearchBoxComponent, FormsModule],
   templateUrl: './node-setting.html',
   styleUrl: './node-setting.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -56,6 +58,50 @@ constructor(private dialog:MatDialog, private visibility:Authentication, private
   // Resolved once: each call decodes the JWT. The backend checks it again.
   this.canBlock = visibility.hasRole('ROOT')
     || (visibility.getPermissions() || '').split(',').includes('BLOCK_BRANCH');
+}
+
+/** Mfumo (owner, 2026-12-10): BaronixTZ's % for one branch, set here by the main office. */
+mfumoFor: any = null;
+mfumoDraft = 0;
+mfumoSaving = false;
+mfumoMsg = '';
+private mfumoApi = inject(ServiceBarMethod);
+
+openMfumo(item: any): void {
+  this.mfumoFor = item;
+  this.mfumoDraft = Number(item?.systemPercent) || 0;
+  this.mfumoMsg = '';
+  this.cdr.detectChanges();
+}
+
+saveMfumo(): void {
+  const b = this.mfumoFor;
+  const p = Number(this.mfumoDraft);
+  if (!b || !Number.isInteger(p) || p < 0 || p > 50) {
+    this.mfumoMsg = 'Weka namba kamili kati ya 0 na 50';
+    this.cdr.detectChanges();
+    return;
+  }
+  this.mfumoSaving = true;
+  this.mfumoApi.mfumoSet(b.uid, p).subscribe({
+    next: (res) => {
+      this.mfumoSaving = false;
+      if (res?.data) {
+        b.systemPercent = p;
+        const behind = Number(res.data.needResplit) || 0;
+        this.alertService.show('success', `${b.branchName}: Mfumo ${p}%`);
+        if (behind) {
+          this.mfumoMsg = `Imehifadhiwa. Huduma ${behind} zimejaa 100% - CEO wa tawi apunguze mafungu yake hadi ${100 - p}% ili Mfumo uingie.`;
+        } else {
+          this.mfumoFor = null;
+        }
+      } else {
+        this.mfumoMsg = res?.message || 'Imeshindikana';
+      }
+      this.cdr.detectChanges();
+    },
+    error: () => { this.mfumoSaving = false; this.mfumoMsg = 'Imeshindikana'; this.cdr.detectChanges(); },
+  });
 }
 
 /** Block / Unblock shows only for ROOT or holders of BLOCK_BRANCH. */

@@ -761,7 +761,7 @@
                 <small>Tshs {{ bucketAmount(splitDraft[bucket.key]) | number: '1.0-2' }}</small>
               </label>
             }
-            @if (mfumoPct > 0) {
+            @if (true) {
               <!-- Mfumo: set by the main office, cannot be changed here (owner, 2026-12-10). -->
               <label class="split-field mfumo-field" title="Imewekwa na ofisi kuu">
                 <span class="split-label">{{ 'COMMISSION_BREAKDOWN.SYSTEM' | translate }}</span>
@@ -769,7 +769,7 @@
                   <input type="number" [value]="mfumoPct" disabled />
                   <span>%</span>
                 </div>
-                <small>Tshs {{ bucketAmount(mfumoPct) | number: '1.0-2' }} · imewekwa na ofisi kuu</small>
+                <small>Tshs {{ bucketAmount(mfumoPct) | number: '1.0-2' }} · 🔒 imewekwa na ofisi kuu</small>
               </label>
             }
           </div>
@@ -850,6 +850,7 @@
                 <th>#</th>
                 <th>{{ 'COMMISSION_BREAKDOWN.SERVICE' | translate }}</th>
                 <th>{{ 'COMMISSION_BREAKDOWN.PRICE' | translate }}</th>
+                <th class="mfumo-col">MFUMO 🔒</th>
                 @for (bucket of commissionBuckets; track bucket.key) {
                   <th>{{ bucket.label | translate }}</th>
                 }
@@ -869,6 +870,16 @@
                     </div>
                   </td>
                   <td>Tshs {{ row.price | number }}</td>
+                  <!-- Mfumo: set by the main office, read-only here (owner, 2026-12-10). -->
+                  <td class="mfumo-col" title="Imewekwa na ofisi kuu">
+                    @if (row.commissionUid && (row.systemPercent ?? 0) === mfumoPct) {
+                      {{ mfumoPct }}%
+                    } @else if (mfumoPct > 0) {
+                      <span class="mfumo-wait">{{ mfumoPct }}% · punguza mafungu</span>
+                    } @else {
+                      0%
+                    }
+                  </td>
                   @for (bucket of commissionBuckets; track bucket.key) {
                     <td>
                       @if (row.commissionUid) {

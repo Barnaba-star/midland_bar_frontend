@@ -29,3 +29,10 @@
 .ag-tag.paid { background: rgba(70,180,110,.18); color: #6fd394; }
 .ag-btn { width: 100%; margin-top: 14px; height: 48px; border-radius: 14px; border: 1.5px solid #f5a524; background: transparent; color: #f5a524; font: inherit; font-weight: 800; text-transform: uppercase; cursor: pointer; }
 .ag-foot { margin-top: 16px; font-size: 13px; color: rgba(246,236,220,.7); line-height: 1.5; }
+
+.ag-branches h2 { font-family: 'Bebas Neue', 'Inter', sans-serif; font-size: 28px; letter-spacing: 1px; margin: 18px 0 8px; }
+.ag-branches h2 small { font-family: 'Inter', sans-serif; font-size: 13px; color: rgba(246,236,220,.7); letter-spacing: 0; }
+.ag-br { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: #1a1510; border: 1px solid rgba(232,160,32,.45); margin-bottom: 8px; }
+.ag-br strong { font-size: 16px; }
+.ag-br b { font-size: 18px; color: #f5a524; }
+.ag-br small { font-size: 12px; color: rgba(246,236,220,.7); }

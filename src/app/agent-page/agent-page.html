@@ -25,6 +25,19 @@
           <small>Chukua kwa mhasibu - ataona kiasi hiki hiki.</small>
         </section>
 
+        <!-- One agent, one code across the owner's branches; each branch pays its own part (owner, 2026-12-10). -->
+        @if ((v.branches?.length ?? 0) > 1) {
+          <section class="ag-branches">
+            <h2>Kila branch <small>chukua kila kiasi kwa mhasibu wa branch hiyo</small></h2>
+            @for (b of v.branches; track b.branchName) {
+              <div class="ag-br">
+                <div class="ag-bill-l"><strong>{{ b.branchName }}</strong><small>Umepata Tsh {{ b.earned | number: '1.0-0' }} · Umelipwa Tsh {{ b.paid | number: '1.0-0' }}</small></div>
+                <div class="ag-bill-r"><small>Unadai</small><b>Tsh {{ b.owed | number: '1.0-0' }}</b></div>
+              </div>
+            }
+          </section>
+        }
+
         <section class="ag-grid">
           <div><span>Leo</span><b>Tsh {{ v.today | number: '1.0-0' }}</b></div>
           <div><span>Wiki hii</span><b>Tsh {{ v.week | number: '1.0-0' }}</b></div>
@@ -38,7 +51,7 @@
             <div class="ag-bill" [class.open]="!b.paid">
               <div class="ag-bill-l">
                 <strong>{{ b.code }}</strong>
-                <small>{{ day(b.day) }}@if (b.waiter) { · {{ b.waiter }} }</small>
+                <small>{{ day(b.day) }}@if (b.waiter) { · {{ b.waiter }} }@if ((v.branches?.length ?? 0) > 1 && b.branchName) { · {{ b.branchName }} }</small>
               </div>
               <div class="ag-bill-r">
                 @if (b.paid) {

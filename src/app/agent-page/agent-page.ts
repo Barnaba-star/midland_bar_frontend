@@ -5,11 +5,13 @@ import { DecimalPipe } from '@angular/common';
 import { environment } from '../Utils/enviroments/environment';
 import { BrandWord } from '../Utils/component/brand-word/brand-word';
 
-interface AgentBill { code: string; waiter?: string | null; day?: string | null; paid: boolean; share: number; }
+interface AgentBill { code: string; waiter?: string | null; day?: string | null; paid: boolean; share: number; branchName?: string; }
+interface AgentBranch { branchName: string; owed: number; earned: number; paid: number; }
 interface AgentView {
   name: string; code: string; branchName?: string;
   today: number; week: number; month: number; earned: number; paid: number; owed: number;
   bills: AgentBill[];
+  branches?: AgentBranch[];
 }
 
 /**

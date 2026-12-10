@@ -1,0 +1,1840 @@
+<!DOCTYPE html><html lang="sw"><head><meta charset="utf-8"><title>BaronixTZ - Mwongozo Kamili</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap');
+  :root { --ink:#1c1410; --muted:#6f6254; --amber:#e8a020; --amber-d:#b26a00; --line:#e8dcc8; --soft:#fbf6ee; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Inter, system-ui, sans-serif; color:var(--ink); background:#f3ece1; line-height:1.55; }
+  .page { max-width: 820px; margin: 0 auto; background:#fff; padding: 40px 48px 56px; }
+  .bar { position: sticky; top:0; display:flex; gap:10px; justify-content:flex-end; padding:10px 16px; background:var(--ink); z-index:2; }
+  .bar button { font: 800 15px Inter, sans-serif; border:0; border-radius:10px; padding:10px 18px; cursor:pointer; background:var(--amber); color:var(--ink); }
+  .bar a { color:#f3ece1; align-self:center; font-weight:600; text-decoration:none; margin-right:auto; }
+  h1, h2 { font-family: 'Bebas Neue', Impact, sans-serif; font-weight:400; letter-spacing:.5px; margin:0; }
+  h1 { font-size: 56px; line-height:1; }
+  h2 { font-size: 34px; margin-top: 34px; padding-top: 8px; border-top: 3px solid var(--amber); }
+  h3 { font-size: 19px; margin: 18px 0 4px; }
+  .cover { background: var(--ink); color:#f3ece1; border-radius: 18px; padding: 30px 32px; margin-bottom: 26px; }
+  .cover h1 { color: var(--amber); }
+  .cover p { margin: 8px 0 0; color:#d9ccb8; }
+  ol, ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  .tip, .warn { border-radius: 12px; padding: 12px 14px; margin: 12px 0; font-size: 15px; }
+  .tip { background: var(--soft); border-left: 5px solid var(--amber); }
+  .warn { background: #fdecea; border-left: 5px solid #b3261e; }
+  .btn { display:inline-block; font-weight:800; background:var(--amber); color:var(--ink); padding:1px 8px; border-radius:6px; font-size: 14px; white-space:nowrap; }
+  table { width:100%; border-collapse: collapse; margin: 10px 0; font-size: 15px; }
+  td, th { border:1px solid var(--line); padding: 8px 10px; text-align:left; vertical-align: top; }
+  th { background: var(--soft); }
+  .toc { columns: 2; font-size: 15px; }
+  .foot { margin-top: 40px; color: var(--muted); font-size: 13px; text-align:center; }
+
+  /* Picha za skrini zenye mishale / namba (2026-12-07) */
+  figure.shot { margin: 14px 0 20px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--soft); break-inside: avoid; }
+  figure.shot img { display: block; width: 100%; height: auto; }
+  figure.shot.phone { max-width: 340px; margin-left: auto; margin-right: auto; }
+  figure.shot figcaption { padding: 10px 14px 12px; font-size: 14px; border-top: 1px solid var(--line); background: #fff; }
+  figure.shot figcaption b { display: block; margin-bottom: 4px; }
+  figure.shot ol.co { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 14px; }
+  figure.shot ol.co li { margin: 0; display: flex; gap: 7px; align-items: baseline; }
+  figure.shot ol.co i { font-style: normal; flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #e0262f; color: #fff; font-size: 12px; font-weight: 800; }
+  @media print { figure.shot { -webkit-print-color-adjust: exact; print-color-adjust: exact; } figure.shot ol.co i { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+  /* Video fupi za hatua kwa hatua (2026-12-08) */
+  figure.clip { margin: 6px auto 22px; max-width: 340px; border: 2px solid #e0262f; border-radius: 14px; overflow: hidden; background: #fff; break-inside: avoid; }
+  figure.clip.wide { max-width: 100%; }
+  figure.clip img { display: block; width: 100%; height: auto; }
+  figure.clip figcaption { padding: 8px 12px; font-size: 14px; font-weight: 700; background: #1c1410; color: #fff; display: flex; gap: 8px; align-items: center; }
+  figure.clip figcaption span { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #e0262f; font-size: 11px; }
+  @media print { figure.clip { display: none; } }
+  @media (max-width: 640px) { .page { padding: 24px 18px 40px; } h1 { font-size: 44px; } .toc { columns: 1; } }
+  @media print {
+    body { background:#fff; }
+    .bar { display:none; }
+    .page { padding: 0; max-width: none; }
+    h2 { break-before: auto; break-after: avoid; }
+    .tip, .warn, table, li { break-inside: avoid; }
+    .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page { size: A4; margin: 16mm 14mm; }
+  }
+
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap');
+  :root { --ink:#1c1410; --muted:#6f6254; --amber:#e8a020; --amber-d:#b26a00; --line:#e8dcc8; --soft:#fbf6ee; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Inter, system-ui, sans-serif; color:var(--ink); background:#f3ece1; line-height:1.55; }
+  .page { max-width: 820px; margin: 0 auto; background:#fff; padding: 40px 48px 56px; }
+  .bar { position: sticky; top:0; display:flex; gap:10px; justify-content:flex-end; padding:10px 16px; background:var(--ink); z-index:2; }
+  .bar button { font: 800 15px Inter, sans-serif; border:0; border-radius:10px; padding:10px 18px; cursor:pointer; background:var(--amber); color:var(--ink); }
+  .bar a { color:#f3ece1; align-self:center; font-weight:600; text-decoration:none; margin-right:auto; }
+  h1, h2 { font-family: 'Bebas Neue', Impact, sans-serif; font-weight:400; letter-spacing:.5px; margin:0; }
+  h1 { font-size: 56px; line-height:1; }
+  h2 { font-size: 34px; margin-top: 34px; padding-top: 8px; border-top: 3px solid var(--amber); }
+  h3 { font-size: 19px; margin: 18px 0 4px; }
+  .cover { background: var(--ink); color:#f3ece1; border-radius: 18px; padding: 30px 32px; margin-bottom: 26px; }
+  .cover h1 { color: var(--amber); }
+  .cover p { margin: 8px 0 0; color:#d9ccb8; }
+  ol, ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  .tip, .warn { border-radius: 12px; padding: 12px 14px; margin: 12px 0; font-size: 15px; }
+  .tip { background: var(--soft); border-left: 5px solid var(--amber); }
+  .warn { background: #fdecea; border-left: 5px solid #b3261e; }
+  .btn { display:inline-block; font-weight:800; background:var(--amber); color:var(--ink); padding:1px 8px; border-radius:6px; font-size: 14px; white-space:nowrap; }
+  table { width:100%; border-collapse: collapse; margin: 10px 0; font-size: 15px; }
+  td, th { border:1px solid var(--line); padding: 8px 10px; text-align:left; vertical-align: top; }
+  th { background: var(--soft); }
+  .toc { columns: 2; font-size: 15px; }
+  .foot { margin-top: 40px; color: var(--muted); font-size: 13px; text-align:center; }
+
+  /* Picha za skrini zenye mishale / namba (2026-12-07) */
+  figure.shot { margin: 14px 0 20px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--soft); break-inside: avoid; }
+  figure.shot img { display: block; width: 100%; height: auto; }
+  figure.shot.phone { max-width: 340px; margin-left: auto; margin-right: auto; }
+  figure.shot figcaption { padding: 10px 14px 12px; font-size: 14px; border-top: 1px solid var(--line); background: #fff; }
+  figure.shot figcaption b { display: block; margin-bottom: 4px; }
+  figure.shot ol.co { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 14px; }
+  figure.shot ol.co li { margin: 0; display: flex; gap: 7px; align-items: baseline; }
+  figure.shot ol.co i { font-style: normal; flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #e0262f; color: #fff; font-size: 12px; font-weight: 800; }
+  @media print { figure.shot { -webkit-print-color-adjust: exact; print-color-adjust: exact; } figure.shot ol.co i { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+  /* Video fupi za hatua kwa hatua (2026-12-08) */
+  figure.clip { margin: 6px auto 22px; max-width: 340px; border: 2px solid #e0262f; border-radius: 14px; overflow: hidden; background: #fff; break-inside: avoid; }
+  figure.clip img { display: block; width: 100%; height: auto; }
+  figure.clip figcaption { padding: 8px 12px; font-size: 14px; font-weight: 700; background: #1c1410; color: #fff; display: flex; gap: 8px; align-items: center; }
+  figure.clip figcaption span { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #e0262f; font-size: 11px; }
+  @media print { figure.clip { display: none; } }
+  @media (max-width: 640px) { .page { padding: 24px 18px 40px; } h1 { font-size: 44px; } .toc { columns: 1; } }
+  @media print {
+    body { background:#fff; }
+    .bar { display:none; }
+    .page { padding: 0; max-width: none; }
+    h2 { break-before: auto; break-after: avoid; }
+    .tip, .warn, table, li { break-inside: avoid; }
+    .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page { size: A4; margin: 16mm 14mm; }
+  }
+
+.book-cover { height: 255mm; display:flex; flex-direction:column; justify-content:center; background:#1c1410; color:#f3ece1; border-radius:18px; padding: 40px 44px; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.book-cover img { width: 260px; margin-bottom: 26px; }
+.book-cover h1 { font-size: 76px; color:#e8a020; }
+.book-cover p { font-size: 19px; color:#d9ccb8; margin: 10px 0 0; }
+.book-toc { break-before: page; }
+.book-toc ol { padding-left: 0; list-style: none; counter-reset: m; }
+.book-toc li { counter-increment: m; display:grid; grid-template-columns: 42px 1fr; column-gap: 10px; padding: 9px 0; border-bottom: 1px solid #e8dcc8; break-inside: avoid; }
+.book-toc li::before { content: counter(m); grid-row: span 3; font: 400 34px 'Bebas Neue', Impact, sans-serif; color:#e8a020; }
+.book-toc li b { font-size: 18px; } .book-toc li span { font-size: 14px; color:#6f6254; } .book-toc li i { font-size: 13px; color:#b26a00; font-style: normal; font-weight: 700; }
+@media print { figure.shot.phone { max-width: 66mm !important; } figure.shot.phone figcaption { font-size: 11px; } figure.shot.phone ol.co { grid-template-columns: 1fr; } figure.shot:not(.phone) { max-width: 100%; } }
+section.man { break-before: page; }
+@media print { .page { padding:0 } }
+</style></head><body><div class="page">
+<div class="book-cover"><img src="/baronix-b-512.png" alt="" style="width:150px"><h1>Mwongozo Kamili</h1><p><b>BaronixTZ</b> - mfumo wa bar: mauzo, wahudumu, agents, stoo, ripoti na mipangilio.</p><p>Miongozo 13 yenye picha za skrini, hatua kwa hatua - kwa mafunzo ya wafanyakazi.</p><p style="margin-top:40px;font-size:15px">Toleo la Desemba 2026 · www.baronixtz.com</p></div>
+<div class="book-toc"><h2>Yaliyomo</h2><ol><li><b>POS - Mwanzo</b><span>Dashboard, menyu za POS, namba za leo, chati na mstari wa shift.</span><i>Kwa: CEO, meneja</i></li><li><b>Mauzo</b><span>Kufungua bill, eneo, kuongeza, kulipa, malipo ya simu, risiti, refund, punguzo, bila mtandao.</span><i>Kwa: Cashier, meneja</i></li><li><b>Mauzo ya Wahudumu</b><span>Code na PIN, zamu, bill zako, oda, makabidhiano na kamisheni yako.</span><i>Kwa: Wahudumu</i></li><li><b>Agents</b><span>Kusajili agent, code kwenye bill, QR na WhatsApp, ukurasa wake, kuingia na kumlipa.</span><i>Kwa: Wahudumu, mhasibu, meneja</i></li><li><b>Kaunta na Jikoni</b><span>Kupokea na kukataa oda, mabadilisho, sauti, ripoti na hesabu ya store.</span><i>Kwa: Counter, mpishi</i></li><li><b>Stoo ya Bar</b><span>Stock, Ongeza Stock, Rekebisha, Gawa kwa store, kugawanya malighafi, hesabu, wasambazaji.</span><i>Kwa: Mtunza store, mpishi, meneja</i></li><li><b>Huduma za Tawi</b><span>Huduma za mfumo au Andika mwenyewe, vipimo na bei za Kawaida/VIP.</span><i>Kwa: CEO, meneja</i></li><li><b>Setting ya POS</b><span>Watumiaji, Huduma, Commission, maeneo, store, Meza &amp; QR, TRA na kanuni.</span><i>Kwa: CEO, meneja</i></li><li><b>Wahudumu</b><span>Kusajili wahudumu, code, PIN, QR, eneo, upungufu na kulipa kamisheni.</span><i>Kwa: CEO, meneja</i></li><li><b>Ripoti</b><span>Kila ripoti, vipindi, cash-up, idhini ya CEO na kuchapisha.</span><i>Kwa: CEO, meneja, mhasibu, cashier</i></li><li><b>Ofa na Burudani</b><span>Ofa, Happy hour, ofa za wateja, Burudani TV na Chemsha Bongo.</span><i>Kwa: CEO, meneja</i></li><li><b>Mipangilio ya Jumla</b><span>Majukumu, Screen Access, matawi, watumiaji, Huduma na Malighafi, Hifadhi.</span><i>Kwa: Ofisi kuu</i></li><li><b>Admin</b><span>Ujumbe wa matawi, maelekezo, makosa, matawi yanayoisha, malipo, payroll.</span><i>Kwa: Ofisi kuu</i></li></ol></div>
+<section class="man" id="m-pos-mwanzo">
+<div class="cover">
+  <h1>POS - Mwanzo</h1>
+  <p><b>Mwongozo wa CEO, meneja na msimamizi</b> - BaronixTZ (app na website)</p>
+  <p>Ukurasa wa kwanza baada ya kuingia, menyu za POS, namba za leo, chati za mapato na mstari wa shift.</p>
+</div>
+<div class="toc">
+  <ol>
+    <li>Baada ya kuingia: kadi za Dashboard</li>
+    <li>Menyu za POS</li>
+    <li>Vigae vya namba (Mwanzo)</li>
+    <li>Chati za Mwanzo</li>
+    <li>Mstari wa shift</li>
+    <li>Simu za meza na oda za wateja</li>
+    <li>Maswali ya kawaida</li>
+  </ol>
+</div>
+
+<h2>1. Baada ya kuingia: kadi za Dashboard</h2>
+<p>Ukiingia (website au app) unaona <b>Karibu, jina lako</b> na kadi zenye namba 01, 02, 03... Kila kadi inaonekana tu kama jukumu (role) lako linairuhusu.</p>
+<figure class="shot"><img src="img/mwanzo-dashboard.jpg" alt="Dashboard baada ya kuingia" loading="eager"><figcaption><b>Dashboard baada ya kuingia</b><ol class="co"><li><i>1</i>Kazi ya kila siku</li><li><i>2</i>Wahudumu wanauza hapa</li><li><i>3</i>Counter / jikoni</li><li><i>4</i>Mwongozo</li></ol></figcaption></figure>
+<table>
+  <tr><th>Kadi</th><th>Inafungua nini</th></tr>
+  <tr><td><b>POS</b></td><td>Kazi ya kila siku ya bar: kufungua bill, kuuza, malipo, stock na ripoti.</td></tr>
+  <tr><td><b>Mauzo ya Wahudumu</b></td><td>Mhudumu anaandika code yake na kuuza kwenye bill zake (angalia mwongozo wa Mauzo ya Wahudumu).</td></tr>
+  <tr><td><b>Oda za Wahudumu</b></td><td>Counter na jikoni wanapokea oda kabla vinywaji/chakula havijatoka.</td></tr>
+  <tr><td><b>Mipangilio</b></td><td>Ofisi kuu: watumiaji, matawi, majukumu, Huduma na Malighafi.</td></tr>
+  <tr><td><b>Admin</b></td><td>Ofisi kuu: ujumbe wa matawi, maelekezo, makosa, malipo.</td></tr>
+</table>
+<p>Bonyeza <span class="btn">Fungua</span> kwenye kadi unayotaka. Kitufe cha kutoka (<b>Toka</b>) kiko juu kulia.</p>
+<div class="tip">Cashier hana ukurasa wa Mwanzo - akiingia POS anapelekwa moja kwa moja kwenye <b>Mauzo</b>. Mtunza store anapelekwa kwenye <b>Store</b>.</div>
+
+<h2>2. Menyu za POS</h2>
+<p>Kwenye website menyu ziko pembeni kushoto. Kwenye app ni vigae (tiles) kwenye skrini ya POS. Kila mtu anaona menyu za jukumu lake tu.</p>
+<figure class="shot"><img src="img/mwanzo-pos.jpg" alt="POS: menyu, vigae na Mwongozo" loading="eager"><figcaption><b>POS: menyu, vigae na Mwongozo</b><ol class="co"><li><i>1</i>Menyu za POS</li><li><i>2</i>Vigae vya leo</li><li><i>3</i>Bili zilizo wazi</li><li><i>4</i>Mwongozo wa dirisha hili</li><li><i>5</i>Tawi lako</li></ol></figcaption></figure>
+<table>
+  <tr><th>Menyu (website)</th><th>Kigae (app)</th><th>Kazi yake</th></tr>
+  <tr><td>Nyumbani</td><td>Mwanzo</td><td>Namba za leo na chati (sehemu ya 3 na 4).</td></tr>
+  <tr><td>Watumishi</td><td>Wafanyakazi</td><td>Wahudumu: code, PIN, eneo, QR (mwongozo wa Wahudumu).</td></tr>
+  <tr><td>Huduma</td><td>Huduma</td><td>Orodha ya huduma za tawi na bei zake.</td></tr>
+  <tr><td>Store</td><td>Store</td><td>Stoo ya Bar: stock, kuongeza, kurekebisha, kugawanya, kuhesabu, wasambazaji.</td></tr>
+  <tr><td>Mauzo</td><td>Mauzo</td><td>Kufungua bill, kuongeza, kulipa, historia, malipo ya simu, refund.</td></tr>
+  <tr><td>Ofa na Burudani</td><td>Ofa na Burudani</td><td>Ofa, Happy hour, ofa za wateja, Burudani TV.</td></tr>
+  <tr><td>Ripoti</td><td>Ripoti</td><td>Mapato, matumizi, commission, cash-up, faida.</td></tr>
+  <tr><td>Mipangilio</td><td>Setting</td><td>Mipangilio ya tawi: watumiaji, huduma, commission, maeneo, meza na QR.</td></tr>
+  <tr><td>Ujumbe na Msaada</td><td>Ujumbe na Msaada</td><td>Kutuma ujumbe kwa BaronixTZ na kusoma maelekezo.</td></tr>
+</table>
+<div class="tip">Meneja na cashier wanaona menyu ya Ripoti kwa jina <b>Matumizi &amp; Kufunga Zamu</b> (website) au <b>Matumizi</b> (app).</div>
+<p>Kwenye app, kigae kinaweza kuwa na <b>namba nyekundu</b> - ni vitu vinavyosubiri kazi (mf. bili, store, maoni ya wateja). CEO, meneja na mhasibu ndio wanaziona.</p>
+
+<h2>3. Vigae vya namba (Mwanzo)</h2>
+<p>Fungua <span class="btn">Nyumbani</span> (website) au kigae <span class="btn">Mwanzo</span> (app). Juu kuna jina la tawi lako, kisha namba hizi:</p>
+<figure class="shot"><img src="img/mw-vigae.jpg" alt="Vigae vya namba" loading="eager"><figcaption><b>Vigae vya namba</b><ol class="co"><li><i>1</i>Mapato ya leo</li><li><i>2</i>Bili zilizo wazi</li><li><i>3</i>Huduma za leo</li><li><i>4</i>Vituo vilivyo wazi</li></ol></figcaption></figure>
+<table>
+  <tr><th>Kigae</th><th>Maana yake</th></tr>
+  <tr><td><b>Mapato ya leo</b></td><td>Pesa iliyoingia leo (TZS), na mshale juu/chini wenye asilimia <i>ikilinganishwa na jana</i>.</td></tr>
+  <tr><td><b>Bili hazijalipwa</b></td><td>Idadi ya bili zilizo wazi na jumla ya pesa yake. Kigae kinawaka rangi kukiwa na bili zinazosubiri.</td></tr>
+  <tr><td><b>Huduma za leo</b></td><td>Idadi ya huduma (vinywaji, chakula...) zilizouzwa leo.</td></tr>
+  <tr><td><b>Vituo vilivyo wazi</b></td><td>Vituo vilivyo wazi kati ya vyote, mf. 2 / 3.</td></tr>
+</table>
+<div class="tip">Vigae hivi ni vya kusoma tu. Kufanya kazi kwenye bili, nenda <b>Mauzo</b>; kuona stock, nenda <b>Store</b>.</div>
+
+<h2>4. Chati za Mwanzo</h2>
+<p>Chini ya vigae kuna chati. Zinaonekana kwa wenye kuruhusiwa kuona pesa (CEO, meneja na ofisi kuu).</p>
+<figure class="shot"><img src="img/mw-chati.jpg" alt="Chati za Mwanzo" loading="eager"><figcaption><b>Chati za Mwanzo</b><ol class="co"><li><i>1</i>Mapato siku 30</li><li><i>2</i>Mapato kwa huduma</li><li><i>3</i>Pesa inamfikia nani</li><li><i>4</i>Pesa inakwenda wapi</li></ol></figcaption></figure>
+<ul>
+  <li><b>Mapato, siku 30 zilizopita</b> - mstari wa mapato kila siku. Website: peleka kipanya juu ya siku kuona tarehe na kiasi.</li>
+  <li><b>Mapato kwa huduma</b> (mwezi huu) - huduma zilizoleta pesa nyingi; zilizobaki zinajumlishwa kama <i>Nyingine</i>.</li>
+  <li><b>Pesa inamfikia nani</b> (mwezi huu) - duara: Wafanyakazi, Mmiliki, na Gharama za uendeshaji.</li>
+  <li><b>Pesa inakwenda wapi</b> (mwezi huu) - mafungu ya commission: Mfanyakazi, Mmiliki, Stock, TRA, Kodi, Umeme, Maji, Matengenezo, Dharura, Mkopo, Mengineyo.</li>
+  <li><b>Stock na manunuzi</b> (wiki hii) - pesa iliyotengwa kwa manunuzi, iliyolipwa, na inayodaiwa, kwa kila bidhaa.</li>
+</ul>
+<p>Ikiwa hakuna mauzo bado, chati inaonyesha <i>Bado hakuna kilichorekodiwa.</i></p>
+
+<h2>5. Mstari wa shift</h2>
+<p>Mstari wa shift uko juu ya ukurasa wa <b>Mauzo</b> (na kwenye Mauzo ya Wahudumu). Unaonyesha hali ya shift yako:</p>
+<figure class="shot"><img src="img/mw-shift.jpg" alt="Mstari wa shift" loading="eager"><figcaption><b>Mstari wa shift</b><ol class="co"><li><i>1</i>Hali ya shift</li><li><i>2</i>Funga shift</li><li><i>3</i>Fungua bill</li></ol></figcaption></figure>
+<table>
+  <tr><th>Hali</th><th>Maana / Fanya nini</th></tr>
+  <tr><td><b>Hakuna shift</b></td><td>Huna shift iliyo wazi. Bonyeza <span class="btn">Fungua shift</span> ili uanze kuuza. Kitufe cha <span class="btn">+ Fungua Bill</span> kimezimwa mpaka shift ifunguliwe.</td></tr>
+  <tr><td><b>Wazi</b></td><td><i>Shift iko wazi tangu saa...</i>. Unaweza kuuza. Ukimaliza kazi bonyeza <span class="btn">Funga shift</span>, kisha <span class="btn">Ndiyo, funga</span>.</td></tr>
+  <tr><td><b>Inasubiri cash-up</b></td><td><i>Shift yako imefungwa</i>. Fanya cash-up kwanza - bonyeza <span class="btn">Nenda Cash-up</span> - kisha ufungue shift mpya.</td></tr>
+</table>
+<div class="warn">Ukishafunga shift huwezi kuuza tena mpaka umefanya cash-up yake na kufungua shift mpya.</div>
+<p>Kama mtu mwingine amefungua shift, mstari unaonyesha <i>Imefunguliwa na (jina) tangu (saa)</i>.</p>
+
+<h2>6. Simu za meza na oda za wateja</h2>
+<p>Juu ya kila ukurasa wa POS, chini kulia, zinatokea kadi za wateja wanaotumia QR ya meza:</p>
+<figure class="shot"><img src="img/mw-meza.jpg" alt="Simu ya meza" loading="eager"><figcaption><b>Simu ya meza</b><ol class="co"><li><i>1</i>Meza inayoita</li><li><i>2</i>Inataka nini</li><li><i>3</i>Umeenda mezani</li></ol></figcaption></figure>
+<ul>
+  <li><b>inaita mhudumu</b> / <b>inaomba bill</b> - nenda mezani, kisha bonyeza <span class="btn">Nimeenda</span>.</li>
+  <li><b>imelipa</b> (Nimelipa) - hakiki pesa kwenye simu ya bar, kisha <span class="btn">Thibitisha</span> (au <span class="btn">Nimehakiki</span>) au <span class="btn">Kataa</span> kwa sababu.</li>
+  <li><b>imeagiza</b> - oda ya mteja: bonyeza <span class="btn">Pokea</span>, chagua mhudumu, kisha <span class="btn">Peleka</span>; au <span class="btn">Kataa</span> kwa sababu (mteja ataiona).</li>
+</ul>
+<p>Oda au simu mpya ikija, skrini inaonyesha <b>MTEJA ANAKUHITAJI!</b> na kengele. Bonyeza <span class="btn">GUSA KUZIMA</span>.</p>
+
+<h2>7. Maswali ya kawaida</h2>
+<table>
+  <tr><th>Tatizo</th><th>Fanya hivi</th></tr>
+  <tr><td>Sioni menyu fulani</td><td>Jukumu lako halijaruhusiwa kuiona. Muulize CEO au ofisi kuu (Mipangilio &gt; Screen Access).</td></tr>
+  <tr><td>Mapato ya leo ni 0</td><td>Hakuna bili iliyolipwa leo bado, au tawi limechaguliwa tofauti. Angalia jina la tawi juu.</td></tr>
+  <tr><td>Siwezi kufungua bill</td><td>Shift haijafunguliwa. Bonyeza <b>Fungua shift</b> kwenye mstari wa shift (Mauzo).</td></tr>
+  <tr><td>Chati hazionekani</td><td>Chati zinaonekana kwa wanaoruhusiwa kuona pesa tu (CEO, meneja, ofisi kuu).</td></tr>
+  <tr><td>Nataka kuingia tawi jingine</td><td>Toka, kisha ingia tena na uchague tawi.</td></tr>
+</table>
+
+<p class="foot">BaronixTZ · Mwongozo wa POS Mwanzo · toleo la Desemba 2026 · www.baronixtz.com</p>
+</section><section class="man" id="m-mauzo">
+<div class="cover">
+  <h1>Mauzo</h1>
+  <p><b>Mwongozo wa cashier, meneja na CEO</b> - BaronixTZ (app na website)</p>
+  <p>Kufungua bill, eneo la mteja, kuongeza huduma, kulipa (pamoja na malipo ya simu), risiti, refund, punguzo, ofa na kuuza bila mtandao.</p>
+</div>
+<div class="toc">
+  <ol>
+    <li>Vichupo vya Mauzo</li>
+    <li>Fungua shift kwanza</li>
+    <li>Kufungua bill na eneo la mteja</li>
+    <li>Bili za kila mhudumu</li>
+    <li>Kuongeza huduma kwenye bill</li>
+    <li>Kuondoa au kurudisha kitu kwenye bill</li>
+    <li>Punguzo kwenye bill</li>
+    <li>Kulipa bill</li>
+    <li>Ofa za wateja wakati wa kulipa</li>
+    <li>Malipo kwa simu (Lipa kwa simu / Nimelipa)</li>
+    <li>Kuhamisha bill kwa mhudumu mwingine</li>
+    <li>Risiti</li>
+    <li>Historia ya Mauzo</li>
+    <li>Refund - kurudisha pesa</li>
+    <li>Kuuza bila mtandao</li>
+    <li>Maswali ya kawaida</li>
+  </ol>
+</div>
+
+<h2>1. Vichupo vya Mauzo</h2>
+<p>Fungua menyu <span class="btn">Mauzo</span>. Website ina vichupo hivi juu; app ina <b>Mauzo Mapya</b> na <b>Historia</b>, na vitufe vya <b>Refund</b> na <b>Malipo ya Simu</b> juu kulia.</p>
+<figure class="shot"><img src="img/mauzo-vichupo.jpg" alt="Vichupo vya Mauzo" loading="eager"><figcaption><b>Vichupo vya Mauzo</b><ol class="co"><li><i>1</i>Bili zinazoendelea</li><li><i>2</i>Zilizolipwa</li><li><i>3</i>Malipo ya simu</li><li><i>4</i>Refund</li></ol></figcaption></figure>
+<table>
+  <tr><th>Kichupo</th><th>Kazi yake</th></tr>
+  <tr><td><b>Mauzo Mapya</b></td><td>Bili zinazoendelea: kufungua, kuongeza, kulipa.</td></tr>
+  <tr><td><b>Historia ya Mauzo</b></td><td>Mauzo ya kipindi ulichochagua, muhtasari wa malipo, risiti.</td></tr>
+  <tr><td><b>Malipo ya Simu</b></td><td>Bili zilizoandikwa kuwa zimelipwa kwa simu - za kulinganisha na ujumbe wa M-Pesa / Tigo Pesa.</td></tr>
+  <tr><td><b>Refund</b></td><td>Pesa iliyorudishwa kwenye bili zilizolipwa, na maombi yanayosubiri idhini.</td></tr>
+</table>
+
+<h2>2. Fungua shift kwanza</h2>
+<ol>
+  <li>Juu ya Mauzo Mapya kuna mstari wa shift. Ukiona <i>Hakuna shift</i>, bonyeza <span class="btn">Fungua shift</span>.</li>
+  <li>Sasa kitufe <span class="btn">+ Fungua Bill</span> kinafanya kazi.</li>
+  <li>Mwisho wa kazi: <span class="btn">Funga shift</span> kisha fanya cash-up (Ripoti &gt; Kufunga Zamu).</li>
+</ol>
+<figure class="shot"><img src="img/mauzo-shift.jpg" alt="Mstari wa shift na bili za wahudumu" loading="eager"><figcaption><b>Mstari wa shift na bili za wahudumu</b><ol class="co"><li><i>1</i>Fungua / Funga shift</li><li><i>2</i>Fungua bill mpya</li><li><i>3</i>Bili za wote</li><li><i>4</i>Gusa jina la mhudumu</li></ol></figcaption></figure>
+
+<h2>3. Kufungua bill na eneo la mteja</h2>
+<ol>
+  <li>Bonyeza <span class="btn">+ Fungua Bill</span>.</li>
+  <li>Andika jina la utani la mteja ukitaka (si lazima) - linaonekana kwenye kifaa hiki tu.</li>
+  <li>Kama tawi lina maeneo (mf. VIP, Garden), utaulizwa <b>Mteja yuko wapi?</b> - chagua <b>Kawaida</b> au eneo lake. Bei zinafuata eneo hilo.</li>
+  <li>Bill inapata code ya herufi za jina lako na namba, mf. <b>BC-1</b>.</li>
+</ol>
+<figure class="shot"><img src="img/mauzo-fungua.jpg" alt="Fungua Bill" loading="eager"><figcaption><b>Fungua Bill</b><ol class="co"><li><i>1</i>Jina la utani (si lazima)</li><li><i>2</i>Fungua</li></ol></figcaption></figure>
+<div class="tip">Mteja akihama eneo, kwenye kadi ya bill chagua eneo jipya kwenye kisanduku cha eneo (<b>Badilisha eneo</b>). Inafanya kazi kwa bili ambazo hazijalipwa.</div>
+<p>Bill tupu (bila kitu) inaweza kufutwa kwa kitufe <span class="btn">Futa</span> kwenye kadi yake, kama una ruhusa.</p>
+
+<h2>4. Bili za kila mhudumu</h2>
+<ul>
+  <li>Juu ya bili kuna majina ya wahudumu (chips) na idadi ya bili zao; <span class="btn">Wote</span> inaonyesha zote, <b>Bila mhudumu</b> ni bili zisizo na mhudumu.</li>
+  <li>Bonyeza jina la mhudumu - inauliza <b>Unataka kufanya nini?</b>:
+    <ul>
+      <li><span class="btn">Bili zake</span> - onyesha bili zake zilizo wazi.</li>
+      <li><b>Muhtasari wa makabidhiano</b> - cash na pesa za simu anazotakiwa kukabidhi.</li>
+      <li><b>Upungufu</b> - amekabidhi pungufu: andika alichokabidhi na maelezo, kisha <span class="btn">Rekodi upungufu</span>. Upungufu unakatwa kwenye kamisheni yake.</li>
+      <li><span class="btn">Chapisha zote</span> - bili zake zote kwenye risiti moja.</li>
+    </ul>
+<figure class="shot"><img src="img/mauzo-mhudumu.jpg" alt="Ukigusa jina la mhudumu" loading="eager"><figcaption><b>Ukigusa jina la mhudumu</b><ol class="co"><li><i>1</i>Onyesha bili zake</li><li><i>2</i>Risiti moja ya bili zote</li></ol></figcaption></figure>
+  </li>
+  <li>Alama ya ndege (Ametuma) inaonyesha mhudumu ametuma makabidhiano.</li>
+</ul>
+<div class="warn">Makabidhiano na upungufu vinahitaji shift iliyo wazi.</div>
+
+<h2>5. Kuongeza huduma kwenye bill</h2>
+<ol>
+  <li>Kwenye kadi ya bill bonyeza <span class="btn">Ongeza Huduma</span>.</li>
+  <li>Gusa herufi ya kwanza ya kinywaji au chakula (mf. C), au andika jina kutafuta.</li>
+  <li>Chagua huduma, andika <b>Ngapi?</b>. Kwa vinywaji unaweza kuchagua <b>Baridi</b> au <b>Moto</b>.</li>
+  <li>Bonyeza <span class="btn">Ongeza kwenye bill</span>.</li>
+</ol>
+<figure class="shot"><img src="img/mauzo-kadi.jpg" alt="Kadi ya bill" loading="eager"><figcaption><b>Kadi ya bill</b><ol class="co"><li><i>1</i>Jina la mteja (wewe tu)</li><li><i>2</i>Njia ya malipo</li><li><i>3</i>Ongeza huduma</li><li><i>4</i>Tazama ndani / Lipa</li></ol></figcaption></figure>
+<figure class="shot"><img src="img/mauzo-ongeza.jpg" alt="Ongeza Huduma: andika jina au gusa herufi" loading="eager"><figcaption><b>Ongeza Huduma: andika jina au gusa herufi</b><ol class="co"><li><i>1</i>Andika jina</li><li><i>2</i>Au gusa herufi ya kwanza</li></ol></figcaption></figure>
+
+<p>Dirisha linaonyesha kilichopo stoo (mf. <i>Vimebaki 3 tu stoo</i>). Kikiisha, kinaandikwa <b>Kimeisha</b> na hakiuziki.</p>
+<div class="tip"><span class="btn">Tazama Ndani</span> inaonyesha vilivyomo kwenye bill, jumla, na vitufe vya kulipa, kurudisha, punguzo na kuchapisha.</div>
+
+<h2>6. Kuondoa au kurudisha kitu kwenye bill</h2>
+<ul>
+  <li>Fungua <b>Tazama Ndani</b>. Kwenye kitu, chagua <b>Ondoa kwenye bill</b> na uandike sababu. Kinarudi store na kuondolewa kwenye bill, mgawanyo na kamisheni. Uondoaji unarekodiwa kwa jina lako.</li>
+  <li>Kwa oda zilizotoka counter/jikoni: <b>Rudisha</b> - andika ngapi zinarudi. Zinarudi counter/jikoni; wakishazipokea zinatoka kwenye bill na kurudi store.</li>
+</ul>
+<figure class="shot"><img src="img/ma-ondoa.jpg" alt="Ondoa kitu kwenye bill" loading="eager"><figcaption><b>Ondoa kitu kwenye bill</b><ol class="co"><li><i>1</i>Ngapi</li><li><i>2</i>Sababu (lazima)</li><li><i>3</i>Ondoa</li></ol></figcaption></figure>
+
+<h2>7. Punguzo kwenye bill</h2>
+<ol>
+  <li>Fungua <span class="btn">Tazama Ndani</span>, bonyeza <span class="btn">Toa punguzo</span>.</li>
+  <li>Andika <b>Asilimia (%)</b> au <b>Kiasi (Tshs)</b> na <b>Sababu (lazima)</b>.</li>
+  <li>Hifadhi. Jumla ya bill inashuka.</li>
+</ol>
+<figure class="shot"><img src="img/mauzo-ndani.jpg" alt="Tazama Ndani" loading="eager"><figcaption><b>Tazama Ndani</b><ol class="co"><li><i>1</i>Toa punguzo</li><li><i>2</i>Chapisha bill</li><li><i>3</i>Lipa</li></ol></figcaption></figure>
+<div class="warn">Cashier anaweza kupunguza hadi asilimia aliyoweka CEO (Mipangilio &gt; Tawi: TRA na kanuni). Zaidi ya hapo ni Manager au CEO tu.</div>
+
+<h2>8. Kulipa bill</h2>
+<ol>
+  <li>Fungua <span class="btn">Tazama Ndani</span>, bonyeza <span class="btn">Lipa</span>. Dirisha <b>Lipa bill ...</b> linafunguka.</li>
+  <li>Chagua njia ya malipo: <b>Taslimu (Cash)</b>, <b>M-Pesa</b>, <b>Tigo Pesa (Mixx)</b>, <b>Airtel Money</b>, <b>HaloPesa</b>, <b>Benki</b> - na <b>Ofa (bure)</b> kama mteja ana ofa (inahitaji mtandao).</li>
+  <li>Kwa cash, andika <b>Pesa aliyotoa</b> (si lazima) - mfumo unaonyesha <b>Chenji</b>.</li>
+  <li>Mteja akilipa kwa njia mbili, bonyeza <span class="btn">Gawanya malipo</span> na uweke kiasi cha kila njia. <span class="btn">Weka kilichobaki hapa</span> inajaza kilichobaki.</li>
+  <li>Bonyeza <span class="btn">Thibitisha malipo · Tshs ...</span>. Bill inaondoka kwenye orodha ya wazi.</li>
+</ol>
+<figure class="shot"><img src="img/mauzo-lipa.jpg" alt="Dirisha la kulipa" loading="eager"><figcaption><b>Dirisha la kulipa</b><ol class="co"><li><i>1</i>Njia ya malipo</li><li><i>2</i>Pesa aliyotoa → chenji</li><li><i>3</i>Njia mbili</li><li><i>4</i>Thibitisha</li></ol></figcaption></figure>
+<div class="tip">Malipo yote lazima yalingane na bill. Kama mhudumu aliandika kuwa mteja amelipa kwa simu, dirisha linaanza na njia hiyo na kuonyesha <i>Imeandikwa imelipwa ... - hakikisha pesa imeingia</i>.</div>
+
+<h2>9. Ofa za wateja wakati wa kulipa</h2>
+<ul>
+  <li>Bill ikifika kiasi kilichowekwa kwenye <b>Ofa ya wateja wa kudumu</b>, mfumo unauliza <b>mteja ana code (PIN)?</b></li>
+  <li><span class="btn">Ndiyo</span>: mteja aandike namba yake ya simu na PIN yake. Bili inahesabiwa kwenye ofa yake.</li>
+  <li>Mteja mpya ajisajili: jina, namba ya simu na PIN atakayoikumbuka. Hataki? <span class="btn">Ruka - hataki kujisajili</span>.</li>
+  <li>Ukiona <b>MTEJA ANA OFA!</b> - ofa yake inakatwa kwenye bili; atalipa kilichobaki tu.</li>
+</ul>
+<figure class="shot"><img src="img/ma-ofa.jpg" alt="Ofa wakati wa kulipa" loading="eager"><figcaption><b>Ofa wakati wa kulipa</b><ol class="co"><li><i>1</i>Njia: hapa ipo Ofa (bure)</li><li><i>2</i>Kiasi cha kulipa</li><li><i>3</i>Thibitisha</li></ol></figcaption></figure>
+<p>Happy hour na ofa za bidhaa zinaingia zenyewe kwenye bei (angalia mwongozo wa Ofa na Burudani).</p>
+
+<h2>10. Malipo kwa simu (Lipa kwa simu / Nimelipa)</h2>
+<figure class="shot"><img src="img/mauzo-simu.jpg" alt="Kichupo cha Malipo ya Simu" loading="eager"><figcaption><b>Kichupo cha Malipo ya Simu</b><ol class="co"><li><i>1</i>Kipindi</li><li><i>2</i>Tafuta jina / ref</li></ol></figcaption></figure>
+<h3>Mhudumu ameandika malipo ya simu</h3>
+<ul>
+  <li>Kwenye kadi ya bill kuna kitufe cha <b>Njia ya malipo</b>. Kikiwa <i>Taslimu</i> ni cash. Kama ni simu kinaonyesha njia, jina lililolipa na namba ya muamala.</li>
+  <li>Hii ni taarifa kwa cashier tu - bili inabaki haijalipwa mpaka cashier apokee malipo.</li>
+</ul>
+<h3>Mteja amebonyeza "Nimelipa" kwenye QR</h3>
+<ol>
+  <li>Kadi ya kijani <b>imelipa</b> inatokea chini kulia na namba ya muamala (ref).</li>
+  <li>Hakiki kwenye simu ya bar kuwa pesa imeingia.</li>
+  <li>Bonyeza <span class="btn">Thibitisha</span> - dirisha la kulipa linafunguka tayari na njia na kiasi. Thibitisha malipo.</li>
+  <li>Pesa haijaingia? <span class="btn">Kataa</span> na andika sababu (mf. <i>hela haijaingia</i>) - mteja ataiona.</li>
+</ol>
+<h3>Kichupo cha Malipo ya Simu</h3>
+<p>Orodha ya bili zote zilizoandikwa kulipwa kwa simu, na <b>Imepokelewa</b> au <b>Bado</b>. Tafuta kwa jina, namba ya muamala au bili, na linganisha kila jina na ujumbe wa M-Pesa / Tigo Pesa.</p>
+
+<h2>11. Kuhamisha bill kwa mhudumu mwingine</h2>
+<ol>
+  <li>Kwenye kadi ya bill bonyeza <span class="btn">Hamisha bill</span>.</li>
+  <li><b>Nani anachukua bill?</b> - chagua mhudumu, andika sababu (si lazima), bonyeza <span class="btn">Hamisha</span>.</li>
+  <li>Bill na commission yake vinahamia kwake.</li>
+</ol>
+<figure class="shot"><img src="img/ma-hamisha.jpg" alt="Hamisha bill" loading="eager"><figcaption><b>Hamisha bill</b><ol class="co"><li><i>1</i>Hamisha bill</li><li><i>2</i>Njia ya malipo</li></ol></figcaption></figure>
+
+<h2>12. Risiti</h2>
+<ul>
+  <li>Kwenye <b>Tazama Ndani</b> bonyeza <span class="btn">Chapisha</span> kuchapisha bill (hata kabla ya kulipwa - inaandikwa <i>BILL (HAIJALIPWA)</i>).</li>
+  <li>Bili zilizolipwa: <b>Historia ya Mauzo</b> &gt; <span class="btn">Risiti</span>.</li>
+  <li>Risiti inaonyesha eneo, aliyehudumia, aliyepokea malipo, punguzo, ofa, pesa aliyotoa na chenji.</li>
+</ul>
+<figure class="shot"><img src="img/ma-risiti.jpg" alt="Risiti" loading="eager"><figcaption><b>Risiti</b><ol class="co"><li><i>1</i>Chapisha risiti</li><li><i>2</i>Jumla</li></ol></figcaption></figure>
+<div class="tip">Kuchapisha moja kwa moja bila kuchagua printer (Windows): weka printer ya risiti kuwa <b>Default printer</b>, kisha fuata maelekezo yaliyo kwenye dirisha la risiti kuhusu shortcut ya Google Chrome.</div>
+
+<h2>13. Historia ya Mauzo</h2>
+<ol>
+  <li>Chagua kipindi: Leo, Jana, Wiki hii, Wiki iliyopita, Mwezi huu, Mwezi uliopita, Mwaka huu, Mwaka uliopita - au chagua tarehe.</li>
+  <li><b>MUHTASARI WA MALIPO</b> unaonyesha jumla kwa kila njia ya malipo.</li>
+  <li><b>Orodha ya Mauzo</b>: kila bill, tarehe, njia, hali na kiasi; vitufe <b>Tazama</b> na <b>Risiti</b>.</li>
+</ol>
+<figure class="shot"><img src="img/mauzo-historia.jpg" alt="Historia ya Mauzo" loading="eager"><figcaption><b>Historia ya Mauzo</b><ol class="co"><li><i>1</i>Chagua kipindi</li><li><i>2</i>Jumla kwa kila njia</li></ol></figcaption></figure>
+
+<h2>14. Refund - kurudisha pesa</h2>
+<ol>
+  <li>Historia ya Mauzo &gt; bili iliyolipwa &gt; <span class="btn">Tazama</span>.</li>
+  <li>Kwenye kitu, bonyeza <span class="btn">Rudisha pesa</span>, andika ngapi na sababu.</li>
+  <li>Kitu kinarudi stoo, mgawanyo unapunguzwa, na pesa inatoka kwenye cash-up yako.</li>
+</ol>
+<figure class="shot"><img src="img/mauzo-refund.jpg" alt="Kichupo cha Refund" loading="eager"><figcaption><b>Kichupo cha Refund</b><ol class="co"><li><i>1</i>Maombi ya kuidhinisha</li></ol></figcaption></figure>
+<div class="warn">Cashier: Manager au CEO ataidhinisha kwanza. Maombi yanaonekana kwenye kichupo <b>Refund</b> &gt; <i>Zinasubiri idhini</i>, na vitufe <span class="btn">Idhinisha</span> na <span class="btn">Kataa</span>.</div>
+
+<h2>15. Kuuza bila mtandao</h2>
+<ul>
+  <li>Mtandao ukikatika, endelea kuuza. Shift, bili, kuongeza, kuondoa na kulipa vinahifadhiwa kwenye kifaa na vinatumwa mtandao ukirudi - kwa mpangilio na muda yalivyofanyika.</li>
+  <li>Juu kuna alama ya mtandao. Kwenye app, iguse kuona <b>YANASUBIRI</b> na kitufe <b>Tuma sasa</b>; yaliyokataliwa yanaonekana kama <b>YALIYOKATALIWA</b> - yarudie kwa mkono kama bado yanahitajika.</li>
+  <li>Ofa, refund, cash-up na ripoti zinahitaji internet.</li>
+  <li>Counter/jikoni wataona oda zilizouzwa bila mtandao kama <b>Zilizouzwa offline - zikague</b>.</li>
+</ul>
+<figure class="shot"><img src="img/ma-online.jpg" alt="Mtandao (ONLINE)" loading="eager"><figcaption><b>Mtandao (ONLINE)</b><ol class="co"><li><i>1</i>Hali ya mtandao</li><li><i>2</i>Unaendelea kuuza</li></ol></figcaption></figure>
+
+<h2>16. Maswali ya kawaida</h2>
+<table>
+  <tr><th>Tatizo</th><th>Fanya hivi</th></tr>
+  <tr><td>Fungua Bill imezimwa</td><td>Shift haijafunguliwa, au imefungwa ikisubiri cash-up. Angalia mstari wa shift.</td></tr>
+  <tr><td>Kitu kinaandikwa Kimeisha</td><td>Stock imeisha. Mwambie mtunza store aongeze stock, au jikoni wagawanye malighafi.</td></tr>
+  <tr><td>Siwezi kulipa bill</td><td>Bill haina kitu, au kuna oda bado hazijapokelewa counter/jikoni.</td></tr>
+  <tr><td>Siwezi kutoa punguzo kubwa</td><td>Umezidi asilimia ya cashier. Mwite Manager au CEO.</td></tr>
+  <tr><td>Njia ya Ofa haionekani</td><td>Ofa inahitaji mtandao na ruhusa. Angalia mtandao.</td></tr>
+  <tr><td>Malipo ya simu hayaonekani</td><td>Angalia kichupo Malipo ya Simu, chagua kipindi sahihi.</td></tr>
+</table>
+
+<p class="foot">BaronixTZ · Mwongozo wa Mauzo · toleo la Desemba 2026 · www.baronixtz.com</p>
+</section><section class="man" id="m-mauzo-ya-wahudumu">
+
+<div class="cover">
+  <h1>Mauzo ya Wahudumu</h1>
+  <p><b>Mwongozo wa mhudumu</b> - BaronixTZ (app na website)</p>
+  <p>Jinsi ya kuingia, kuanza zamu, kufungua bill, kuuza, kupokea malipo, kukabidhi na kuona kamisheni yako.</p>
+</div>
+
+<div class="toc">
+  <ol>
+    <li>Kuingia kwa code na PIN</li>
+    <li>Kuanza zamu</li>
+    <li>Kufungua bill</li>
+    <li>Kuongeza huduma na kutuma oda</li>
+    <li>Kurudisha au kubadilisha</li>
+    <li>QR ya bill na wasifu wako</li>
+    <li>Code ya agent</li>
+    <li>Malipo na risiti</li>
+    <li>Kuhamisha bill kwa mwenzako</li>
+    <li>Makabidhiano</li>
+    <li>Kamisheni yangu</li>
+    <li>Kumaliza zamu</li>
+    <li>Mipangilio yako (picha, nickname, link)</li>
+    <li>PIN na code - ukisahau</li>
+    <li>Maswali ya kawaida</li>
+  </ol>
+</div>
+
+<h2>1. Kuingia kwa code na PIN</h2>
+<ol>
+  <li>Fungua app ya BaronixTZ (au www.baronixtz.com) na uingie dirisha la <b>Mauzo ya Wahudumu</b>.</li>
+  <li>Andika <b>code yako</b> (tarakimu 4). Code haionekani kwa wengine.</li>
+  <li>Kwenye simu iliyosajiliwa unaweza kuingia moja kwa moja kwa <b>code + PIN</b> yako.</li>
+</ol>
+<figure class="shot phone"><img src="img/wh-code.jpg" alt="Andika code yako" loading="eager"><figcaption><b>Andika code yako</b><ol class="co"><li><i>1</i>Code yako (tarakimu 4)</li><li><i>2</i>Fungua</li></ol></figcaption></figure>
+<div class="tip">Code yako ni yako peke yako. Usimpe mtu - mauzo yote ya bill zako yanaingia kwenye kamisheni yako.</div>
+
+<div class="tip"><b>Weka kwenye simu (bila APK):</b> kwenye skrini ya code au chini ya bili zako bonyeza <span class="btn">Weka kwenye simu</span>.
+<ul>
+  <li><b>Android (Chrome / Samsung):</b> dirisha la <i>Install</i> linafunguka - gusa <b>Install</b>. Kama halifunguki: vitone vitatu ⋮ juu kulia &gt; <b>Install app</b> au <b>Add to Home screen</b>.</li>
+  <li><b>iPhone (Safari):</b> kitufe cha <b>Share</b> chini &gt; <b>Add to Home Screen</b> &gt; <b>Add</b>.</li>
+</ul>
+Ikoni ya <b>Wahudumu</b> inakaa kwenye skrini; ukiigusa inafunguka moja kwa moja kwenye Mauzo ya Wahudumu. Ingia kwa code na PIN yako mara moja. Ukurasa ukiwa wazi, sauti ya oda inalia; kengele kamili ya simu iliyofungwa ni ya app (APK) tu.</div>
+
+<h2>2. Kuanza zamu</h2>
+<ol>
+  <li>Bonyeza <span class="btn">Naanza zamu</span>.</li>
+  <li>Bila kuanza zamu huwezi kuona <b>bill zangu</b> wala kufungua bill mpya.</li>
+  <li>Ukishaanza zamu, jina na picha yako vinaonekana kwa wateja wanaoscan QR ya meza.</li>
+</ol>
+<figure class="shot phone"><img src="img/wh-nyumbani.jpg" alt="Skrini yako baada ya kuingia" loading="eager"><figcaption><b>Skrini yako baada ya kuingia</b><ol class="co"><li><i>1</i>Zamu: anza / maliza</li><li><i>2</i>Ondoka</li><li><i>3</i>Tafuta kinywaji</li><li><i>4</i>Bili zako</li><li><i>5</i>Bill mpya</li><li><i>6</i>Makabidhiano</li><li><i>7</i>Kamisheni yangu</li><li><i>8</i>Mipangilio yako</li></ol></figcaption></figure>
+
+<h2>3. Kufungua bill</h2>
+<ol>
+  <li>Bonyeza <span class="btn">Fungua bill</span>.</li>
+  <li>Chagua <b>eneo</b> la mteja (mf. Kawaida, VIP, Garden) - bei zinafuata eneo hilo.</li>
+  <li>Bill inapata code ya herufi za jina lako na namba, mf. <b>JM-1</b>.</li>
+  <li>Gusa <span class="btn">Weka jina la utani la mteja</span> uandike jina utakalolikumbuka (mf. "Shati jekundu") - unaliona wewe tu, kwenye simu yako.</li>
+  <li>Bill ikifunguka, <b>vitu vilivyo kwenye bill</b> vinaonekana moja kwa moja, na vitufe vyote viko chini yake.</li>
+</ol>
+<figure class="shot phone"><img src="img/wh-bill.jpg" alt="Bill uliyochagua" loading="eager"><figcaption><b>Bill uliyochagua</b><ol class="co"><li><i>1</i>Jina la utani la mteja</li><li><i>2</i>Agent wa bill hii</li><li><i>3</i>Vitu vyote vya bill (wazi muda wote)</li><li><i>4</i>Badilisha</li><li><i>5</i>Rudisha</li><li><i>6</i>Ongeza huduma</li></ol></figcaption></figure>
+<div class="tip">Mteja akihama eneo (mf. kutoka Kawaida kwenda VIP), badilisha eneo kwenye bill - bei za vitu vipya zinafuata eneo jipya.</div>
+
+<h2>4. Kuongeza huduma na kutuma oda</h2>
+<ol>
+  <li>Kwenye bill, bonyeza <span class="btn">Ongeza Huduma</span> au <b>Tafuta kinywaji</b>.</li>
+  <li>Chagua huduma na idadi. Chakula kinauzwa kwa vipimo vyake (mf. Nyama Portion, Nyama Mshikaki).</li>
+  <li><b>Ipi?</b> Kama bar ina sehemu mbili au zaidi za kundi la kitu ulichochagua (mf. Counter 1 na Counter 2 kwa vinywaji, Shisha 1 na Shisha 2, Pool table 1 na 2), utaulizwa kwanza <b>ipi</b> - kwa vinywaji kila counter inaonyesha ngapi zipo. Chagua; oda itaonekana kwa aliyekabidhiwa sehemu hiyo tu (na jina lake litaandikwa kwenye tiketi). Kundi lenye sehemu moja tu haliulizi.</li>
+  <li>Bonyeza <span class="btn">Tuma</span> - oda inaenda counter au jikoni kulingana na huduma.</li>
+  <li>Hali ya kila kitu inaonekana kwenye bill: <i>Haijatumwa bado</i>, <i>Imetumwa - inasubiri kupokelewa</i>, au imepokelewa.</li>
+</ol>
+<figure class="shot phone"><img src="img/wh-ongeza.jpg" alt="Ongeza huduma" loading="eager"><figcaption><b>Ongeza huduma</b><ol class="co"><li><i>1</i>Baridi au moto</li><li><i>2</i>Ngapi?</li><li><i>3</i>Ongeza</li></ol></figcaption></figure>
+<figure class="shot phone"><img src="img/wh-counter.jpg" alt="Kutoka counter gani?" loading="eager"><figcaption><b>Kutoka counter gani?</b><ol class="co"><li><i>1</i>Chagua counter / store</li></ol></figcaption></figure>
+
+<div class="warn">Kitu kikiisha store (mf. portion zote zimeuzwa), mfumo hautakubali kukiuza mpaka stock iongezwe au jikoni wagawanye mzigo mpya.</div>
+
+<h2>5. Kurudisha au kubadilisha</h2>
+<ul>
+  <li><b>Rudisha</b>: kitu hakikutumika - vitu vyote vya bill vinaonekana muda wote; bonyeza <span class="btn">Rudisha</span> kwenye kitu hicho; ombi linaenda counter/jikoni - kipeleke huko.</li>
+  <li><b>Badilisha</b>: mteja anataka kingine - rudisha cha zamani, chukua kipya.</li>
+  <li>Ombi linasubiri counter/jikoni wakubali kabla bill haijabadilika.</li>
+</ul>
+<figure class="shot phone"><img src="img/wh-rudisha.jpg" alt="Badilisha au Rudisha kitu" loading="eager"><figcaption><b>Badilisha au Rudisha kitu</b><ol class="co"><li><i>1</i>Vitu vya bill (vinaonekana muda wote)</li><li><i>2</i>Badilisha kwa kingine</li><li><i>3</i>Rudisha (hakikutumika)</li></ol></figcaption></figure>
+
+<h2>6. QR ya bill na wasifu wako</h2>
+<ul>
+  <li>Kila bill ina <span class="btn">QR ya bill</span>. Mteja akiiscan anaona bill yake na <b>wewe tu</b> kama mhudumu wake.</li>
+  <li>Mteja akigusa jina lako anaona <b>wasifu wako</b>: picha zako 5, nickname, na link za Instagram, TikTok na Facebook.</li>
+  <li>QR ya <b>meza</b> inaonyesha wahudumu wote walio zamuni.</li>
+  <li><b>Instagram:</b> ukiweka Instagram yako kwenye <span class="btn">Mipangilio</span>, mteja anaona kitufe kikubwa <b>Mfuate kwenye Instagram</b> juu ya ukurasa wa bill. Mara ya kwanza anaposcan bill, profile yako ya Instagram inajifungua yenyewe - yeye anabonyeza <b>Follow</b>.</li>
+</ul>
+<figure class="shot phone"><img src="img/wh-qr.jpg" alt="QR ya bill" loading="eager"><figcaption><b>QR ya bill</b><ol class="co"><li><i>1</i>Mteja ascan hii</li><li><i>2</i>Chapisha QR</li></ol></figcaption></figure>
+<figure class="shot phone"><img src="img/meza-ig.jpg" alt="Mteja aki-scan QR ya bill" loading="eager"><figcaption><b>Mteja aki-scan QR ya bill</b><ol class="co"><li><i>1</i>Mfuate mhudumu kwenye Instagram</li><li><i>2</i>Agiza zaidi</li><li><i>3</i>Bill yake na kiasi cha kulipa</li></ol></figcaption></figure>
+
+<h2>7. Code ya agent wako</h2>
+<ol>
+  <li><b>Agent</b> ni mtu anayekuletea au kukukabidhi mteja (mf. bodaboda, dalali, rafiki wa bar). Anataja code yake (mf. <b>B4821</b>). Bonyeza <span class="btn">Code ya agent wako</span> kwenye bill na uiandike.</li>
+  <li>Mara ya kwanza: <b>Msajili</b> kwa jina kama kwenye kitambulisho na namba ya simu - anapata code ya kudumu.</li>
+  <li>Nusu ya kamisheni yako kwenye bill hiyo inaenda kwa agent huyo.</li>
+  <li>Agent akipatikana, dirisha linaonyesha <b>QR yake</b>: mwambie ai-scan kwa kamera ya simu yake - ukurasa wake wa madai unafunguka. Au bonyeza <span class="btn">Mtumie link yake kwa WhatsApp</span>.</li>
+  <li>Agent mmoja ana <b>code moja</b> kwenye matawi yote ya mmiliki mmoja. Akisajiliwa tayari tawi lingine, andika tu code yake.</li>
+</ol>
+<figure class="shot phone"><img src="img/wh-boda.jpg" alt="Code ya agent wako" loading="eager"><figcaption><b>Code ya agent wako</b><ol class="co"><li><i>1</i>Andika code ya agent (B4821)</li><li><i>2</i>Tafuta</li><li><i>3</i>Mara ya kwanza: msajili</li></ol></figcaption></figure>
+<figure class="shot phone"><img src="img/wh-agent-qr.jpg" alt="Agent amepatikana: QR na WhatsApp" loading="eager"><figcaption><b>Agent amepatikana: QR na WhatsApp</b><ol class="co"><li><i>1</i>Code yake ya kudumu</li><li><i>2</i>QR: aiscan kwa simu yake</li><li><i>3</i>Au mtumie link kwa WhatsApp</li><li><i>4</i>Weka kwenye bill</li></ol></figcaption></figure>
+
+<h2>8. Malipo na risiti</h2>
+<ul>
+  <li>Chagua <b>njia ya malipo</b>: cash au simu.</li>
+  <li>Mteja akilipa kwa simu: andika jina/kumbukumbu ya aliyelipa kwenye bill - cashier anathibitisha.</li>
+  <li><span class="btn">Risiti</span> inachapisha au kuonyesha risiti ya bill.</li>
+</ul>
+<figure class="shot phone"><img src="img/wh-njia.jpg" alt="Njia ya malipo" loading="eager"><figcaption><b>Njia ya malipo</b><ol class="co"><li><i>1</i>Cash</li><li><i>2</i>Simu (M-Pesa, Mixx, Airtel...)</li></ol></figcaption></figure>
+<div class="tip">Bill isiyo na alama ya "amelipa kwa simu" inahesabiwa kama <b>cash</b> wakati wa makabidhiano.</div>
+
+<h2>9. Kuhamisha bill kwa mwenzako</h2>
+<ol>
+  <li>Kwenye bill bonyeza <span class="btn">Hamisha bill</span>.</li>
+  <li>Chagua mhudumu anayechukua, andika sababu (mf. <i>anatoka zamu</i>).</li>
+  <li>Bill na kamisheni yake vinahamia kwake na code mpya ya herufi zake.</li>
+</ol>
+<figure class="shot phone"><img src="img/wh-hamisha.jpg" alt="Hamisha bill kwa mwenzako" loading="eager"><figcaption><b>Hamisha bill kwa mwenzako</b><ol class="co"><li><i>1</i>Chagua mwenzako</li></ol></figcaption></figure>
+
+<h2>10. Makabidhiano</h2>
+<ol>
+  <li>Bonyeza <span class="btn">Makabidhiano</span> - unaona cash ya kukabidhi, iliyolipwa kwa simu, na bill ambazo hazijalipwa.</li>
+  <li>Bonyeza <span class="btn">Tuma kwa makabidhiano</span> na umpe cashier pesa.</li>
+  <li>Mpaka cashier abonyeze <b>Nimepokea</b>, bill zako zimefungwa - huwezi kuongeza wala kubadilisha. Ukikosea, bonyeza <b>Rudisha makabidhiano</b>.</li>
+  <li>Ukikabidhi pungufu, cashier anarekodi <b>upungufu</b> - unakatwa kwenye kamisheni yako.</li>
+</ol>
+<figure class="shot phone"><img src="img/wh-makab.jpg" alt="Muhtasari wa makabidhiano" loading="eager"><figcaption><b>Muhtasari wa makabidhiano</b><ol class="co"><li><i>1</i>Cash ya kukabidhi</li><li><i>2</i>Iliyolipwa kwa simu</li><li><i>3</i>Bill ambazo hazijalipwa</li><li><i>4</i>Tuma kwa makabidhiano</li></ol></figcaption></figure>
+<div class="tip">Bili tupu (hazina kitu chochote) zinafutwa zenyewe ukituma makabidhiano, cashier akipokea, na ukibonyeza <b>Namaliza zamu</b> - kwa hiyo <b>Chagua bill</b> inabaki safi.</div>
+
+<h2>11. Kamisheni yangu</h2>
+<ul>
+  <li><span class="btn">Kamisheni yangu</span>: umepata leo, wiki hii na mwezi huu; umelipwa, upungufu, na unachodai bado.</li>
+  <li>Inaonyesha pia kiasi kilichoenda kwa <b>agents</b>.</li>
+</ul>
+<figure class="shot phone"><img src="img/wh-kamisheni.jpg" alt="Kamisheni yangu" loading="eager"><figcaption><b>Kamisheni yangu</b><ol class="co"><li><i>1</i>Unachodai bado</li><li><i>2</i>Leo / wiki / mwezi</li><li><i>3</i>Upungufu</li><li><i>4</i>Kila siku</li><li><i>5</i>Badilisha PIN</li></ol></figcaption></figure>
+
+<h2>12. Kumaliza zamu</h2>
+<ol>
+  <li>Hakikisha bill zako zote zimelipwa au zimehamishwa, na makabidhiano yamepokelewa.</li>
+  <li>Bonyeza <span class="btn">Namaliza zamu</span>. Bill zako zinafichwa mpaka uanze zamu tena.</li>
+  <li>Unaondoka kwenye simu au kompyuta hii? Bonyeza <span class="btn">Ondoka</span> juu kulia. Oda ulizoandika zinatumwa kwanza; mwenzako anaingia kwa code na PIN yake.</li>
+</ol>
+<figure class="shot phone"><img src="img/wh-maliza.jpg" alt="Namaliza zamu na Ondoka" loading="eager"><figcaption><b>Namaliza zamu na Ondoka</b><ol class="co"><li><i>1</i>Namaliza zamu</li><li><i>2</i>Ondoka (mwenzako aingie)</li></ol></figcaption></figure>
+
+<h2>13. Mipangilio yako</h2>
+<p>Bonyeza <span class="btn">Mipangilio</span> chini ya vitufe vyako kwenye skrini ya mauzo:</p>
+<figure class="shot phone"><img src="img/wh-picha.jpg" alt="Mipangilio yako" loading="eager"><figcaption><b>Mipangilio yako</b><ol class="co"><li><i>1</i>Wasifu kwa wateja</li><li><i>2</i>Nickname na link (Instagram, TikTok, Facebook)</li><li><i>3</i>Alarm: mlio, mtetemo, tochi</li></ol></figcaption></figure>
+<ul>
+  <li><b>Picha zako</b> - hadi 5; ya kwanza ndiyo mteja anaiona akikuita kwa QR.</li>
+  <li><b>Wasifu kwa wateja</b> - <b>nickname</b> (inaonekana kwenye wasifu tu; bill na risiti zinabaki na jina lako halisi) na link za Instagram, TikTok, Facebook.</li>
+  <li><b>Alarm</b> - chagua simu ikujulishe vipi mteja akikuita au akiagiza: <b>mlio</b>, <b>mtetemo (vibration)</b> na <b>tochi</b>.</li>
+</ul>
+
+<h2>14. PIN na code - ukisahau</h2>
+<ul>
+  <li><b>Badilisha PIN</b>: fungua <span class="btn">Kamisheni yangu</span>, chini kabisa gusa <span class="btn">Badilisha PIN</span> - meneja anaidhinisha.</li>
+  <li><b>Umesahau code/PIN?</b> bonyeza kiungo husika kwenye ukurasa wa kuingia - meneja anakuwekea upya.</li>
+</ul>
+<figure class="shot phone"><img src="img/wh-sahau.jpg" alt="Umesahau code au PIN" loading="eager"><figcaption><b>Umesahau code au PIN</b><ol class="co"><li><i>1</i>Nimesahau code</li><li><i>2</i>Umesahau PIN?</li></ol></figcaption></figure>
+
+<h2>15. Maswali ya kawaida</h2>
+<table>
+  <tr><th>Tatizo</th><th>Fanya hivi</th></tr>
+  <tr><td>Siwezi kufungua bill</td><td>Hujaanza zamu - bonyeza <b>Naanza zamu</b>. Au makabidhiano yako bado hayajapokelewa.</td></tr>
+  <tr><td>Bei ya VIP haionekani</td><td>Angalia eneo la bill - libadilishe kuwa VIP.</td></tr>
+  <tr><td>Kitu kinakataa kuuzwa</td><td>Kimeisha store. Mwambie msimamizi aongeze stock au jikoni wagawanye mzigo.</td></tr>
+  <tr><td>Mtandao umekatika</td><td>Endelea kuuza kwenye app - mauzo yanahifadhiwa kwenye simu na yanatumwa mtandao ukirudi.</td></tr>
+  <tr><td>Kamisheni hailingani</td><td>Angalia bill zilizohamishwa, code za agents na upungufu kwenye <b>Kamisheni yangu</b>, kisha mwone meneja.</td></tr>
+</table>
+
+<p class="foot">BaronixTZ · Mwongozo wa Mauzo ya Wahudumu · toleo la Desemba 2026 · www.baronixtz.com</p>
+</section><section class="man" id="m-agents">
+
+<div class="cover">
+  <h1>Agents</h1>
+  <p><b>Mwongozo wa agents</b> - BaronixTZ (app na website)</p>
+  <p>Agent ni mtu anayeleta wateja (bodaboda, dalali). Anapata nusu ya kamisheni ya mhudumu kwenye kila bill yenye code yake, bill ikilipwa.</p>
+</div>
+
+<div class="toc">
+  <ol>
+    <li>Agent ni nani na analipwa nini</li>
+    <li>Kumsajili agent mpya</li>
+    <li>Code yake kwenye bill</li>
+    <li>Kumpa ukurasa wake: QR au WhatsApp</li>
+    <li>Ukurasa wa agent</li>
+    <li>Agent kuingia kwa code na namba</li>
+    <li>Kuweka ukurasa kwenye simu yake</li>
+    <li>Kumlipa agent (mhasibu)</li>
+    <li>Agent wa matawi mengi</li>
+    <li>SMS kwa agent</li>
+    <li>Maswali ya kawaida</li>
+  </ol>
+</div>
+
+<h2>1. Agent ni nani na analipwa nini</h2>
+<ul>
+  <li><b>Agent</b> analeta au kukabidhi wateja kwa bar (mf. bodaboda, dalali). Si mfanyakazi: hana mshahara, PIN wala zamu.</li>
+  <li>Kila agent ana <b>code ya kudumu</b> inayoanza na B (mf. <b>B5314</b>).</li>
+  <li>Code yake ikiwa kwenye bill, anapata <b>nusu (50%) ya kamisheni ya mhudumu</b> kwenye bill hiyo, <b>bill ikishalipwa</b>. Nusu nyingine inabaki kwa mhudumu.</li>
+</ul>
+<div class="tip">Mfano: bill yenye kamisheni ya mhudumu Tsh 2,000 - agent anapata Tsh 1,000, mhudumu Tsh 1,000.</div>
+
+<h2>2. Kumsajili agent mpya</h2>
+<ol>
+  <li>Mhudumu anafungua bill ya mteja, anabonyeza <span class="btn">Code ya agent wako</span>.</li>
+  <li>Agent hana code bado? Bonyeza <span class="btn">Mara ya kwanza? Msajili</span>.</li>
+  <li>Andika <b>majina mawili kama kwenye kitambulisho</b>, <b>namba ya simu</b> na namba ya kitambulisho (hiari), kisha <span class="btn">Sajili - pata code</span>.</li>
+  <li>Mwambie aikariri code yake - ni yake kwa kudumu.</li>
+</ol>
+<figure class="shot phone"><img src="img/wh-boda.jpg" alt="Code ya agent kwenye bill" loading="eager"><figcaption><b>Code ya agent kwenye bill</b><ol class="co"><li><i>1</i>Andika code ya agent (B4821)</li><li><i>2</i>Tafuta</li><li><i>3</i>Mara ya kwanza: msajili</li></ol></figcaption></figure>
+
+<div class="tip">Namba ya simu iliyokwisha sajiliwa haisajiliwi mara mbili: mfumo unaonyesha code yake ya zamani.</div>
+
+<h2>3. Code yake kwenye bill</h2>
+<ol>
+  <li>Mteja akiletwa na agent, mhudumu anabonyeza <span class="btn">Code ya agent wako</span>, anaandika code (mf. B9136) na <span class="btn">Tafuta</span>.</li>
+  <li>Hakikisha jina linalotokea ndilo la agent, kisha <span class="btn">Weka kwenye bill</span>. Si yeye? <span class="btn">Si yeye</span>.</li>
+  <li>Bill inaonyesha <b>AGENT: B9136 · JINA</b> kwa kijani.</li>
+</ol>
+<div class="warn">Code inawekwa <b>bill ikiwa bado wazi</b>. Bill ikishalipwa, code haiwezi kuwekwa tena.</div>
+
+<h2>4. Kumpa ukurasa wake: QR au WhatsApp</h2>
+<p>Agent akishapatikana kwenye dirisha, chini ya jina lake kuna <b>QR</b> na kitufe cha WhatsApp.</p>
+<figure class="shot phone"><img src="img/wh-agent-qr.jpg" alt="Agent amepatikana: QR na WhatsApp" loading="eager"><figcaption><b>Agent amepatikana: QR na WhatsApp</b><ol class="co"><li><i>1</i>Code yake ya kudumu</li><li><i>2</i>QR: aiscan kwa simu yake</li><li><i>3</i>Au mtumie link kwa WhatsApp</li><li><i>4</i>Weka kwenye bill</li></ol></figcaption></figure>
+
+<ul>
+  <li><b>QR:</b> mwambie ai-scan kwa kamera ya simu yake - ukurasa wake unafunguka pale pale.</li>
+  <li><span class="btn">Mtumie link yake kwa WhatsApp</span>: WhatsApp inafunguka na ujumbe wenye code yake na link. Bonyeza Tuma.</li>
+  <li>Baadaye (akibadilisha simu): <b>Ripoti &gt; Ripoti ya Watumishi &gt; Agents</b> &gt; <span class="btn">QR yake</span> au <span class="btn">Link yake (WhatsApp)</span>.</li>
+</ul>
+
+<h2>5. Ukurasa wa agent</h2>
+<p>Ukurasa wake unaonyesha kila kitu kinachomhusu - hata akiwa mbali na bar.</p>
+<figure class="shot phone"><img src="img/agent-page.jpg" alt="Ukurasa wa agent kwenye simu yake" loading="eager"><figcaption><b>Ukurasa wa agent kwenye simu yake</b><ol class="co"><li><i>1</i>Anachodai sasa</li><li><i>2</i>Leo, wiki, mwezi, alicholipwa</li><li><i>3</i>Kila bill: wazi au imelipwa + hisa</li><li><i>4</i>Weka kwenye simu yako</li></ol></figcaption></figure>
+
+<ul>
+  <li><b>Unadai sasa</b> - kiasi anachopaswa kulipwa na mhasibu.</li>
+  <li><b>Leo, Wiki hii, Mwezi huu, Umeshalipwa.</b></li>
+  <li><b>Bill zako</b> (siku 30): kila bill na hali yake - <i>Bado wazi</i> (hisa atakayopata ikilipwa) au <i>Imelipwa</i>.</li>
+  <li><span class="btn">Onyesha za sasa</span> huleta hali ya sasa hivi.</li>
+</ul>
+
+<h2>6. Agent kuingia kwa code na namba</h2>
+<ol>
+  <li>Akipoteza link: afungue <b>www.baronixtz.com/agent</b>.</li>
+  <li>Aandike <b>code yake</b> na <b>namba ya simu</b> aliyosajiliwa nayo, kisha <span class="btn">Ingia</span>.</li>
+  <li>Simu inamkumbuka - hataulizwa tena kwenye simu hiyo. Si yeye? Chini kuna <b>Si wewe? Toka</b>.</li>
+</ol>
+<figure class="shot phone"><img src="img/agent-login.jpg" alt="Kuingia kwa code na namba ya simu" loading="eager"><figcaption><b>Kuingia kwa code na namba ya simu</b><ol class="co"><li><i>1</i>Code yake (B....)</li><li><i>2</i>Namba yake ya simu</li><li><i>3</i>Ingia</li></ol></figcaption></figure>
+
+<div class="warn">Akikosea mara 5, anasubiri dakika 15 kabla ya kujaribu tena.</div>
+
+<h2>7. Kuweka ukurasa kwenye simu yake</h2>
+<ol>
+  <li>Kwenye ukurasa wake bonyeza <span class="btn">Weka kwenye simu yako</span>.</li>
+  <li>Simu ikiuliza, bonyeza <b>Install</b> / <b>Add</b>. Isipouliza: menyu ya kivinjari (⋮ au Share kwenye iPhone) &gt; <b>Add to Home screen</b>.</li>
+  <li>Ikoni ya <b>BaronixTZ Agent</b> inakaa kwenye skrini; ikiguswa inafungua madai yake moja kwa moja.</li>
+</ol>
+
+<h2>8. Kumlipa agent (mhasibu)</h2>
+<ol>
+  <li>Fungua <b>Ripoti &gt; Ripoti ya Watumishi</b>, chagua kipindi, bonyeza <span class="btn">Agents</span>.</li>
+  <li>Mtafute agent; angalia <b>Anastahili</b>. Linganisha na ukurasa wake kwenye simu yake.</li>
+  <li><span class="btn">Bill zake</span> inaonyesha bill alizoingizwa na hisa ya kila moja.</li>
+  <li>Bonyeza <span class="btn">Lipa</span>, weka kiasi na njia ya malipo, thibitisha. Ukurasa wake unaonyesha <i>Umeshalipwa</i>.</li>
+</ol>
+<figure class="shot"><img src="img/rip-agents.jpg" alt="Ripoti ya Watumishi: Agents" loading="eager"><figcaption><b>Ripoti ya Watumishi: Agents</b><ol class="co"><li><i>1</i>Kichupo cha Agents</li><li><i>2</i>Bill zake</li><li><i>3</i>QR yake</li><li><i>4</i>Link kwa WhatsApp</li><li><i>5</i>Lipa</li></ol></figcaption></figure>
+
+
+<h2>9. Agent wa matawi mengi</h2>
+<ul>
+  <li>Namba moja ya simu = <b>code moja</b> kwenye matawi yote ya <b>mmiliki mmoja</b>. Akija tawi jingine, mhudumu anaandika code yake tu - hasajiliwi upya.</li>
+  <li>Ukurasa wake unaonyesha <b>Kila branch</b>: kiasi anachodai kila tawi, na jumla.</li>
+  <li><b>Kila branch inalipa sehemu yake tu</b> - deni la tawi moja halilipwi na tawi jingine.</li>
+  <li>Bar za wamiliki wengine zinabaki tofauti: huko atapata code nyingine.</li>
+</ul>
+
+<h2>10. SMS kwa agent</h2>
+<p>Mfumo umeandaliwa kumtumia agent SMS: akisajiliwa (code yake na link), akiingizwa kwenye bill, na bill ikilipwa (alichopata na jumla anayodai). SMS zinaanza kutoka bar ikishaunganisha mtoa huduma wa SMS. Mpaka hapo tumia QR au WhatsApp.</p>
+
+<h2>11. Maswali ya kawaida</h2>
+<table>
+  <tr><th>Tatizo</th><th>Fanya hivi</th></tr>
+  <tr><td>Code ya agent haipatikani</td><td>Hakikisha herufi B na tarakimu 4 (mf. B5314). Bado? Msajili - namba yake ikiwa imesajiliwa, utapata code yake ya zamani.</td></tr>
+  <tr><td>Agent hakuona bill fulani</td><td>Code iliwekwa baada ya bill kulipwa, au haikuwekwa kabisa. Kuanzia sasa mpe mhudumu code mara mteja anapofika.</td></tr>
+  <tr><td>Kiasi cha agent hakilingani na cha mhasibu</td><td>Wote wachague kipindi kimoja. Bill zilizo wazi hazilipwi mpaka zilipwe na mteja.</td></tr>
+  <tr><td>Agent amepoteza link</td><td>Aingie www.baronixtz.com/agent kwa code na namba, au mhasibu ampe QR yake kutoka Ripoti &gt; Agents.</td></tr>
+  <tr><td>Agent amebadilisha namba ya simu</td><td>Mwone meneja kabla ya kutumia namba mpya - akisajiliwa kwa namba mpya atapata code nyingine.</td></tr>
+</table>
+
+<p class="foot">BaronixTZ · Mwongozo wa Agents · toleo la Desemba 2026 · www.baronixtz.com</p>
+</section><section class="man" id="m-kaunta-jikoni">
+<div class="cover">
+  <h1>Kaunta na Jikoni</h1>
+  <p><b>Mwongozo wa counter, jikoni (mpishi) na msimamizi</b> - BaronixTZ (app na website)</p>
+  <p>Oda za Wahudumu: kupokea au kukataa oda, mabadilisho na marudisho, sauti ya oda mpya, ripoti na kuhesabu store yako.</p>
+</div>
+<div class="toc">
+  <ol>
+    <li>Kufungua Oda za Wahudumu</li>
+    <li>Oda inavyofika</li>
+    <li>Kupokea oda</li>
+    <li>Kukataa oda</li>
+    <li>Mabadilisho na marudisho</li>
+    <li>Sauti na kengele ya oda mpya</li>
+    <li>Oda zilizouzwa bila mtandao</li>
+    <li>Ripoti ya kituo</li>
+    <li>Hesabu store (makabidhiano ya store)</li>
+    <li>Jikoni: kugawanya malighafi</li>
+    <li>Maswali ya kawaida</li>
+  </ol>
+</div>
+
+<h2>1. Kufungua Oda za Wahudumu</h2>
+<ol>
+  <li>Ingia kwa username na neno la siri lako.</li>
+  <li>Counter/jikoni wanaingia moja kwa moja kwenye <b>Oda za Wahudumu</b>. CEO na meneja wanabonyeza kadi <span class="btn">Oda za Wahudumu</span> kwenye Dashboard.</li>
+  <li>Juu unaona idadi ya oda zinazosubiri, na vitufe: sauti, <span class="btn">Ripoti</span>, <span class="btn">Hesabu store</span>, <span class="btn">Kugawanya malighafi</span> (kwa wenye ruhusa), <span class="btn">Bili zangu</span> (kwa wanaouza hapa) na <b>Toka</b>.</li>
+</ol>
+<figure class="shot"><img src="img/kaunta-oda.jpg" alt="Oda za Wahudumu (counter / jikoni)" loading="eager"><figcaption><b>Oda za Wahudumu (counter / jikoni)</b><ol class="co"><li><i>1</i>Washa sauti</li><li><i>2</i>Ruhusu taarifa</li><li><i>3</i>Ripoti ya kituo</li><li><i>4</i>Hesabu store</li></ol></figcaption></figure>
+<div class="tip">Kama unashika vituo vingi (mf. counter na jikoni), juu kuna vichupo vya <b>Vituo</b>: <span class="btn">Zote</span> au kituo kimoja na idadi ya oda zake.</div>
+
+<h2>2. Oda inavyofika</h2>
+<ul>
+  <li>Mhudumu akibonyeza <b>Tuma</b> kwenye bill yake, oda inakuja hapa kama tiketi: code ya bill, jina la mhudumu, kituo, saa ilipotumwa na dakika ilizosubiri.</li>
+  <li>Kila mstari: idadi × jina la huduma, <b>Moto</b>/<b>Baridi</b> kama mteja alichagua, na bei.</li>
+  <li>Chini: <b>Jumla</b> ya oda.</li>
+  <li>Hakuna oda? Unaona <i>Hakuna oda inayosubiri</i>.</li>
+  <li>Mhudumu akichagua sehemu (mf. <b>Counter 2</b>, <b>Shisha 1</b>), tiketi ina alama ya bluu yenye jina la store. Oda hiyo inaonekana kwa aliyekabidhiwa store hiyo tu (Setting &gt; Watumiaji &gt; Kabidhi store). Meneja na CEO wanaona zote; sehemu isiyo na mtunza inaonekana kwa wote wa kituo hicho.</li>
+</ul>
+<figure class="shot"><img src="img/kj-tiketi.jpg" alt="Tiketi ya oda" loading="eager"><figcaption><b>Tiketi ya oda</b><ol class="co"><li><i>1</i>Code ya bill</li><li><i>2</i>Mhudumu</li><li><i>3</i>Store aliyochagua</li><li><i>4</i>Jumla</li></ol></figcaption></figure>
+<div class="warn">Oda ikiwa bado haijapokelewa, haijaingia kwenye bill wala stock. Bill yenye oda zinazosubiri haiwezi kulipwa.</div>
+
+<h2>3. Kupokea oda</h2>
+<ol>
+  <li>Andaa vitu vya tiketi.</li>
+  <li>Bonyeza <span class="btn">Pokea</span>. Vitu vinaingia kwenye bill ya mhudumu, stock inapungua, na kamisheni inahesabiwa.</li>
+  <li>Mpe mhudumu vinywaji/chakula.</li>
+</ol>
+<figure class="shot"><img src="img/kj-pokea.jpg" alt="Kupokea oda" loading="eager"><figcaption><b>Kupokea oda</b><ol class="co"><li><i>1</i>Pokea</li><li><i>2</i>Kataa</li></ol></figcaption></figure>
+<div class="tip">Pokea ndipo vinywaji vitoke. Usitoe kitu ambacho hujakipokea kwenye mfumo.</div>
+
+<h2>4. Kukataa oda</h2>
+<ol>
+  <li>Bonyeza <span class="btn">Kataa</span>.</li>
+  <li>Andika <b>Sababu</b> (lazima), mf. <i>kimeisha</i>.</li>
+  <li>Oda inarudi kwa mhudumu na haiingii kwenye bill.</li>
+</ol>
+<figure class="shot"><img src="img/kj-kataa.jpg" alt="Kukataa oda" loading="eager"><figcaption><b>Kukataa oda</b><ol class="co"><li><i>1</i>Sababu (lazima)</li><li><i>2</i>Wasilisha</li></ol></figcaption></figure>
+
+<h2>5. Mabadilisho na marudisho</h2>
+<ul>
+  <li>Tiketi yenye alama <b>Badilisho</b>: <i>Mhudumu anarudisha bidhaa - ipokee, mpe nyingine</i>.</li>
+  <li>Mistari inaandikwa <b>Rudisha</b> (anachorudisha) na <b>Mpe</b> (anachopewa). Maelezo ya mteja yanaonekana chini.</li>
+  <li>Pokea kitu kinachorudishwa, mpe kipya, kisha bonyeza <span class="btn">Pokea badilisho</span>. Bill inabadilika hapo tu.</li>
+  <li>Badilisho lisilokubalika: <span class="btn">Kataa</span> na sababu.</li>
+</ul>
+<figure class="shot"><img src="img/kj-badilisho.jpg" alt="Badilisho" loading="eager"><figcaption><b>Badilisho</b><ol class="co"><li><i>1</i>Tiketi ya badilisho</li><li><i>2</i>Pokea badilisho</li></ol></figcaption></figure>
+
+<h2>6. Sauti na kengele ya oda mpya</h2>
+<ul>
+  <li>Kitufe cha spika juu kinawasha/kuzima sauti.</li>
+  <li>Ukiona <i>Sauti imezimwa - bonyeza hapa ili oda mpya zilie</i>, bonyeza ujumbe huo mara moja (browser inahitaji ubonyeze kwanza).</li>
+  <li>Kwenye kompyuta, bonyeza <i>Ruhusu taarifa</i> - kompyuta italia oda mpya hata ukiwa kwenye ukurasa mwingine.</li>
+  <li>Oda za wateja kutoka QR ya meza zinatokea chini kulia na kengele <b>MTEJA ANAKUHITAJI!</b> - bonyeza <span class="btn">GUSA KUZIMA</span>.</li>
+</ul>
+<figure class="shot"><img src="img/kj-sauti.jpg" alt="Sauti na taarifa" loading="eager"><figcaption><b>Sauti na taarifa</b><ol class="co"><li><i>1</i>Washa / zima sauti</li><li><i>2</i>Ruhusu taarifa</li><li><i>3</i>Gusa ili oda zilie</li></ol></figcaption></figure>
+
+<h2>7. Oda zilizouzwa bila mtandao</h2>
+<p>Kama bill iliongezewa vitu wakati hakuna internet, vinakuja kama <b>Zilizouzwa offline - zikague</b>. Hivi viliingia kwenye bill bila wewe kuviona.</p>
+<ol>
+  <li>Angalia kila moja: code ya bill, mhudumu, vitu, saa na jumla.</li>
+  <li>Bonyeza <span class="btn">Nimekagua</span>.</li>
+</ol>
+
+<h2>8. Ripoti ya kituo</h2>
+<p>Bonyeza <span class="btn">Ripoti</span>. Chagua kipindi. Unaona:</p>
+<figure class="shot"><img src="img/kj-ripoti.jpg" alt="Ripoti ya kituo" loading="eager"><figcaption><b>Ripoti ya kituo</b><ol class="co"><li><i>1</i>Kipindi</li><li><i>2</i>Vilivyotoka</li><li><i>3</i>Store yako</li><li><i>4</i>Kila store</li></ol></figcaption></figure>
+<ul>
+  <li><b>Vilivyotoka (mauzo)</b> - vitu vilivyouzwa na kituo chako.</li>
+  <li><b>Store yako - kilichobaki</b> - kama umekabidhiwa store; idadi kama <i>2 Kreti + 4</i>.</li>
+  <li><b>Kila store: kabidhiwa, uzwa, baki</b> - Kabidhiwa = kilichogawiwa kwa store hiyo; Imeuzwa = kilichouzwa na mtunza store wake; Imebaki = kilichopo mwisho wa kipindi.</li>
+</ul>
+
+<h2>9. Hesabu store (makabidhiano ya store)</h2>
+<ol>
+  <li>Bonyeza <span class="btn">Hesabu store</span>. Mfumo unaonyesha kilichopo kwenye store yako kwa kila bidhaa.</li>
+  <li>Hesabu kwa macho na uandike ulichokiona (kreti na chupa/vipande).</li>
+  <li>Andika maelezo kwa meneja (si lazima).</li>
+  <li>Bonyeza <span class="btn">Tuma makabidhiano</span>.</li>
+</ol>
+<figure class="shot"><img src="img/kj-hesabu.jpg" alt="Hesabu store" loading="eager"><figcaption><b>Hesabu store</b><ol class="co"><li><i>1</i>Mfumo unaonyesha</li><li><i>2</i>Andika ulichohesabu</li><li><i>3</i>Tuma makabidhiano</li></ol></figcaption></figure>
+<div class="tip">Kutuma hakubadilishi stock. Meneja anaona makabidhiano yako kwenye Ripoti &gt; Makabidhiano ya Store na anaweza kuyathibitisha - hapo ndipo stock inarekebishwa.</div>
+
+<h2>10. Jikoni: kugawanya malighafi</h2>
+<p>Mpishi mwenye ruhusa anaona <span class="btn">Kugawanya malighafi</span>. Hapo anaandika kiasi alichopewa (mf. kilo 3 za nyama) na vipande vilivyotoka (Mshikaki, Portion...). Hatua kamili ziko kwenye mwongozo wa <b>Stoo ya Bar</b>, sehemu ya Kugawanya malighafi.</p>
+<figure class="shot"><img src="img/kj-gawanya.jpg" alt="Kugawanya malighafi" loading="eager"><figcaption><b>Kugawanya malighafi</b><ol class="co"><li><i>1</i>Kugawanya malighafi</li><li><i>2</i>Ongeza malighafi</li><li><i>3</i>Gawanya</li></ol></figcaption></figure>
+
+<h2>11. Maswali ya kawaida</h2>
+<table>
+  <tr><th>Tatizo</th><th>Fanya hivi</th></tr>
+  <tr><td>Oda hazilii</td><td>Bonyeza ujumbe wa sauti juu, washa spika, na ruhusu taarifa kwenye kompyuta.</td></tr>
+  <tr><td>Sioni kitufe cha Pokea</td><td>Login yako haina ruhusa ya kupokea oda. Mwone meneja.</td></tr>
+  <tr><td>Mhudumu anasema oda haijafika</td><td>Hakikisha alibonyeza Tuma kwenye bill. Angalia kichupo Zote.</td></tr>
+  <tr><td>Kitu kimeisha jikoni</td><td>Kataa oda kwa sababu <i>kimeisha</i>, kisha mwambie msimamizi aongeze stock au ugawanye mzigo mpya.</td></tr>
+  <tr><td>Hesabu yangu ina tofauti</td><td>Tuma makabidhiano kama ulivyohesabu - meneja atahakiki na kuthibitisha.</td></tr>
+</table>
+
+<p class="foot">BaronixTZ · Mwongozo wa Kaunta na Jikoni · toleo la Desemba 2026 · www.baronixtz.com</p>
+</section><section class="man" id="m-stoo">
+<div class="cover">
+  <h1>Stoo ya Bar</h1>
+  <p><b>Mwongozo wa mtunza store, mpishi, meneja na CEO</b> - BaronixTZ (app na website)</p>
+  <p>Kusimamia store: makundi, malighafi, kuongeza stock, kurekebisha, kugawa kwa store, historia, scan, stika za barcode, zilizotumika, kugawanya malighafi, kuhesabu stock, wasambazaji na store za mizigo.</p>
+</div>
+<div class="toc">
+  <ol>
+    <li>Kufungua Store</li>
+    <li>Simamia Store: makundi na bidhaa</li>
+    <li>Ongeza Stock (mzigo umefika)</li>
+    <li>Rekebisha stock</li>
+    <li>Gawa kwa store</li>
+    <li>Historia ya bidhaa</li>
+    <li>Scan na stika za barcode</li>
+    <li>Zilizotumika</li>
+    <li>Kugawanya malighafi</li>
+    <li>Hesabu Stock</li>
+    <li>Wasambazaji</li>
+    <li>Store za Mizigo</li>
+    <li>Maswali ya kawaida</li>
+  </ol>
+</div>
+
+<h2>1. Kufungua Store</h2>
+<p>Fungua menyu <span class="btn">Store</span>. Ukurasa unaitwa <b>Stoo ya Bar</b> na una vichupo (kila mtu anaona vya jukumu lake):</p>
+<figure class="shot"><img src="img/stoo-vichupo.jpg" alt="Vichupo vya Store" loading="eager"><figcaption><b>Vichupo vya Store</b><ol class="co"><li><i>1</i>Bidhaa na stock</li><li><i>2</i>Zilizoingia / kutoka</li><li><i>3</i>Jikoni</li><li><i>4</i>Hesabu stock</li><li><i>5</i>Wasambazaji</li><li><i>6</i>Stika za barcode</li></ol></figcaption></figure>
+<table>
+  <tr><th>Kichupo</th><th>Kazi yake</th></tr>
+  <tr><td><b>Simamia Store</b></td><td>Kilichopo, kuongeza stock, kurekebisha, historia, kugawa kwa store.</td></tr>
+  <tr><td><b>Zilizotumika</b></td><td>Kilichoingia na kilichotoka kwa kipindi.</td></tr>
+  <tr><td><b>Kugawanya malighafi</b></td><td>Nyama, bisi, matunda ya juisi... kuwa vipande vya kuuza.</td></tr>
+  <tr><td><b>Hesabu Stock</b></td><td>Kuhesabu rafu na kurekebisha tofauti.</td></tr>
+  <tr><td><b>Wasambazaji</b></td><td>Wasambazaji, order za mzigo, kupokea mzigo, malipo.</td></tr>
+</table>
+<div class="tip">Mpishi anaona Store yenye kichupo cha <b>Kugawanya malighafi</b> tu.</div>
+
+<h2>2. Simamia Store: makundi na bidhaa</h2>
+<ul>
+  <li>Juu kuna <b>Thamani ya stock</b> na idadi ya bidhaa.</li>
+  <li>Kwenye app bidhaa zimepangwa kwa <b>makundi</b> (mf. Vinywaji, Chakula) - majina yanatoka Mipangilio ya jumla &gt; Kundi - na kundi la <b>Malighafi</b>. Gusa kundi kuona bidhaa zake.</li>
+  <li>Kila bidhaa inaonyesha kilichopo (mf. <i>3 Kreti + 5</i>) na hali: <b>Kipo</b>, <b>Kinaisha</b> (rangi nyekundu) au <b>Kimeisha</b>.</li>
+  <li>Tafuta kwa jina, code au maelezo (mf. <i>ginger</i>).</li>
+</ul>
+<figure class="shot"><img src="img/stoo-bidhaa.jpg" alt="Vitufe vya kila bidhaa" loading="eager"><figcaption><b>Vitufe vya kila bidhaa</b><ol class="co"><li><i>1</i>Ongeza stock</li><li><i>2</i>Rekebisha</li><li><i>3</i>Gawa kwa store</li><li><i>4</i>Historia</li><li><i>5</i>Tafuta</li></ol></figcaption></figure>
+<div class="tip">Ndani ya <b>Malighafi</b> kwenye app zinaonekana pia malighafi za Mipangilio ambazo bado hazijaingia store (<i>bado haijaingia store</i>). Igusa ili uweke stock yake ya kwanza kwa kipimo inachonunuliwa (mf. Kilo).</div>
+<p>Bidhaa mpya ya kuuza inasajiliwa kwenye <b>Setting &gt; Huduma</b>, kisha inaonekana hapa.</p>
+
+<h2>3. Ongeza Stock (mzigo umefika)</h2>
+<ol>
+  <li>Gusa bidhaa, kisha <span class="btn">Ongeza Stock</span>.</li>
+  <li>Andika <b>Idadi ya kreti/katoni</b> zilizofika na <b>Vipande vya ziada</b> (si lazima). Mfumo unaonyesha <i>Jumla: ... vipande → stock itakuwa ...</i></li>
+  <li><b>Bei na msambazaji</b>: bei ya kreti moja (au kipande kimoja) ya mzigo huu, msambazaji, na maelezo (si lazima).</li>
+  <li><span class="btn">Wasilisha</span> (app: Hifadhi). Unaona <i>Stock imeongezwa kwenye ...</i></li>
+</ol>
+<figure class="shot"><img src="img/stoo-ongeza.jpg" alt="Ongeza Stock" loading="eager"><figcaption><b>Ongeza Stock</b><ol class="co"><li><i>1</i>Kreti / katoni zilizofika</li><li><i>2</i>Vipande vya ziada</li><li><i>3</i>Bei ya mzigo huu</li><li><i>4</i>Msambazaji</li><li><i>5</i>Wasilisha</li></ol></figcaption></figure>
+<div class="tip">Kwenye app unaweza kubonyeza <b>Scan kuongeza</b>: kila scan ya barcode inaongeza kipande 1.</div>
+
+<h2>4. Rekebisha stock</h2>
+<ol>
+  <li>Gusa bidhaa, kisha <span class="btn">Rekebisha</span>.</li>
+  <li>Chagua njia:
+    <ul>
+      <li><b>Punguza</b> - ondoa kilichoharibika, kuvunjika, kupotea au kutumika. Andika kiasi.</li>
+      <li><b>Hesabu ya mkono</b> - andika ulichohesabu kilichopo kweli; tofauti inarekodiwa kama marekebisho.</li>
+    </ul>
+  </li>
+  <li>Chagua <b>Sababu</b>: Kimeharibika, Kimevunjika, Kupungua uzito, Kimepotea, Matumizi ya ndani, au Nyingine.</li>
+  <li>Andika maelezo, kisha <span class="btn">Hifadhi marekebisho</span>.</li>
+</ol>
+<figure class="shot"><img src="img/stoo-rekebisha.jpg" alt="Rekebisha stock" loading="eager"><figcaption><b>Rekebisha stock</b><ol class="co"><li><i>1</i>Punguza</li><li><i>2</i>Hesabu ya mkono</li><li><i>3</i>Sababu</li><li><i>4</i>Hifadhi marekebisho</li></ol></figcaption></figure>
+<div class="warn">Huwezi kupunguza zaidi ya kilichopo stoo. Sababu "Nyingine" inahitaji maelezo.</div>
+
+<h2>5. Gawa kwa store</h2>
+<p>Kama tawi lina store zaidi ya moja (mf. counter, jikoni, freezer), unagawa stock ya bidhaa kati yake.</p>
+<figure class="shot"><img src="img/stoo-gawa.jpg" alt="Gawa kwa store" loading="eager"><figcaption><b>Gawa kwa store</b><ol class="co"><li><i>1</i>Store ya kugawia</li><li><i>2</i>Kiasi (kreti + vipande)</li><li><i>3</i>Hifadhi mgawanyo</li></ol></figcaption></figure>
+<ol>
+  <li>Gusa bidhaa, kisha <span class="btn">Gawa kwa store</span>. Unaona jumla iliyopo (mf. 20 Kreti).</li>
+  <li>Tiki store, weka kiasi chake (kreti + vipande).</li>
+  <li>Zinazobaki zinabaki <b>Main Store</b>. Bonyeza <span class="btn">Hifadhi mgawanyo</span>.</li>
+</ol>
+<div class="tip">Mtunza store aliyekabidhiwa store anauza kutoka store yake tu. Store zake zikipungukiwa, mfumo unakataa mpaka aongezewe stock. Store zinasajiliwa kwenye <b>Setting &gt; Zaidi &gt; Store za Mizigo</b>, na zinakabidhiwa watu kwenye <b>Setting &gt; Watumiaji &gt; Kabidhi store</b>.</div>
+
+<h2>6. Historia ya bidhaa</h2>
+<p>Gusa bidhaa, kisha <span class="btn">Historia</span>. Unaona:</p>
+<figure class="shot"><img src="img/stoo-historia.jpg" alt="Historia ya bidhaa" loading="eager"><figcaption><b>Historia ya bidhaa</b><ol class="co"><li><i>1</i>Mizigo iliyopokelewa</li></ol></figcaption></figure>
+<ul>
+  <li><b>Iliyopokelewa</b> - kila mzigo uliopokelewa, idadi na bei.</li>
+  <li><b>Marekebisho</b> - kila marekebisho na hesabu ya mkono, na stock baada yake.</li>
+</ul>
+
+<h2>7. Scan na stika za barcode</h2>
+<ul>
+  <li><span class="btn">Scan</span> (app): scan barcode kupata bidhaa haraka. Barcode isiyosajiliwa: iweke kwenye Setting &gt; Huduma &gt; hariri bidhaa &gt; Scan.</li>
+  <li><span class="btn">Stika za barcode</span>: chagua bidhaa (au <span class="btn">Chagua zote</span>), chagua karatasi <b>A4</b> au <b>Roli 50×30</b> na idadi ya nakala, kisha <span class="btn">Tengeneza na chapisha</span>.</li>
+  <li>Bidhaa zisizo na barcode zinapewa mpya na mfumo; zenye barcode zinachapishwa ile ile.</li>
+</ul>
+<figure class="shot"><img src="img/stoo-stika.jpg" alt="Stika za barcode" loading="eager"><figcaption><b>Stika za barcode</b><ol class="co"><li><i>1</i>Chagua bidhaa</li><li><i>2</i>Karatasi</li><li><i>3</i>Tengeneza na chapisha</li></ol></figcaption></figure>
+
+<h2>8. Zilizotumika</h2>
+<ol>
+  <li>Fungua kichupo <b>Zilizotumika</b>.</li>
+  <li>Chagua kipindi: Leo, Siku 7, Mwezi huu, au tarehe (Kuanzia - Hadi).</li>
+  <li>Kwa kila bidhaa: <b>Iliyonunuliwa</b>, gharama ya manunuzi, <b>Iliyotumika</b>, thamani ya mauzo, marekebisho na <b>Kilichopo sasa</b>.</li>
+</ol>
+<figure class="shot"><img src="img/stoo-zilizotumika.jpg" alt="Zilizotumika" loading="eager"><figcaption><b>Zilizotumika</b><ol class="co"><li><i>1</i>Kipindi</li><li><i>2</i>Tarehe</li></ol></figcaption></figure>
+
+<h2>9. Kugawanya malighafi</h2>
+<p>Malighafi inayonunuliwa kwa kilo au lita (nyama, mahindi ya bisi, matunda ya juisi) inaingia store kwa Ongeza Stock. Hapa unachukua kiasi unachotumia na kuhesabu vipande vilivyotoka - idadi hiyo inakuwa stock ya kila kipande, na mauzo yanatoa humo.</p>
+<figure class="shot"><img src="img/stoo-kugawanya.jpg" alt="Kugawanya malighafi" loading="eager"><figcaption><b>Kugawanya malighafi</b><ol class="co"><li><i>1</i>Ongeza malighafi</li><li><i>2</i>Gawanya</li><li><i>3</i>Vipande</li></ol></figcaption></figure>
+<h3>Kumpa mpishi mzigo</h3>
+<ol>
+  <li>Fungua kichupo <b>Kugawanya malighafi</b>. Zinaonekana malighafi zenye stock (mf. <i>Store ina 20 Kilo</i>).</li>
+  <li>Bonyeza <span class="btn">Gawanya</span> kwenye malighafi.</li>
+  <li><b>Unampa mpishi kiasi gani</b> - mf. 3 Kilo. Mfumo unaonyesha <i>Store itabaki na 17 Kilo</i>.</li>
+  <li><b>Mchanganuo</b>: kwa kila kipimo andika vingapi vimetoka (mf. Mshikaki 30, Portion 10). Kwenye app unaweza kugusa vipimo vya Mipangilio kuviongeza.</li>
+  <li>Hifadhi. Vipande vinaingia stock na vinauzika mara moja.</li>
+</ol>
+<div class="warn">Idadi ikiwa nje ya kawaida (mf. vipande vichache mno kwa kilo hizo), mfumo unaonya: <i>Angalia ukubwa wa vipande.</i></div>
+<h3>Malighafi isiyo na vipande bado</h3>
+<p>Bonyeza <b>Vipande</b> / <b>Chagua vipande kutoka Huduma</b> na uchague huduma zinazotoka kwake (mf. Uji wa Ulezi). Bila vipande, Gawanya haionekani.</p>
+<h3>Kuongeza malighafi mpya</h3>
+<p><span class="btn">Ongeza malighafi</span>: <b>Chagua kutoka Mipangilio</b> au <b>Andika mwenyewe</b> (jina, inanunuliwa kwa, bei ya kununua - hiari).</p>
+<p><b>Historia</b> inaonyesha ukataji wa siku 30 zilizopita: store kabla, store sasa na vilivyopatikana.</p>
+
+<h2>10. Hesabu Stock</h2>
+<ol>
+  <li>Fungua kichupo <b>Hesabu Stock</b> (website: <span class="btn">Anza kuhesabu</span>).</li>
+  <li>Kwa kila bidhaa andika ulichohesabu. Mfumo unaonyesha <b>Imelingana</b>, <b>Pungufu</b> au <b>Ziada</b> na thamani ya upotevu.</li>
+  <li>Juu unaona <i>Umehesabu X kati ya Y · Z zina tofauti</i>.</li>
+  <li>Bonyeza <span class="btn">Hifadhi hesabu</span>, kisha <span class="btn">Ndiyo, hifadhi</span>. Bidhaa zenye tofauti zinarekebishwa kwenye stock.</li>
+</ol>
+<figure class="shot"><img src="img/stoo-hesabu.jpg" alt="Hesabu Stock" loading="eager"><figcaption><b>Hesabu Stock</b><ol class="co"><li><i>1</i>Anza kuhesabu</li><li><i>2</i>Upotevu</li></ol></figcaption></figure>
+<p>Hesabu zilizopita na upotevu wa kila bidhaa ziko kwenye <b>Ripoti &gt; Upotevu wa Stock</b>.</p>
+
+<h2>11. Wasambazaji</h2>
+<ul>
+  <li><b>Wasambazaji</b>: <span class="btn">Msambazaji mpya</span> - jina, mtu wa kuwasiliana, namba ya simu, maelezo. Unaona <b>Tunadaiwa</b> kwa kila mmoja.</li>
+  <li><b>Order mpya</b>: chagua msambazaji, <span class="btn">Ongeza bidhaa</span> (kreti/pakiti na bei), tarehe ya kuletwa (hiari). <span class="btn">Weka order</span> au <span class="btn">Weka na Print</span>.</li>
+  <li>Order haiwezi kuzidi <b>Akiba ya Manunuzi</b> ya bidhaa hizo, isipokuwa ukitiki <i>Ruhusu kuzidi Manunuzi</i> (order inaandikwa imezidi bajeti).</li>
+  <li><b>Pokea mzigo</b>: mzigo ukifika, store inaongezeka yenyewe.</li>
+  <li><span class="btn">Lipa</span>: malipo yanatoka kwenye Manunuzi ya bidhaa za mzigo huo (mzigo wa zamani kwanza). Ukitiki <i>Pesa inatoka droo</i>, inaingia kwenye cash-up yako.</li>
+</ul>
+<figure class="shot"><img src="img/stoo-wasambazaji.jpg" alt="Wasambazaji" loading="eager"><figcaption><b>Wasambazaji</b><ol class="co"><li><i>1</i>Msambazaji mpya</li><li><i>2</i>Order mpya</li><li><i>3</i>Lipa</li></ol></figcaption></figure>
+
+<h2>12. Store za Mizigo</h2>
+<ol>
+  <li>Nenda <b>Setting &gt; Zaidi &gt; Store za Mizigo</b>.</li>
+  <li><b>Main Store</b> ipo tayari kwa kila branch na haifutwi.</li>
+  <li><span class="btn">Ongeza store</span>: jina (mf. Stoo ya Bar), mahali ilipo (mf. Nyuma ya kaunta), maelezo. <span class="btn">Hifadhi</span>.</li>
+  <li>Store ikiondolewa, kiasi chake kinarudi Main Store.</li>
+</ol>
+<figure class="shot"><img src="img/stoo-mizigo.jpg" alt="Store za Mizigo" loading="eager"><figcaption><b>Store za Mizigo</b><ol class="co"><li><i>1</i>Ongeza store</li><li><i>2</i>Main Store (haifutwi)</li></ol></figcaption></figure>
+
+<h2>13. Maswali ya kawaida</h2>
+<table>
+  <tr><th>Tatizo</th><th>Fanya hivi</th></tr>
+  <tr><td>Bidhaa haionekani Store</td><td>Haijasajiliwa kwenye Setting &gt; Huduma, au haihesabiwi stoo.</td></tr>
+  <tr><td>Gawanya haionekani</td><td>Malighafi haina vipande bado - chagua vipande kutoka Huduma, au haina stock.</td></tr>
+  <tr><td>Store haina ... - ongeza stock kwanza</td><td>Fanya Ongeza Stock kwenye malighafi hiyo kwanza.</td></tr>
+  <tr><td>Mtunza store anakataliwa kuuza</td><td>Store zake hazina kiasi cha kutosha. Mgawie zaidi kwa Gawa kwa store.</td></tr>
+  <tr><td>Order inakataa kuhifadhi</td><td>Imezidi Akiba ya Manunuzi. Punguza au tiki Ruhusu kuzidi Manunuzi.</td></tr>
+  <tr><td>Barcode haijasajiliwa</td><td>Iweke kwenye Setting &gt; Huduma &gt; hariri bidhaa &gt; Scan.</td></tr>
+</table>
+
+<p class="foot">BaronixTZ · Mwongozo wa Stoo ya Bar · toleo la Desemba 2026 · www.baronixtz.com</p>
+</section><section class="man" id="m-huduma">
+<div class="cover">
+  <h1>Huduma za Tawi</h1>
+  <p><b>Mwongozo wa CEO na meneja (POS &gt; Setting &gt; Huduma)</b> - BaronixTZ (app na website)</p>
+  <p>Kuongeza huduma za kuuza: kutoka Huduma za mfumo au kuandika mwenyewe (kundi, malighafi, vipimo vingi na bei za Kawaida/VIP), bei kwa kila eneo, na commission.</p>
+</div>
+<div class="toc">
+  <ol>
+    <li>Huduma ni nini</li>
+    <li>Kufungua Huduma</li>
+    <li>Ongeza Huduma - chagua njia</li>
+    <li>Huduma za mfumo</li>
+    <li>Andika mwenyewe - chakula</li>
+    <li>Fomu kamili ya huduma (vinywaji na vingine)</li>
+    <li>Bei kwa kila eneo</li>
+    <li>Commission ya huduma</li>
+    <li>Kuhariri na kufuta</li>
+    <li>Maswali ya kawaida</li>
+  </ol>
+</div>
+
+<h2>1. Huduma ni nini</h2>
+<ul>
+  <li><b>Huduma</b> ni kila kitu kinachouzwa: kinywaji, chakula, shisha, pool...</li>
+  <li>Ofisi kuu inasajili huduma, malighafi, vipimo na mapishi mara moja kwa matawi yote (<b>Mipangilio ya jumla &gt; Huduma na Malighafi</b>).</li>
+  <li>Tawi linachagua zake na kuweka <b>bei zake</b>. Unaweza pia kuandika huduma yako mwenyewe.</li>
+</ul>
+
+<h2>2. Kufungua Huduma</h2>
+<ol>
+  <li>Website: menyu <span class="btn">Mipangilio</span> (POS) &gt; kichupo <span class="btn">Huduma</span>. App: kigae <span class="btn">Setting</span> &gt; <span class="btn">Huduma</span>.</li>
+  <li>Juu kuna makundi: <span class="btn">Zote</span>, kila kundi, na <b>Mapishi</b>. Gusa kundi kuchuja.</li>
+  <li>Tafuta kwa jina, code au maelezo.</li>
+  <li>Jedwali: huduma, msimbo, bei, kundi, bei ya kununua, hali (Hai) na vitendo (tazama, hariri, futa).</li>
+</ol>
+<figure class="shot"><img src="img/huduma-orodha.jpg" alt="Orodha ya huduma" loading="eager"><figcaption><b>Orodha ya huduma</b><ol class="co"><li><i>1</i>Tafuta huduma</li><li><i>2</i>Kurasa</li></ol></figcaption></figure>
+<div class="tip">Huduma zinazotoka kwenye kipimo zinaonyesha <i>Inatoka: (kipimo) × (idadi)</i>. Vipimo vinavyokatwa vinaonyesha <b>Inakatwa</b>.</div>
+
+<h2>3. Ongeza Huduma - chagua njia</h2>
+<p>Bonyeza <span class="btn">Ongeza Huduma</span>. Kwenye app inauliza <b>Ongeza nini?</b>:</p>
+<figure class="shot"><img src="img/huduma-ongeza.jpg" alt="Ongeza Huduma: chagua njia" loading="eager"><figcaption><b>Ongeza Huduma: chagua njia</b><ol class="co"><li><i>1</i>Kutoka orodha ya mfumo</li><li><i>2</i>Chakula chako mwenyewe</li></ol></figcaption></figure>
+<table>
+  <tr><th>Chaguo</th><th>Lini</th></tr>
+  <tr><td><b>Huduma za mfumo</b></td><td>Huduma ipo tayari kwenye Mipangilio ya jumla - tiki, weka bei.</td></tr>
+  <tr><td><b>Andika mwenyewe</b></td><td>Huduma haipo - andika jina na kundi; kwa chakula: malighafi, vipimo vyake na bei.</td></tr>
+</table>
+<p>Website na app zinafanya kazi sawa: <span class="btn">Ongeza Huduma</span> inauliza kwanza <b>Huduma za mfumo</b> au <b>Andika mwenyewe</b>.</p>
+
+<h2>4. Huduma za mfumo</h2>
+<ol>
+  <li>Chagua kundi au tafuta kwa jina au barcode.</li>
+  <li>Tiki huduma unazotaka (<i>X vimechaguliwa</i>). Zilizopo tayari kwenye tawi zinaandikwa <b>Kipo tayari</b>.</li>
+  <li>Bonyeza <span class="btn">Endelea</span>. Sasa <b>Weka bei za tawi hili</b>:
+    <ul>
+      <li><b>Bei ya kuuza</b> (kwa chupa/kipande) na <b>Bei ya kununua</b> (kwa kreti/katoni) kwa vinywaji.</li>
+      <li>Mapishi na chakula: bei ya kuuza tu.</li>
+      <li><b>Bei kwa kila eneo</b>: kama tawi lina maeneo, weka bei ya VIP, Garden... <i>Wazi = bei ya kawaida</i>.</li>
+    </ul>
+  </li>
+  <li><span class="btn">Hifadhi</span>.</li>
+</ol>
+<figure class="shot"><img src="img/huduma-mfumo.jpg" alt="Huduma za mfumo" loading="eager"><figcaption><b>Huduma za mfumo</b><ol class="co"><li><i>1</i>Kundi</li><li><i>2</i>Tafuta jina / barcode</li></ol></figcaption></figure>
+<div class="warn">Mapishi yanayohitaji kipimo ambacho tawi halina yanaonyesha <i>Chukua kipimo kwanza: ...</i> - ongeza kipimo hicho kwanza.</div>
+
+<h2>5. Andika mwenyewe - chakula</h2>
+<p>Kwa kundi la chakula, huduma moja inatoka kwenye <b>malighafi</b> moja na inauzwa kwa <b>vipimo vingi</b>, kila kimoja na bei yake. Mfano: <b>Nyama ya Mbuzi</b> - Mshikaki, Portion, Nusu, Robo.</p>
+<figure class="shot"><img src="img/huduma-andika.jpg" alt="Andika mwenyewe - chakula" loading="eager"><figcaption><b>Andika mwenyewe - chakula</b><ol class="co"><li><i>1</i>Jina</li><li><i>2</i>Kundi</li><li><i>3</i>Malighafi</li><li><i>4</i>Vipimo na bei</li><li><i>5</i>Hifadhi</li></ol></figcaption></figure>
+<ol>
+  <li><span class="btn">Ongeza Huduma</span> &gt; <b>Andika mwenyewe</b>.</li>
+  <li><b>Jina la huduma</b> (mf. Nyama ya Mbuzi).</li>
+  <li><b>Kundi</b> - chagua kundi la chakula.</li>
+  <li><b>Inatoka kwenye malighafi gani</b> - chagua malighafi (kutoka Mipangilio ya jumla &gt; Malighafi).</li>
+  <li><b>Vipimo na bei</b> - tiki vipimo vyote inavyouzwa (Mshikaki, Portion...), kisha weka bei ya kila kimoja.</li>
+  <li>Tawi likiwa na maeneo, kila kipimo kinauliza bei ya <b>Kawaida</b> na ya kila eneo (mf. VIP).</li>
+  <li>Hifadhi. Unaona <i>Nyama ya Mbuzi imeongezwa kwa vipimo 4</i>. Kila kipimo kinakuwa huduma yake (mf. <i>Nyama ya Mbuzi Mshikaki</i>).</li>
+</ol>
+<div class="tip">Malighafi inaingia store ya tawi yenyewe. Vipande vya kila kipimo vinaongezeka jikoni wanapogawanya malighafi (angalia mwongozo wa Stoo ya Bar).</div>
+<p>Kwa kundi lisilo la chakula (mf. vinywaji), fomu kamili inafunguka (sehemu ya 6).</p>
+
+<h2>6. Fomu kamili ya huduma (vinywaji na vingine)</h2>
+<ul>
+  <li><b>Jina la huduma</b>, kundi, <b>Bei ya kuuza</b>.</li>
+  <li><b>Stock</b>: <i>Inahesabiwa yenyewe</i> (mf. kreti ya chupa), <i>Haihesabiwi</i> (mf. chips), au inatoka kwenye kipimo (chagua kipimo chake na ngapi kwa kimoja).</li>
+  <li><b>Bei na pack</b>: inanunuliwa kwa (kreti, katoni), vipande kwa kila pack, bei ya kununua.</li>
+  <li><b>Ladha na maelezo</b> - wahudumu wanatafuta kinywaji kwa maneno haya.</li>
+  <li><b>Barcode</b> ya chupa na ya kreti (hiari) - kwenye app gusa <b>Scan</b>. Unaweza pia kuchapisha stika.</li>
+  <li><b>Vipimo vingine</b>: vinavyopunguzwa stoo kila kimoja kikiuzwa (mf. wali samaki: samaki juu, mchele hapa).</li>
+</ul>
+<figure class="shot"><img src="img/huduma-fomu.jpg" alt="Fomu kamili ya huduma" loading="eager"><figcaption><b>Fomu kamili ya huduma</b><ol class="co"><li><i>1</i>Jina</li><li><i>2</i>Stock</li><li><i>3</i>Pack na bei ya kununua</li><li><i>4</i>Ladha / maelezo</li><li><i>5</i>Wasilisha</li></ol></figcaption></figure>
+<p>App inaonyesha <i>Gharama ya kimoja ≈ ... · faida ≈ ...</i> ikijua bei ya kununua.</p>
+
+<h2>7. Bei kwa kila eneo</h2>
+<ul>
+  <li>Bei ya <b>Kawaida</b> ni bei ya huduma yenyewe.</li>
+  <li>Bei za VIP, Garden... zinawekwa ukiongeza huduma, au kwenye <b>Setting &gt; Zaidi &gt; Maeneo &amp; Bei</b> (app: <b>Maeneo</b>).</li>
+  <li>Kwenye Maeneo &amp; Bei unaweza kuweka kiasi kimoja kwa zote kwa <span class="btn">Weka kwa zote</span>.</li>
+  <li>Bill ikiwa kwenye eneo, kila kitu kinachoongezwa kinachukua bei ya eneo hilo. Happy hour inafanya kazi juu ya bei ya eneo.</li>
+</ul>
+<figure class="shot"><img src="img/huduma-maeneo.jpg" alt="Maeneo &amp; Bei" loading="eager"><figcaption><b>Maeneo &amp; Bei</b><ol class="co"><li><i>1</i>Ongeza eneo</li></ol></figcaption></figure>
+
+<h2>8. Commission ya huduma</h2>
+<p>Kila huduma inahitaji mgawanyo wa commission. Nenda kichupo <span class="btn">Kamisheni</span> (app: <span class="btn">Commission</span>). Maelezo kamili yako kwenye mwongozo wa <b>Setting ya POS</b>.</p>
+<figure class="shot"><img src="img/huduma-kamisheni.jpg" alt="Commission ya huduma" loading="eager"><figcaption><b>Commission ya huduma</b><ol class="co"><li><i>1</i>Hazina commission</li><li><i>2</i>Weka</li></ol></figcaption></figure>
+<div class="tip">Huduma isiyo na commission inaonekana kwenye kitufe <i>X hazina commission - weka sasa</i>.</div>
+
+<h2>9. Kuhariri na kufuta</h2>
+<ul>
+  <li><b>Hariri</b> - badilisha jina, bei, stock, barcode.</li>
+  <li><b>Futa</b> - huduma inaondolewa kwenye orodha ya mauzo. Historia ya mauzo yake inabaki.</li>
+</ul>
+<figure class="shot"><img src="img/huduma-hariri.jpg" alt="Hariri, tazama, futa" loading="eager"><figcaption><b>Hariri, tazama, futa</b><ol class="co"><li><i>1</i>Tazama</li><li><i>2</i>Hariri</li><li><i>3</i>Futa</li></ol></figcaption></figure>
+
+<h2>10. Maswali ya kawaida</h2>
+<table>
+  <tr><th>Tatizo</th><th>Fanya hivi</th></tr>
+  <tr><td>Sioni Huduma za mfumo</td><td>Ofisi kuu bado haijasajili. Waombe waongeze kwenye Mipangilio ya jumla.</td></tr>
+  <tr><td>Hakuna kundi la kuchagua</td><td>Makundi yanaongezwa kwenye Mipangilio ya jumla &gt; Kundi.</td></tr>
+  <tr><td>Hakuna malighafi/kipimo</td><td>Ofisi kuu iongeze kwenye Mipangilio ya jumla &gt; Malighafi au Kipimo.</td></tr>
+  <tr><td>Bei ya VIP haitumiki</td><td>Weka bei ya eneo hilo kwenye Maeneo &amp; Bei, na hakikisha bill iko kwenye eneo sahihi.</td></tr>
+  <tr><td>Huduma haiuziki</td><td>Angalia stock yake (Store) na kuwa iko Hai.</td></tr>
+</table>
+
+<p class="foot">BaronixTZ · Mwongozo wa Huduma za Tawi · toleo la Desemba 2026 · www.baronixtz.com</p>
+</section><section class="man" id="m-setting-pos">
+<div class="cover">
+  <h1>Setting ya POS</h1>
+  <p><b>Mwongozo wa CEO na meneja</b> - BaronixTZ (app na website)</p>
+  <p>Mipangilio ya tawi: Watumiaji, Huduma, Commission, na chini ya Zaidi - mgawanyo wa Mengineyo, TRA na kanuni, Maeneo &amp; Bei, Store za Mizigo, Meza &amp; QR na Burudani TV.</p>
+</div>
+<div class="toc">
+  <ol>
+    <li>Kufungua Setting</li>
+    <li>Watumiaji</li>
+    <li>Huduma</li>
+    <li>Kamisheni (Commission)</li>
+    <li>Zaidi: Matumizi ya Mengineyo</li>
+    <li>Zaidi: Tawi - TRA na kanuni</li>
+    <li>Zaidi: Maeneo &amp; Bei</li>
+    <li>Zaidi: Store za Mizigo</li>
+    <li>Zaidi: Meza &amp; QR</li>
+    <li>Zaidi: Burudani TV</li>
+    <li>Maswali ya kawaida</li>
+  </ol>
+</div>
+
+<h2>1. Kufungua Setting</h2>
+<p>Website: menyu <span class="btn">Mipangilio</span> kwenye POS. App: kigae <span class="btn">Setting</span>.</p>
+<figure class="shot"><img src="img/setting-vichupo.jpg" alt="Setting: vichupo na vitufe" loading="eager"><figcaption><b>Setting: vichupo na vitufe</b><ol class="co"><li><i>1</i>Watumiaji</li><li><i>2</i>Huduma na bei</li><li><i>3</i>Kamisheni</li><li><i>4</i>Zaidi</li><li><i>5</i>Ongeza huduma</li><li><i>6</i>Hariri bei</li></ol></figcaption></figure>
+<p>Vichupo vitatu viko wazi: <b>Watumiaji</b>, <b>Huduma</b>, <b>Kamisheni</b> (app: Commission). Vingine viko chini ya <span class="btn">Zaidi</span>.</p>
+<div class="tip">Hii ni Setting ya tawi lako tu. Mipangilio ya matawi yote ni <b>Mipangilio ya jumla</b> (ofisi kuu).</div>
+
+<h2>2. Watumiaji</h2>
+<p>Watumiaji ni wenye login (username na neno la siri): cashier, meneja, counter, mpishi, mtunza store... Wahudumu wanaouza kwa code wako kwenye <b>Watumishi</b>.</p>
+<figure class="shot"><img src="img/set-watumiaji.jpg" alt="Watumiaji: vitufe vya kila mtumiaji" loading="eager"><figcaption><b>Watumiaji: vitufe vya kila mtumiaji</b><ol class="co"><li><i>1</i>Ongeza mtumiaji</li><li><i>2</i>Kabidhi store</li><li><i>3</i>Weka role</li><li><i>4</i>Ondoa ufikiaji</li></ol></figcaption></figure>
+<figure class="shot"><img src="img/set-kabidhi.jpg" alt="Kabidhi store" loading="eager"><figcaption><b>Kabidhi store</b><ol class="co"><li><i>1</i>Tiki store zake</li><li><i>2</i>Hifadhi</li></ol></figcaption></figure>
+<ul>
+  <li><span class="btn">Ongeza Mtumiaji</span> - ongeza mtumiaji kwenye tawi hili.</li>
+  <li><span class="btn">Weka role</span> - chagua role anazoshikilia.</li>
+  <li><span class="btn">Ondoa ufikiaji</span> / <span class="btn">Rudisha ufikiaji</span> - mzuie asiingie, au mruhusu tena. Aliyezuiwa anaandikwa <i>Hana ufikiaji</i>.</li>
+  <li><span class="btn">Kabidhi store</span> - tiki store anazoshika (anaweza kuwa na zaidi ya moja). Anauza kutoka store zake tu, na anaona oda ambazo wahudumu wameelekeza kwenye store yake (<b>Kutoka counter gani?</b>).</li>
+</ul>
+<div class="tip">Kila akaunti mpya inabadilisha neno la siri mara ya kwanza inapoingia.</div>
+
+<h2>3. Huduma</h2>
+<p>Kuongeza na kusimamia huduma za kuuza na bei zake. Angalia mwongozo wa <b>Huduma za Tawi</b>.</p>
+<figure class="shot"><img src="img/set-huduma.jpg" alt="Huduma za tawi" loading="eager"><figcaption><b>Huduma za tawi</b><ol class="co"><li><i>1</i>Makundi</li><li><i>2</i>Ongeza huduma</li><li><i>3</i>Hariri bei</li></ol></figcaption></figure>
+
+<h2>4. Kamisheni (Commission)</h2>
+<p>Kila mauzo yanagawanywa kwenye mafungu 11 kwa asilimia: <b>Mhudumu, Mmiliki, TRA, Matengenezo, Dharura, Mkopo, Kodi, Luku, Maji, Manunuzi, Mengineyo</b>.</p>
+<figure class="shot"><img src="img/setting-kamisheni.jpg" alt="Kamisheni ya kila huduma" loading="eager"><figcaption><b>Kamisheni ya kila huduma</b><ol class="co"><li><i>1</i>Ambazo bado</li><li><i>2</i>Weka mgawanyo</li><li><i>3</i>Badilisha</li></ol></figcaption></figure>
+<figure class="shot"><img src="img/set-kamisheni-weka.jpg" alt="Weka kamisheni ya huduma" loading="eager"><figcaption><b>Weka kamisheni ya huduma</b><ol class="co"><li><i>1</i>Asilimia ya kila fungu</li><li><i>2</i>Manunuzi (pendekezo la mfumo)</li><li><i>3</i>Jumla (lengo 100%)</li><li><i>4</i>Hifadhi kamisheni</li></ol></figcaption></figure>
+<ol>
+  <li>Fungua kichupo <span class="btn">Kamisheni</span>. Tafuta huduma.</li>
+  <li>Huduma isiyo na commission inaandikwa <i>Haijawekwa</i> - bonyeza <span class="btn">Weka</span>. Iliyowekwa: <span class="btn">Hariri</span> au <span class="btn">Futa</span>.</li>
+  <li>Andika asilimia ya kila fungu. Chini ya kila moja unaona kiasi kwa Tshs kwa bei ya kuuza.</li>
+  <li>Fungu la <b>Manunuzi</b>: kama bei ya kununua inajulikana, mfumo unapendekeza asilimia - bonyeza <b>Tumia X%</b>.</li>
+  <li>Angalia <b>Jumla</b> (lengo ni 100%), kisha <span class="btn">Hifadhi Kamisheni</span>.</li>
+</ol>
+<div class="warn">Ukiona <i>Inauzwa chini ya au sawa na gharama ya kununua - hakuna faida</i>, panga upya bei ya kuuza.</div>
+<p>Kitufe <i>X hazina commission - weka sasa</i> kinaonyesha huduma zinazokosa commission tu.</p>
+<div class="tip"><b>Print (kwenye app):</b> kulia mwa kichwa <b>COMMISSION</b> kuna <span class="btn">Print</span>. Inachapisha commission zote ulizoweka: kila huduma na bei yake ya kuuza, na kila asilimia pamoja na kiasi chake kwa Tshs.</div>
+
+<h2>5. Zaidi: Matumizi ya Mengineyo</h2>
+<p>CEO tu. Fungu la Mengineyo linagawanywa kwenye vitu unavyoweka (mf. Internet ofisini).</p>
+<figure class="shot"><img src="img/setting-zaidi.jpg" alt="Menyu ya Zaidi" loading="eager"><figcaption><b>Menyu ya Zaidi</b><ol class="co"><li><i>1</i>Matumizi</li><li><i>2</i>TRA na kanuni</li><li><i>3</i>VIP / Garden</li><li><i>4</i>Store za mizigo</li><li><i>5</i>QR za meza</li><li><i>6</i>TV</li></ol></figcaption></figure>
+<figure class="shot"><img src="img/set-mengineyo.jpg" alt="Matumizi ya Mengineyo" loading="eager"><figcaption><b>Matumizi ya Mengineyo</b><ol class="co"><li><i>1</i>Ongeza haraka</li><li><i>2</i>Ongeza zote</li><li><i>3</i>Sehemu ya kila kitu (%)</li></ol></figcaption></figure>
+<ol>
+  <li><span class="btn">Ongeza kitu</span>: jina na sehemu yake ya Mengineyo. Au tumia <i>Ongeza haraka</i>.</li>
+  <li>Hifadhi. Unaanza kutumika kwa mauzo yajayo.</li>
+  <li>Kila kitu kinaonekana kwenye <b>Ripoti &gt; Ripoti ya Mengineyo</b>.</li>
+</ol>
+
+<h2>6. Zaidi: Tawi - TRA na kanuni</h2>
+<p>CEO tu.</p>
+<figure class="shot"><img src="img/set-tra.jpg" alt="Tawi: TRA na kanuni" loading="eager"><figcaption><b>Tawi: TRA na kanuni</b><ol class="co"><li><i>1</i>TRA: TIN, VRN, EFD</li><li><i>2</i>Punguzo la cashier</li><li><i>3</i>Taarifa za wizi</li><li><i>4</i>Hifadhi</li></ol></figcaption></figure>
+<ul>
+  <li><b>TRA</b>: TIN, VRN na namba ya EFD/VFD - zinaonekana kwenye kila risiti.</li>
+  <li><b>Punguzo</b>: <i>Cashier anaweza kupunguza hadi (%)</i>. Zaidi ya hapo ni Manager au CEO.</li>
+  <li><b>Taarifa za wizi</b>: cash-up pungufu kwa kiasi gani, vitu vingapi vimeondolewa kwenye zamu moja, zamu wazi zaidi ya saa ngapi. Ikivuka, CEO anapata taarifa.</li>
+</ul>
+
+<h2>7. Zaidi: Maeneo &amp; Bei</h2>
+<ol>
+  <li>Andika jina la eneo jipya (mf. VIP), bonyeza <span class="btn">Ongeza eneo</span>.</li>
+  <li><b>Kawaida</b> ni bei ya kawaida ya kila huduma - ipo tayari.</li>
+  <li>Kwenye jedwali la <b>Bei kwa kila eneo</b>, weka bei ya kila huduma kwa kila eneo, au <span class="btn">Weka kwa zote</span>.</li>
+  <li>Mhudumu akifungua bili ataulizwa mteja yuko wapi; meza ya QR inachukua eneo lake.</li>
+</ol>
+<figure class="shot"><img src="img/set-maeneo.jpg" alt="Maeneo &amp; Bei" loading="eager"><figcaption><b>Maeneo &amp; Bei</b><ol class="co"><li><i>1</i>Ongeza eneo (VIP)</li></ol></figcaption></figure>
+
+<h2>8. Zaidi: Store za Mizigo</h2>
+<p>Sajili kila sehemu mizigo inapohifadhiwa (mf. Stoo ya Bar, Freezer). <b>Main Store</b> ipo tayari na haifutwi. <span class="btn">Ongeza store</span>: jina, <b>kundi</b>, mahali ilipo, maelezo. Kugawa stock: Store &gt; Simamia Store &gt; Gawa kwa store.</p>
+<figure class="shot"><img src="img/set-store.jpg" alt="Store mpya: jina na kundi" loading="eager"><figcaption><b>Store mpya: jina na kundi</b><ol class="co"><li><i>1</i>Jina (Counter 2)</li><li><i>2</i>Kundi: Counter, Shisha, Pool...</li><li><i>3</i>Hifadhi</li><li><i>4</i>Store na kundi lake</li></ol></figcaption></figure>
+<div class="tip"><b>Kundi</b> ni aina ya sehemu: <b>Counter</b>, <b>Shisha</b>, <b>Pool table</b>, <b>Jikoni</b>, <b>Juisi</b> au <b>Biss</b>. Mfano: Counter 1 na Counter 2 (kundi Counter), Shisha 1 na Shisha 2 (kundi Shisha). Kundi likiwa na sehemu <b>mbili au zaidi</b>, mhudumu akiongeza kitu cha kundi hilo anaulizwa kwanza <b>ipi</b> (Kutoka counter gani? / Shisha ipi? / Pool table ipi?), kisha oda inaenda kwa aliyekabidhiwa sehemu hiyo tu. Kumkabidhi mtu sehemu yake: Watumiaji &gt; <span class="btn">Kabidhi store</span>. Kundi lenye sehemu moja tu haliulizi.</div>
+
+<h2>9. Zaidi: Meza &amp; QR</h2>
+<ol>
+  <li>Andika <b>Idadi ya meza</b>, bonyeza <span class="btn">Hifadhi</span>.</li>
+  <li>Kila meza inaweza kupewa jina na <b>Eneo</b>.</li>
+  <li><span class="btn">Chapisha</span> QR uweke kila meza. Mteja akiscan anaona menyu na bei, anaweza kumwita mhudumu, kuomba bill, kuagiza na kusema <b>Nimelipa</b>.</li>
+  <li><b>Taarifa kwa wateja</b>: WiFi, saa, simu, matukio na Lipa namba - <span class="btn">Hifadhi taarifa</span>.</li>
+  <li><span class="btn">Kadi mpya</span> (bonyeza tena kuthibitisha) inatengeneza kadi mpya ya QR ya meza hiyo - chapisha na uweke mezani.</li>
+  <li><span class="btn">Fungua dirisha la mteja</span> kuona kile mteja anachoona.</li>
+</ol>
+<figure class="shot"><img src="img/set-meza.jpg" alt="Meza &amp; QR" loading="eager"><figcaption><b>Meza &amp; QR</b><ol class="co"><li><i>1</i>Idadi ya meza</li><li><i>2</i>Taarifa kwa wateja</li></ol></figcaption></figure>
+
+<h2>10. Zaidi: Burudani TV</h2>
+<p>Link ya TV ya bar, ujumbe unaopita chini, na ofa zinazoendelea. Maelezo yako kwenye mwongozo wa <b>Ofa na Burudani</b>.</p>
+<figure class="shot"><img src="img/set-tv.jpg" alt="Burudani TV" loading="eager"><figcaption><b>Burudani TV</b><ol class="co"><li><i>1</i>Link ya TV</li><li><i>2</i>Link mpya</li><li><i>3</i>Ujumbe wa TV</li></ol></figcaption></figure>
+
+<h2>11. Maswali ya kawaida</h2>
+<table>
+  <tr><th>Tatizo</th><th>Fanya hivi</th></tr>
+  <tr><td>Sioni Setting</td><td>Ni kwa CEO, meneja na ofisi kuu. Muulize CEO.</td></tr>
+  <tr><td>Sioni Tawi: TRA na kanuni</td><td>Ni CEO (na Director) tu.</td></tr>
+  <tr><td>Mtumiaji hawezi kuingia</td><td>Angalia kama amezuiwa (Hana ufikiaji) na kama ana role.</td></tr>
+  <tr><td>Commission jumla si 100%</td><td>Ongeza au punguza asilimia mpaka jumla ifike 100%.</td></tr>
+  <tr><td>QR ya meza haifanyi kazi</td><td>Huenda imebadilishwa kwa Kadi mpya. Chapisha QR ya sasa.</td></tr>
+</table>
+
+<p class="foot">BaronixTZ · Mwongozo wa Setting ya POS · toleo la Desemba 2026 · www.baronixtz.com</p>
+</section><section class="man" id="m-wahudumu">
+<div class="cover">
+  <h1>Wahudumu</h1>
+  <p><b>Mwongozo wa CEO na meneja (Watumishi)</b> - BaronixTZ (app na website)</p>
+  <p>Kusajili wahudumu, code na PIN, simu za kuuza, eneo lao, QR yao, picha, zamu, makabidhiano, upungufu na kulipa kamisheni.</p>
+</div>
+<div class="toc">
+  <ol>
+    <li>Kufungua Watumishi</li>
+    <li>Kusajili mhudumu mpya</li>
+    <li>Code na PIN - akisahau</li>
+    <li>Simu na kompyuta za kuuza</li>
+    <li>Eneo la mhudumu</li>
+    <li>QR ya mhudumu (app yake)</li>
+    <li>Picha na wasifu wake</li>
+    <li>Zamu ya mhudumu</li>
+    <li>Makabidhiano na upungufu</li>
+    <li>Kulipa kamisheni</li>
+    <li>Kumwondoa mhudumu</li>
+    <li>Maswali ya kawaida</li>
+  </ol>
+</div>
+
+<h2>1. Kufungua Watumishi</h2>
+<p>Website: menyu <span class="btn">Watumishi</span>. App: kigae <span class="btn">Wafanyakazi</span>.</p>
+<figure class="shot"><img src="img/wahudumu-orodha.jpg" alt="Orodha ya wahudumu" loading="eager"><figcaption><b>Orodha ya wahudumu</b><ol class="co"><li><i>1</i>Sajili mhudumu mpya</li><li><i>2</i>Orodha ya wahudumu</li><li><i>3</i>Tafuta kwa jina au simu</li><li><i>4</i>Code yake (imefichwa)</li><li><i>5</i>Hajaweka PIN bado</li></ol></figcaption></figure>
+<figure class="shot"><img src="img/whd-vitendo.jpg" alt="Vitendo vya kila mhudumu" loading="eager"><figcaption><b>Vitendo vya kila mhudumu</b><ol class="co"><li><i>1</i>Tazama</li><li><i>2</i>Hariri</li><li><i>3</i>QR</li><li><i>4</i>Code mpya</li><li><i>5</i>Futa</li></ol></figcaption></figure>
+<p>Orodha inaonyesha jina, simu, kundi/jukumu, code, hali (Hai), eneo lake na vitendo. Tafuta kwa jina au simu.</p>
+<div class="tip">Mhudumu si mtumiaji wa mfumo - anaingia kwa <b>code + PIN</b> tu na kuona bill zake. Cashier, meneja na wengine wenye login wako kwenye Setting &gt; Watumiaji.</div>
+
+<h2>2. Kusajili mhudumu mpya</h2>
+<ol>
+  <li>Bonyeza <span class="btn">Sajili mhudumu</span> (app: <span class="btn">Ongeza</span>).</li>
+  <li>Jaza jina la kwanza, la kati (si lazima) na la mwisho, jinsia, tarehe ya kuzaliwa, namba ya simu.</li>
+  <li>Kundi: Mhudumu wa meza, Bartender, Cashier, Mpishi, Msafi, Mlinzi...</li>
+  <li><b>Code</b>: tarakimu 4, isiyotumiwa na mhudumu mwingine yeyote (mf. 2458).</li>
+  <li><b>PIN</b>: tarakimu 4. Si namba moja inayojirudia (1111) wala mfululizo (1234).</li>
+  <li>Hifadhi.</li>
+</ol>
+<figure class="shot"><img src="img/wahudumu-sajili.jpg" alt="Fomu ya kusajili mhudumu" loading="eager"><figcaption><b>Fomu ya kusajili mhudumu</b><ol class="co"><li><i>1</i>Jina la kwanza</li><li><i>2</i>Jina la mwisho</li><li><i>3</i>Namba ya simu</li><li><i>4</i>Kundi (mhudumu, counter...)</li></ol></figcaption></figure>
+<div class="warn">Mhudumu asiye na PIN anaandikwa <b>Hana PIN</b> na hawezi kuingia kwa code mpaka awekewe PIN (Hariri).</div>
+
+<h2>3. Code na PIN - akisahau</h2>
+<ul>
+  <li><b>Hariri</b> mhudumu: unaweza kuweka code mpya au PIN mpya. Acha wazi kubaki na ya sasa. PIN mpya pia inafungua code iliyofungwa kwa makosa ya PIN.</li>
+  <li><b>Amesahau</b>: bonyeza <span class="btn">Code na PIN mpya</span> (app: <i>Amesahau? Tuma code na PIN mpya</i>), kisha <span class="btn">Tengeneza mpya</span>. Code na PIN za zamani zinafutwa; unaona mpya za mara moja. Akiingia nazo ataweka zake za kudumu.</li>
+  <li>Mhudumu akibonyeza <b>Badilisha PIN</b> au <b>Nimesahau code yangu</b> kwenye skrini yake, wewe (meneja) unaidhinisha kwa login yako.</li>
+</ul>
+<figure class="shot"><img src="img/whd-hariri.jpg" alt="Hariri: code mpya na PIN mpya" loading="eager"><figcaption><b>Hariri: code mpya na PIN mpya</b><ol class="co"><li><i>1</i>Code mpya</li><li><i>2</i>PIN mpya</li></ol></figcaption></figure>
+<figure class="shot"><img src="img/whd-code.jpg" alt="Code na PIN mpya (amesahau)" loading="eager"><figcaption><b>Code na PIN mpya (amesahau)</b><ol class="co"><li><i>1</i>Tengeneza code na PIN mpya</li></ol></figcaption></figure>
+
+<h2>4. Simu na kompyuta za kuuza</h2>
+<ul>
+  <li>Mhudumu anaweza kuingia kwa code + PIN kwenye simu yake au kifaa cha bar.</li>
+  <li>Kifaa cha bar kinasajiliwa mara meneja au cashier wa bar anapoingia kwenye kifaa hicho mara moja. Ukiona <i>Kifaa hiki bado hakijasajiliwa kwa wauzaji</i>, ingia kwa login yako kwanza.</li>
+  <li>Kutoka kwenye skrini ya Mauzo ya Wahudumu kwenye kifaa cha bar kunahitaji login ya meneja.</li>
+</ul>
+
+<h2>5. Eneo la mhudumu</h2>
+<p>Kwenye orodha, safu <b>Eneo lake</b>: chagua eneo (mf. VIP) au <i>Anaulizwa kila bili</i>. Akiingia kwa code yake, bili zake zinafunguka kwenye eneo hilo na bei zake bila kuulizwa.</p>
+
+<h2>6. QR ya mhudumu (app yake)</h2>
+<ol>
+  <li>Bonyeza <span class="btn">QR</span> kwenye mhudumu.</li>
+  <li>Mhudumu ascan QR hii kwa simu yake. Inafungua kamisheni na bili zake, na anaweza kuiweka kwenye simu kama app yenye jina lake.</li>
+  <li>QR ni yake peke yake. Ikivuja: <span class="btn">Badilisha QR</span> - ya zamani inaacha kufanya kazi.</li>
+</ol>
+<figure class="shot"><img src="img/whd-qr.jpg" alt="QR ya mhudumu" loading="eager"><figcaption><b>QR ya mhudumu</b><ol class="co"><li><i>1</i>Chapisha</li><li><i>2</i>Nakili kiungo</li><li><i>3</i>Badilisha QR</li></ol></figcaption></figure>
+
+<h2>7. Picha na wasifu wake</h2>
+<p>Mhudumu anaweka mwenyewe picha zake (hadi 5), nickname na link za mitandao kwenye mipangilio ya skrini yake ya mauzo. Wateja wanaziona wakiscan QR ya meza au bill.</p>
+<figure class="shot phone"><img src="img/wh-picha.jpg" alt="Skrini ya mhudumu: picha zake" loading="eager"><figcaption><b>Skrini ya mhudumu: picha zake</b><ol class="co"><li><i>1</i>Picha zako (hadi 5)</li><li><i>2</i>Badilisha PIN</li></ol></figcaption></figure>
+
+<h2>8. Zamu ya mhudumu</h2>
+<ul>
+  <li>Mhudumu anabonyeza <b>Naanza zamu</b> kabla ya kufungua bill na <b>Namaliza zamu</b> akimaliza.</li>
+  <li>Walio zamuni wanaonekana kwa wateja kwenye QR ya meza.</li>
+  <li>Mauzo yanahitaji shift ya cashier iliyo wazi kwenye tawi.</li>
+</ul>
+<figure class="shot phone"><img src="img/wh-maliza.jpg" alt="Skrini ya mhudumu: zamu" loading="eager"><figcaption><b>Skrini ya mhudumu: zamu</b><ol class="co"><li><i>1</i>Namaliza zamu</li><li><i>2</i>Ondoka (mwenzako aingie)</li></ol></figcaption></figure>
+
+<h2>9. Makabidhiano na upungufu</h2>
+<ol>
+  <li>POS &gt; <span class="btn">Mauzo</span> &gt; Mauzo Mapya: gusa jina la mhudumu.</li>
+  <li><b>Muhtasari wa makabidhiano</b> - cash na pesa za simu anazotakiwa kukabidhi; pokea pesa.</li>
+  <li>Amekabidhi pungufu? <b>Upungufu</b>: andika alichokabidhi na maelezo, kisha <span class="btn">Rekodi upungufu</span>. Unakatwa kwenye kamisheni yake.</li>
+</ol>
+<figure class="shot"><img src="img/whd-makab.jpg" alt="Mauzo: gusa jina la mhudumu" loading="eager"><figcaption><b>Mauzo: gusa jina la mhudumu</b><ol class="co"><li><i>1</i>Muhtasari wa makabidhiano</li><li><i>2</i>Upungufu</li><li><i>3</i>Chapisha bili zote</li></ol></figcaption></figure>
+
+<h2>10. Kulipa kamisheni</h2>
+<ol>
+  <li>Ripoti &gt; <span class="btn">Ripoti ya Watumishi</span>. Chagua kipindi.</li>
+  <li>Kwa kila mhudumu: kamisheni, upungufu, imelipwa, <b>Anastahili</b> / iliyobaki.</li>
+  <li>Bonyeza <span class="btn">LIPA</span>. Andika kiasi, njia ya malipo na maelezo (hiari), kisha <span class="btn">Thibitisha Malipo</span>.</li>
+</ol>
+<figure class="shot"><img src="img/rip-watumishi.jpg" alt="Ripoti ya Watumishi: Lipa" loading="eager"><figcaption><b>Ripoti ya Watumishi: Lipa</b><ol class="co"><li><i>1</i>Upungufu</li><li><i>2</i>Anastahili</li><li><i>3</i>Lipa</li></ol></figcaption></figure>
+<div class="tip">Huwezi kulipa zaidi ya anachostahili.</div>
+
+<h2>11. Kumwondoa mhudumu</h2>
+<ul>
+  <li><span class="btn">Futa</span>: mhudumu anaondolewa kwenye orodha na hawezi kuuza tena. Mauzo, kamisheni na historia yake vinabaki.</li>
+  <li>Haiwezekani kama ana bill ambazo hazijalipwa au order ambazo hazijapokelewa - zifunge kwanza.</li>
+  <li>Kama ana role ya kuingia kwenye mfumo, CEO amvue role kwanza.</li>
+</ul>
+<figure class="shot"><img src="img/whd-vitendo.jpg" alt="Futa mhudumu" loading="eager"><figcaption><b>Futa mhudumu</b><ol class="co"><li><i>1</i>Tazama</li><li><i>2</i>Hariri</li><li><i>3</i>QR</li><li><i>4</i>Code mpya</li><li><i>5</i>Futa</li></ol></figcaption></figure>
+
+<h2>12. Maswali ya kawaida</h2>
+<table>
+  <tr><th>Tatizo</th><th>Fanya hivi</th></tr>
+  <tr><td>Code inakataliwa</td><td>Code imeshatumiwa na mhudumu mwingine (hata aliyeondolewa). Chagua nyingine ya tarakimu 4.</td></tr>
+  <tr><td>Mhudumu hawezi kuingia</td><td>Hana PIN, au code imefungwa kwa makosa ya PIN - mpe PIN mpya kwa Hariri.</td></tr>
+  <tr><td>Kifaa hakijasajiliwa</td><td>Meneja au cashier aingie kwenye kifaa hicho mara moja.</td></tr>
+  <tr><td>Siwezi kumfuta</td><td>Ana bill au order wazi, au ana role ya mfumo.</td></tr>
+  <tr><td>Kamisheni hailingani</td><td>Angalia bili zilizohamishwa, code za agents, upungufu na malipo kwenye Ripoti ya Watumishi.</td></tr>
+</table>
+
+<p class="foot">BaronixTZ · Mwongozo wa Usimamizi wa Wahudumu · toleo la Desemba 2026 · www.baronixtz.com</p>
+</section><section class="man" id="m-ripoti">
+<div class="cover">
+  <h1>Ripoti</h1>
+  <p><b>Mwongozo wa CEO, meneja, mhasibu na cashier</b> - BaronixTZ (app na website)</p>
+  <p>Kila ripoti inaonyesha nini, kuchagua kipindi, kufunga zamu (cash-up), matumizi yanayosubiri CEO, na kuchapisha au kuhifadhi PDF.</p>
+</div>
+<div class="toc">
+  <ol>
+    <li>Kufungua Ripoti</li>
+    <li>Kuchagua kipindi</li>
+    <li>Mapato &amp; Matumizi</li>
+    <li>Manunuzi</li>
+    <li>Ripoti ya Watumishi</li>
+    <li>Ripoti ya Store</li>
+    <li>Kufunga Zamu (cash-up)</li>
+    <li>Ripoti nyingine (chini ya Zaidi)</li>
+    <li>Kuchapisha au kuhifadhi PDF</li>
+    <li>Maswali ya kawaida</li>
+  </ol>
+</div>
+
+<h2>1. Kufungua Ripoti</h2>
+<p>Website: menyu <span class="btn">Ripoti</span>. App: kigae <span class="btn">Ripoti</span>. Meneja na cashier wanaiona kwa jina <b>Matumizi &amp; Kufunga Zamu</b> (app: <b>Matumizi</b>).</p>
+<figure class="shot"><img src="img/ripoti-vichupo.jpg" alt="Vichupo na vipindi vya Ripoti" loading="eager"><figcaption><b>Vichupo na vipindi vya Ripoti</b><ol class="co"><li><i>1</i>Mapato &amp; matumizi</li><li><i>2</i>Manunuzi</li><li><i>3</i>Wahudumu</li><li><i>4</i>Store</li><li><i>5</i>Zaidi: kufunga zamu...</li><li><i>6</i>Chagua kipindi</li></ol></figcaption></figure>
+<ul>
+  <li>Ripoti nne ziko wazi: <b>Mapato &amp; Matumizi</b>, <b>Manunuzi</b>, <b>Ripoti ya Watumishi</b>, <b>Ripoti ya Store</b>.</li>
+  <li>Nyingine ziko chini ya <span class="btn">Zaidi</span> (website) au <b>Ripoti nyingine</b> (app).</li>
+  <li>Kila mtu anaona ripoti za jukumu lake tu.</li>
+</ul>
+
+<h2>2. Kuchagua kipindi</h2>
+<p>Ripoti nyingi zina vitufe vya kipindi: <b>Leo, Jana, Wiki Hii, Wiki Iliyopita, Mwezi Huu, Mwezi Uliopita, Mwaka Huu, Mwaka Uliopita</b> - au chagua tarehe (Kuanzia - Hadi). Namba zote kwenye ukurasa zinafuata kipindi hicho.</p>
+<figure class="shot"><img src="img/rip-kipindi.jpg" alt="Kuchagua kipindi" loading="eager"><figcaption><b>Kuchagua kipindi</b><ol class="co"><li><i>1</i>Leo</li><li><i>2</i>Wiki hii</li><li><i>3</i>Mwezi huu</li><li><i>4</i>Mwaka huu</li></ol></figcaption></figure>
+
+<h2>3. Mapato &amp; Matumizi</h2>
+<ul>
+  <li>Kila fungu (Mmiliki, TRA, Kodi, Umeme, Maji...): mapato yaliyoingia, matumizi, na <b>Salio</b>.</li>
+  <li><b>Angalia mchanganuo</b> kuona miamala ya fungu.</li>
+  <li><span class="btn">Tumia</span>: kutoa pesa kwenye fungu - kiasi, njia ya malipo na <i>Pesa hii imetumika kwa nini?</i></li>
+</ul>
+<figure class="shot"><img src="img/rip-mapato.jpg" alt="Mapato &amp; Matumizi" loading="eager"><figcaption><b>Mapato &amp; Matumizi</b><ol class="co"><li><i>1</i>Salio la fungu</li><li><i>2</i>Tumia pesa ya fungu</li></ol></figcaption></figure>
+<figure class="shot"><img src="img/rip-tumia.jpg" alt="Tumia: kutoa pesa ya fungu" loading="eager"><figcaption><b>Tumia: kutoa pesa ya fungu</b><ol class="co"><li><i>1</i>Kiasi</li><li><i>2</i>Njia ya malipo</li><li><i>3</i>Imetumika kwa nini</li></ol></figcaption></figure>
+<div class="warn">Chini ya CEO (cashier, mhasibu, meneja), <b>Tumia</b> inakuwa ombi: pesa haitoki mpaka CEO aidhinishe. Kitufe kando ya Tumia kinaonyesha <b>Inasubiri CEO</b>. CEO anabonyeza <span class="btn">Idhinisha</span> (gusa tena - pesa itatoka) au <span class="btn">Kataa</span>. Simu ya CEO inalia ombi likiingia.</div>
+
+<h2>4. Manunuzi</h2>
+<ul>
+  <li>Fungu la manunuzi ya stock kutoka kila mauzo: kilichotengwa, kilicholipwa, kilichobaki - kwa kila wiki na kila bidhaa.</li>
+  <li><span class="btn">LIPA</span> / <b>Lipa Manunuzi</b>: chagua chanzo cha pesa, kiasi (kuna <i>Kiasi cha Haraka</i>), njia ya malipo na maelezo, kisha <span class="btn">Fanya Malipo</span>.</li>
+  <li>Mapishi: pesa ya manunuzi imegawanywa kwa kila kipimo.</li>
+</ul>
+<figure class="shot"><img src="img/rip-manunuzi.jpg" alt="Lipa Manunuzi" loading="eager"><figcaption><b>Lipa Manunuzi</b><ol class="co"><li><i>1</i>Kiasi</li><li><i>2</i>Fanya malipo</li></ol></figcaption></figure>
+<div class="tip">Kama Tumia, Lipa Manunuzi chini ya CEO inasubiri idhini ya CEO.</div>
+
+<h2>5. Ripoti ya Watumishi</h2>
+<ul>
+  <li>Kamisheni ya kila mhudumu kwa kipindi: commission, upungufu, imelipwa, <b>Anastahili</b>.</li>
+  <li><span class="btn">LIPA</span>: weka kiasi, njia ya malipo, maelezo (hiari), <span class="btn">Thibitisha Malipo</span>.</li>
+  <li><b>Agents:</b> bonyeza kitufe <span class="btn">Agents</span> juu ya orodha. Unaona agents tu (bodaboda, dalali) na wanachodai. Kila agent ana <span class="btn">Bill zake</span>, <span class="btn">QR yake</span>, <span class="btn">Link yake (WhatsApp)</span> na <span class="btn">Lipa</span>.</li>
+  <li>Agent akija kuchukua fedha: chagua kipindi, linganisha kiasi na ukurasa wake kwenye simu yake, kisha <span class="btn">Lipa</span>. Kila branch inalipa sehemu yake tu.</li>
+</ul>
+<figure class="shot"><img src="img/rip-watumishi.jpg" alt="Ripoti ya Watumishi" loading="eager"><figcaption><b>Ripoti ya Watumishi</b><ol class="co"><li><i>1</i>Upungufu</li><li><i>2</i>Anastahili</li><li><i>3</i>Lipa</li></ol></figcaption></figure>
+<figure class="shot"><img src="img/rip-agents.jpg" alt="Agents: wanachodai na vitufe vyao" loading="eager"><figcaption><b>Agents: wanachodai na vitufe vyao</b><ol class="co"><li><i>1</i>Kichupo cha Agents</li><li><i>2</i>Bill zake</li><li><i>3</i>QR yake</li><li><i>4</i>Link kwa WhatsApp</li><li><i>5</i>Lipa</li></ol></figcaption></figure>
+
+<h2>6. Ripoti ya Store</h2>
+<p>Kwa kila bidhaa: vipande vilivyonunuliwa, gharama ya manunuzi, vipande vilivyouzwa, thamani ya mauzo, gharama ya vilivyouzwa, <b>faida ghafi</b>, marekebisho/upotevu, na kilichopo sasa na thamani yake.</p>
+<figure class="shot"><img src="img/rip-store.jpg" alt="Ripoti ya Store" loading="eager"><figcaption><b>Ripoti ya Store</b><ol class="co"><li><i>1</i>Kilichouzwa</li><li><i>2</i>Faida ghafi</li><li><i>3</i>Kilichopo sasa</li></ol></figcaption></figure>
+
+<h2>7. Kufunga Zamu (cash-up)</h2>
+<ol>
+  <li>Funga shift kwanza (Mauzo &gt; <span class="btn">Funga shift</span>), kisha fungua <b>Kufunga Zamu</b> &gt; <b>Zamu yangu</b>.</li>
+  <li>Kwa kila njia ya malipo unaona <b>Inatakiwa</b> = malipo uliyopokea ndani ya shift, ukiondoa matumizi uliyorekodi.</li>
+  <li>Hesabu pesa na salio la kila njia, andika <b>Kiasi ulichonacho</b>. Mfumo unaonyesha <b>Tofauti</b>.</li>
+  <li>Andika maelezo (hiari, mf. sababu ya upungufu), bonyeza <span class="btn">Wasilisha cash-up</span>, kisha <span class="btn">Ndiyo, wasilisha</span>.</li>
+</ol>
+<figure class="shot"><img src="img/rip-zamu.jpg" alt="Kufunga Zamu" loading="eager"><figcaption><b>Kufunga Zamu</b><ol class="co"><li><i>1</i>Zamu yangu (cash-up)</li><li><i>2</i>Funga shift kwanza</li><li><i>3</i>Zilizoondolewa</li></ol></figcaption></figure>
+<div class="warn">Cash-up haiwezi kubadilishwa baada ya kuwasilisha. Baada yake unaweza kufungua shift mpya.</div>
+<p>Pia ndani: <b>Cash-up zilizofanyika</b> (kila cashier: kilichotakiwa, alichohesabu, tofauti), shift zote, na <b>Zilizoondolewa kwenye bill</b> (nani, lini, kwa nini).</p>
+
+<h2>8. Ripoti nyingine (chini ya Zaidi)</h2>
+<table>
+  <tr><th>Ripoti</th><th>Inaonyesha</th></tr>
+  <tr><td><b>Ripoti ya Huduma</b></td><td>Huduma zilizokamilika, mapato kwa kila huduma, na mgawanyo wa mapato kwenye mafungu.</td></tr>
+  <tr><td><b>Ripoti ya Mengineyo</b></td><td>Kila kitu cha mgawanyo wa Mengineyo: kilichokusanywa, kilicholipwa, kilichobaki; Lipa.</td></tr>
+  <tr><td><b>Upotevu wa Stock</b></td><td>Hesabu za stock zilizofanyika, tofauti na upotevu kwa kila bidhaa.</td></tr>
+  <tr><td><b>Faida &amp; Mauzo</b></td><td>Faida ya kila bidhaa, zinazouzika zaidi, zisizouzika (stock iliyolala), saa za kilele na siku yenye mauzo mengi.</td></tr>
+  <tr><td><b>Salio la Mafungu</b></td><td>Salio la kila fungu tangu mwanzo: iliyokusanywa, iliyotumika, salio.</td></tr>
+  <tr><td><b>Ofa na Punguzo</b></td><td>Kilichotolewa bure au kupunguzwa (ofa, happy hour, punguzo, refund), kando na mauzo halisi.</td></tr>
+  <tr><td><b>Ofa za Wateja</b></td><td>Bili kubwa za wateja wa kudumu, ofa walizopata na walizotumia.</td></tr>
+  <tr><td><b>Mauzo kwa Eneo</b></td><td>Kawaida, VIP, Garden... kila eneo limeuza kiasi gani.</td></tr>
+  <tr><td><b>Makabidhiano ya Store</b></td><td>Hesabu za store zilizotumwa na counter/jikoni; meneja anazithibitisha na stock inarekebishwa.</td></tr>
+  <tr><td><b>Maoni ya Wateja</b></td><td>Pongezi, ushauri na malalamiko kutoka QR ya meza; <span class="btn">Nimesoma</span>, <span class="btn">Futa</span>.</td></tr>
+</table>
+<figure class="shot"><img src="img/ripoti-zaidi.jpg" alt="Zaidi: ripoti nyingine" loading="eager"><figcaption><b>Zaidi: ripoti nyingine</b><ol class="co"><li><i>1</i>Ripoti nyingine</li></ol></figcaption></figure>
+
+<h2>9. Kuchapisha au kuhifadhi PDF</h2>
+<ul>
+  <li>Ripoti hazina kitufe cha kupakua. Kwenye kompyuta, fungua ripoti na kipindi unachotaka, kisha tumia Print ya browser (<b>Ctrl + P</b>) - chagua printer au <b>Save as PDF</b>.</li>
+  <li>Bili za mhudumu: Mauzo &gt; jina la mhudumu &gt; <span class="btn">Chapisha zote</span>.</li>
+  <li>Order za wasambazaji: <span class="btn">Weka na Print</span> / <span class="btn">Print</span>.</li>
+</ul>
+
+<h2>10. Maswali ya kawaida</h2>
+<table>
+  <tr><th>Tatizo</th><th>Fanya hivi</th></tr>
+  <tr><td>Sioni ripoti fulani</td><td>Jukumu lako halijaruhusiwa. Angalia chini ya Zaidi / Ripoti nyingine, au muulize CEO.</td></tr>
+  <tr><td>Tumia haitoi pesa</td><td>Ombi linasubiri idhini ya CEO (Inasubiri CEO).</td></tr>
+  <tr><td>Siwezi kufanya cash-up</td><td>Funga shift kwanza.</td></tr>
+  <tr><td>Namba hazilingani na jana</td><td>Hakikisha kipindi sahihi kimechaguliwa juu.</td></tr>
+  <tr><td>Faida haijulikani</td><td>Bidhaa haina bei ya kununua - iweke kwenye Huduma.</td></tr>
+</table>
+
+<p class="foot">BaronixTZ · Mwongozo wa Ripoti · toleo la Desemba 2026 · www.baronixtz.com</p>
+</section><section class="man" id="m-ofa-burudani">
+<div class="cover">
+  <h1>Ofa na Burudani</h1>
+  <p><b>Mwongozo wa CEO na meneja</b> - BaronixTZ (app na website)</p>
+  <p>Ofa na Happy hour, ofa za wateja wa kudumu, Burudani TV na Chemsha Bongo.</p>
+</div>
+<div class="toc">
+  <ol>
+    <li>Kufungua Ofa na Burudani</li>
+    <li>Ofa na Happy hour</li>
+    <li>Ofa ya wateja wa kudumu</li>
+    <li>Burudani TV</li>
+    <li>Chemsha Bongo</li>
+    <li>Maswali ya kawaida</li>
+  </ol>
+</div>
+
+<h2>1. Kufungua Ofa na Burudani</h2>
+<p>Website: menyu <span class="btn">Ofa na Burudani</span>. App: kigae <span class="btn">Ofa na Burudani</span>. Kuna vichupo viwili: <b>Ofa na Happy hour</b> na <b>Burudani TV</b>.</p>
+<figure class="shot"><img src="img/ofa-vichupo.jpg" alt="Ofa na Burudani" loading="eager"><figcaption><b>Ofa na Burudani</b><ol class="co"><li><i>1</i>Ofa</li><li><i>2</i>TV</li><li><i>3</i>Ofa ya wateja wa kudumu</li><li><i>4</i>Ongeza ofa / happy hour</li></ol></figcaption></figure>
+
+<h2>2. Ofa na Happy hour</h2>
+<ol>
+  <li>Bonyeza <span class="btn">Ongeza ofa</span>. Andika <b>Jina la ofa</b>.</li>
+  <li>Chagua aina:
+    <ul>
+      <li><b>Punguzo la asilimia</b> - mf. 20%.</li>
+      <li><b>Bei maalum</b> - bei ya ofa (Tshs).</li>
+      <li><b>Nunua ... upate ... bure</b> - mf. nunua 2 upate 1.</li>
+    </ul>
+  </li>
+  <li>Chagua <b>Bidhaa</b> moja, au <b>Kwa aina</b> (aina ya bidhaa nzima).</li>
+  <li>Siku ofa inafanya kazi (zenye ✓), na <b>Saa</b> (Kuanzia - Hadi) au <b>Siku nzima</b>. Mf. 22:00 hadi 02:00 inavuka usiku wa manane.</li>
+  <li>Tiki <b>Mara moja tu kwa bili</b> ukitaka. Washa <b>Ofa inatumika</b>, kisha <span class="btn">Hifadhi</span>.</li>
+</ol>
+<figure class="shot"><img src="img/ofa-ongeza.jpg" alt="Ongeza ofa" loading="eager"><figcaption><b>Ongeza ofa</b><ol class="co"><li><i>1</i>Jina la ofa</li><li><i>2</i>Aina ya ofa</li><li><i>3</i>Saa / siku nzima</li><li><i>4</i>Siku</li><li><i>5</i>Washa</li></ol></figcaption></figure>
+<div class="tip">Bei zinashuka zenyewe kwa siku na saa ulizochagua. Ofa inaingia kwenye vitu vinavyoongezwa baada ya kuihifadhi. Tumia <b>Jaribu ofa</b> kuona bei itakavyokuwa.</div>
+
+<h2>3. Ofa ya wateja wa kudumu</h2>
+<ol>
+  <li>Kwenye kichupo cha Ofa, kadi <b>Ofa ya wateja wa kudumu</b>: bonyeza <span class="btn">Weka</span>.</li>
+  <li>Andika <b>Bili ya angalau (Tshs)</b>, <b>Idadi ya bili</b> na <b>Ofa atakayopata (Tshs)</b>. Washa, kisha <span class="btn">Hifadhi</span>.</li>
+  <li>Mfano: bili 5 za 50,000 au zaidi ndani ya mwezi = ofa ya 20,000 mpaka mwisho wa mwezi.</li>
+</ol>
+<figure class="shot"><img src="img/ofa-kudumu.jpg" alt="Ofa ya wateja wa kudumu" loading="eager"><figcaption><b>Ofa ya wateja wa kudumu</b><ol class="co"><li><i>1</i>Bili ya angalau</li><li><i>2</i>Idadi ya bili</li><li><i>3</i>Ofa atakayopata</li><li><i>4</i>Hifadhi</li></ol></figcaption></figure>
+<ul>
+  <li>Bili ikifika kiasi hicho, cashier anaulizwa kama mteja ana code. Mteja anajisajili kwa jina, simu na PIN.</li>
+  <li>Bili zinahesabiwa ndani ya mwezi wa kalenda; kila tarehe 1 wote wanaanza upya. Ziara zinahesabiwa bili ikilipwa tu.</li>
+  <li>Kutumia ofa, mteja anaandika simu na PIN yake wakati wa kulipa.</li>
+  <li>Washindi wanaonekana kwenye kadi ya washindi; ripoti iko <b>Ripoti &gt; Ofa za Wateja</b>.</li>
+</ul>
+
+<h2>4. Burudani TV</h2>
+<ol>
+  <li>Kichupo <b>Burudani TV</b>. Nakili <b>Link ya TV</b> (<span class="btn">Nakili link</span>) au <span class="btn">Fungua TV</span>.</li>
+  <li>Fungua link kwenye browser ya Smart TV (au TV Box / kompyuta iliyounganishwa na TV). Gusa skrini mara moja ijae skrini nzima.</li>
+  <li>Andika <b>Ujumbe unaopita chini ya TV</b> (mf. ofa ya leo), <span class="btn">Hifadhi</span>.</li>
+  <li>TV inaonyesha ofa zinazoendelea, ujumbe huu, na Chemsha Bongo ikiendelea.</li>
+</ol>
+<figure class="shot"><img src="img/ofa-tv.jpg" alt="Burudani TV na Chemsha Bongo" loading="eager"><figcaption><b>Burudani TV na Chemsha Bongo</b></figcaption></figure>
+<div class="warn"><span class="btn">Link mpya</span> inatengeneza link mpya - ya zamani inaacha kufanya kazi. Weka link mpya kwenye TV.</div>
+
+<h2>5. Chemsha Bongo</h2>
+<ol>
+  <li>Kwenye Burudani TV, chagua <b>Maswali ya mtandaoni</b> (bure) au <b>Maswali yangu</b> (naandika mwenyewe).</li>
+  <li><span class="btn">Tengeneza mchezo</span>. Unaweza kuhariri swali lolote au <span class="btn">Ongeza swali</span> (majibu 2 hadi 15; gusa jibu sahihi).</li>
+  <li><span class="btn">Anza mchezo</span>. Wateja wanajibu kupitia QR ya bill au meza yao. TV inaonyesha swali, muda na wanaoongoza.</li>
+  <li><span class="btn">Swali linalofuata</span>, mwisho <span class="btn">Maliza na tangaza mshindi</span>.</li>
+  <li>Mshindi akija, POS inaonyesha kadi ya mshindi - bonyeza <span class="btn">Nimemwita</span> ukimpa zawadi.</li>
+</ol>
+<figure class="shot"><img src="img/ofa-bongo.jpg" alt="Chemsha Bongo" loading="eager"><figcaption><b>Chemsha Bongo</b><ol class="co"><li><i>1</i>Maswali ya mtandaoni</li><li><i>2</i>Maswali yangu</li><li><i>3</i>Idadi ya maswali</li><li><i>4</i>Tengeneza mchezo</li></ol></figcaption></figure>
+
+<h2>6. Maswali ya kawaida</h2>
+<table>
+  <tr><th>Tatizo</th><th>Fanya hivi</th></tr>
+  <tr><td>Ofa haipunguzi bei</td><td>Angalia siku/saa, na kuwa Ofa inatumika imewashwa. Vitu vilivyokuwa kwenye bili kabla ya kuhifadhi ofa havibadiliki.</td></tr>
+  <tr><td>Mteja hapati ofa yake</td><td>Lazima aandike simu na PIN yake kwenye bili, na mtandao uwepo.</td></tr>
+  <tr><td>TV haionyeshi kitu</td><td>Link imebadilishwa? Nakili link ya sasa na uifungue tena kwenye TV.</td></tr>
+</table>
+
+<p class="foot">BaronixTZ · Mwongozo wa Ofa na Burudani · toleo la Desemba 2026 · www.baronixtz.com</p>
+</section><section class="man" id="m-mipangilio">
+<div class="cover">
+  <h1>Mipangilio ya Jumla</h1>
+  <p><b>Mwongozo wa ofisi kuu (ROOT, Director, Admin, Staff)</b> - BaronixTZ (app na website)</p>
+  <p>Majukumu, matawi, watumiaji, Screen Access (Muonekano), Huduma na Malighafi (Kipimo, Malighafi, Kundi, Huduma, Mapishi), kamisheni, mipangilio ya mfumo na Hifadhi pamoja na Utunzaji wa data.</p>
+</div>
+<div class="toc">
+  <ol>
+    <li>Kufungua Mipangilio</li>
+    <li>Jukumu (roles)</li>
+    <li>Screen Access (Muonekano)</li>
+    <li>Tawi (matawi)</li>
+    <li>Watumiaji</li>
+    <li>Huduma na Malighafi - mpangilio wa kazi</li>
+    <li>Kipimo</li>
+    <li>Malighafi</li>
+    <li>Kundi</li>
+    <li>Huduma</li>
+    <li>Mapishi</li>
+    <li>Kamisheni (ofisi kuu)</li>
+    <li>Mipangilio ya mfumo (ROOT)</li>
+    <li>Hifadhi na Utunzaji wa data (ROOT)</li>
+    <li>Maswali ya kawaida</li>
+  </ol>
+</div>
+
+<h2>1. Kufungua Mipangilio</h2>
+<p>Kwenye Dashboard bonyeza kadi <span class="btn">Mipangilio</span>. Vichupo ni: <b>Jukumu, Tawi, Watumiaji, Huduma na Malighafi, Kamisheni, Screen Access, Ruhusa, Mipangilio, Hifadhi</b>. Kila mtu anaona vile jukumu lake linaruhusu.</p>
+<figure class="shot"><img src="img/mip-menyu.jpg" alt="Menyu ya Mipangilio (ofisi kuu)" loading="eager"><figcaption><b>Menyu ya Mipangilio (ofisi kuu)</b><ol class="co"><li><i>1</i>Jukumu - roles na ruhusa zake</li><li><i>2</i>Tawi - matawi, plan, kuzuia</li><li><i>3</i>Watumiaji - akaunti za watu</li><li><i>4</i>Huduma na Malighafi - Kipimo, Malighafi, Kundi, Huduma, Mapishi</li><li><i>5</i>Kamisheni - mgawanyo wa ofisi kuu</li><li><i>6</i>Screen Access - menyu/vitufe kwa kila jukumu</li><li><i>7</i>Mipangilio ya mfumo (ROOT)</li><li><i>8</i>Hifadhi na utunzaji wa data (ROOT)</li><li><i>9</i>Ongeza jukumu jipya</li><li><i>10</i>Hariri jukumu</li></ol></figcaption></figure>
+<div class="tip">Mipangilio inahusu matawi yote. Mipangilio ya tawi moja iko POS &gt; Setting.</div>
+<div class="warn">Screen Access, Ruhusa, Mipangilio (ya mfumo) na Hifadhi ni za ROOT peke yake, isipokuwa ROOT akiwaruhusu wengine.</div>
+
+<h2>2. Jukumu (roles)</h2>
+<ul>
+  <li>Orodha ya majukumu: jina, msimbo, aina, hali.</li>
+  <li><span class="btn">Ongeza Jukumu</span>, au <b>Hariri</b>, <b>Tazama</b>, <b>Futa</b>.</li>
+  <li>Majukumu ya tawi: CEO, MANAGER, CASHIER, COUNTER, CHEF, STORE_KEEPER, ACCOUNTANT... Ofisi kuu: ROOT, DIRECTOR, STAFF, ADMIN.</li>
+</ul>
+<figure class="shot"><img src="img/mip-jukumu.jpg" alt="Majukumu" loading="eager"><figcaption><b>Majukumu</b><ol class="co"><li><i>1</i>Ongeza jukumu</li><li><i>2</i>Aina: tawi au ofisi kuu</li><li><i>3</i>Tazama</li><li><i>4</i>Hariri</li><li><i>5</i>Futa</li></ol></figcaption></figure>
+
+<h2>3. Screen Access (Muonekano)</h2>
+<p>Hapa unaamua kila jukumu linaona menyu, vichupo na vitufe gani - kwenye website na simu.</p>
+<figure class="shot"><img src="img/mip-screen.jpg" alt="Screen Access" loading="eager"><figcaption><b>Screen Access</b><ol class="co"><li><i>1</i>Chagua jukumu</li><li><i>2</i>Jukumu unalobadilisha</li><li><i>3</i>Onyesha vyote</li><li><i>4</i>Ficha vyote</li><li><i>5</i>Washa / zima kila menyu</li></ol></figcaption></figure>
+<figure class="shot"><img src="img/mip-ruhusa.jpg" alt="Ruhusa" loading="eager"><figcaption><b>Ruhusa</b><ol class="co"><li><i>1</i>Chagua jukumu</li><li><i>2</i>Chagua moduli</li><li><i>3</i>Tafuta ruhusa</li></ol></figcaption></figure>
+<ol>
+  <li>Chagua jukumu upande wa kushoto (<b>Majukumu</b>).</li>
+  <li>Washa au zima kila menyu, kichupo na kitufe. Kila bonyezo linahifadhiwa hapo hapo (<i>Imehifadhiwa</i>).</li>
+  <li><span class="btn">Onyesha vyote</span> au <span class="btn">Ficha vyote</span> kwa haraka.</li>
+</ol>
+<div class="tip">Kilichozimwa hakionekani kwa mwenye jukumu hilo ndani ya sekunde 30. ROOT anaona kila kitu kila mara, kwa hiyo hayupo hapa.</div>
+<p><b>Ruhusa</b> ni tofauti: inaamua vitendo (kuhifadhi, kufuta, kulipa) kwa kila jukumu na moduli. Chagua jukumu na moduli, tiki ruhusa, <span class="btn">Hifadhi</span>. Jukumu linahitaji ruhusa sahihi ili ukurasa ufunguke na kufanya kazi.</p>
+
+<h2>4. Tawi (matawi)</h2>
+<ul>
+  <li><span class="btn">Sajili Tawi</span> - tawi jipya: jina, msimbo, mkoa, simu, anwani.</li>
+  <li>Orodha inaonyesha hali ya kila tawi; lililozuiwa linaandikwa <b>Limezuiwa</b> na sababu yake.</li>
+  <li>Kwenye <b>Zaidi</b> ya kila tawi: ongeza mtumiaji kwenye tawi, panga jukumu lake, tazama watumiaji wake, simamia malipo ya huduma (usajili).</li>
+</ul>
+<figure class="shot"><img src="img/mip-tawi.jpg" alt="Matawi" loading="eager"><figcaption><b>Matawi</b><ol class="co"><li><i>1</i>Sajili tawi jipya</li><li><i>2</i>Hali (hai / limezuiwa)</li><li><i>3</i>Zaidi: watumiaji, jukumu, malipo</li></ol></figcaption></figure>
+
+<h2>5. Watumiaji</h2>
+<ul>
+  <li><span class="btn">Ongeza Mtumiaji</span>: jina, mawasiliano, tawi, jukumu.</li>
+  <li><b>Panga Jukumu</b> - badilisha jukumu lake. <b>Branch anazoweza kufanyia kazi</b> - matawi anayoweza kuingia.</li>
+  <li><b>Toa namba mpya ya kuingia</b> - namba mpya inaonekana hapa na inatumwa kwa SMS (<span class="btn">Tuma namba</span>).</li>
+  <li><b>Watumiaji Waliopo Mtandaoni</b> - wanaotumia mfumo sasa.</li>
+</ul>
+<figure class="shot"><img src="img/mip-watumiaji.jpg" alt="Watumiaji" loading="eager"><figcaption><b>Watumiaji</b><ol class="co"><li><i>1</i>Ongeza mtumiaji</li><li><i>2</i>Walio mtandaoni sasa</li><li><i>3</i>Jukumu lake</li><li><i>4</i>Tawi lake</li><li><i>5</i>Tafuta mtumiaji</li></ol></figcaption></figure>
+<div class="tip">Kila akaunti mpya inalazimika kubadilisha neno la siri inapoingia mara ya kwanza.</div>
+
+<h2>6. Huduma na Malighafi - mpangilio wa kazi</h2>
+<p>Sajili mara moja kwa matawi yote. Kila tawi litachagua vyake na kuweka bei zake. Fanya kwa mpangilio huu:</p>
+<figure class="shot"><img src="img/mip-catalog.jpg" alt="Huduma na Malighafi: vichupo kwa mpangilio" loading="eager"><figcaption><b>Huduma na Malighafi: vichupo kwa mpangilio</b><ol class="co"><li><i>1</i>1. Kipimo</li><li><i>2</i>2. Malighafi</li><li><i>3</i>3. Kundi</li><li><i>4</i>4. Huduma</li><li><i>5</i>5. Mapishi</li></ol></figcaption></figure>
+<table>
+  <tr><th>Hatua</th><th>Nini</th><th>Mfano</th></tr>
+  <tr><td>1. <b>Kipimo</b></td><td>Vipimo vya kununua, kugawanya na kuuza.</td><td>Kilo, Lita, Portion, Mshikaki, Nusu, Bakuli</td></tr>
+  <tr><td>2. <b>Malighafi</b></td><td>Vitu vya stoo vinavyonunuliwa, na vinatoa nini.</td><td>Nyama ya Ng'ombe: Kilo → Mshikaki, Portion</td></tr>
+  <tr><td>3. <b>Kundi</b></td><td>Makundi ya huduma.</td><td>Vinywaji, Chakula, Juisi, Shisha</td></tr>
+  <tr><td>4. <b>Huduma</b></td><td>Kinachouzwa, ndani ya kundi.</td><td>Castle Lite, Mshikaki Nyama</td></tr>
+  <tr><td>5. <b>Mapishi</b></td><td>Chakula kinachotengenezwa kwa vipimo.</td><td>Wali samaki: samaki 1 + wali sahani 1</td></tr>
+</table>
+<div class="tip">Website na app zina vitufe kwa mpangilio wa kazi: Kipimo, Malighafi, Kundi, Huduma, Mapishi.</div>
+
+<h2>7. Kipimo</h2>
+<ol>
+  <li>Fungua <b>Kipimo</b> (website: Vipimo), <span class="btn">Ongeza kipimo</span>.</li>
+  <li>Andika jina la kipimo (mf. Portion), <span class="btn">Hifadhi</span>.</li>
+</ol>
+<figure class="shot"><img src="img/mip-kipimo.jpg" alt="Kipimo" loading="eager"><figcaption><b>Kipimo</b><ol class="co"><li><i>1</i>Andika jina la kipimo</li><li><i>2</i>Ongeza kipimo</li><li><i>3</i>Kichupo cha Kipimo</li></ol></figcaption></figure>
+<p>Kipimo kinachotumiwa na mapishi hakifutwi.</p>
+
+<h2>8. Malighafi</h2>
+<ol>
+  <li>Fungua <b>Malighafi</b>, <span class="btn">Ongeza malighafi</span>.</li>
+  <li>Andika jina (mf. Nyama ya Ng'ombe), maelezo (hiari), na <b>Inanunuliwa kwa</b> (mf. Kilo).</li>
+  <li><b>Inatoa nini</b>: kila mstari - kipimo kinachotoka (Mshikaki, Portion), vingapi kwa kawaida kwenye kilo 1 (hiari), na huduma kinachoenda (hiari).</li>
+  <li><span class="btn">Hifadhi</span>. Matawi yanafuata yenyewe.</li>
+</ol>
+<figure class="shot"><img src="img/mip-malighafi.jpg" alt="Malighafi" loading="eager"><figcaption><b>Malighafi</b><ol class="co"><li><i>1</i>Ongeza malighafi</li><li><i>2</i>Inanunuliwa kwa → inatoa nini</li><li><i>3</i>Hariri</li></ol></figcaption></figure>
+<div class="tip">Idadi ya kawaida inasaidia mfumo kuonya jikoni wakikata vipande vikubwa au vidogo mno.</div>
+
+<h2>9. Kundi</h2>
+<ol>
+  <li>Fungua <b>Kundi</b> kisha <span class="btn">Ongeza kundi</span>.</li>
+  <li>Andika <b>Jina la kundi</b> na chagua <b>Aina ya kundi</b>.</li>
+  <li>Aina inaamua ripoti na commission: Vinywaji na Juisi zina kreti/chupa na bei ya kununua; nyingine zina bei ya kuuza tu.</li>
+</ol>
+<figure class="shot"><img src="img/mip-kundi.jpg" alt="Kundi" loading="eager"><figcaption><b>Kundi</b><ol class="co"><li><i>1</i>Ongeza kundi</li><li><i>2</i>Aina ya kundi</li><li><i>3</i>Hariri</li></ol></figcaption></figure>
+<p>Kundi lenye huduma halifutwi. Gusa kundi kuona huduma zake.</p>
+
+<h2>10. Huduma</h2>
+<ol>
+  <li>Fungua <b>Huduma</b>, chagua kundi, <span class="btn">Ongeza huduma</span>.</li>
+  <li>Vinywaji: jina, brand, ladha, maelezo ya ladha, kinauzwa kwa (chupa/kopo), kinanunuliwa kwa (kreti/katoni), chupa ngapi kwenye kreti, barcode ya chupa na kreti (hiari).</li>
+  <li><span class="btn">Hifadhi</span>.</li>
+</ol>
+<figure class="shot"><img src="img/mip-hudumacat.jpg" alt="Huduma" loading="eager"><figcaption><b>Huduma</b><ol class="co"><li><i>1</i>Chagua kundi</li><li><i>2</i>Ongeza huduma</li><li><i>3</i>Pakia Excel (nyingi kwa mara moja)</li><li><i>4</i>Tafuta jina au barcode</li></ol></figcaption></figure>
+<div class="tip"><span class="btn">Pakia Excel</span> inaongeza vinywaji vingi kwa mara moja kutoka faili .xlsx. Vilivyokuwepo tayari vinarukwa.</div>
+
+<h2>11. Mapishi</h2>
+<ol>
+  <li>Fungua <b>Mapishi</b>, <span class="btn">Ongeza</span>.</li>
+  <li>Chagua vipimo vyake na kiasi cha kila kimoja kwa sahani moja.</li>
+  <li>Kila uuzaji unapunguza vipimo hivi stoo. Tawi litachagua na kuweka bei ya kuuza tu.</li>
+</ol>
+<figure class="shot"><img src="img/mip-mapishi.jpg" alt="Mapishi" loading="eager"><figcaption><b>Mapishi</b><ol class="co"><li><i>1</i>Ongeza mapishi</li><li><i>2</i>Vipimo vya kila sahani</li><li><i>3</i>Hariri</li></ol></figcaption></figure>
+
+<h2>12. Kamisheni (ofisi kuu)</h2>
+<ul>
+  <li>Kamisheni ya wafanyakazi wa ofisi kuu kutoka malipo ya usajili ya matawi waliyosajili.</li>
+  <li>Chagua mwezi na mwaka: zilizoingia, kiwango, kamisheni, imelipwa, inadaiwa.</li>
+  <li>Ona matawi yake yaliyolipa; bonyeza <b>Lipa</b> kurekodi kamisheni kama imelipwa.</li>
+</ul>
+<figure class="shot"><img src="img/mip-kamisheni.jpg" alt="Kamisheni (ofisi kuu)" loading="eager"><figcaption><b>Kamisheni (ofisi kuu)</b><ol class="co"><li><i>1</i>Mfanyakazi</li><li><i>2</i>Kamisheni yake</li><li><i>3</i>Imelipwa / inadaiwa</li><li><i>4</i>Matawi yake yaliyolipa</li></ol></figcaption></figure>
+
+<h2>13. Mipangilio ya mfumo (ROOT)</h2>
+<ul>
+  <li><b>Kamisheni na usajili</b>: kiwango cha kamisheni (%), bei ya kawaida ya mpango, urefu wa mpango (siku), majaribio ya bure, siku za neema, malipo ya chini kabisa, fungu la ROOT na la wakurugenzi.</li>
+  <li><b>Usalama</b>: urefu wa kikao (masaa).</li>
+  <li><b>Matunzo</b>: makosa yanahifadhiwa siku ngapi na yanafutwa baada ya siku ngapi.</li>
+  <li><b>Stock</b>: tahadhari ya stock (pack) - chini ya hapo huduma inaonyeshwa nyekundu kuwa inaisha.</li>
+</ul>
+<figure class="shot"><img src="img/mip-mfumo.jpg" alt="Mipangilio ya mfumo" loading="eager"><figcaption><b>Mipangilio ya mfumo</b><ol class="co"><li><i>1</i>Kamisheni na usajili</li><li><i>2</i>Kiwango cha kamisheni (%)</li><li><i>3</i>Majaribio ya bure (siku)</li><li><i>4</i>Vipengele: usalama, stock, matunzo</li></ol></figcaption></figure>
+<p>Bonyeza <span class="btn">Hifadhi</span>. Mabadiliko yanahusu mfumo mzima.</p>
+
+<h2>14. Hifadhi na Utunzaji wa data (ROOT)</h2>
+<figure class="shot"><img src="img/mip-hifadhi.jpg" alt="Hifadhi na utunzaji wa data" loading="eager"><figcaption><b>Hifadhi na utunzaji wa data</b><ol class="co"><li><i>1</i>Database: ukubwa na gharama</li><li><i>2</i>Archive ya kiotomatiki</li><li><i>3</i>Usafi wa kila usiku</li><li><i>4</i>Safisha sasa</li></ol></figcaption></figure>
+<h3>Utunzaji wa data</h3>
+<p>Juu ya ukurasa wa <b>Hifadhi</b> (app: Mipangilio &gt; <b>Utunzaji wa data</b>):</p>
+<ul>
+  <li><b>Database yako</b>: ukubwa sasa, unaongezeka kwa mwezi kiasi gani, gharama sasa kwa mwezi.</li>
+  <li><b>Usafi wa kila usiku</b>: saa 8:15 usiku mfumo unafuta rekodi za muda tu (mf. simu za meza za zamani) - kamwe si mauzo wala pesa. <span class="btn">Safisha sasa</span> kuufanya mara moja.</li>
+  <li><b>Kila branch</b>: ukubwa na gharama ya kila tawi, na alama <b>Haijalipa</b> / <b>Kwenye archive</b>.</li>
+</ul>
+<h3>Archive ya data ya zamani</h3>
+<ul>
+  <li>Data ya zamani inahifadhiwa kwenye faili, jumla zake zinabaki kwenye ripoti, na inaweza kurudishwa.</li>
+  <li>Pesa (mapato, matumizi, cash-up, kamisheni, manunuzi) haihamishwi kamwe.</li>
+  <li>Bofya branch: <span class="btn">Angalia cha kuhamisha kwenye archive</span>, kisha <span class="btn">Hamisha sasa</span>. <b>Ripoti za zamani (archive)</b> zinaonyesha kilichohamishwa; <span class="btn">Rudisha</span> kinarudisha.</li>
+  <li>Branch ikilipa tena, data yake inarudishwa yenyewe usiku huo.</li>
+</ul>
+<div class="warn"><b>Archive ya kiotomatiki IMEZIMWA</b> mpaka ROOT aiwashe. Ukiiwasha (tiki), inafanya kazi kila tarehe 1 ya mwezi saa 9 usiku. Chagua pia <i>Data ya karibu inabaki kwa</i> (miezi) na <i>Branch isiyolipa: archive baada ya</i> (miezi, au Kamwe).</div>
+<h3>Ukubwa wa majedwali na kufuta kwa kipindi</h3>
+<ul>
+  <li>Jedwali la ukubwa wa kila jedwali la database. <span class="btn">Onyesha upya</span>.</li>
+  <li><b>Futa rekodi za tawi kwa kipindi</b>: chagua tawi, Kuanzia na Mpaka. <span class="btn">Hesabu kwanza</span> - hakuna kinachofutwa mpaka uthibitishe.</li>
+</ul>
+
+<h2>15. Maswali ya kawaida</h2>
+<table>
+  <tr><th>Tatizo</th><th>Fanya hivi</th></tr>
+  <tr><td>Mtumiaji haoni menyu</td><td>Angalia Screen Access ya jukumu lake, na Ruhusa zake.</td></tr>
+  <tr><td>Tawi halioni malighafi mpya</td><td>Matawi yanafuata yenyewe; mtumiaji afungue upya ukurasa.</td></tr>
+  <tr><td>Siwezi kufuta kundi</td><td>Kundi lina huduma. Hamisha au futa huduma kwanza.</td></tr>
+  <tr><td>Siwezi kufuta kipimo</td><td>Kipimo kinatumiwa na mapishi.</td></tr>
+  <tr><td>Archive haifanyi kazi yenyewe</td><td>Archive ya kiotomatiki imezimwa mpaka ROOT aiwashe kwenye Utunzaji wa data.</td></tr>
+</table>
+
+<p class="foot">BaronixTZ · Mwongozo wa Mipangilio ya Jumla · toleo la Desemba 2026 · www.baronixtz.com</p>
+</section><section class="man" id="m-admin">
+<div class="cover">
+  <h1>Admin</h1>
+  <p><b>Mwongozo wa ofisi kuu (ROOT, Director, Admin)</b> - BaronixTZ (app na website)</p>
+  <p>Ujumbe wa matawi, maelekezo, makosa, kumbukumbu za matendo, matawi yanayoisha, malipo, payroll na mikoa.</p>
+</div>
+<div class="toc">
+  <ol>
+    <li>Kufungua Admin</li>
+    <li>Ujumbe wa matawi</li>
+    <li>Maelekezo</li>
+    <li>Makosa</li>
+    <li>Kumbukumbu za Matendo</li>
+    <li>Matawi yanayoisha</li>
+    <li>Malipo</li>
+    <li>Payroll</li>
+    <li>Mikoa</li>
+    <li>Maswali ya kawaida</li>
+  </ol>
+</div>
+
+<h2>1. Kufungua Admin</h2>
+<p>Kwenye Dashboard bonyeza kadi <span class="btn">Admin</span>. Mipangilio ni jinsi mfumo unavyopangwa; Admin ni kuendesha - kusoma matawi yanachosema na kuwachapishia.</p>
+<figure class="shot"><img src="img/admin-menyu.jpg" alt="Menyu ya Admin" loading="eager"><figcaption><b>Menyu ya Admin</b><ol class="co"><li><i>1</i>Ujumbe wa matawi - jibu maswali ya POS</li><li><i>2</i>Maelekezo kwa matawi</li><li><i>3</i>Makosa ya mfumo</li><li><i>4</i>Kumbukumbu za matendo (audit)</li><li><i>5</i>Matawi yanayoisha muda</li><li><i>6</i>Malipo ya subscription</li><li><i>7</i>Payroll</li><li><i>8</i>Mikoa</li><li><i>9</i>Chuja: Mpya / Inashughulikiwa / Imefungwa</li></ol></figcaption></figure>
+<div class="tip">Malipo na Payroll ni za ROOT na Director tu. Mikoa ni ya ROOT (au aliyeruhusiwa).</div>
+
+<h2>2. Ujumbe wa matawi</h2>
+<ul>
+  <li>Maoni, maswali na malalamiko yanayotoka POS (Ujumbe na Msaada).</li>
+  <li>Chuja kwa hali (mf. <b>Inatusubiri</b>) au tafuta kwa tawi au maneno.</li>
+  <li>Fungua ujumbe, andika jibu - tawi litaliona kwenye skrini yake.</li>
+</ul>
+<figure class="shot"><img src="img/admin-ujumbe.jpg" alt="Ujumbe wa matawi" loading="eager"><figcaption><b>Ujumbe wa matawi</b><ol class="co"><li><i>1</i>Mpya</li><li><i>2</i>Inashughulikiwa</li><li><i>3</i>Imefungwa</li><li><i>4</i>Zote</li></ol></figcaption></figure>
+
+<h2>3. Maelekezo</h2>
+<ul>
+  <li>Maandishi, link za video na faili zinazochapishwa kwa kila tawi. Matawi yanayaona kwenye POS chini ya <b>Msaada</b>.</li>
+  <li><span class="btn">Andika jipya</span>: kichwa, maandishi, video/faili. Rasimu inaonekana hapa tu mpaka uchapishe.</li>
+  <li><b>Hariri</b> au <b>Futa</b>.</li>
+</ul>
+<figure class="shot"><img src="img/admin-maelekezo.jpg" alt="Maelekezo" loading="eager"><figcaption><b>Maelekezo</b><ol class="co"><li><i>1</i>Andika maelekezo mapya</li><li><i>2</i>Matawi yanaona hapa (POS > Msaada)</li></ol></figcaption></figure>
+
+<h2>4. Makosa</h2>
+<ul>
+  <li>Kila kilichokwama, kutoka backend na kwenye kivinjari: muda, chanzo, kiwango, tawi, mtumiaji, ujumbe.</li>
+  <li>Chuja: Saa 24 / Siku 7 zilizopita, vyanzo, viwango. <span class="btn">Angalia</span> kuona kosa zima.</li>
+  <li><span class="btn">Futa</span> au <span class="btn">Futa yote</span> ukishashughulikia.</li>
+</ul>
+<figure class="shot"><img src="img/admin-makosa.jpg" alt="Makosa" loading="eager"><figcaption><b>Makosa</b><ol class="co"><li><i>1</i>Kiwango</li><li><i>2</i>Chanzo</li><li><i>3</i>Chuja chanzo / kiwango</li><li><i>4</i>Onyesha upya</li><li><i>5</i>Futa yote</li></ol></figcaption></figure>
+
+<h2>5. Kumbukumbu za Matendo</h2>
+<ul>
+  <li>Kila mabadiliko yaliyofanyika kwenye mfumo, na nani aliyayafanya: muda, mtumiaji, kitendo, matokeo (Imefanikiwa / Imeshindikana).</li>
+  <li>Chuja kwa kipindi na matokeo; <span class="btn">Angalia</span> kwa undani.</li>
+  <li><span class="btn">Futa za zamani</span> - zilizozidi siku 90.</li>
+</ul>
+<figure class="shot"><img src="img/admin-audit.jpg" alt="Kumbukumbu za matendo" loading="eager"><figcaption><b>Kumbukumbu za matendo</b><ol class="co"><li><i>1</i>Nani</li><li><i>2</i>Alifanya nini</li><li><i>3</i>Imefanikiwa / imeshindikana</li><li><i>4</i>Chuja matokeo</li><li><i>5</i>Futa za zamani (siku 90+)</li></ol></figcaption></figure>
+
+<h2>6. Matawi yanayoisha</h2>
+<ul>
+  <li>Matawi ambayo usajili wake umekwisha au unakaribia kuisha: tarehe ya kuisha, siku zilizobaki, bei, alisajiliwa na nani, simu.</li>
+  <li>Chuja: <b>Ndani ya siku 7</b> au <b>Yamekwisha isha</b>. Wapigie kabla hawajazuiwa.</li>
+</ul>
+<figure class="shot"><img src="img/admin-expiring.jpg" alt="Matawi yanayoisha" loading="eager"><figcaption><b>Matawi yanayoisha</b><ol class="co"><li><i>1</i>Tarehe ya kuisha</li><li><i>2</i>Siku zilizobaki</li><li><i>3</i>Simu - wapigie</li><li><i>4</i>Onyesha upya</li></ol></figcaption></figure>
+
+<h2>7. Malipo</h2>
+<ul>
+  <li>Fedha zilizopokelewa kutoka matawi (malipo ya usajili): tarehe, tawi, kiasi, reference, hali.</li>
+  <li><b>Salio la Snippe</b> na <b>Hakiki na Snippe</b> kwa malipo ambayo bado hayajakamilika.</li>
+  <li><b>Mgawanyo wa mapato</b>: Staff, Commission na wengine kwa mwezi.</li>
+</ul>
+<figure class="shot"><img src="img/admin-malipo.jpg" alt="Malipo" loading="eager"><figcaption><b>Malipo</b><ol class="co"><li><i>1</i>Yaliyoingia</li><li><i>2</i>Yasiyotatuliwa (hakiki Snippe)</li><li><i>3</i>Mgawanyo wa mapato</li><li><i>4</i>Reference ya malipo</li></ol></figcaption></figure>
+
+<h2>8. Payroll</h2>
+<ol>
+  <li>Chagua mwezi na mwaka. Unaona jinsi mapato ya usajili ya mwezi yanavyogawanyika (Root, Director, Staff, Uendeshaji) na kila mtu anadai kiasi gani.</li>
+  <li>Kila mtu: benki, jina la akaunti, namba ya akaunti, kiasi cha kulipwa.</li>
+  <li><span class="btn">Chapisha</span> - orodha ya malipo yenye sahihi (Imeandaliwa na / Imeidhinishwa na) uipeleke benki.</li>
+</ol>
+<figure class="shot"><img src="img/admin-payroll.jpg" alt="Payroll" loading="eager"><figcaption><b>Payroll</b><ol class="co"><li><i>1</i>Chagua mwezi na mwaka</li><li><i>2</i>Chapisha orodha ya malipo</li></ol></figcaption></figure>
+<div class="warn">Kama taarifa za benki hazijakamilika, mfumo unataja majina. Wao wenyewe waweke benki, jina na namba ya akaunti kwenye profile zao.</div>
+
+<h2>9. Mikoa</h2>
+<ul>
+  <li>Mikoa ambayo matawi yamesajiliwa, na code inayotumika kuyapa namba.</li>
+  <li><span class="btn">Ongeza mkoa</span>: jina la mkoa na code. <b>Hariri</b> au <b>Futa</b>.</li>
+</ul>
+<figure class="shot"><img src="img/admin-mikoa.jpg" alt="Mikoa" loading="eager"><figcaption><b>Mikoa</b><ol class="co"><li><i>1</i>Ongeza mkoa</li><li><i>2</i>Code ya mkoa</li><li><i>3</i>Hariri</li></ol></figcaption></figure>
+
+<h2>10. Maswali ya kawaida</h2>
+<table>
+  <tr><th>Tatizo</th><th>Fanya hivi</th></tr>
+  <tr><td>Sioni Malipo au Payroll</td><td>Ni ROOT na Director tu.</td></tr>
+  <tr><td>Tawi halioni maelekezo</td><td>Hakikisha yamechapishwa, si rasimu.</td></tr>
+  <tr><td>Malipo yanaonekana hayajakamilika</td><td>Bonyeza Hakiki na Snippe kwenye malipo hayo.</td></tr>
+  <tr><td>Payroll haina majina</td><td>Hakuna tawi lililolipa mwezi huo, au wote wameshalipwa.</td></tr>
+</table>
+
+<p class="foot">BaronixTZ · Mwongozo wa Admin · toleo la Desemba 2026 · www.baronixtz.com</p>
+</section>
+</div></body></html>

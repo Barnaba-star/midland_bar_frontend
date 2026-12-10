@@ -7902,3 +7902,7 @@
 .agent-qr-card h3 { margin: 0; font-size: 20px; }
 .agent-qr-card img { width: 260px; height: 260px; }
 .agent-qr-card p { margin: 0; font-size: 13px; line-height: 1.5; }
+
+/* Owner 2026-12-10: an agent's four buttons (Bill zake, QR, WhatsApp, Lipa) fit - two per row, never cut off */
+td.actions-cell:has(.qr-btn) { display: grid !important; grid-template-columns: max-content; gap: 5px; white-space: normal; justify-content: end; padding-right: 12px; }
+td.actions-cell:has(.qr-btn) .action-btn { width: 100%; min-width: 0; padding: 5px 10px; font-size: 12px; justify-content: flex-start; }

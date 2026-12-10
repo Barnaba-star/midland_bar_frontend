@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mwongozo - Agents · BaronixTZ</title>
+<link rel="icon" href="/favicon-b.svg">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap');
+  :root { --ink:#1c1410; --muted:#6f6254; --amber:#e8a020; --amber-d:#b26a00; --line:#e8dcc8; --soft:#fbf6ee; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Inter, system-ui, sans-serif; color:var(--ink); background:#f3ece1; line-height:1.55; }
+  .page { max-width: 820px; margin: 0 auto; background:#fff; padding: 40px 48px 56px; }
+  .bar { position: sticky; top:0; display:flex; gap:10px; justify-content:flex-end; padding:10px 16px; background:var(--ink); z-index:2; }
+  .bar button { font: 800 15px Inter, sans-serif; border:0; border-radius:10px; padding:10px 18px; cursor:pointer; background:var(--amber); color:var(--ink); }
+  .bar a { color:#f3ece1; align-self:center; font-weight:600; text-decoration:none; margin-right:auto; }
+  h1, h2 { font-family: 'Bebas Neue', Impact, sans-serif; font-weight:400; letter-spacing:.5px; margin:0; }
+  h1 { font-size: 56px; line-height:1; }
+  h2 { font-size: 34px; margin-top: 34px; padding-top: 8px; border-top: 3px solid var(--amber); }
+  h3 { font-size: 19px; margin: 18px 0 4px; }
+  .cover { background: var(--ink); color:#f3ece1; border-radius: 18px; padding: 30px 32px; margin-bottom: 26px; }
+  .cover h1 { color: var(--amber); }
+  .cover p { margin: 8px 0 0; color:#d9ccb8; }
+  ol, ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  .tip, .warn { border-radius: 12px; padding: 12px 14px; margin: 12px 0; font-size: 15px; }
+  .tip { background: var(--soft); border-left: 5px solid var(--amber); }
+  .warn { background: #fdecea; border-left: 5px solid #b3261e; }
+  .btn { display:inline-block; font-weight:800; background:var(--amber); color:var(--ink); padding:1px 8px; border-radius:6px; font-size: 14px; white-space:nowrap; }
+  table { width:100%; border-collapse: collapse; margin: 10px 0; font-size: 15px; }
+  td, th { border:1px solid var(--line); padding: 8px 10px; text-align:left; vertical-align: top; }
+  th { background: var(--soft); }
+  .toc { columns: 2; font-size: 15px; }
+  .foot { margin-top: 40px; color: var(--muted); font-size: 13px; text-align:center; }
+
+  /* Picha za skrini zenye mishale / namba (2026-12-07) */
+  figure.shot { margin: 14px 0 20px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--soft); break-inside: avoid; }
+  figure.shot img { display: block; width: 100%; height: auto; }
+  figure.shot.phone { max-width: 340px; margin-left: auto; margin-right: auto; }
+  figure.shot figcaption { padding: 10px 14px 12px; font-size: 14px; border-top: 1px solid var(--line); background: #fff; }
+  figure.shot figcaption b { display: block; margin-bottom: 4px; }
+  figure.shot ol.co { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 14px; }
+  figure.shot ol.co li { margin: 0; display: flex; gap: 7px; align-items: baseline; }
+  figure.shot ol.co i { font-style: normal; flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #e0262f; color: #fff; font-size: 12px; font-weight: 800; }
+  @media print { figure.shot { -webkit-print-color-adjust: exact; print-color-adjust: exact; } figure.shot ol.co i { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+  /* Video fupi za hatua kwa hatua (2026-12-08) */
+  figure.clip { margin: 6px auto 22px; max-width: 340px; border: 2px solid #e0262f; border-radius: 14px; overflow: hidden; background: #fff; break-inside: avoid; }
+  figure.clip img { display: block; width: 100%; height: auto; }
+  figure.clip figcaption { padding: 8px 12px; font-size: 14px; font-weight: 700; background: #1c1410; color: #fff; display: flex; gap: 8px; align-items: center; }
+  figure.clip figcaption span { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #e0262f; font-size: 11px; }
+  @media print { figure.clip { display: none; } }
+  @media (max-width: 640px) { .page { padding: 24px 18px 40px; } h1 { font-size: 44px; } .toc { columns: 1; } }
+  @media print {
+    body { background:#fff; }
+    .bar { display:none; }
+    .page { padding: 0; max-width: none; }
+    h2 { break-before: auto; break-after: avoid; }
+    .tip, .warn, table, li { break-inside: avoid; }
+    .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page { size: A4; margin: 16mm 14mm; }
+  }
+</style>
+</head>
+<body>
+<div class="bar">
+  <a href="/pos" onclick="var r=document.referrer;if(r&&r.indexOf(location.origin)===0){if(history.length>1){history.back();}else{location.href=r;}return false;}">&larr; Rudi</a>
+  <button onclick="window.print()">Print / Hifadhi PDF</button>
+</div>
+<div class="page">
+
+<div class="cover">
+  <h1>Agents</h1>
+  <p><b>Mwongozo wa agents</b> - BaronixTZ (app na website)</p>
+  <p>Agent ni mtu anayeleta wateja (bodaboda, dalali). Anapata nusu ya kamisheni ya mhudumu kwenye kila bill yenye code yake, bill ikilipwa.</p>
+</div>
+
+<div class="toc">
+  <ol>
+    <li>Agent ni nani na analipwa nini</li>
+    <li>Kumsajili agent mpya</li>
+    <li>Code yake kwenye bill</li>
+    <li>Kumpa ukurasa wake: QR au WhatsApp</li>
+    <li>Ukurasa wa agent</li>
+    <li>Agent kuingia kwa code na namba</li>
+    <li>Kuweka ukurasa kwenye simu yake</li>
+    <li>Kumlipa agent (mhasibu)</li>
+    <li>Agent wa matawi mengi</li>
+    <li>SMS kwa agent</li>
+    <li>Maswali ya kawaida</li>
+  </ol>
+</div>
+
+<h2>1. Agent ni nani na analipwa nini</h2>
+<ul>
+  <li><b>Agent</b> analeta au kukabidhi wateja kwa bar (mf. bodaboda, dalali). Si mfanyakazi: hana mshahara, PIN wala zamu.</li>
+  <li>Kila agent ana <b>code ya kudumu</b> inayoanza na B (mf. <b>B5314</b>).</li>
+  <li>Code yake ikiwa kwenye bill, anapata <b>nusu (50%) ya kamisheni ya mhudumu</b> kwenye bill hiyo, <b>bill ikishalipwa</b>. Nusu nyingine inabaki kwa mhudumu.</li>
+</ul>
+<div class="tip">Mfano: bill yenye kamisheni ya mhudumu Tsh 2,000 - agent anapata Tsh 1,000, mhudumu Tsh 1,000.</div>
+
+<h2>2. Kumsajili agent mpya</h2>
+<ol>
+  <li>Mhudumu anafungua bill ya mteja, anabonyeza <span class="btn">Code ya agent wako</span>.</li>
+  <li>Agent hana code bado? Bonyeza <span class="btn">Mara ya kwanza? Msajili</span>.</li>
+  <li>Andika <b>majina mawili kama kwenye kitambulisho</b>, <b>namba ya simu</b> na namba ya kitambulisho (hiari), kisha <span class="btn">Sajili - pata code</span>.</li>
+  <li>Mwambie aikariri code yake - ni yake kwa kudumu.</li>
+</ol>
+<figure class="shot phone"><img src="img/wh-boda.jpg" alt="Code ya agent kwenye bill" loading="lazy"><figcaption><b>Code ya agent kwenye bill</b><ol class="co"><li><i>1</i>Andika code ya agent (B4821)</li><li><i>2</i>Tafuta</li><li><i>3</i>Mara ya kwanza: msajili</li></ol></figcaption></figure>
+
+<div class="tip">Namba ya simu iliyokwisha sajiliwa haisajiliwi mara mbili: mfumo unaonyesha code yake ya zamani.</div>
+
+<h2>3. Code yake kwenye bill</h2>
+<ol>
+  <li>Mteja akiletwa na agent, mhudumu anabonyeza <span class="btn">Code ya agent wako</span>, anaandika code (mf. B9136) na <span class="btn">Tafuta</span>.</li>
+  <li>Hakikisha jina linalotokea ndilo la agent, kisha <span class="btn">Weka kwenye bill</span>. Si yeye? <span class="btn">Si yeye</span>.</li>
+  <li>Bill inaonyesha <b>AGENT: B9136 · JINA</b> kwa kijani.</li>
+</ol>
+<div class="warn">Code inawekwa <b>bill ikiwa bado wazi</b>. Bill ikishalipwa, code haiwezi kuwekwa tena.</div>
+
+<h2>4. Kumpa ukurasa wake: QR au WhatsApp</h2>
+<p>Agent akishapatikana kwenye dirisha, chini ya jina lake kuna <b>QR</b> na kitufe cha WhatsApp.</p>
+<figure class="shot phone"><img src="img/wh-agent-qr.jpg" alt="Agent amepatikana: QR na WhatsApp" loading="lazy"><figcaption><b>Agent amepatikana: QR na WhatsApp</b><ol class="co"><li><i>1</i>Code yake ya kudumu</li><li><i>2</i>QR: aiscan kwa simu yake</li><li><i>3</i>Au mtumie link kwa WhatsApp</li><li><i>4</i>Weka kwenye bill</li></ol></figcaption></figure>
+
+<ul>
+  <li><b>QR:</b> mwambie ai-scan kwa kamera ya simu yake - ukurasa wake unafunguka pale pale.</li>
+  <li><span class="btn">Mtumie link yake kwa WhatsApp</span>: WhatsApp inafunguka na ujumbe wenye code yake na link. Bonyeza Tuma.</li>
+  <li>Baadaye (akibadilisha simu): <b>Ripoti &gt; Ripoti ya Watumishi &gt; Agents</b> &gt; <span class="btn">QR yake</span> au <span class="btn">Link yake (WhatsApp)</span>.</li>
+</ul>
+
+<h2>5. Ukurasa wa agent</h2>
+<p>Ukurasa wake unaonyesha kila kitu kinachomhusu - hata akiwa mbali na bar.</p>
+<figure class="shot phone"><img src="img/agent-page.jpg" alt="Ukurasa wa agent kwenye simu yake" loading="lazy"><figcaption><b>Ukurasa wa agent kwenye simu yake</b><ol class="co"><li><i>1</i>Anachodai sasa</li><li><i>2</i>Leo, wiki, mwezi, alicholipwa</li><li><i>3</i>Kila bill: wazi au imelipwa + hisa</li><li><i>4</i>Weka kwenye simu yako</li></ol></figcaption></figure>
+
+<ul>
+  <li><b>Unadai sasa</b> - kiasi anachopaswa kulipwa na mhasibu.</li>
+  <li><b>Leo, Wiki hii, Mwezi huu, Umeshalipwa.</b></li>
+  <li><b>Bill zako</b> (siku 30): kila bill na hali yake - <i>Bado wazi</i> (hisa atakayopata ikilipwa) au <i>Imelipwa</i>.</li>
+  <li><span class="btn">Onyesha za sasa</span> huleta hali ya sasa hivi.</li>
+</ul>
+
+<h2>6. Agent kuingia kwa code na namba</h2>
+<ol>
+  <li>Akipoteza link: afungue <b>www.baronixtz.com/agent</b>.</li>
+  <li>Aandike <b>code yake</b> na <b>namba ya simu</b> aliyosajiliwa nayo, kisha <span class="btn">Ingia</span>.</li>
+  <li>Simu inamkumbuka - hataulizwa tena kwenye simu hiyo. Si yeye? Chini kuna <b>Si wewe? Toka</b>.</li>
+</ol>
+<figure class="shot phone"><img src="img/agent-login.jpg" alt="Kuingia kwa code na namba ya simu" loading="lazy"><figcaption><b>Kuingia kwa code na namba ya simu</b><ol class="co"><li><i>1</i>Code yake (B....)</li><li><i>2</i>Namba yake ya simu</li><li><i>3</i>Ingia</li></ol></figcaption></figure>
+
+<div class="warn">Akikosea mara 5, anasubiri dakika 15 kabla ya kujaribu tena.</div>
+
+<h2>7. Kuweka ukurasa kwenye simu yake</h2>
+<ol>
+  <li>Kwenye ukurasa wake bonyeza <span class="btn">Weka kwenye simu yako</span>.</li>
+  <li>Simu ikiuliza, bonyeza <b>Install</b> / <b>Add</b>. Isipouliza: menyu ya kivinjari (⋮ au Share kwenye iPhone) &gt; <b>Add to Home screen</b>.</li>
+  <li>Ikoni ya <b>BaronixTZ Agent</b> inakaa kwenye skrini; ikiguswa inafungua madai yake moja kwa moja.</li>
+</ol>
+
+<h2>8. Kumlipa agent (mhasibu)</h2>
+<ol>
+  <li>Fungua <b>Ripoti &gt; Ripoti ya Watumishi</b>, chagua kipindi, bonyeza <span class="btn">Agents</span>.</li>
+  <li>Mtafute agent; angalia <b>Anastahili</b>. Linganisha na ukurasa wake kwenye simu yake.</li>
+  <li><span class="btn">Bill zake</span> inaonyesha bill alizoingizwa na hisa ya kila moja.</li>
+  <li>Bonyeza <span class="btn">Lipa</span>, weka kiasi na njia ya malipo, thibitisha. Ukurasa wake unaonyesha <i>Umeshalipwa</i>.</li>
+</ol>
+<figure class="shot"><img src="img/rip-agents.jpg" alt="Ripoti ya Watumishi: Agents" loading="lazy"><figcaption><b>Ripoti ya Watumishi: Agents</b><ol class="co"><li><i>1</i>Kichupo cha Agents</li><li><i>2</i>Bill zake</li><li><i>3</i>QR yake</li><li><i>4</i>Link kwa WhatsApp</li><li><i>5</i>Lipa</li></ol></figcaption></figure>
+
+
+<h2>9. Agent wa matawi mengi</h2>
+<ul>
+  <li>Namba moja ya simu = <b>code moja</b> kwenye matawi yote ya <b>mmiliki mmoja</b>. Akija tawi jingine, mhudumu anaandika code yake tu - hasajiliwi upya.</li>
+  <li>Ukurasa wake unaonyesha <b>Kila branch</b>: kiasi anachodai kila tawi, na jumla.</li>
+  <li><b>Kila branch inalipa sehemu yake tu</b> - deni la tawi moja halilipwi na tawi jingine.</li>
+  <li>Bar za wamiliki wengine zinabaki tofauti: huko atapata code nyingine.</li>
+</ul>
+
+<h2>10. SMS kwa agent</h2>
+<p>Mfumo umeandaliwa kumtumia agent SMS: akisajiliwa (code yake na link), akiingizwa kwenye bill, na bill ikilipwa (alichopata na jumla anayodai). SMS zinaanza kutoka bar ikishaunganisha mtoa huduma wa SMS. Mpaka hapo tumia QR au WhatsApp.</p>
+
+<h2>11. Maswali ya kawaida</h2>
+<table>
+  <tr><th>Tatizo</th><th>Fanya hivi</th></tr>
+  <tr><td>Code ya agent haipatikani</td><td>Hakikisha herufi B na tarakimu 4 (mf. B5314). Bado? Msajili - namba yake ikiwa imesajiliwa, utapata code yake ya zamani.</td></tr>
+  <tr><td>Agent hakuona bill fulani</td><td>Code iliwekwa baada ya bill kulipwa, au haikuwekwa kabisa. Kuanzia sasa mpe mhudumu code mara mteja anapofika.</td></tr>
+  <tr><td>Kiasi cha agent hakilingani na cha mhasibu</td><td>Wote wachague kipindi kimoja. Bill zilizo wazi hazilipwi mpaka zilipwe na mteja.</td></tr>
+  <tr><td>Agent amepoteza link</td><td>Aingie www.baronixtz.com/agent kwa code na namba, au mhasibu ampe QR yake kutoka Ripoti &gt; Agents.</td></tr>
+  <tr><td>Agent amebadilisha namba ya simu</td><td>Mwone meneja kabla ya kutumia namba mpya - akisajiliwa kwa namba mpya atapata code nyingine.</td></tr>
+</table>
+
+<p class="foot">BaronixTZ · Mwongozo wa Agents · toleo la Desemba 2026 · www.baronixtz.com</p>
+</div>
+</body>
+</html>

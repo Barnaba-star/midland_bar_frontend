@@ -280,7 +280,7 @@ export class OfflineService {
             outcome = 'stop';
           } else if (e?.status === 401) {
             outcome = 'stop';
-          } else if (e?.status === 403 && (e?.error as any)?.code === 'BRANCH_BLOCKED') {
+          } else if (e?.status === 403 && ['BRANCH_BLOCKED', 'SUBSCRIPTION_EXPIRED'].includes((e?.error as any)?.code)) {
             // Blocked by the main office: keep the sales queued for when it is lifted.
             outcome = 'stop';
           } else {

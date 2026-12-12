@@ -81,6 +81,14 @@ private baseUrl: string = `${this.api}/authentication/login`;
       });
     }
 
+    // Signed out because the branch's payment period ran out (2026-12-12).
+    try {
+      if (sessionStorage.getItem('bar_branch_expired')) {
+        sessionStorage.removeItem('bar_branch_expired');
+        this.loginError = 'Muda wa malipo ya tawi umeisha. Ingia tena ili ulipie, mfumo utafunguka baada ya malipo.';
+      }
+    } catch {}
+
     const idleTime = 1 * 60 * 1000;
 
     this.idleTimer = setTimeout(() => {

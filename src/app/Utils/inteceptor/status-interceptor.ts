@@ -275,6 +275,25 @@ export const StatusInterceptor: HttpInterceptorFn = (
 
 
         /*
+         * 3d. THE BRANCH'S PAYMENT PERIOD RAN OUT (grace days included)
+         * while signed in (owner, 2026-12-12): sign out; signing in again
+         * opens the pay window, and nothing else opens until it is paid.
+         */
+        if (status === 403 && error?.error?.code === 'SUBSCRIPTION_EXPIRED' && !req.url.includes('/authentication/')) {
+          if (branchBlockedHandled) {
+            return;
+          }
+          branchBlockedHandled = true;
+          setTimeout(() => (branchBlockedHandled = false), 5000);
+          try { sessionStorage.setItem('bar_branch_expired', '1'); } catch {}
+          authService.removeToken();
+          unlockStaffSell();
+          dialog.closeAll();
+          router.navigate(['/login']);
+          return;
+        }
+
+        /*
          * ======================================================
          * 4. GET MESSAGE FROM BACKEND
          * ======================================================

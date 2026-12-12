@@ -903,29 +903,26 @@
                     </span>
                   </td>
                   <td>
-                    <div class="row-actions">
-                      @if (row.commissionUid) {
-                        @if (can('SAVE_COMMISSION')) {
-                        <button type="button" class="row-action edit" (click)="openSplitEditor(row)">
-                          <mat-icon>edit</mat-icon>
-                          <span>{{ 'COMMON.EDIT' | translate }}</span>
-                        </button>
-                        }
-                        @if (can('DELETE_COMMISSION')) {
-                        <button type="button" class="row-action delete" (click)="deleteCommission(row)">
-                          <mat-icon>delete_outline</mat-icon>
-                          <span>{{ 'COMMON.DELETE' | translate }}</span>
-                        </button>
-                        }
-                      } @else {
-                        @if (can('SAVE_COMMISSION')) {
-                        <button type="button" class="row-action edit" (click)="openSplitEditor(row)">
-                          <mat-icon>add</mat-icon>
-                          <span>{{ 'COMMISSION_FORM.SET_BTN' | translate }}</span>
-                        </button>
-                        }
+                    <!-- Buttons folded into one Zaidi menu to save room (owner, 2026-12-12). -->
+                    @if (can('SAVE_COMMISSION') || (row.commissionUid && can('DELETE_COMMISSION'))) {
+                    <button type="button" class="row-action edit cm-more" [matMenuTriggerFor]="cmMenu">
+                      <span>Zaidi</span><mat-icon>expand_more</mat-icon>
+                    </button>
+                    <mat-menu #cmMenu="matMenu" xPosition="before">
+                      @if (can('SAVE_COMMISSION')) {
+                      <button mat-menu-item (click)="openSplitEditor(row)">
+                        <mat-icon>{{ row.commissionUid ? 'edit' : 'add' }}</mat-icon>
+                        <span>{{ (row.commissionUid ? 'COMMON.EDIT' : 'COMMISSION_FORM.SET_BTN') | translate }}</span>
+                      </button>
                       }
-                    </div>
+                      @if (row.commissionUid && can('DELETE_COMMISSION')) {
+                      <button mat-menu-item (click)="deleteCommission(row)">
+                        <mat-icon style="color:#c0392b">delete_outline</mat-icon>
+                        <span style="color:#c0392b">{{ 'COMMON.DELETE' | translate }}</span>
+                      </button>
+                      }
+                    </mat-menu>
+                    }
                   </td>
                 </tr>
               }

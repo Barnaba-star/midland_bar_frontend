@@ -2846,3 +2846,7 @@ mat-paginator {
 
 th.mfumo-col, td.mfumo-col { background: #f6f1ff; color: #5b2bb5; font-weight: 800; white-space: nowrap; }
 .mfumo-wait { color: #b45309; font-size: 12px; font-weight: 700; }
+
+/* Commission table: one Zaidi button instead of a row of buttons (2026-12-12). */
+.commission-list-table .cm-more { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; }
+.commission-list-table .cm-more mat-icon { margin: 0; }

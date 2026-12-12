@@ -69,7 +69,20 @@ private mfumoApi = inject(ServiceBarMethod);
 
 billMode: 'SUBSCRIPTION' | 'COMMISSION' = 'SUBSCRIPTION';
 billDays = 1;
-readonly payDayOptions = [1, 2, 3, 7, 14, 30];
+readonly payOptions = [
+  { days: 1, label: 'Kila siku' },
+  { days: 2, label: 'Siku 2' },
+  { days: 7, label: 'Kila wiki' },
+  { days: 14, label: 'Wiki 2' },
+  { days: 30, label: 'Kila mwezi' },
+];
+subAmount: number | null = null;
+subClose = '';
+
+payEvery(d: any): string {
+  const n = Number(d) || 1;
+  return this.payOptions.find(o => o.days === n)?.label.toLowerCase() ?? `kila siku ${n}`;
+}
 mfumoBillNow: any = null;
 
 openMfumo(item: any): void {
@@ -77,6 +90,8 @@ openMfumo(item: any): void {
   this.mfumoDraft = Number(item?.systemPercent) || 0;
   this.billMode = item?.billingMode === 'COMMISSION' ? 'COMMISSION' : 'SUBSCRIPTION';
   this.billDays = Number(item?.commissionPayDays) || 1;
+  this.subAmount = item?.subscriptionAmount ?? null;
+  this.subClose = item?.closeSubscription ? String(item.closeSubscription).slice(0, 10) : '';
   this.mfumoMsg = '';
   this.mfumoBillNow = null;
   // What the branch owes now, from the main office's list.
@@ -92,13 +107,33 @@ openMfumo(item: any): void {
 
 saveMfumo(): void {
   const b = this.mfumoFor;
-  const p = Number(this.mfumoDraft);
-  if (!b || !Number.isInteger(p) || p < 0 || p > 50) {
-    this.mfumoMsg = 'Weka namba kamili kati ya 0 na 50';
-    this.cdr.detectChanges();
+  if (!b) return;
+  const fail = (m: string) => { this.mfumoMsg = m; this.cdr.detectChanges(); };
+  if (this.billMode === 'SUBSCRIPTION') {
+    const amt = Number(this.subAmount);
+    if (!(amt > 0)) return fail('Weka kiasi cha kulipa kila mwezi');
+    if (!this.subClose) return fail('Weka tarehe ya mwisho wa malipo');
+    this.mfumoSaving = true;
+    this.nodeService.saveBranchSubscription({ uid: b.uid, subscriptionAmount: amt, closeSubscription: this.subClose } as BranchDTO).subscribe({
+      next: (res) => {
+        if (!res?.data) { this.mfumoSaving = false; return fail(res?.message || 'Imeshindikana'); }
+        b.subscriptionAmount = amt;
+        // Monthly branches pay a fixed amount, so no Mfumo cut on sales.
+        this.setPercentThenBilling(b, 0);
+      },
+      error: () => { this.mfumoSaving = false; fail('Imeshindikana'); },
+    });
     return;
   }
+  const p = Number(this.mfumoDraft);
+  if (!Number.isInteger(p) || p < 1 || p > 50) return fail('Weka asilimia kamili kati ya 1 na 50');
+  const d = Number(this.billDays);
+  if (!Number.isInteger(d) || d < 1 || d > 31) return fail('Siku za kulipa ziwe kati ya 1 na 31');
   this.mfumoSaving = true;
+  this.setPercentThenBilling(b, p);
+}
+
+private setPercentThenBilling(b: any, p: number): void {
   this.mfumoApi.mfumoSet(b.uid, p).subscribe({
     next: (res) => {
       this.mfumoSaving = false;
@@ -130,8 +165,9 @@ private saveBilling(b: any, behind: number, p: number): void {
       b.commissionPayDays = res.data.payDays;
       b.closeSubscription = res.data.due;
       this.mfumoBillNow = res.data;
-      const how = res.data.mode === 'COMMISSION' ? `commission kila siku ${res.data.payDays}` : 'kila mwezi';
-      this.alertService.show('success', `${b.branchName}: Mfumo ${p}% · ${how}`);
+      if (res.data.mode !== 'COMMISSION') b.closeSubscription = this.subClose;
+      const how = res.data.mode === 'COMMISSION' ? `commission ${p}% · ${this.payEvery(res.data.payDays)}` : `kila mwezi Tsh ${Number(b.subscriptionAmount || 0).toLocaleString()}`;
+      this.alertService.show('success', `${b.branchName}: ${how}`);
       if (behind) {
         this.mfumoMsg = `Imehifadhiwa. Huduma ${behind} zimejaa 100% - CEO wa tawi apunguze mafungu yake hadi ${100 - p}% ili Mfumo uingie.`;
       } else {

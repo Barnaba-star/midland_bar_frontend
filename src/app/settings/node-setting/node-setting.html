@@ -236,11 +236,6 @@
       </button>
       }
 
-      <button mat-menu-item type="button" (click)="openSubscriptionDialog(item)">
-        <mat-icon>payments</mat-icon>
-        <span>{{ 'NODE_SETTING_PAGE.TOOLTIP_SUBSCRIPTION' | translate }}</span>
-      </button>
-
       @if (can('SAVE_USER')) {
       <button mat-menu-item type="button" (click)="addUserToBranch(item)">
         <mat-icon>person_add</mat-icon>
@@ -263,8 +258,8 @@
       <!-- Mfumo: BaronixTZ's commission for this branch, main office only (owner, 2026-12-10). -->
       @if (canBlock && !isRootBranch(item)) {
         <button mat-menu-item type="button" (click)="openMfumo(item)">
-          <mat-icon>percent</mat-icon>
-          <span>Mfumo na malipo ({{ $any(item).systemPercent || 0 }}% · {{ $any(item).billingMode === 'COMMISSION' ? 'commission kila siku ' + ($any(item).commissionPayDays || 1) : 'kila mwezi' }})</span>
+          <mat-icon>payments</mat-icon>
+          <span>Malipo ya tawi ({{ $any(item).billingMode === 'COMMISSION' ? 'commission ' + ($any(item).systemPercent || 0) + '% · ' + payEvery($any(item).commissionPayDays) : 'kila mwezi Tsh ' + (($any(item).subscriptionAmount || 0) | number) }})</span>
         </button>
       }
 
@@ -365,32 +360,44 @@
 @if (mfumoFor; as b) {
   <div class="mf-back" (click)="mfumoFor = null">
     <div class="mf-dlg" (click)="$event.stopPropagation()">
-      <h3>Mfumo na malipo</h3>
+      <h3>Malipo ya tawi</h3>
       <p class="mf-branch">{{ b.branchName }}</p>
-      <p class="mf-note">Asilimia ya kila mauzo ya tawi hili inayokuja kwa BaronixTZ. Ni fungu la 12 ndani ya 100% ya kila huduma; tawi linaliona kwenye POS Setting &gt; Commission bila kuweza kulibadilisha.</p>
-      <label class="mf-row">Asilimia
-        <input type="number" min="0" max="50" step="1" [(ngModel)]="mfumoDraft" />
-        <span>%</span>
-      </label>
 
-      <!-- How the branch pays BaronixTZ (owner, 2026-12-10). -->
+      <!-- One place for how the branch pays BaronixTZ (owner, 2026-12-12). -->
       <p class="mf-sec">Tawi hili litalipaje?</p>
       <div class="mf-modes">
         <button type="button" class="mf-mode" [class.on]="billMode === 'SUBSCRIPTION'" (click)="billMode = 'SUBSCRIPTION'">
           <strong>Kila mwezi</strong>
-          <small>Bei ya kifurushi: Tsh {{ (b.subscriptionAmount || 0) | number }} kwa mwezi</small>
+          <small>Kiasi maalum kila mwezi</small>
         </button>
         <button type="button" class="mf-mode" [class.on]="billMode === 'COMMISSION'" (click)="billMode = 'COMMISSION'">
           <strong>Kwa commission</strong>
-          <small>Analipa Mfumo uliojikusanya kwenye mauzo yake</small>
+          <small>Asilimia ya kila mauzo, inajikusanya</small>
         </button>
       </div>
-      @if (billMode === 'COMMISSION') {
-        <p class="mf-sec">Alipe kila baada ya siku ngapi?</p>
+
+      @if (billMode === 'SUBSCRIPTION') {
+        <label class="mf-row">Kiasi kwa mwezi
+          <span>Tsh</span>
+          <input class="mf-amt" type="number" min="0" step="1000" [(ngModel)]="subAmount" placeholder="100000" />
+        </label>
+        <label class="mf-row">Mwisho wa malipo
+          <input class="mf-date" type="date" [(ngModel)]="subClose" />
+        </label>
+      } @else {
+        <label class="mf-row">Asilimia ya Mfumo
+          <input type="number" min="1" max="50" step="1" [(ngModel)]="mfumoDraft" />
+          <span>%</span>
+        </label>
+        <p class="mf-note">Ni fungu la 12 ndani ya 100% ya kila huduma; tawi linaliona kwenye POS Setting &gt; Kamisheni bila kuweza kulibadilisha. Kiasi kinachojikusanya kinakaa kwenye profile ya tawi kwa ajili ya kulipia.</p>
+        <p class="mf-sec">Alipe kila baada ya muda gani?</p>
         <div class="mf-days">
-          @for (d of payDayOptions; track d) {
-            <button type="button" [class.on]="billDays === d" (click)="billDays = d">{{ d === 1 ? 'Kila siku' : 'Siku ' + d }}</button>
+          @for (o of payOptions; track o.days) {
+            <button type="button" [class.on]="billDays === o.days" (click)="billDays = o.days">{{ o.label }}</button>
           }
+          <label class="mf-custom">Au kila siku
+            <input type="number" min="1" max="31" step="1" [(ngModel)]="billDays" />
+          </label>
         </div>
         @if (mfumoBillNow; as nb) {
           @if (nb.mode === 'COMMISSION') {

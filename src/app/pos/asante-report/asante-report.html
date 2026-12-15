@@ -1,0 +1,65 @@
+<div class="action-container db-page">
+  <div class="db-card">
+    <div class="db-card-header">
+      <div>
+        <h3>Asante za wateja</h3>
+        <p>Asante wateja walizotuma kwa Lipa Namba ya bar kwa ajili ya wahudumu, baada ya cashier kuthibitisha. Bar inazishika, kisha inampa kila mhudumu. Asante za cash hazimo hapa.</p>
+      </div>
+    </div>
+
+    @if (data) {
+      <div class="db-totals">
+        <div class="db-total grand"><small>Bar inadaiwa</small><strong>Tshs {{ data.owed | number }}</strong><span>bado kuwapa wahudumu</span></div>
+        <div class="db-total"><small>Leo</small><strong>Tshs {{ data.today | number }}</strong></div>
+        <div class="db-total"><small>Mwezi huu</small><strong>Tshs {{ data.month | number }}</strong></div>
+      </div>
+
+      <h4 class="rf-head">Kila mhudumu</h4>
+      @if (!data.staff.length) { <p class="db-hint">Bado hakuna asante iliyothibitishwa.</p> } @else {
+        <div class="db-table-wrap">
+          <table class="db-table">
+            <thead><tr><th>Mhudumu</th><th>Leo</th><th>Mwezi huu</th><th>Bar inamdai</th><th></th></tr></thead>
+            <tbody>
+              @for (s of data.staff; track s.staffUid) {
+                <tr>
+                  <td><strong>{{ s.name || '—' }}</strong><br /><small>{{ s.count }} asante</small></td>
+                  <td>{{ s.today | number }}</td>
+                  <td>{{ s.month | number }}</td>
+                  <td><strong>{{ s.owed | number }}</strong></td>
+                  <td>
+                    @if (canPay && s.owed > 0) {
+                      <button type="button" class="row-action edit" [disabled]="busy === s.staffUid" (click)="pay(s)">Nimempa {{ s.owed | number }}</button>
+                    } @else if (s.owed <= 0) { <small>Amepewa zote ✓</small> }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+
+      <h4 class="rf-head">Asante za karibuni</h4>
+      @if (!data.lines.length) { <p class="db-hint">Hakuna bado.</p> } @else {
+        <div class="db-table-wrap">
+          <table class="db-table">
+            <thead><tr><th>Lini</th><th>Mhudumu</th><th>Kiasi</th><th>Njia · Ref</th><th>Bill / Meza</th><th>Hali</th></tr></thead>
+            <tbody>
+              @for (l of data.lines; track l.uid) {
+                <tr>
+                  <td>{{ l.at | date: 'd MMM HH:mm' }}</td>
+                  <td>{{ l.staffName }}</td>
+                  <td><strong>{{ l.amount | number }}</strong></td>
+                  <td>{{ l.method }} · {{ l.ref }}</td>
+                  <td>{{ l.billCode || l.tableName }}</td>
+                  <td>@if (l.paidAt) { Amepewa {{ l.paidAt | date: 'd MMM' }} } @else { <b>Bado</b> }</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    } @else {
+      <p class="db-hint">Inapakia...</p>
+    }
+  </div>
+</div>

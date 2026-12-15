@@ -80,6 +80,16 @@ const T: Record<string, [string, string]> = {
   claimPending: ['Tumepokea - cashier anahakiki malipo yako...', 'Received - the cashier is checking your payment...'],
   claimOk: ['Malipo yamethibitishwa. Asante!', 'Payment confirmed. Thank you!'],
   claimNo: ['Malipo hayajathibitishwa', 'Payment not confirmed'],
+  // Asante (owner, 2026-12-15): a thank-you for the waiter, to the bar's Lipa Namba.
+  asanteDoor: ['Mpe {name} asante', 'Thank {name}'], asanteDoorSub: ['Kwa simu, kupitia Lipa Namba ya bar', 'By phone, to the bar\'s pay number'],
+  asanteTitle: ['Mpe {name} asante 🙏', 'Thank {name} 🙏'],
+  asanteText: ['Umefurahia huduma? Tuma asante kwa Lipa Namba ya bar, kisha bonyeza "Nimetuma asante". Cashier akihakiki, {name} anaipata yote.', 'Enjoyed the service? Send a thank-you to the bar\'s pay number, then tap "I sent it". Once the cashier checks, {name} gets all of it.'],
+  asanteOther: ['Kiasi kingine', 'Other amount'], asanteSend: ['Nimetuma asante', 'I sent it'],
+  asanteOk: ['Asante! Cashier anahakiki, kisha {name} ataipata.', 'Thank you! The cashier will check, then {name} gets it.'],
+  asanteAmount: ['Chagua kiasi (kuanzia Tsh 500)', 'Pick an amount (from Tsh 500)'], noWaiter: ['Bado hakuna mhudumu wa meza hii.', 'This table has no waiter yet.'],
+  asantePending: ['Tumepokea - cashier anahakiki asante yako...', 'Received - the cashier is checking your thank-you...'],
+  asanteDone: ['Asante imemfikia {name}. Asante sana!', 'Your thank-you reached {name}. Thank you!'],
+  asanteNo: ['Asante haijathibitishwa', 'Thank-you not confirmed'],
   forBill: ['Kwa bill', 'For bill'],
   iPaid: ['Nimelipa', 'I have paid'], paidOk: ['Asante! Cashier atahakiki malipo yako.', 'Thank you! The cashier will check your payment.'],
   fbTitle: ['Toa maoni', 'Feedback'], fbText: ['Ujumbe wako unamfikia meneja moja kwa moja.', 'Your message goes straight to the manager.'],
@@ -148,7 +158,7 @@ export class CustomerTable {
   readonly search = signal('');
   readonly category = signal<string>('ALL');
   readonly called = signal<Record<string, boolean>>({});
-  readonly sheet = signal<'none' | 'feedback' | 'card' | 'cart' | 'pay' | 'bill' | 'waiter' | 'item' | 'move' | 'quiz' | 'profile'>('none');
+  readonly sheet = signal<'none' | 'feedback' | 'card' | 'cart' | 'pay' | 'bill' | 'waiter' | 'item' | 'move' | 'quiz' | 'profile' | 'asante'>('none');
   /** The waiter whose profile is open (bill QR, owner 2026-12-07). */
   readonly profileOf = signal<Waiter | null>(null);
   /** The bill the customer looked up by its number (owner, 2026-11-10). */
@@ -177,7 +187,9 @@ export class CustomerTable {
   payRef = '';
   payAmount = '';
   /** The customer's last "Nimelipa", watched until the cashier answers (owner, 2026-11-11). */
-  readonly claim = signal<{ uid: string; status: 'PENDING' | 'CONFIRMED' | 'REJECTED'; reason?: string | null; amount?: number | null; billCode?: string | null } | null>(null);
+  readonly claim = signal<{ uid: string; status: 'PENDING' | 'CONFIRMED' | 'REJECTED'; reason?: string | null; amount?: number | null; billCode?: string | null; kind?: string | null; staffName?: string | null } | null>(null);
+  readonly asanteChips = [1000, 2000, 5000, 10000];
+  readonly asanteErr = signal('');
   private claimTimer: ReturnType<typeof setInterval> | null = null;
   readonly kinds = ['PRAISE', 'COMPLAINT', 'QUESTION', 'ADVICE'];
   private ordersTimer: ReturnType<typeof setInterval> | null = null;
@@ -668,9 +680,54 @@ export class CustomerTable {
     return this.t('quizRight').replace('{p}', String(points));
   }
 
-  openSheet(which: 'feedback' | 'card' | 'cart' | 'pay' | 'bill' | 'quiz'): void {
+  /** Who the thank-you is for: the bill's waiter, or who took this table's order. */
+  readonly asanteName = computed(() => (this.billMode() ? this.view()?.bill?.staffName : this.waiter()) || null);
+
+  /** A text with the waiter's name in it. */
+  tn(key: string, name?: string | null): string {
+    return this.t(key).replace(/\{name\}/g, name || this.asanteName() || (this.lang() === 'en' ? 'the waiter' : 'mhudumu'));
+  }
+
+  openAsante(): void {
+    this.payAmount = '';
+    this.payRef = '';
+    this.asanteErr.set('');
+    this.openSheet('asante');
+  }
+
+  sendAsante(): void {
+    const amount = Number(String(this.payAmount).replace(/[^0-9]/g, ''));
+    this.asanteErr.set('');
+    if (!amount || amount < 500) { this.asanteErr.set(this.t('asanteAmount')); return; }
+    if (!this.payRef.trim()) { this.flash('refNeeded'); return; }
+    if (this.sending()) return;
+    this.sending.set(true);
+    this.http.post<{ data?: { claim?: string }; message?: string }>(this.url('/asante'), {
+      method: this.payMethod, name: this.payName.trim() || null, ref: this.payRef.trim(), amount: String(amount),
+    }).subscribe({
+      next: (res) => {
+        this.sending.set(false);
+        if (res?.data) {
+          this.sheet.set('none');
+          this.payRef = '';
+          this.payAmount = '';
+          this.notice.set(this.tn('asanteOk'));
+          setTimeout(() => this.notice.set(''), 4000);
+          if (res.data.claim) this.watchClaim(res.data.claim);
+        } else {
+          const m = res?.message;
+          if (m === 'AMOUNT') this.asanteErr.set(this.t('asanteAmount'));
+          else if (m === 'NO_WAITER') this.asanteErr.set(this.t('noWaiter'));
+          else this.flash(m === 'TOO_SOON' ? 'tooSoon' : m === 'REF_REQUIRED' ? 'refNeeded' : m === 'REF_USED' ? 'refUsed' : 'failed');
+        }
+      },
+      error: () => { this.sending.set(false); this.flash('offline'); },
+    });
+  }
+
+  openSheet(which: 'feedback' | 'card' | 'cart' | 'pay' | 'bill' | 'quiz' | 'asante'): void {
     if (which === 'quiz') this.loadQuiz();
-    if (which === 'pay' && !this.payMethod) this.payMethod = this.payNumbers()[0]?.method ?? 'M-Pesa';
+    if ((which === 'pay' || which === 'asante') && !this.payMethod) this.payMethod = this.payNumbers()[0]?.method ?? 'M-Pesa';
     // The amount left on the bill the customer is looking at.
     if (which === 'pay' && !this.payAmount && this.bill()?.status === 'PENDING' && (this.bill()?.toPay ?? 0) > 0) {
       this.payAmount = String(this.bill()!.toPay);
@@ -770,7 +827,7 @@ export class CustomerTable {
     this.claim.set({ uid, status: 'PENDING' });
     try { localStorage.setItem('meza.claim.' + this.token, uid); } catch { /* private mode */ }
     if (this.claimTimer) clearInterval(this.claimTimer);
-    const ask = () => this.http.get<{ data?: { status: 'PENDING' | 'CONFIRMED' | 'REJECTED'; reason?: string; amount?: number; billCode?: string } }>(this.url('/paid/' + uid)).subscribe({
+    const ask = () => this.http.get<{ data?: { status: 'PENDING' | 'CONFIRMED' | 'REJECTED'; reason?: string; amount?: number; billCode?: string; kind?: string; staffName?: string } }>(this.url('/paid/' + uid)).subscribe({
       next: (res) => {
         const d = res?.data;
         if (!d) { this.stopClaim(); return; }

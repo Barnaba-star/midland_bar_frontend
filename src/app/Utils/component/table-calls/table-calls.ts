@@ -11,7 +11,7 @@ import { LiveChanges } from '../../services/live-changes';
 import { Authentication } from '../../services/authentication';
 import { Router } from '@angular/router';
 
-interface TableCall { uid: string; tableName: string; kind: 'WAITER' | 'BILL' | 'PAID' | 'ORDER' | 'WIN'; calledAt: string; note?: string; billUid?: string | null; billCode?: string | null; payMethod?: string | null; payRef?: string | null; payAmount?: number | null; staffUid?: string | null; staffName?: string | null; }
+interface TableCall { uid: string; tableName: string; kind: 'WAITER' | 'BILL' | 'PAID' | 'ORDER' | 'WIN' | 'ASANTE'; calledAt: string; note?: string; billUid?: string | null; billCode?: string | null; payMethod?: string | null; payRef?: string | null; payAmount?: number | null; staffUid?: string | null; staffName?: string | null; }
 interface OrderLine { name: string; qty: number; price: number; serving?: 'COLD' | 'WARM' | null; }
 interface TableOrder { uid: string; tableName: string; total: number; note?: string; placedAt: string; lines: OrderLine[]; billUid?: string | null; billCode?: string | null; staffName?: string | null; }
 interface Waiter { uid: string; name: string; }
@@ -70,14 +70,20 @@ interface Waiter { uid: string; name: string; }
           </div>
         }
         @for (c of calls(); track c.uid) {
-          <div class="tc-item" [class.bill]="c.kind === 'BILL'" [class.paid]="c.kind === 'PAID'" [class.win]="c.kind === 'WIN'">
-            <span class="tc-ico" aria-hidden="true">{{ c.kind === 'BILL' ? '🧾' : c.kind === 'PAID' ? '💳' : c.kind === 'ORDER' ? '🛎️' : c.kind === 'WIN' ? '🏆' : '🙋' }}</span>
+          <div class="tc-item" [class.bill]="c.kind === 'BILL'" [class.paid]="c.kind === 'PAID' || c.kind === 'ASANTE'" [class.win]="c.kind === 'WIN'">
+            <span class="tc-ico" aria-hidden="true">{{ c.kind === 'BILL' ? '🧾' : c.kind === 'PAID' ? '💳' : c.kind === 'ASANTE' ? '🙏' : c.kind === 'ORDER' ? '🛎️' : c.kind === 'WIN' ? '🏆' : '🙋' }}</span>
             <div class="tc-text">
               <strong>{{ c.tableName }}</strong>
               <!-- ORDER: from the bill's own QR, already sent to the counter / kitchen - the waiter takes it over. -->
-              <span>{{ c.kind === 'BILL' ? 'inaomba bill' + (c.note ? ': ' + c.note : '') : c.kind === 'PAID' ? 'imelipa: ' + (c.note || '') : c.kind === 'ORDER' ? 'imeagiza (imeenda counter/jikoni): ' + (c.note || '') : c.kind === 'WIN' ? (c.note || 'mshindi wa Chemsha Bongo') : c.staffName ? 'inamwita ' + c.staffName : 'inaita mhudumu' }} · {{ ago(c.calledAt) }}</span>
+              <span>{{ c.kind === 'BILL' ? 'inaomba bill' + (c.note ? ': ' + c.note : '') : c.kind === 'PAID' ? 'imelipa: ' + (c.note || '') : c.kind === 'ASANTE' ? 'imetuma ' + (c.note || 'asante') : c.kind === 'ORDER' ? 'imeagiza (imeenda counter/jikoni): ' + (c.note || '') : c.kind === 'WIN' ? (c.note || 'mshindi wa Chemsha Bongo') : c.staffName ? 'inamwita ' + c.staffName : 'inaita mhudumu' }} · {{ ago(c.calledAt) }}</span>
             </div>
-            @if (c.kind === 'PAID' && canPay) {
+            @if (c.kind === 'ASANTE' && canPay) {
+              <!-- Asante (owner, 2026-12-15): check the ref on the bar's phone; confirmed, the bar owes it to the waiter. -->
+              <div class="tc-acts">
+                <button type="button" [disabled]="busy()" (click)="confirmAsante(c)">Thibitisha</button>
+                <button type="button" class="ghost" (click)="startRejectPaid(c)">Kataa</button>
+              </div>
+            } @else if (c.kind === 'PAID' && canPay) {
               <!-- Lipa kwa simu (owner, 2026-11-11): check the ref on the bar's phone, then pay the bill or say why not. -->
               <div class="tc-acts">
                 @if (c.billUid) {
@@ -198,7 +204,7 @@ export class TableCalls {
       if (this.known.has(c.uid)) continue;
       this.known.add(c.uid);
       if (!this.first) {
-        if (c.kind !== 'PAID' && this.forMe(c.staffUid)) fresh.push(this.callLine(c));
+        if (c.kind !== 'PAID' && c.kind !== 'ASANTE' && this.forMe(c.staffUid)) fresh.push(this.callLine(c));
         else chime = true;
       }
     }
@@ -321,6 +327,15 @@ export class TableCalls {
   confirmPaid(c: TableCall): void {
     this.router.navigate(['/pos/barSales'], {
       queryParams: { payBill: c.billUid, claim: c.uid, method: c.payMethod || null, ref: c.payRef || null, amount: c.payAmount || null },
+    });
+  }
+
+  /** A thank-you seen on the bar's phone: no bill to pay - just confirmed, and the waiter is told. */
+  confirmAsante(c: TableCall): void {
+    this.busy.set(true);
+    this.http.post(`${this.base}/calls/${c.uid}/confirmPaid`, {}, { context: silent() }).subscribe({
+      next: () => { this.busy.set(false); this.load(); },
+      error: () => { this.busy.set(false); this.load(); },
     });
   }
 

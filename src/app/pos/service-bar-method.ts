@@ -575,6 +575,15 @@ findManunuziBudget(): Observable<ResponseList<any>> { return this.http.get<Respo
 findPurchasePrices(serviceUid: string): Observable<ResponseList<any>> { return this.http.get<ResponseList<any>>(`${this.barURL}/suppliers/prices/${serviceUid}`); }
 
 /** Reports > Ofa na Punguzo for a period (DAY, WEEK, MONTH...). */
+/** Ripoti > Asante (owner, 2026-12-15): thank-yous owed to each waiter. */
+asanteSummary(days: number): Observable<Response<any>> {
+  return this.http.get<Response<any>>(`${this.barURL}/asante?days=${days}`);
+}
+
+asantePay(staffUid: string): Observable<Response<any>> {
+  return this.http.post<Response<any>>(`${this.barURL}/asante/pay/${staffUid}`, {});
+}
+
 loyaltyReport(filter: string): Observable<Response<any>> {
   return this.http.get<Response<any>>(`${this.barURL}/loyalty/report/${filter}`);
 }

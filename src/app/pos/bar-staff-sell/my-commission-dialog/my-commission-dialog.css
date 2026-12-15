@@ -101,3 +101,6 @@
 .jack-fold .jack-games { padding: 0 16px 14px; }
 .jack-fold { margin-top: 16px; }
 .mc-pin { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 16px; min-height: 46px; border: 1px solid #d8cdb9; border-radius: 12px; background: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+
+.mc-asante { margin-top: 12px; padding: 12px; border: 2px solid #1e8a4c; background: #eaf7ef; border-radius: 12px; }
+.mc-asante small { color: #4d6b58; }

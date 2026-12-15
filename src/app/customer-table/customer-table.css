@@ -514,3 +514,9 @@
 .ct-ig-text strong { font-size: 18px; font-weight: 800; }
 .ct-ig-text small { font-size: 13px; opacity: .95; }
 .ct-ig .ct-door-go { color: #fff; }
+
+/* Asante (owner, 2026-12-15) */
+.ct-door.asante { margin: 10px 0 12px; width: 100%; border-color: rgba(123,224,166,.6); background: linear-gradient(135deg, #12261b, #1c170f); }
+.ct-chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 6px 0 10px; }
+.ct-chips button { padding: 14px 4px; border-radius: 14px; border: 2px solid rgba(245,165,36,.45); background: #1c170f; color: #f6ecdc; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer; }
+.ct-chips button.on { background: #f5a524; color: #1d1812; border-color: #f5a524; }

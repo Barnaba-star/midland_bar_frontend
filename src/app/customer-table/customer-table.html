@@ -68,6 +68,15 @@
           </button>
         </div>
 
+        <!-- Asante (owner, 2026-12-15): a thank-you for the waiter by phone, to the bar's Lipa Namba. -->
+        @if (asanteName() && payNumbers().length) {
+          <button type="button" class="ct-door asante" (click)="openAsante()">
+            <span class="ct-door-ico" aria-hidden="true">🙏</span>
+            <span class="ct-door-text"><strong>{{ tn('asanteDoor') }}</strong><small>{{ t('asanteDoorSub') }}</small></span>
+            <span class="ct-door-go" aria-hidden="true">›</span>
+          </button>
+        }
+
         @if (quiz()?.game; as g) {
           <button type="button" class="ct-door quiz" (click)="openSheet('quiz')">
             <span class="ct-door-ico" aria-hidden="true">🎮</span>
@@ -203,7 +212,11 @@
         <div class="ct-claim" [class.ok]="c.status === 'CONFIRMED'" [class.no]="c.status === 'REJECTED'" role="status">
           <span class="ct-claim-ico">{{ c.status === 'CONFIRMED' ? '✅' : c.status === 'REJECTED' ? '⚠️' : '⏳' }}</span>
           <div>
-            <strong>{{ c.status === 'CONFIRMED' ? t('claimOk') : c.status === 'REJECTED' ? t('claimNo') : t('claimPending') }}</strong>
+            @if (c.kind === 'ASANTE') {
+              <strong>{{ c.status === 'CONFIRMED' ? tn('asanteDone', c.staffName) : c.status === 'REJECTED' ? t('asanteNo') : t('asantePending') }}</strong>
+            } @else {
+              <strong>{{ c.status === 'CONFIRMED' ? t('claimOk') : c.status === 'REJECTED' ? t('claimNo') : t('claimPending') }}</strong>
+            }
             @if (c.status === 'REJECTED' && c.reason) { <span>{{ c.reason }}</span> }
             @if (c.amount) { <span>Tsh {{ c.amount | number: '1.0-0' }}@if (c.billCode) { · {{ c.billCode }} }</span> }
           </div>
@@ -412,6 +425,28 @@
               } @else {
                 <p class="ct-sub">{{ t('noPay') }}</p>
               }
+            }
+            @case ('asante') {
+              <h2>{{ tn('asanteTitle') }}</h2>
+              <p class="ct-sub">{{ tn('asanteText') }}</p>
+              <div class="ct-chips">
+                @for (a of asanteChips; track a) {
+                  <button type="button" [class.on]="+payAmount === a" (click)="payAmount = '' + a">{{ a | number: '1.0-0' }}</button>
+                }
+              </div>
+              <input type="number" inputmode="numeric" min="500" [(ngModel)]="payAmount" [placeholder]="t('asanteOther')" />
+              <ul class="ct-card">
+                @for (p of payNumbers(); track p.method) { <li><span>{{ p.method }}</span><strong>{{ p.number }}</strong></li> }
+              </ul>
+              <label class="ct-field"><span>{{ t('method') }}</span>
+                <select [(ngModel)]="payMethod">@for (p of payNumbers(); track p.method) { <option [value]="p.method">{{ p.method }}</option> }</select>
+              </label>
+              <div class="ct-row">
+                <input type="text" maxlength="60" [(ngModel)]="payName" [placeholder]="t('name')" />
+                <input type="text" maxlength="40" [(ngModel)]="payRef" [placeholder]="t('ref')" />
+              </div>
+              @if (asanteErr()) { <p class="ct-err">{{ asanteErr() }}</p> }
+              <button type="button" class="ct-send" [disabled]="sending() || !payRef.trim() || !payAmount" (click)="sendAsante()">{{ sending() ? t('sending') : '🙏 ' + t('asanteSend') }}</button>
             }
             @case ('feedback') {
               <h2>{{ t('fbTitle') }}</h2>

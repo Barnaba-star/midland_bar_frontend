@@ -48,6 +48,18 @@
       }
     }
 
+    <!-- Asante (owner, 2026-12-15): kept apart from commission - the bar hands it over. -->
+    @if (info.asante && (info.asante[period] > 0 || info.asante.owed > 0)) {
+      <section class="mc-asante">
+        <p class="mc-codes-head"><span aria-hidden="true">🙏</span><b>Asante za wateja</b><strong>{{ info.asante[period] | number }}</strong></p>
+        @if (info.asante.owed > 0) { <small>Bar inakudai: <b>{{ info.asante.owed | number }}</b> - utapewa na meneja.</small> }
+        @else { <small>Zote umeshapewa.</small> }
+        @for (l of info.asante.lines.slice(0, 6); track $index) {
+          <p class="mc-rider"><span>{{ l.at | date: 'EEE d MMM HH:mm' }}@if (l.billCode) { · {{ l.billCode }} }</span><span>{{ l.amount | number }}@if (l.paid) { ✓ }</span></p>
+        }
+      </section>
+    }
+
     <h3>{{ 'MY_COMMISSION.DAYS' | translate }}</h3>
     @if (info.days.length) {
       <ul class="mc-days">

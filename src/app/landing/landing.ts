@@ -19,6 +19,16 @@ export class Landing implements OnInit, OnDestroy {
   menuOpen = false;
   readonly contactEmail = 'barnabachristopher@gmail.com';
   readonly contactHref = `mailto:${this.contactEmail}?subject=${encodeURIComponent('Baronix')}`;
+  /** The number on every BaronixTZ ad: call it, or open a WhatsApp chat with a first line already written. */
+  readonly phone = '0656 504 010';
+  readonly telHref = 'tel:+255656504010';
+  readonly waHref = `https://wa.me/255656504010?text=${encodeURIComponent('Habari BaronixTZ, naomba maelezo ya mfumo wa kusimamia bar yangu.')}`;
+
+  /** Short films of the real system at work (Mwanzo: "Ona BaronixTZ ikifanya kazi"). */
+  readonly videos = [
+    { src: 'assets/videos/baronixtz-oda.mp4', poster: 'assets/videos/baronixtz-oda.jpg', title: 'LANDING.VID1_T', note: 'LANDING.VID1_D' },
+    { src: 'assets/videos/baronixtz-vinywaji.mp4', poster: 'assets/videos/baronixtz-vinywaji.jpg', title: 'LANDING.VID2_T', note: 'LANDING.VID2_D' },
+  ];
 
   /**
    * The top menu works like tabs: a title shows its section alone
@@ -310,6 +320,8 @@ export class Landing implements OnInit, OnDestroy {
     { icon: 'payments', key: 'SV6', n: 4 },
     { icon: 'query_stats', key: 'SV7', n: 4 },
     { icon: 'storefront', key: 'SV8', n: 4 },
+    { icon: 'qr_code_2', key: 'SV9', n: 5 },
+    { icon: 'diversity_3', key: 'SV10', n: 4 },
   ].map((s) => ({
     icon: s.icon,
     title: `LANDING.${s.key}_T`,
@@ -346,6 +358,7 @@ export class Landing implements OnInit, OnDestroy {
     { icon: 'point_of_sale', title: 'LANDING.R_CASHIER_T', desc: 'LANDING.R_CASHIER_D' },
     { icon: 'fact_check', title: 'LANDING.R_SUPERVISOR_T', desc: 'LANDING.R_SUPERVISOR_D' },
     { icon: 'room_service', title: 'LANDING.R_WAITER_T', desc: 'LANDING.R_WAITER_D' },
+    { icon: 'calculate', title: 'LANDING.R_ACCOUNTANT_T', desc: 'LANDING.R_ACCOUNTANT_D' },
   ];
 
   // ---- Mwanzo: the sections under the hero ----
@@ -392,7 +405,7 @@ export class Landing implements OnInit, OnDestroy {
 
   readonly priceIncludes = ['LANDING.PRICE_INC1', 'LANDING.PRICE_INC2', 'LANDING.PRICE_INC3', 'LANDING.PRICE_INC4'];
 
-  readonly faqs = [1, 2, 3, 4, 5, 6, 7].map((n) => ({ q: `LANDING.Q${n}`, a: `LANDING.A${n}` }));
+  readonly faqs = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => ({ q: `LANDING.Q${n}`, a: `LANDING.A${n}` }));
 
 
 

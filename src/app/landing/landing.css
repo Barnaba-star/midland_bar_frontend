@@ -2523,3 +2523,159 @@ a.sv-btn {
     padding-bottom: 136px;
   }
 }
+
+/* ---------- WhatsApp + phone (the number on every BaronixTZ ad) ---------- */
+
+.btn-wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  background: #25d366;
+  color: #062b14;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.btn-wa:hover {
+  background: #3be27a;
+  transform: translateY(-1px);
+}
+
+.wa-icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.price-card .btn-wa {
+  width: 100%;
+}
+
+.price-call {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+  color: var(--amber);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+}
+
+.contact-lines {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 22px;
+  margin: 6px 0 0;
+}
+
+.contact-lines a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--amber);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.contact-lines mat-icon,
+.contact-lines .wa-icon {
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+}
+
+.footer-app .wa-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.wa-float {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  transition: transform 0.15s ease;
+}
+
+.wa-float:hover {
+  transform: scale(1.06);
+}
+
+.wa-float .wa-icon {
+  width: 32px;
+  height: 32px;
+}
+
+/* ---------- Ona BaronixTZ ikifanya kazi: films of the real system ---------- */
+
+.home-videos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 340px));
+  justify-content: center;
+  gap: 24px;
+}
+
+.home-video {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.home-video video {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border-radius: 22px;
+  background: #000;
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  object-fit: cover;
+}
+
+.home-video figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.home-video strong {
+  font-size: 18px;
+}
+
+.home-video span {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Six roles: three by two on a computer. */
+.info-grid.six,
+.home-cards.six {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 960px) {
+  .info-grid.six,
+  .home-cards.six {
+    grid-template-columns: 1fr;
+  }
+}

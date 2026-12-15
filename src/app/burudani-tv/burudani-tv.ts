@@ -215,8 +215,8 @@ const PAGE = 6;
     .item { font-size: 3.6vh; line-height: 1; }
     .name { font-family: Inter, sans-serif; font-size: 1.9vh; font-weight: 700; opacity: .85; }
     .center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; height: 100%; }
-    .center h1 { font-size: 14vh; margin: 0; color: #f5a524; font-weight: 400; letter-spacing: .04em; }
-    .center p { font-family: Inter, sans-serif; font-size: 3vh; opacity: .8; max-width: 60vw; }
+    .center h1 { font-size: 14vh; margin: 0; line-height: 1.05; color: #f5a524; font-weight: 400; letter-spacing: .04em; }
+    .center p { font-family: Inter, sans-serif; font-size: 3vh; margin: 2.5vh 0 0; line-height: 1.3; opacity: .8; max-width: 60vw; }
     .center.small h1 { font-size: 11vh; }
     footer { height: 7vh; background: #f5a524; color: #1a1206; overflow: hidden; display: flex; align-items: center; }
     .ticker { display: flex; white-space: nowrap; animation: run 28s linear infinite; }

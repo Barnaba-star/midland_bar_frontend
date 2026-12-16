@@ -114,7 +114,8 @@ export class BarSales implements OnInit{
       if (!billUid) {
         return;
       }
-      const claim = { uid: q.get('claim') ?? '', method: q.get('method'), ref: q.get('ref'), amount: q.get('amount') };
+      // Only a customer's "Nimelipa" carries a claim - a plain payBill link opens the dialog without that note.
+      const claim = q.get('claim') ? { uid: q.get('claim')!, method: q.get('method'), ref: q.get('ref'), amount: q.get('amount') } : undefined;
       this.router.navigate([], { queryParams: {}, replaceUrl: true });
       this.barServce.salesOpenedList(true).subscribe({
         next: (res) => {
@@ -691,6 +692,7 @@ openSaleDetailsDialogForMore(sale: SalesOpened) {
             billUid: sale.uid,
             loyaltyCustomerUid: sale.loyaltyCustomerUid,
             loyaltyCustomerName: sale.loyaltyCustomerName,
+            staffName: sale.staffName || null,
             note: claim
               ? `Mteja: Nimelipa · ${claim.method ?? ''}${claim.ref ? ' · ref ' + claim.ref : ''}${claim.amount ? ' · Tsh ' + Number(claim.amount).toLocaleString() : ''}`
               : sale.paymentNoteMethod
@@ -715,7 +717,19 @@ openSaleDetailsDialogForMore(sale: SalesOpened) {
                 if (claim?.uid) {
                   this.http.post(`${environment.baseApiUrl}/bar/tables/calls/${claim.uid}/confirmPaid`, {}).subscribe({ error: () => {} });
                 }
-                this.openReceipt(sale.uid!);
+                // Asante: the extra paid goes to the bill's waiter, then the receipt shows it.
+                if (result.tip) {
+                  this.http.post<{ data?: unknown; message?: string }>(`${environment.baseApiUrl}/bar/asante/bill/${sale.uid}`, result.tip).subscribe({
+                    next: (r) => {
+                      if (r?.data) this.alertService.show('success', `Asante Tshs ${result.tip!.amount.toLocaleString()} imewekwa kwa ${sale.staffName || 'mhudumu'}`);
+                      else this.alertService.show('error', r?.message || 'Asante haikuwekwa');
+                      this.openReceipt(sale.uid!);
+                    },
+                    error: () => { this.alertService.show('error', 'Asante haikuwekwa - jaribu tena'); this.openReceipt(sale.uid!); },
+                  });
+                } else {
+                  this.openReceipt(sale.uid!);
+                }
               }
               this.cdr.detectChanges();
             },

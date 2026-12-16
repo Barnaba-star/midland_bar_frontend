@@ -28,6 +28,8 @@ interface PaymentRow {
 
 export interface PayBillResult {
   payments: { method: string; amount: number; tendered?: number; customerUid?: string }[];
+  /** Asante (owner, 2026-12-15): paid more than the bill - the extra is a thank-you for the waiter. */
+  tip?: { amount: number; method: string };
 }
 
 /**
@@ -108,6 +110,8 @@ export class PayBillDialogComponent {
       code: string; total: number; lines: any[]; method?: string; note?: string; customerUid?: string;
       /** The bill, so a customer can type their PIN on it; who already did. */
       billUid?: string; loyaltyCustomerUid?: string | null; loyaltyCustomerName?: string | null;
+      /** The bill's waiter - the extra paid can be their asante. */
+      staffName?: string | null;
     },
     private dialogRef: MatDialogRef<PayBillDialogComponent, PayBillResult>,
   ) {
@@ -137,6 +141,53 @@ export class PayBillDialogComponent {
     }
   }
 
+  // ---- Asante (owner, 2026-12-15): 34,000 bill, 39,000 paid - 5,000 for the waiter.
+  tipOpen = false;
+  tipAmount: number | null = null;
+  tipMethod = 'cash';
+
+  /** Only with a waiter on the bill and internet (it is recorded after the bill is paid). */
+  get tipAllowed(): boolean {
+    return !!this.data.staffName && !!this.data.billUid && this.offline.online();
+  }
+
+  get tip(): number {
+    return this.tipOpen ? Math.max(0, Math.round(Number(this.tipAmount) || 0)) : 0;
+  }
+
+  /** The first cash row: a cash asante comes out of what was handed over there. */
+  private get cashRow(): PaymentRow | undefined {
+    return this.rows.find((r) => r.method === 'cash');
+  }
+
+  /** Cash handed over beyond the bill, before any of it is asante. */
+  get spareCash(): number {
+    const r = this.cashRow;
+    if (!r || r.tendered === null || r.tendered === undefined || `${r.tendered}` === '') return 0;
+    return Math.max(0, (Number(r.tendered) || 0) - (Number(r.amount) || 0));
+  }
+
+  openTip(): void {
+    this.tipOpen = true;
+    this.tipMethod = this.rows[0]?.method && this.rows[0].method !== OFFER_METHOD ? this.rows[0].method : 'cash';
+  }
+
+  /** "Chenji ni asante": the change left in the drawer goes to the waiter. */
+  changeIsTip(): void {
+    this.tipOpen = true;
+    this.tipMethod = 'cash';
+    this.tipAmount = this.spareCash;
+  }
+
+  closeTip(): void {
+    this.tipOpen = false;
+    this.tipAmount = null;
+  }
+
+  get tipMethods(): string[] {
+    return PAYMENT_METHODS;
+  }
+
   get paid(): number {
     return this.rows.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
   }
@@ -149,7 +200,8 @@ export class PayBillDialogComponent {
     if (row.method !== 'cash' || row.tendered === null || row.tendered === undefined || `${row.tendered}` === '') {
       return null;
     }
-    return (Number(row.tendered) || 0) - (Number(row.amount) || 0);
+    const tipHere = this.tipMethod === 'cash' && row === this.cashRow ? this.tip : 0;
+    return (Number(row.tendered) || 0) - (Number(row.amount) || 0) - tipHere;
   }
 
   /** A new row starts with whatever is still owed. */
@@ -173,7 +225,8 @@ export class PayBillDialogComponent {
 
   get canPay(): boolean {
     return this.remaining === 0 && this.rows.every((r) => Number(r.amount) > 0 && (this.change(r) ?? 0) >= 0)
-      && this.rows.every((r) => r.method !== OFFER_METHOD || this.offerOk(r));
+      && this.rows.every((r) => r.method !== OFFER_METHOD || this.offerOk(r))
+      && (!this.tipOpen || this.tip === 0 || this.tip >= 100);
   }
 
   /** A row turned to Ofa: bring the customers in. */
@@ -282,9 +335,11 @@ export class PayBillDialogComponent {
       payments: this.rows.map((r) => ({
         method: r.method,
         amount: Number(r.amount),
-        tendered: this.change(r) !== null ? Number(r.tendered) : undefined,
+        // A cash asante came out of the change: the slip shows the change actually handed back.
+        tendered: this.change(r) !== null ? Number(r.tendered) - (this.tipMethod === 'cash' && r === this.cashRow ? this.tip : 0) : undefined,
         customerUid: r.method === OFFER_METHOD ? r.customerUid : undefined,
       })),
+      tip: this.tipAllowed && this.tip >= 100 ? { amount: this.tip, method: this.tipMethod } : undefined,
     });
   }
 

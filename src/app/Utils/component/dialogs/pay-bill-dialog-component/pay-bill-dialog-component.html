@@ -121,6 +121,40 @@
     </button>
   </div>
 
+  <!-- Asante (owner, 2026-12-15): the customer paid more than the bill - the extra is for the waiter. -->
+  @if (tipAllowed) {
+    <div class="pay-tip" [class.on]="tipOpen">
+      @if (!tipOpen) {
+        <div class="pay-tip-ask">
+          <span>🙏 Mteja amelipa zaidi ya bill? Ziada iwe <b>asante ya {{ data.staffName }}</b>.</span>
+          <div class="pay-tip-btns">
+            @if (spareCash > 0) {
+              <button type="button" class="pay-tip-btn" (click)="changeIsTip()">Chenji Tshs {{ spareCash | number }} ni asante</button>
+            }
+            <button type="button" class="pay-tip-btn ghost" (click)="openTip()">Weka asante</button>
+          </div>
+        </div>
+      } @else {
+        <div class="pay-tip-head">
+          <strong>🙏 Asante ya {{ data.staffName }}</strong>
+          <button type="button" class="pay-mini" (click)="closeTip()" aria-label="Ondoa"><mat-icon>close</mat-icon></button>
+        </div>
+        <div class="pay-row">
+          <select [(ngModel)]="tipMethod">
+            @for (m of tipMethods; track m) { <option [value]="m">{{ 'PAY_BILL.METHOD_' + m | translate }}</option> }
+          </select>
+          <label class="pay-amount">
+            <small>Kiasi cha asante</small>
+            <input type="number" min="100" step="100" [(ngModel)]="tipAmount" />
+          </label>
+        </div>
+        @if (tip > 0) {
+          <p class="pay-tip-sum">Mteja amelipa jumla <b>Tshs {{ (data.total + tip) | number }}</b> = bill {{ data.total | number }} + asante {{ tip | number }}. Asante haiingii kwenye mauzo wala kamisheni; {{ data.staffName }} atajulishwa.</p>
+        }
+      }
+    </div>
+  }
+
   <div class="pay-summary" [class.ok]="remaining === 0" [class.bad]="remaining < 0">
     <span>{{ 'PAY_BILL.PAID' | translate }}: <strong>Tshs {{ paid | number }}</strong></span>
     <span>

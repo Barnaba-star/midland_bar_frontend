@@ -314,9 +314,9 @@ export class OfflineService {
     return this.pending().filter((op) => op.kind === kind);
   }
 
-  /** The login's shift as the server last said, with queued opens and closes on top. */
+  /** Shifts were removed (2026-12-22); kept only for ops an old version queued on this device. */
   async shiftView(): Promise<any> {
-    const base = (await this.recall<any>(`${BAR()}/shift/current`))?.data ?? { state: 'NONE', shift: null, others: [] };
+    const base = (await this.recall<any>(`${BAR()}/shift/current`))?.data ?? { state: 'OPEN', shift: null, others: [] };
     let view = { ...base, shift: base.shift ? { ...base.shift } : null };
     for (const op of this.pending()) {
       if (op.kind === 'SHIFT_OPEN') {
@@ -424,15 +424,8 @@ export class OfflineService {
     return { ...(view.shift ?? {}), closedAt: toLocalIso(at), status: 'CLOSED', offline: true };
   }
 
-  private async requireOpenShift(): Promise<void> {
-    if ((await this.shiftView()).state !== 'OPEN') {
-      throw new OfflineRefusal('NO_OPEN_SHIFT');
-    }
-  }
-
   async queueOpenBill(url: string, body: any, id = this.newId()): Promise<any> {
     if (body?.uid) throw new OfflineRefusal('NEEDS_INTERNET');
-    await this.requireOpenShift();
     // The opener's initials and the next free number, as the server names it (owner, 2026-12-04).
     const held = new Set((await this.openBillsView()).map((b) => b.salesCode));
     const words = String(this.auth.getFullName?.() || this.user() || '').split('@')[0].split(/[\s._-]+/)
@@ -453,7 +446,6 @@ export class OfflineService {
   }
 
   async queueAddItems(url: string, body: any, id = this.newId()): Promise<any> {
-    await this.requireOpenShift();
     const bill = (await this.openBillsView()).find((b) => b.uid === body.salesOpenedUID);
     if (!bill) throw new OfflineRefusal('BILL_NOT_FOUND');
     const services: any[] = (await this.recall<any>(`${BAR()}/findBarServiceList`))?.data ?? [];
@@ -472,7 +464,6 @@ export class OfflineService {
   }
 
   async queuePayBill(url: string, body: any, id = this.newId()): Promise<any> {
-    await this.requireOpenShift();
     const bill = (await this.openBillsView()).find((b) => b.uid === body.salesOpenedUID);
     if (!bill) throw new OfflineRefusal('BILL_NOT_FOUND');
     const at = Date.now();
@@ -488,7 +479,6 @@ export class OfflineService {
    * the record of who took what off and why.
    */
   async queueRemoveLine(url: string, body: any, id = this.newId()): Promise<any> {
-    await this.requireOpenShift();
     if (!String(body?.reason ?? '').trim()) throw new OfflineRefusal('REASON_REQUIRED');
     let found: { bill: any; line: any } | null = null;
     for (const bill of await this.openBillsView()) {
@@ -518,7 +508,6 @@ export class OfflineService {
 
   /** A staff member's handover shortage, offline - off their commission and this shift's expected cash once sent. */
   async queueStaffLoss(url: string, body: any, id = this.newId()): Promise<any> {
-    await this.requireOpenShift();
     const loss = (Number(body?.expectedAmount) || 0) - (Number(body?.handedAmount) || 0);
     if (loss <= 0) throw new OfflineRefusal('NO_SHORTAGE');
     const staff = await this.staffByCode(String(body?.staffCode ?? ''));
@@ -573,7 +562,6 @@ export class OfflineService {
   }
 
   async queueStaffOpenBill(url: string, body: any, id = this.newId()): Promise<any> {
-    await this.requireOpenShift();
     const staff = await this.staffByCode(String(body?.staffCode ?? ''));
     if (!staff) throw new OfflineRefusal('STAFF_NOT_CACHED');
     const held = new Set((await this.openBillsView()).map((b) => b.salesCode));
@@ -594,7 +582,6 @@ export class OfflineService {
 
   /** An item written at Staff Sell offline: onto this bill's local order, not sent yet. */
   async addStaffDraftItem(body: any): Promise<any> {
-    await this.requireOpenShift();
     const bill = (await this.openBillsView()).find((b) => b.uid === body.salesOpenedUID);
     if (!bill) throw new OfflineRefusal('BILL_NOT_FOUND');
     const services: any[] = (await this.recall<any>(`${BAR()}/findBarServiceList`))?.data ?? [];

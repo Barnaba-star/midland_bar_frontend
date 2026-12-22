@@ -9,13 +9,12 @@ import { environment } from '../../Utils/enviroments/environment';
 import { Response, ResponseList } from '../../Utils/models/responces';
 import { AlertService } from '../../Utils/services/alert';
 import { Authentication } from '../../Utils/services/authentication';
-import { ShiftBar, ShiftState } from '../shift-bar/shift-bar';
 
 interface CountLine {
   method: string;
   /** Payments taken by this method. */
   takings: number;
-  /** Payouts recorded in the system during the shift (cash only) - shown, never typed. */
+  /** Payouts recorded in the system since the last cash-up (cash only) - shown, never typed. */
   payouts: number;
   expected: number;
   bills: number;
@@ -23,16 +22,15 @@ interface CountLine {
 }
 
 /**
- * Shifts and their cash-ups. The top card is the signed-in seller's shift:
- * open it to sell, close it to stop, then count it - what the payments they
- * took in it say each method should hold, a box to type what they counted,
- * and the difference as they type. Below, every shift (when it was opened and
- * closed, and its cash-up) and the cash-ups done - everyone's for a manager,
- * their own for a cashier.
+ * Cash-ups. There are no shifts any more (2026-12-22): the top card is what
+ * the signed-in seller took since their last cash-up - what each method
+ * should hold, a box to type what they counted, and the difference as they
+ * type. Below, the cash-ups done - everyone's for a manager, their own for a
+ * cashier.
  */
 @Component({
   selector: 'app-cash-up',
-  imports: [PotNamePipe, ShiftBar, FormsModule, MatIconModule, DecimalPipe, DatePipe, TranslatePipe],
+  imports: [PotNamePipe, FormsModule, MatIconModule, DecimalPipe, DatePipe, TranslatePipe],
   templateUrl: './cash-up.html',
   styleUrl: './cash-up.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -40,17 +38,7 @@ interface CountLine {
 export class CashUp implements OnInit {
   @Input() area = 'bar';
 
-  /**
-   * Who always sees their shift card: those who take payments. Not MANAGER -
-   * the cashier sells and cashes up; a manager's card shows only once they
-   * have a shift of their own.
-   */
-  private static readonly TAKES_PAYMENTS = ['ROOT', 'DIRECTOR', 'CEO', 'CASHIER'];
-
   canClose = false;
-  /** NONE / OPEN show the shift bar; CLOSED shows the count below it. */
-  shiftState: ShiftState | null = null;
-  shifts: any[] = [];
   /** Items taken off open bills in the period, with who and why. */
   voids: any[] = [];
   loadingShift = true;
@@ -60,10 +48,10 @@ export class CashUp implements OnInit {
   billCount = 0;
   payouts: any[] = [];
   payoutsTotal = 0;
-  /** Money credit customers brought in this shift - already in the takings above. */
+  /** Money credit customers brought in since the last cash-up - already in the takings above. */
   note = '';
   submitting = false;
-  /** Asked once more before the shift is closed - a cash-up cannot be changed afterwards. */
+  /** Asked once more before the cash-up is saved - a cash-up cannot be changed afterwards. */
   confirming = false;
 
   filter = 'DAY';
@@ -77,7 +65,7 @@ export class CashUp implements OnInit {
   openUid: string | null = null;
   /** The closed cash-ups stay folded until asked for. */
   showHistory = false;
-  /** Sections folded into a button until opened (shifts, voids, the shift's payouts). */
+  /** Sections folded into a button until opened (voids, the payouts). */
   private openFolds = new Set<string>();
 
   isOpen(key: string): boolean {
@@ -108,39 +96,15 @@ export class CashUp implements OnInit {
   ngOnInit(): void {
     const sells = this.auth.hasRole('ROOT')
       || (this.auth.getPermissions() || '').split(',').includes('SAVE_SALES');
+    // Shifts were removed (2026-12-22): whoever takes payments counts what
+    // came in since their last cash-up, straight away.
+    this.canClose = sells;
     if (sells) {
-      // A MANAGER doesn't usually sell, so their card shows only once they
-      // have a shift of their own.
-      this.http.get<Response<any>>(`${environment.baseApiUrl}/${this.area}/shift/current`).subscribe({
-        next: (res) => {
-          const state: ShiftState = res?.data?.state ?? 'NONE';
-          this.canClose = CashUp.TAKES_PAYMENTS.some((r) => this.auth.hasRole(r)) || state !== 'NONE';
-          this.onShiftState(state);
-        },
-        error: () => {
-          this.loadingShift = false;
-          this.cdr.markForCheck();
-        },
-      });
+      this.loadShift();
     } else {
       this.loadingShift = false;
     }
     this.loadHistory(this.filter);
-  }
-
-  onShiftState(state: ShiftState): void {
-    const changed = this.shiftState !== null && this.shiftState !== state;
-    this.shiftState = state;
-    if (state === 'CLOSED') {
-      this.loadShift();
-    } else {
-      this.loadingShift = false;
-      this.lines = [];
-    }
-    if (changed) {
-      this.loadShifts(this.filter);
-    }
-    this.cdr.markForCheck();
   }
 
   loadShift(): void {
@@ -157,7 +121,7 @@ export class CashUp implements OnInit {
           method: l.method, takings: Number(l.takings) || 0, payouts: Number(l.payouts) || 0,
           expected: Number(l.expected) || 0, bills: l.bills || 0, counted: null,
         }));
-        // Cash can always be counted, even on a shift with no cash taken.
+        // Cash can always be counted, even with no cash taken.
         if (!lines.some((l) => l.method === 'cash')) {
           lines.unshift({ method: 'cash', takings: 0, payouts: 0, expected: 0, bills: 0, counted: null });
         }
@@ -219,9 +183,9 @@ export class CashUp implements OnInit {
           const v = Number(res.data.variance) || 0;
           this.alert.show(v < 0 ? 'warning' : 'success', this.translate.instant(v < 0 ? 'CASH_UP.CLOSED_SHORT' : 'CASH_UP.CLOSED_OK', { amount: Math.abs(v).toLocaleString() }));
           this.note = '';
-          this.shiftState = 'NONE';
           this.lines = [];
           this.loadHistory(this.filter);
+          this.loadShift();
         }
         this.cdr.markForCheck();
       },
@@ -230,25 +194,6 @@ export class CashUp implements OnInit {
         this.cdr.markForCheck();
       },
     });
-  }
-
-  /** Every shift in the period plus any still open or awaiting cash-up. */
-  loadShifts(filter: string): void {
-    this.http.get<ResponseList<any>>(`${environment.baseApiUrl}/${this.area}/shift/list/${filter}`).subscribe({
-      next: (res) => {
-        this.shifts = res?.data ?? [];
-        this.cdr.markForCheck();
-      },
-      error: () => {
-        this.shifts = [];
-        this.cdr.markForCheck();
-      },
-    });
-  }
-
-  duration(minutes: number): string {
-    const m = Number(minutes) || 0;
-    return `${Math.floor(m / 60)}h ${m % 60}m`;
   }
 
   loadVoids(filter: string): void {
@@ -271,7 +216,6 @@ export class CashUp implements OnInit {
   loadHistory(filter: string): void {
     this.filter = filter;
     this.openUid = null;
-    this.loadShifts(filter);
     this.loadVoids(filter);
     this.http.get<ResponseList<any>>(`${this.url}/list/${filter}`).subscribe({
       next: (res) => {

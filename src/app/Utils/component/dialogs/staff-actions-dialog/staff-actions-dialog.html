@@ -19,7 +19,7 @@
   </button>
 
   @if (data.canHandover) {
-    <button type="button" class="sa-option" [disabled]="!data.shiftOpen" (click)="choose('HANDOVER')">
+    <button type="button" class="sa-option" (click)="choose('HANDOVER')">
       <span class="sa-opt-icon"><mat-icon>account_balance_wallet</mat-icon></span>
       <span class="sa-opt-text">
         <strong>{{ 'STAFF_HANDOVER.BUTTON_CASHIER' | translate }}</strong>
@@ -28,7 +28,7 @@
       <mat-icon class="sa-go">chevron_right</mat-icon>
     </button>
 
-    <button type="button" class="sa-option loss" [disabled]="!data.shiftOpen" (click)="choose('LOSS')">
+    <button type="button" class="sa-option loss" (click)="choose('LOSS')">
       <span class="sa-opt-icon"><mat-icon>money_off</mat-icon></span>
       <span class="sa-opt-text">
         <strong>{{ 'STAFF_LOSS.BUTTON' | translate }}</strong>
@@ -46,10 +46,6 @@
     </span>
     <mat-icon class="sa-go">chevron_right</mat-icon>
   </button>
-
-  @if (data.canHandover && !data.shiftOpen) {
-    <small class="sa-note">{{ 'STAFF_ACTIONS.SHIFT_CLOSED' | translate }}</small>
-  }
 
   <button type="button" class="sa-close" (click)="close()">{{ 'COMMON.CLOSE' | translate }}</button>
 </div>

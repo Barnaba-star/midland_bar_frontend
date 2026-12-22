@@ -9,7 +9,6 @@ import { StaffActionsDialog, StaffAction } from '../../Utils/component/dialogs/s
 import { StaffHandoverDialog } from '../bar-staff-sell/handover-dialog/handover-dialog';
 import { LiveChanges } from '../../Utils/services/live-changes';
 import { BillNicknames } from '../../Utils/services/bill-nicknames';
-import { ShiftBar, ShiftState } from '../shift-bar/shift-bar';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
@@ -55,7 +54,6 @@ interface PaymentSummaryDisplay {
   selector: 'app-bar-sales',
   imports: [
     Refunds,
-    ShiftBar,
     EmptyStateComponent,
     MatIconModule,
     Title2,
@@ -242,8 +240,6 @@ export class BarSales implements OnInit{
   // Nobody chosen yet: the page opens on the staff names, and a name's
   // dialog ("Bili zake") is what shows bills (owner, 2026-10-16).
   staffFilter = '';
-  /** Open bill is off until the login's shift is open. */
-  shiftState: ShiftState | null = null;
   /** This device's nicknames for open bills - never saved to the backend. */
   readonly nicknames = inject(BillNicknames);
   private offline = inject(OfflineService);
@@ -336,7 +332,6 @@ export class BarSales implements OnInit{
         bills: bills.length,
         total: bills.reduce((sum, b) => sum + (Number(b.bill) || 0), 0),
         open: this.billsFor(filter).length,
-        shiftOpen: this.shiftState === 'OPEN',
         // Handover and shortage are a staff member's; a till login's bills can only be printed.
         canHandover: !!opt,
       },

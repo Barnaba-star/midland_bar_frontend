@@ -4197,9 +4197,22 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   height: 16px;
 }
 
-/* Bills count beside the shift, in the shift bar's row: a compact stat
-   that follows the theme (the standalone header's hard colours don't). */
-app-shift-bar .bills-inline {
+/* Bills count and Open bill in one row, on a card. */
+.sales-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.sales-bar .bills-inline {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -4207,7 +4220,7 @@ app-shift-bar .bills-inline {
   margin: 0;
 }
 
-app-shift-bar .bill-count {
+.sales-bar .bill-count {
   min-width: 38px;
   height: 38px;
   font-size: 16px;
@@ -4216,29 +4229,29 @@ app-shift-bar .bill-count {
   box-shadow: none;
 }
 
-app-shift-bar .bill-text {
+.sales-bar .bill-text {
   color: var(--color-text);
   font-size: 12px;
   font-weight: 600;
 }
 
-app-shift-bar .separator {
+.sales-bar .separator {
   color: var(--color-border);
   margin: 0;
 }
 
-app-shift-bar .bill-date {
+.sales-bar .bill-date {
   background: color-mix(in srgb, var(--color-accent) 12%, var(--color-surface));
   color: var(--color-text);
   border: 1px solid var(--color-border);
 }
 
-app-shift-bar .bill-date i {
+.sales-bar .bill-date i {
   color: var(--color-text-muted);
 }
 
-/* Inside the shift bar the button sits in a row, not as a tall card. */
-app-shift-bar .add-bill-btn {
+/* In the bar the button sits in a row, not as a tall card. */
+.sales-bar .add-bill-btn {
   width: auto;
   height: 40px;
   padding: 0 16px 0 6px;
@@ -4247,19 +4260,19 @@ app-shift-bar .add-bill-btn {
   color: #1d1812;
 }
 
-app-shift-bar .add-bill-btn span {
+.sales-bar .add-bill-btn span {
   width: 28px;
   height: 28px;
   background: rgba(29, 24, 18, 0.15);
   color: #1d1812;
 }
 
-app-shift-bar .add-bill-btn:not(:disabled):hover {
+.sales-bar .add-bill-btn:not(:disabled):hover {
   background: var(--color-accent-dark);
   box-shadow: var(--shadow-sm);
 }
 
-app-shift-bar .add-bill-btn:not(:disabled):hover span {
+.sales-bar .add-bill-btn:not(:disabled):hover span {
   background: #1d1812;
   color: var(--color-accent);
 }

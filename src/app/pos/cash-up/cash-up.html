@@ -1,12 +1,12 @@
 <div class="cu">
-  <!-- ================= MY OPEN SHIFT ================= -->
+  <!-- ================= MY CASH-UP (since my last one) ================= -->
   @if (canClose) {
     <section class="cu-card">
       <div class="cu-head">
         <div class="cu-head-icon"><mat-icon>point_of_sale</mat-icon></div>
         <div>
           <h3>{{ 'CASH_UP.MY_SHIFT' | translate }}</h3>
-          @if (shiftState === 'CLOSED' && from) {
+          @if (from) {
             <p>{{ 'CASH_UP.PERIOD' | translate: { from: (from | date: 'dd MMM, HH:mm'), to: (to | date: 'dd MMM, HH:mm'), bills: billCount } }}</p>
           }
         </div>
@@ -14,9 +14,6 @@
 
       @if (loadingShift) {
         <p class="muted">{{ 'OTHER_SPLIT.LOADING' | translate }}</p>
-      } @else if (shiftState !== 'CLOSED') {
-        <!-- Open a shift to sell, close it to count it here. -->
-        <app-shift-bar [area]="area" [showCashUpLink]="false" (stateChange)="onShiftState($event)"></app-shift-bar>
       } @else {
         <!-- One button per payment method: tap to count it. The totals stay in view below. -->
         <div class="cu-methods">
@@ -69,7 +66,7 @@
           }
         </div>
 
-        <!-- Payouts recorded in the system during this shift: read from those records, not typed here. -->
+        <!-- Payouts recorded in the system in this period: read from those records, not typed here. -->
         <div class="cu-payouts">
           <div class="cu-payouts-head">
             <mat-icon>lock</mat-icon>
@@ -119,64 +116,6 @@
       }
     </section>
   }
-
-  <!-- ================= SHIFTS ================= -->
-  <section class="cu-card">
-    <div class="cu-head">
-      <div class="cu-head-icon alt"><mat-icon>schedule</mat-icon></div>
-      <div>
-        <h3>{{ 'SHIFT.LIST_TITLE' | translate }}</h3>
-        <p>{{ 'SHIFT.LIST_DESC' | translate }}</p>
-      </div>
-    </div>
-    <button type="button" class="cu-fold" (click)="toggleFold('shifts')" [attr.aria-expanded]="isOpen('shifts')">
-      <mat-icon>{{ isOpen('shifts') ? 'expand_less' : 'expand_more' }}</mat-icon>
-      {{ (isOpen('shifts') ? 'CASH_UP.HIDE' : 'CASH_UP.SHOW_SHIFTS') | translate: { count: shifts.length } }}
-    </button>
-    @if (!isOpen('shifts')) {
-    } @else if (shifts.length === 0) {
-      <p class="muted">{{ 'SHIFT.EMPTY' | translate }}</p>
-    } @else {
-      <div class="cu-scroll">
-        <table class="cu-table">
-          <thead>
-            <tr>
-              <th>{{ 'CASH_UP.COL_CASHIER' | translate }}</th>
-              <th>{{ 'SHIFT.COL_OPENED' | translate }}</th>
-              <th>{{ 'SHIFT.COL_CLOSED' | translate }}</th>
-              <th>{{ 'SHIFT.COL_DURATION' | translate }}</th>
-              <th>{{ 'SHIFT.COL_STATUS' | translate }}</th>
-              <th class="num">{{ 'CASH_UP.COL_EXPECTED' | translate }}</th>
-              <th class="num">{{ 'CASH_UP.COL_COUNTED' | translate }}</th>
-              <th class="num">{{ 'CASH_UP.COL_VARIANCE' | translate }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (s of shifts; track s.uid) {
-              <tr>
-                <td><strong>{{ s.cashierName || s.cashierEmail }}</strong></td>
-                <td>{{ s.openedAt | date: 'dd MMM, HH:mm' }}</td>
-                <td>@if (s.closedAt) { {{ s.closedAt | date: 'dd MMM, HH:mm' }} } @else { <span class="muted">-</span> }</td>
-                <td>{{ duration(s.minutes) }}</td>
-                <td><span class="shift-status" [attr.data-status]="s.status">{{ 'SHIFT.STATUS_' + s.status | translate }}</span></td>
-                <td class="num">@if (s.expectedTotal !== null) { {{ s.expectedTotal | number }} } @else { <span class="muted">-</span> }</td>
-                <td class="num">@if (s.countedTotal !== null) { {{ s.countedTotal | number }} } @else { <span class="muted">-</span> }</td>
-                <td class="num">
-                  @if (s.variance !== null) {
-                    <span class="pill" [class.short]="s.variance < 0" [class.over]="s.variance > 0" [class.even]="s.variance === 0">
-                      {{ s.variance > 0 ? '+' : '' }}{{ s.variance | number }}
-                    </span>
-                  } @else {
-                    <span class="muted">-</span>
-                  }
-                </td>
-              </tr>
-            }
-          </tbody>
-        </table>
-      </div>
-    }
-  </section>
 
   <!-- ================= TAKEN OFF BILLS ================= -->
   <section class="cu-card">

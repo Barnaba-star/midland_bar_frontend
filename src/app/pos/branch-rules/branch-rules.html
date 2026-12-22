@@ -30,7 +30,6 @@
       <div class="db-form">
         <label><small>{{ 'BRANCH_RULES.VOIDS' | translate }}</small><input type="number" min="1" [(ngModel)]="form.alertVoidsPerShift" /></label>
         <label><small>{{ 'BRANCH_RULES.SHORTAGE' | translate }}</small><input type="number" min="0" step="1000" [(ngModel)]="form.alertShortageAmount" /></label>
-        <label><small>{{ 'BRANCH_RULES.HOURS' | translate }}</small><input type="number" min="1" max="72" [(ngModel)]="form.alertShiftHours" /></label>
       </div>
       <p class="db-hint">{{ 'BRANCH_RULES.ALERTS_NOTE' | translate }}</p>
     </div>

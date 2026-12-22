@@ -9,7 +9,6 @@ import { OfflineService } from '../../Utils/offline/offline.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AreaStore, KAWAIDA } from '../areas/area-store';
 import { BillNicknames } from '../../Utils/services/bill-nicknames';
-import { ShiftBar } from '../shift-bar/shift-bar';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, OnDestroy, OnInit, ViewChild, inject, DestroyRef } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -65,14 +64,13 @@ import { ReceiptDialogComponent } from '../../Utils/component/dialogs/receipt-di
  */
 @Component({
   selector: 'app-bar-staff-sell',
-  imports: [CategoryIconPipe, BrandWord, ShiftBar, EmptyStateComponent, MatIconModule, FormsModule, DecimalPipe, TranslatePipe, TableCalls],
+  imports: [CategoryIconPipe, BrandWord, EmptyStateComponent, MatIconModule, FormsModule, DecimalPipe, TranslatePipe, TableCalls],
   templateUrl: './bar-staff-sell.html',
   styleUrl: './bar-staff-sell.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BarStaffSell implements OnInit, OnDestroy {
   @ViewChild('codeInput') codeInput?: ElementRef<HTMLInputElement>;
-  @ViewChild(ShiftBar) shiftBar?: ShiftBar;
 
   constructor(
     private barService: ServiceBarMethod,
@@ -436,7 +434,7 @@ export class BarStaffSell implements OnInit, OnDestroy {
     });
   }
 
-  /** The screen is now the colleague's: their token, their bills, the shift bar and live stream anew. */
+  /** The screen is now the colleague's: their token, their bills and live stream anew. */
   private becomeColleague(token: string): void {
     this.auth.setToken(token);
     lockStaffSell();
@@ -447,7 +445,6 @@ export class BarStaffSell implements OnInit, OnDestroy {
     this.clearStaff();
     this.code = this.auth.getStaffCode();
     this.listenLive();
-    this.shiftBar?.load();
     this.findStaff((name) =>
       this.alertService.show('success', this.translate.instant('STAFF_SELL_PAGE.COLLEAGUE_NOW', { name })));
   }

@@ -20,7 +20,7 @@ export type StaffAction = 'BILLS' | 'HANDOVER' | 'LOSS' | 'PRINT';
 })
 export class StaffActionsDialog {
   constructor(
-    @Inject(MAT_DIALOG_DATA) public data: { staffName: string; bills: number; total: number; open: number; shiftOpen: boolean; canHandover: boolean },
+    @Inject(MAT_DIALOG_DATA) public data: { staffName: string; bills: number; total: number; open: number; canHandover: boolean },
     private dialogRef: MatDialogRef<StaffActionsDialog, StaffAction>,
   ) {}
 

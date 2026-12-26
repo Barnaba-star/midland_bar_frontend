@@ -242,6 +242,11 @@ export class ReceiptDialogComponent implements OnInit {
 
 const PAPER_KEY = 'baronix.receiptPaper';
 
+/** A receipt printer on this computer - set on the receipt; phones pick the paper in their own dialog. */
+export function printsOnRoll(): boolean {
+  return !isHandheld() && readPaper() === 'roll';
+}
+
 function readPaper(): 'page' | 'roll' {
   try {
     return localStorage.getItem(PAPER_KEY) === 'roll' ? 'roll' : 'page';

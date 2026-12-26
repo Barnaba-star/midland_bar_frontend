@@ -2276,6 +2276,8 @@
     "PIN_RESET_DONE": "PIN imebadilishwa",
     "PIN_RESET_DONE_HINT": "Sasa mhudumu aingie kwa code yake na PIN mpya.",
     "SEND": "Tuma oda",
+    "SEND_PRINT": "Tuma na print",
+    "PRINT_ORDER": "Print oda",
     "ORDER_DRAFT": "Haijatumwa bado",
     "ORDER_SENT": "Inasubiri counter/jikoni",
     "ORDER_REJECTED": "Imekataliwa",

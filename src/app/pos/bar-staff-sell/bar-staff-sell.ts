@@ -37,6 +37,7 @@ import { silent } from '../../Utils/inteceptor/silent-request';
 import { StaffHandoverDialog } from './handover-dialog/handover-dialog';
 import { ColleagueResult, StaffColleagueDialog } from './colleague-dialog/colleague-dialog';
 import { Subscription, timeout } from 'rxjs';
+import { OrderSlip, printOrderSlips } from './order-slip';
 import { LiveChanges } from '../../Utils/services/live-changes';
 import { landingFor } from '../../login/landing-for';
 import { Authentication } from '../../Utils/services/authentication';
@@ -44,7 +45,7 @@ import { localDate } from '../../Utils/services/local-date';
 import { JackPointAward, JackPointProgress, SalesOpened, StaffOrder, StaffSellStaff } from '../BarModel';
 import { CategoryIconPipe } from '../../Utils/pipes/product-category.pipe';
 import { BillQrDialog } from '../../Utils/component/dialogs/bill-qr-dialog/bill-qr-dialog';
-import { ReceiptDialogComponent } from '../../Utils/component/dialogs/receipt-dialog-component/receipt-dialog-component';
+import { ReceiptDialogComponent, printsOnRoll } from '../../Utils/component/dialogs/receipt-dialog-component/receipt-dialog-component';
 
 /**
  * Staff Sell, a module of its own beside POS, Settings and Admin. Staff are
@@ -1017,6 +1018,51 @@ export class BarStaffSell implements OnInit, OnDestroy {
         this.sending = false;
         this.cdr.markForCheck();
       },
+    });
+  }
+
+  /**
+   * "Tuma na print" (owner, 2026-12-26): the order goes as always, and a slip comes
+   * out to hand over at the counter. Printed only once the order has gone.
+   */
+  sendAndPrint(): void {
+    // Taken before sending: sending empties the drafts. Sending covers every bill's.
+    const slips = this.slipsOf(this.orders.filter((o) => o.status === 'DRAFT'));
+    if (this.handoverSent) {
+      this.frozen();
+      return;
+    }
+    this.sendOrders(() => {
+      this.closeBill();
+      this.refresh();
+      printOrderSlips(slips, printsOnRoll());
+    });
+  }
+
+  /** The slip again, for an order still waiting at the counter. */
+  printSent(bill: SalesOpened): void {
+    printOrderSlips(this.slipsOf(this.sentPlain(bill)), printsOnRoll());
+  }
+
+  /** One slip per bill and place. */
+  private slipsOf(orders: StaffOrder[]): OrderSlip[] {
+    return orders.filter((o) => o.lines.length).map((o) => {
+      const bill = this.bills.find((b) => b.uid === o.salesOpenedUid);
+      return {
+        place: this.translate.instant(this.placeKey(o)),
+        store: o.storeName,
+        billCode: bill?.salesCode ?? o.salesCode ?? '',
+        area: bill?.areaName,
+        staff: this.staff?.name ?? o.staffName ?? '',
+        when: new Date(),
+        lines: o.lines.map((l) => ({
+          quantity: l.quantity,
+          name: l.serviceName,
+          serving: l.serving ? this.translate.instant(l.serving === 'WARM' ? 'SALE_ITEM.WARM' : 'SALE_ITEM.COLD') : '',
+          amount: (l.unitPrice || 0) * l.quantity * (l.returnOfSalesUid ? -1 : 1),
+          back: !!l.returnOfSalesUid,
+        })),
+      };
     });
   }
 

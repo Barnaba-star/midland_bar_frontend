@@ -2276,6 +2276,8 @@
     "PIN_RESET_DONE": "PIN changed",
     "PIN_RESET_DONE_HINT": "The staff member can now sign in with their code and the new PIN.",
     "SEND": "Send order",
+    "SEND_PRINT": "Send and print",
+    "PRINT_ORDER": "Print order",
     "ORDER_DRAFT": "Not sent yet",
     "ORDER_SENT": "Waiting for counter/kitchen",
     "ORDER_REJECTED": "Rejected",

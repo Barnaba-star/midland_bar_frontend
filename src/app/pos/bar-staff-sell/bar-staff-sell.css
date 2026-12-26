@@ -1702,6 +1702,8 @@
 }
 .tk-btn.add { background: #f5a524; color: #1f150b; }
 .tk-btn.send { background: #2b1d12; color: #fff; }
+.tk-btn.print { width: 100%; margin-top: 10px; background: #2563eb; color: #fff; }
+.tk-btn.print.again { background: #fff; color: #b8640a; border: 2px solid #f5a524; }
 .tk-btn:disabled { opacity: .5; cursor: default; }
 .tk-links { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 12px; }
 .tk-link {

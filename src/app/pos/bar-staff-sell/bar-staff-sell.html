@@ -202,6 +202,9 @@
                           </div>
                         }
                       }
+                      <button type="button" class="tk-btn print again" (click)="printSent(bill)">
+                        <mat-icon>print</mat-icon>{{ 'STAFF_SELL_PAGE.PRINT_ORDER' | translate }}
+                      </button>
                     </div>
                   }
                   @if (sentExchanges(bill).length) {
@@ -243,6 +246,11 @@
                         </button>
                       }
                     </div>
+                    @if (countOf(bill, 'DRAFT')) {
+                      <button type="button" class="tk-btn print" [disabled]="sending" (click)="sendAndPrint()">
+                        <mat-icon>print</mat-icon>{{ 'STAFF_SELL_PAGE.SEND_PRINT' | translate }}
+                      </button>
+                    }
                   }
 
                   <div class="tk-links">

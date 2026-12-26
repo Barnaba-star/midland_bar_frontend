@@ -36,7 +36,7 @@ import { environment } from '../../Utils/enviroments/environment';
 import { silent } from '../../Utils/inteceptor/silent-request';
 import { StaffHandoverDialog } from './handover-dialog/handover-dialog';
 import { ColleagueResult, StaffColleagueDialog } from './colleague-dialog/colleague-dialog';
-import { Subscription } from 'rxjs';
+import { Subscription, timeout } from 'rxjs';
 import { LiveChanges } from '../../Utils/services/live-changes';
 import { landingFor } from '../../login/landing-for';
 import { Authentication } from '../../Utils/services/authentication';
@@ -749,8 +749,10 @@ export class BarStaffSell implements OnInit, OnDestroy {
   exitToPos(): void {
     if (this.counterSession) {
       const back = () => {
-        returnFromCounterSession(this.auth);
-        this.router.navigate(['/supervisor']);
+        this.dropEmptyBills(() => {
+          returnFromCounterSession(this.auth);
+          this.router.navigate(['/supervisor']);
+        });
       };
       if (this.unsentCount > 0) {
         this.sendOrders(back);
@@ -762,9 +764,9 @@ export class BarStaffSell implements OnInit, OnDestroy {
     if (this.ownSession) {
       // Written orders go to the supervisor before they leave.
       if (this.unsentCount > 0) {
-        this.sendOrders(() => this.signOut());
+        this.sendOrders(() => this.dropEmptyBills(() => this.signOut()));
       } else {
-        this.signOut();
+        this.dropEmptyBills(() => this.signOut());
       }
       return;
     }
@@ -950,10 +952,33 @@ export class BarStaffSell implements OnInit, OnDestroy {
   /** Hand what was written to the supervisor, then back to the code screen for the next staff member. */
   switchStaff(): void {
     if (this.unsentCount > 0) {
-      this.sendOrders(() => this.clearStaff());
+      this.sendOrders(() => this.dropEmptyBills(() => this.clearStaff()));
     } else {
-      this.clearStaff();
+      this.dropEmptyBills(() => this.clearStaff());
     }
+  }
+
+  private leaving = false;
+
+  /**
+   * Leaving takes the empty bills away (owner, 2026-12-26). The server decides which
+   * are empty. Skipped while anything written offline still waits on this device: a
+   * bill that looks empty there may not be. Whatever happens, leaving goes on.
+   */
+  private dropEmptyBills(then: () => void): void {
+    if (this.leaving) {
+      return;
+    }
+    if (!this.staff || this.offline.queueing) {
+      then();
+      return;
+    }
+    this.leaving = true;
+    const done = () => {
+      this.leaving = false;
+      then();
+    };
+    this.barService.leaveStaffSell(this.staff.staffCode).pipe(timeout(4000)).subscribe({ next: done, error: done });
   }
 
   /** Send what this staff member has written to the supervisor, staying on their bills. */

@@ -413,6 +413,11 @@ removeStaffOrderLine(orderUid: string, lineUid: string): Observable<Response<Sta
 }
 
 /** Staff Sell: send what the staff member has written to the supervisor. Returns how many orders went. */
+/** Staff Sell, Ondoka: the staff member's empty bills go with them. Quiet - leaving never waits on a popup. */
+leaveStaffSell(staffCode: string): Observable<Response<number>> {
+  return this.http.post<Response<number>>(`${this.barURL}/staffSell/${encodeURIComponent(staffCode)}/leave`, {}, { context: silent() });
+}
+
 sendStaffOrders(staffCode: string): Observable<Response<number>> {
   return this.http.post<Response<number>>(`${this.barURL}/staffOrders/send/${encodeURIComponent(staffCode)}`, {});
 }

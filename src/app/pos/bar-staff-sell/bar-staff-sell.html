@@ -111,7 +111,13 @@
                   <div class="tk-who">
                     <div class="tk-code-row">
                       <strong class="tk-code">Bill {{ bill.salesCode }}</strong>
-                      @if (bill.areaName) { <span class="tk-area">{{ bill.areaName }}</span> }
+                      <!-- Said once, up here; choosing another moves the customer (owner, 2026-12-26). -->
+                      @if (!handoverSent && areaStore.areas().length && bill.paymentStatus !== 'PAID') {
+                        <select class="tk-area pick" [ngModel]="bill.areaUid ?? ''" (ngModelChange)="moveArea(bill, $event)" [attr.aria-label]="'AREAS.MOVE' | translate">
+                          <option value="">{{ KAWAIDA }}</option>
+                          @for (a of areaStore.areas(); track a.uid) { <option [value]="a.uid">{{ a.name }}</option> }
+                        </select>
+                      } @else if (bill.areaName) { <span class="tk-area">{{ bill.areaName }}</span> }
                     </div>
                     <!-- Only on this device, never saved: who the customer is. -->
                     <label class="tk-nick" [class.set]="!!nicknames.get(bill.uid)">
@@ -126,7 +132,7 @@
                     @if (bill.referrerCode) {
                       <span class="tk-rider"><mat-icon>handshake</mat-icon>Agent: {{ bill.referrerCode }} · {{ bill.referrerName }}</span>
                     } @else if (!handoverSent) {
-                      <button type="button" class="tk-rider add" (click)="bodaboda(bill)"><mat-icon>handshake</mat-icon>Code ya agent wako</button>
+                      <button type="button" class="tk-rider add" (click)="bodaboda(bill)"><mat-icon>handshake</mat-icon>Code ya agent</button>
                     }
                   </div>
                   <strong class="tk-total">Tshs {{ (bill.bill || 0) | number }}</strong>
@@ -144,18 +150,14 @@
                     <span class="tk-pill">{{ 'STAFF_TICKET.METHOD' | translate }}: {{ 'PAY_BILL.METHOD_' + bill.paymentNoteMethod | translate }} · {{ bill.paymentNotePayer }}@if (bill.paymentNoteRef) { · {{ bill.paymentNoteRef }} }</span>
                   }
 
-                  <!-- What is on the bill: a count, tap to see the lines. -->
+                  <!-- What is on the bill; "nothing yet" is said once, and not while an order is being written (owner, 2026-12-26). -->
+                  @if (!billLines[bill.uid!] || lineCount(bill) || !hasOrders(bill)) {
                   <div class="tk-sec">
                     <span class="tk-sec-title"><i></i>{{ 'STAFF_TICKET.ON_BILL' | translate }}</span>
                     <!-- Always open - what is on the bill is never hidden (owner, 2026-12-09). -->
-                    <div class="tk-toggle tk-count">
-                      <span>
-                        @if (!billLines[bill.uid!]) { {{ 'STAFF_TICKET.LOADING' | translate }} }
-                        @else if (!lineCount(bill)) { {{ 'STAFF_TICKET.EMPTY' | translate }} }
-                        @else { {{ lineCount(bill) }} VITU }
-                      </span>
-                    </div>
-                    @if (true) {
+                    @if (!billLines[bill.uid!]) {
+                      <p class="tk-muted">{{ 'STAFF_TICKET.LOADING' | translate }}</p>
+                    } @else {
                       @for (line of billLines[bill.uid!] ?? []; track line.uid) {
                         <div class="tk-line">
                           <span class="tk-line-name">{{ (line.quantity || 1) - (line.freeUnits || 0) }} × {{ line.serviceName }}@if (line.freeUnits) { <b class="tk-free">+ {{ line.freeUnits }} {{ 'RECEIPT.FREE_WORD' | translate }}</b> }</span>
@@ -170,6 +172,7 @@
                       }
                     }
                   </div>
+                  }
 
                   <!-- Written, not on the bill yet -->
                   @if (ordersFor(bill, 'DRAFT').length) {
@@ -259,18 +262,6 @@
                         <mat-icon>{{ bill.paymentNoteMethod ? noteIcon(bill.paymentNoteMethod) : 'payments' }}</mat-icon>
                         @if (bill.paymentNoteMethod) { {{ 'STAFF_TICKET.METHOD' | translate }}: {{ 'PAY_BILL.METHOD_' + bill.paymentNoteMethod | translate }} } @else { {{ 'PAYMENT_NOTE.ADD' | translate }} }
                       </button>
-                    }
-                    @if (!handoverSent && areaStore.areas().length && bill.paymentStatus !== 'PAID') {
-                      <label class="tk-link">
-                        <mat-icon>place</mat-icon>
-                        <select [ngModel]="bill.areaUid ?? ''" (ngModelChange)="moveArea(bill, $event)" [attr.aria-label]="'AREAS.MOVE' | translate">
-                          <option value="">{{ 'STAFF_TICKET.AREA' | translate }}: {{ KAWAIDA }}</option>
-                          @for (a of areaStore.areas(); track a.uid) { <option [value]="a.uid">{{ 'STAFF_TICKET.AREA' | translate }}: {{ a.name }}</option> }
-                        </select>
-                      </label>
-                    }
-                    @if (bill.paymentStatus !== 'PAID') {
-                      <button type="button" class="tk-link" (click)="showBillQr(bill)"><mat-icon>qr_code_2</mat-icon>{{ 'STAFF_TICKET.QR' | translate }}</button>
                     }
                     @if (!handoverSent && bill.paymentStatus !== 'PAID') {
                       <button type="button" class="tk-link" [disabled]="busyBill === bill.uid" (click)="transferBill(bill)"><mat-icon>swap_horiz</mat-icon>{{ 'BILL_TRANSFER.BUTTON' | translate }}</button>
@@ -442,6 +433,9 @@
                   </label>
                 }
                 @for (b of pickerBills; track b.uid) {
+                  <div class="picker-line">
+                  <!-- The bill's own QR lives here (owner, 2026-12-26): big on a tap, for the customer to scan. -->
+                  <button type="button" class="picker-qr" (click)="showBillQr(b)" [attr.aria-label]="('STAFF_TICKET.QR' | translate) + ' ' + b.salesCode"><mat-icon>qr_code_2</mat-icon></button>
                   <button type="button" class="picker-row" role="option" [attr.aria-selected]="b.uid === selectedUid"
                           [class.on]="b.uid === selectedUid" (click)="selectBill(b)">
                     <span class="picker-code">{{ b.salesCode }}</span>
@@ -462,6 +456,7 @@
                     </span>
                     <span class="picker-amount">{{ (b.bill || 0) | number }}</span>
                   </button>
+                  </div>
                 } @empty {
                   <p class="picker-empty">{{ 'STAFF_SELL_PAGE.PICK_NONE' | translate }}</p>
                 }

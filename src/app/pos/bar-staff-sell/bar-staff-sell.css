@@ -1559,6 +1559,7 @@
   font-weight: 800;
   color: #1f150b;
 }
+.tk-area.pick { border: 1px solid #f5a524; font-family: inherit; min-height: 34px; cursor: pointer; }
 .tk-nick {
   display: flex;
   align-items: center;
@@ -1819,3 +1820,10 @@
 /* The head is padded 8px on the right (for the close X); the boxes line up with the body's 20px. */
 .tk-head .tk-nick, .tk-head .tk-rider { flex-basis: calc(100% - 12px); width: calc(100% - 12px); max-width: calc(100% - 12px); }
 .tk-toggle.tk-count { cursor: default; border: 0; background: transparent; padding: 2px 0; margin-top: 2px; color: #7a5a2e; font-size: 13px; }
+
+/* Fewer things on the bill (owner, 2026-12-26): nickname and agent share a row; the QR sits in Chagua bill. */
+.tk-head .tk-nick, .tk-head .tk-rider, .tk-head .tk-rider.add { flex: 0 0 calc(50% - 11px); width: auto; min-width: 0; margin-top: 6px; }
+.picker-line { display: flex; align-items: center; gap: 6px; flex: none; }
+.picker-line .picker-row { flex: 1; min-width: 0; }
+.picker-qr { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border: 1.5px solid #e8a020; border-radius: 12px; background: #fff; color: #b86e00; cursor: pointer; }
+.picker-qr mat-icon { width: 28px; height: 28px; font-size: 28px; }

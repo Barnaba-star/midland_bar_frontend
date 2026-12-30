@@ -1,0 +1,215 @@
+<section class="jc">
+  <div class="jc-head">
+    <div class="jc-head-icon"><mat-icon>visibility</mat-icon></div>
+    <div>
+      <h2>{{ 'JICHO.TITLE' | translate }}</h2>
+      <p class="muted">{{ 'JICHO.SUB' | translate }}</p>
+    </div>
+    <button type="button" class="jc-btn" (click)="load()" [disabled]="loading">
+      <mat-icon [class.spin]="loading">refresh</mat-icon>{{ 'JICHO.REFRESH' | translate }}
+    </button>
+  </div>
+
+  @if (message) { <p class="note">{{ message | translate }}</p> }
+  @if (failed) { <p class="note bad">{{ 'JICHO.FAILED' | translate }}</p> }
+
+  @if (playing; as v) {
+    <div class="jc-card">
+      <div class="cam-top">
+        <h3>{{ v.cameraName }} · {{ v.takenAt | date: 'dd MMM HH:mm' }}</h3>
+        <span class="grow"></span>
+        <button type="button" class="jc-btn" (click)="closeVideo()"><mat-icon>close</mat-icon>{{ 'JICHO.CLOSE' | translate }}</button>
+      </div>
+      @if (videoLoading) { <p class="muted">{{ 'JICHO.VIDEO_LOADING' | translate }}</p> }
+      @if (videoUrl) { <video class="clip" [src]="videoUrl" controls autoplay playsinline></video> }
+    </div>
+  }
+
+  @if (status) {
+    <!-- Today -->
+    <div class="jc-stats">
+      <div class="stat" [class.bad]="status.today.cases > 0"><span>{{ 'JICHO.CASES_TODAY' | translate }}</span><b>{{ status.today.cases }}</b></div>
+      <div class="stat"><span>{{ 'JICHO.BUSIEST' | translate }}</span>
+        <b>{{ status.today.busiest?.n ?? '—' }}@if (status.today.busiest; as p) { <small>{{ p.at | date: 'HH:mm' }}</small> }</b></div>
+      <div class="stat"><span>{{ 'JICHO.CAMERAS' | translate }}</span><b>{{ status.cameras.length }}</b></div>
+    </div>
+
+    <!-- Cases -->
+    <div class="jc-card">
+      <h3>{{ 'JICHO.CASES' | translate }}</h3>
+      @if (!status.cases.length) { <p class="muted">{{ 'JICHO.NO_CASES' | translate }}</p> }
+      <div class="cases">
+        @for (e of status.cases; track e.uid) {
+          <div class="case">
+            @if (caseImages[e.uid]) { <img [src]="caseImages[e.uid]" alt="" /> }
+            <div class="case-body">
+              <b>{{ 'JICHO.NIGHT' | translate }} · {{ e.cameraName }}</b>
+              <span class="muted">{{ e.createdAt | date: 'dd MMM HH:mm' }}</span>
+              @if (clipOf(e); as v) {
+                <button type="button" class="link-btn" (click)="play(v)"><mat-icon>play_circle</mat-icon>{{ 'JICHO.WATCH' | translate }}</button>
+              }
+              <div class="verdict">
+                <button type="button" [class.on]="e.verdict === 'KWELI'" (click)="verdict(e, 'KWELI')">{{ 'JICHO.TRUE' | translate }}</button>
+                <button type="button" [class.on]="e.verdict === 'SI_KWELI'" (click)="verdict(e, 'SI_KWELI')">{{ 'JICHO.FALSE' | translate }}</button>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Short videos -->
+    @if (status.canVideo && status.videos?.length) {
+      <div class="jc-card">
+        <h3>{{ 'JICHO.VIDEOS' | translate }}</h3>
+        <p class="muted small">{{ 'JICHO.VIDEOS_HELP' | translate }}</p>
+        @for (v of status.videos; track v.uid) {
+          <div class="dev">
+            <button type="button" class="link-btn" (click)="play(v)"><mat-icon>play_circle</mat-icon>{{ 'JICHO.WATCH' | translate }}</button>
+            <div class="dev-body">
+              <b>{{ v.cameraName }}{{ v.eventUid ? ' · ' + ('JICHO.VIDEO_CASE' | translate) : '' }}</b>
+              <span class="muted">{{ v.takenAt | date: 'dd MMM HH:mm' }} · {{ 'JICHO.SECONDS' | translate: { n: v.seconds ?? 0 } }} · {{ (v.sound ? 'JICHO.WITH_SOUND' : 'JICHO.NO_SOUND') | translate }}</span>
+            </div>
+            <button type="button" class="link-btn danger" (click)="removeVideo(v)">{{ 'JICHO.REMOVE' | translate }}</button>
+          </div>
+        }
+      </div>
+    }
+
+    <!-- The team's faces -->
+    <div class="jc-card">
+      <button type="button" class="jc-btn" (click)="facesOpen = !facesOpen">
+        <mat-icon>face_retouching_natural</mat-icon>{{ 'FACES.TITLE' | translate }}<mat-icon>{{ facesOpen ? 'expand_less' : 'expand_more' }}</mat-icon>
+      </button>
+      @if (facesOpen) { <app-staff-faces /> }
+    </div>
+
+    <!-- Computers + pairing -->
+    <div class="jc-card">
+      <h3>{{ 'JICHO.COMPUTERS' | translate }}</h3>
+      @for (d of status.devices; track d.uid) {
+        <div class="dev">
+          <span class="dot" [class.on]="d.online"></span>
+          <div class="dev-body">
+            <b>{{ d.name || 'Jicho' }}</b>
+            <span class="muted">v{{ d.version }} ·
+              {{ (d.online ? 'JICHO.ONLINE' : 'JICHO.OFFLINE') | translate }}
+              @if (d.lastSeenAt) { · {{ d.lastSeenAt | date: 'dd MMM HH:mm' }} }</span>
+          </div>
+          <button type="button" class="link-btn danger" (click)="removeDevice(d)">{{ 'JICHO.REMOVE' | translate }}</button>
+        </div>
+      }
+      @if (code) {
+        <div class="code">
+          <span class="muted">{{ 'JICHO.CODE_HELP' | translate }}</span>
+          <b>{{ codeText() }}</b>
+          <span class="muted">{{ 'JICHO.CODE_LEFT' | translate: { t: timeLeft() } }}</span>
+        </div>
+      } @else {
+        <button type="button" class="jc-btn solid" (click)="newCode()"><mat-icon>link</mat-icon>{{ 'JICHO.PAIR' | translate }}</button>
+      }
+    </div>
+
+    <!-- Cameras -->
+    <div class="jc-card">
+      <h3>{{ 'JICHO.CAMERAS' | translate }}</h3>
+      @for (c of status.cameras; track c.uid) {
+        <div class="cam">
+          <div class="cam-top">
+            <b>{{ c.name }}</b>
+            <span class="muted">{{ 'JICHO.CHANNEL' | translate }} {{ c.channel }}</span>
+            @if (camStatus(c); as s) {
+              <span class="pill" [class.ok]="s.ok" [class.bad]="s.ok === false">
+                {{ s.ok ? ('JICHO.CAM_OK' | translate: { n: s.people ?? 0 }) : (s.ok === false ? s.error : ('JICHO.CAM_IDLE' | translate)) }}
+              </span>
+            }
+            <span class="grow"></span>
+            @if (status.canVideo && c.modules.video) {
+              <button type="button" class="link-btn" (click)="askVideo(c)" [disabled]="!!filming">
+                <mat-icon>videocam</mat-icon>{{ (filming === c.uid ? 'JICHO.VIDEO_WAIT' : 'JICHO.TAKE_VIDEO') | translate }}
+              </button>
+            }
+            <button type="button" class="link-btn" (click)="edit(c)">{{ 'JICHO.SETUP' | translate }}</button>
+            <button type="button" class="link-btn danger" (click)="removeCamera(c)">{{ 'JICHO.REMOVE' | translate }}</button>
+          </div>
+        </div>
+      }
+      <div class="add">
+        <input [(ngModel)]="newCamName" [placeholder]="'JICHO.CAM_NAME' | translate" />
+        <input type="number" min="1" max="64" [(ngModel)]="newCamChannel" class="num" />
+        <button type="button" class="jc-btn solid" (click)="addCamera()"><mat-icon>add</mat-icon>{{ 'JICHO.ADD_CAMERA' | translate }}</button>
+      </div>
+      <p class="muted small">{{ 'JICHO.CHANNEL_HELP' | translate }}</p>
+    </div>
+
+    <!-- Camera setup: what it does, who is who -->
+    @if (editing) {
+      <div class="jc-card edit">
+        <div class="cam-top">
+          <h3>{{ editing.name }}</h3>
+          <span class="grow"></span>
+          <button type="button" class="jc-btn" (click)="askSnapshot(editing)" [disabled]="waiting === editing.uid"><mat-icon>photo_camera</mat-icon>{{ 'JICHO.NEW_PICTURE' | translate }}</button>
+        </div>
+        <div class="row">
+          <label>{{ 'JICHO.CAM_NAME' | translate }} <input [(ngModel)]="editing.name" /></label>
+          <label>{{ 'JICHO.CHANNEL' | translate }} <input type="number" min="1" max="64" [(ngModel)]="editing.channel" class="num" /></label>
+        </div>
+
+        <div class="mods">
+          <label><input type="checkbox" [checked]="!!draft.watu" (change)="toggle('watu', $any($event.target).checked)" /> {{ 'JICHO.MOD_WATU' | translate }}</label>
+          <label><input type="checkbox" [checked]="!!draft.ulinzi" (change)="toggle('ulinzi', $any($event.target).checked)" /> {{ 'JICHO.MOD_ULINZI' | translate }}</label>
+          <label><input type="checkbox" [checked]="!!draft.video" (change)="toggle('video', $any($event.target).checked)" /> {{ 'JICHO.MOD_VIDEO' | translate }}</label>
+        </div>
+        @if (draft.video; as v) {
+          <div class="mods">
+            <label><input type="checkbox" [(ngModel)]="v.sound" /> {{ 'JICHO.VIDEO_SOUND' | translate }}</label>
+            <label><input type="checkbox" [(ngModel)]="v.cases" /> {{ 'JICHO.VIDEO_CASES' | translate }}</label>
+          </div>
+          <p class="note bad">{{ (v.sound ? 'JICHO.VIDEO_NOTICE' : 'JICHO.VIDEO_NOTICE_SILENT') | translate }}</p>
+        }
+        @if (draft.ulinzi?.hours; as h) {
+          <div class="row">
+            <label>{{ 'JICHO.NIGHT_FROM' | translate }} <input type="time" [(ngModel)]="h.from" /></label>
+            <label>{{ 'JICHO.NIGHT_TO' | translate }} <input type="time" [(ngModel)]="h.to" /></label>
+          </div>
+        }
+
+        <div class="pic">
+          @if (waiting === editing.uid) {
+            <div class="pic-wait">{{ 'JICHO.WAIT_NEW' | translate }}</div>
+          } @else if (snapshots[editing.uid]) {
+            <img [src]="snapshots[editing.uid]" alt="" draggable="false" />
+          } @else {
+            <div class="pic-wait">{{ 'JICHO.WAIT_PICTURE' | translate }}</div>
+          }
+          @if (waiting !== editing.uid) {
+            @for (p of editing.people ?? []; track $index) {
+              <span class="person" [class.staff]="!!staffName(p.staffUid)" [style.left.%]="p.box[0] * 100" [style.top.%]="p.box[1] * 100"
+                [style.width.%]="(p.box[2] - p.box[0]) * 100" [style.height.%]="(p.box[3] - p.box[1]) * 100"><b>{{ $index + 1 }}{{ staffName(p.staffUid) ? ' ' + staffName(p.staffUid) : '' }}</b></span>
+            }
+          }
+        </div>
+        @if (editing.people?.length && waiting !== editing.uid) {
+          <h4>{{ 'JICHO.WHO' | translate }}</h4>
+          <p class="muted small">{{ 'JICHO.WHO_HELP' | translate }}</p>
+          @for (p of editing.people; track $index) {
+            <div class="who">
+              <b>{{ $index + 1 }}</b>
+              <select [ngModel]="staffName(p.staffUid) ? p.staffUid : null" (ngModelChange)="who($index, $event)">
+                <option [ngValue]="null">{{ 'JICHO.NOT_STAFF' | translate }}</option>
+                @for (s of status.staff; track s.uid) {
+                  <option [ngValue]="s.uid" [disabled]="s.agreed === false">{{ s.name }}{{ s.agreed === false ? ' (' + ('JICHO.NOT_AGREED' | translate) + ')' : '' }}</option>
+                }
+              </select>
+            </div>
+          }
+        }
+
+        <div class="row end">
+          <button type="button" class="jc-btn" (click)="editing = null">{{ 'JICHO.CANCEL' | translate }}</button>
+          <button type="button" class="jc-btn solid" (click)="saveCamera()"><mat-icon>save</mat-icon>{{ 'JICHO.SAVE' | translate }}</button>
+        </div>
+      </div>
+    }
+  }
+</section>

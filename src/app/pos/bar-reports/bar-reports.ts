@@ -1,6 +1,7 @@
 import { OfflineService } from '../../Utils/offline/offline.service';
 import { Giveaways } from '../giveaways/giveaways';
 import { LoyaltyReport } from '../loyalty-report/loyalty-report';
+import { Jicho } from '../jicho/jicho';
 import { AsanteReport } from '../asante-report/asante-report';
 import { AreaReport } from '../areas/area-report';
 import { localDate } from '../../Utils/services/local-date';
@@ -58,7 +59,7 @@ export function agentWhatsApp(phone: string | null | undefined, name: string, co
 @Component({
   selector: 'app-bar-reports',
   standalone: true,
-  imports: [CustomerFeedback, StoreHandoverReport, Giveaways, LoyaltyReport, AsanteReport, AreaReport, Insights, PotsLedger, CashUp, StockTake, PotNamePipe, StockPacksPipe, 
+  imports: [CustomerFeedback, StoreHandoverReport, Giveaways, LoyaltyReport, AsanteReport, Jicho, AreaReport, Insights, PotsLedger, CashUp, StockTake, PotNamePipe, StockPacksPipe, 
     EmptyStateComponent,Title2, MatIcon, CommonModule, FormsModule, CdkConnectedOverlay, CdkOverlayOrigin, MatFormField, MatLabel, FormsModule,
     MatDatepickerModule,
     MatFormFieldModule,
@@ -246,6 +247,12 @@ export class BarReports implements OnInit{
       icon: 'pay',
       title: 'REPORTS.ASANTE', ui: 'TAB_REPORT_ASANTE',
       roles: [...this.fullAccessRoles, 'MANAGER', 'ACCOUNTANT', 'CASHIER']
+    },
+    {
+      // The camera computer: night guard, team faces, short videos (owner, 2026-12-30).
+      icon: 'more',
+      title: 'REPORTS.JICHO', ui: 'TAB_REPORT_JICHO',
+      roles: ['ROOT', 'DIRECTOR', 'STAFF', 'CEO', 'MANAGER']
     },
     {
       // Sales per area - Kawaida, VIP, Garden... (owner, 2026-12-03).

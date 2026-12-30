@@ -1,0 +1,123 @@
+<div class="sf">
+  <div class="sf-top">
+    <div>
+      <h3>{{ 'FACES.TITLE' | translate }}</h3>
+      <p class="muted">{{ 'FACES.SUB' | translate: { n: data?.goodFaces ?? 3 } }}</p>
+    </div>
+    @if (data) {
+      <div class="sf-count"><span>{{ 'FACES.REGISTERED' | translate }}</span><strong>{{ data.ready }} / {{ data.total }}</strong></div>
+    }
+  </div>
+
+  @if (failed) {
+    <p class="muted">{{ 'FACES.FAILED' | translate }}</p>
+  } @else if (data && data.staff.length === 0) {
+    <p class="muted">{{ 'FACES.NO_STAFF' | translate }}</p>
+  }
+
+  @if (data) {
+    <div class="sf-list">
+      @for (s of data.staff; track s.staffUid) {
+        <button type="button" class="sf-row" [class.active]="open?.staffUid === s.staffUid" (click)="pick(s)">
+          <mat-icon>{{ s.ready ? 'verified_user' : 'face_retouching_natural' }}</mat-icon>
+          <span class="nm">{{ s.name }}@if (s.category) {<small>{{ s.category }}</small>}</span>
+          @if (!s.agreed) { <span class="pill neutral">{{ 'FACES.NOT_AGREED' | translate }}</span> }
+          @else if (s.ready) { <span class="pill ok">{{ 'FACES.READY' | translate }}</span> }
+          @else { <span class="pill warn">{{ 'FACES.PICTURES' | translate: { n: s.faces.length, of: data.goodFaces } }}</span> }
+        </button>
+
+        @if (open?.staffUid === s.staffUid) {
+          <div class="sf-detail">
+            @if (open!.agreed) {
+              <p class="ok-line"><mat-icon>check_circle</mat-icon>
+                {{ 'FACES.AGREED_BY' | translate: { by: open!.agreedBy ?? '-' } }} {{ open!.agreedAt | date: 'dd MMM yyyy HH:mm' }}</p>
+            } @else {
+              <p class="muted">{{ 'FACES.ASK' | translate }}</p>
+            }
+
+            @if (canManage) {
+              @if (confirm === 'yes') {
+                <div class="confirm">
+                  <p>{{ 'FACES.CONFIRM_YES' | translate: { name: open!.name } }}</p>
+                  <button type="button" class="dc-btn solid" (click)="consent(true)" [disabled]="busy">{{ 'FACES.YES_AGREED' | translate }}</button>
+                  <button type="button" class="link-btn" (click)="confirm = null">{{ 'FACES.CANCEL' | translate }}</button>
+                </div>
+              } @else if (confirm === 'no') {
+                <div class="confirm bad">
+                  <p>{{ 'FACES.CONFIRM_NO' | translate: { name: open!.name } }}</p>
+                  <button type="button" class="dc-btn danger" (click)="consent(false)" [disabled]="busy">{{ 'FACES.DELETE_ALL' | translate }}</button>
+                  <button type="button" class="link-btn" (click)="confirm = null">{{ 'FACES.CANCEL' | translate }}</button>
+                </div>
+              } @else if (open!.agreed) {
+                <button type="button" class="link-btn danger" (click)="confirm = 'no'">{{ 'FACES.WITHDRAW' | translate }}</button>
+              } @else {
+                <button type="button" class="dc-btn solid" (click)="confirm = 'yes'"><mat-icon>how_to_reg</mat-icon>{{ 'FACES.AGREE' | translate }}</button>
+              }
+            }
+
+            @if (open!.agreed) {
+              <h4>{{ 'FACES.PICTURES' | translate: { n: phoneFaces(open!), of: data.maxFaces } }}</h4>
+              @if (open!.faces.length < data.goodFaces) {
+                <p class="warn-line">{{ 'FACES.NEED' | translate: { n: data.goodFaces } }}</p>
+              }
+              <div class="grid">
+                @for (f of open!.faces; track f.uid) {
+                  <div class="pic">
+                    @if (pics[f.uid]) { <img [src]="pics[f.uid]" alt="" /> }
+                    @if (canManage) {
+                      <button type="button" class="x" (click)="remove(f)" [disabled]="busy" [title]="'FACES.REMOVE' | translate"><mat-icon>close</mat-icon></button>
+                    }
+                  </div>
+                }
+                @if (canManage && phoneFaces(open!) < data.maxFaces) {
+                  <label class="pic add" [class.disabled]="busy">
+                    <mat-icon>add_a_photo</mat-icon><span>{{ 'FACES.ADD' | translate }}</span>
+                    <input type="file" accept="image/jpeg,image/png,image/webp" (change)="upload($event)" [disabled]="busy" hidden />
+                  </label>
+                }
+              </div>
+              @if (canManage) {
+                @if (!cams?.length) {
+                  <button type="button" class="dc-btn" (click)="openCamera()" [disabled]="busy">
+                    <mat-icon>videocam</mat-icon>{{ 'FACES.BY_CAMERA' | translate: { n: cameraFaces(open!) } }}</button>
+                  <p class="muted">{{ 'FACES.BY_CAMERA_HELP' | translate }}</p>
+                } @else {
+                  <div class="cam-box">
+                    <p>{{ 'FACES.CAMERA_STEPS' | translate: { name: open!.name } }}</p>
+                    <div class="cam-bar">
+                      @if (cams!.length > 1) {
+                        <select (change)="useCamera($any($event.target).value)">
+                          @for (c of cams; track c.uid) { <option [value]="c.uid" [selected]="c.uid === cam?.uid">{{ c.name }}</option> }
+                        </select>
+                      }
+                      <button type="button" class="dc-btn solid" (click)="newPicture()" [disabled]="waiting || busy"><mat-icon>photo_camera</mat-icon>{{ 'JICHO.NEW_PICTURE' | translate }}</button>
+                      <button type="button" class="link-btn" (click)="closeCamera()">{{ 'FACES.CANCEL' | translate }}</button>
+                    </div>
+                    @if (waiting) { <div class="cam-wait">{{ 'JICHO.WAIT_NEW' | translate }}</div> }
+                    @if (camPic) {
+                      <div class="cam-pic">
+                        <img [src]="camPic" alt="" />
+                        @for (p of cam?.people ?? []; track $index) {
+                          <button type="button" class="who" [class.clear]="!!p.face" (click)="thisIs($index)" [disabled]="busy"
+                            [style.left.%]="p.box[0] * 100" [style.top.%]="p.box[1] * 100"
+                            [style.width.%]="(p.box[2] - p.box[0]) * 100" [style.height.%]="(p.box[3] - p.box[1]) * 100"><b>{{ p.face ? ('FACES.FACE_OK' | translate) : '?' }}</b></button>
+                        }
+                      </div>
+                    }
+                  </div>
+                }
+              }
+              <ul class="tips">
+                <li>{{ 'FACES.TIP1' | translate }}</li>
+                <li>{{ 'FACES.TIP2' | translate }}</li>
+                <li>{{ 'FACES.TIP3' | translate }}</li>
+                <li>{{ 'FACES.TIP4' | translate }}</li>
+              </ul>
+            }
+          </div>
+        }
+      }
+    </div>
+  }
+  @if (message) { <p class="note">{{ message | translate }}</p> }
+</div>

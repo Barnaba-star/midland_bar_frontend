@@ -8,7 +8,11 @@ import { environment } from '../../Utils/enviroments/environment';
 import { DatePipe } from '@angular/common';
 
 /** The settings of each huduma are free-form (every huduma has its own), so modules is a plain map. */
-type Modules = Record<string, any>;
+interface Modules {
+  [key: string]: any;
+  watu?: any; ulinzi?: any; video?: any; eneo?: any; ziara?: any; mtu?: any;
+  vyumba?: any; getini?: any; vitendo?: any; hesabu?: any; mnyama?: any; sauti?: any;
+}
 /** One huduma on Jicho's menu (sent by Jicho itself); the page shows these as ticks. */
 interface Huduma { key: string; jina: string; maelezo: string; matukio: string[]; needs?: string[]; picha?: boolean; }
 /** When a bar is usually closed; each camera has its own. */

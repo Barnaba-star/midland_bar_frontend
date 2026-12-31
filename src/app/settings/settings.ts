@@ -105,6 +105,13 @@ menuItems: SidenavItem[] = [
         icon: 'commission',
         route: '/settings/mfumo', ui: 'TAB_SYS_CONFIG',
         roles: this.rootOnlyRoles
+      },
+      {
+        // Jicho - the huduma this branch's camera computer reports (owner, 2026-12-31).
+        label: 'SETTINGS_MENU.JICHO',
+        icon: 'more',
+        route: '/settings/jicho', ui: 'MENU_SETTINGS',
+        roles: this.settingsRoles
       }
 ];
 

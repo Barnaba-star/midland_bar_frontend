@@ -67,6 +67,12 @@ export const routes: Routes = [
         canActivate: [uiGate('TAB_SYS_CONFIG', settingsLandingRoute, settingsRootOnlyGuard)],
         loadComponent: () => import('./settings/mfumo-setting/mfumo-setting').then(m => m.MfumoSetting)
       },
+      {
+        // Jicho - the huduma this branch's camera computer reports, ticked per camera (owner, 2026-12-31).
+        path: 'jicho',
+        canActivate: [uiGate('MENU_SETTINGS', settingsLandingRoute)],
+        loadComponent: () => import('./pos/jicho/jicho').then(m => m.Jicho)
+      },
     ]
   },
   {

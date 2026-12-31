@@ -201,6 +201,14 @@
     "MOD_ULINZI": "Guard while the bar is closed",
     "MOD_VIDEO": "Short videos (10 seconds before and 10 after)",
     "MOD_WATU": "People count",
+    "PICK_HUDUMA": "Pick what this camera does (tick only what you want):",
+    "NEEDS": "Needs",
+    "NO_HUDUMA": "No huduma list yet — pair Jicho first.",
+    "COUNT_WHAT": "Things to count",
+    "ANIMALS_WHAT": "Animals to watch",
+    "SAUTI_UGOMVI": "Quarrel/noise",
+    "SAUTI_KULIA": "Crying",
+    "SAUTI_MATUSI": "Bad words (Whisper)",
     "NEW_PICTURE": "New picture",
     "NIGHT": "Person while closed",
     "NIGHT_FROM": "Security from",
@@ -1118,6 +1126,7 @@
     "ERR_FAILED": "Could not change the branch. Try again."
   },
   "NODE_SETTING_PAGE": {
+    "NOT_SET": "Not set",
     "TITLE": "Branch Setting",
     "ADD_BRANCH_TAB": "Add Branch",
     "MANAGE_BRANCH_TAB": "Manage Branch",

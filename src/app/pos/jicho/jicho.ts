@@ -7,14 +7,22 @@ import { StaffFaces } from './staff-faces';
 import { environment } from '../../Utils/enviroments/environment';
 import { DatePipe } from '@angular/common';
 
-interface Modules {
-  watu?: { everyMinutes?: number };
-  ulinzi?: { hours?: Hours; cooldownMinutes?: number };
-  video?: { sound: boolean; cases: boolean };
-}
+/** The settings of each huduma are free-form (every huduma has its own), so modules is a plain map. */
+type Modules = Record<string, any>;
+/** One huduma on Jicho's menu (sent by Jicho itself); the page shows these as ticks. */
+interface Huduma { key: string; jina: string; maelezo: string; matukio: string[]; needs?: string[]; picha?: boolean; }
 /** When a bar is usually closed; each camera has its own. */
 const CLOSED: Hours = { from: '03:00', to: '09:00' };
 interface Hours { from: string; to: string; }
+/** Sensible settings a huduma starts with when it is ticked. */
+const DEFAULTS: Record<string, Modules> = {
+  watu: { everyMinutes: 5 },
+  ulinzi: { hours: { ...CLOSED }, cooldownMinutes: 10 },
+  video: { sound: true, cases: true },
+  sauti: { ugomvi: true, kulia: true, usikivu: 'kati' },
+  hesabu: { vitu: [], everyMinutes: 5 },
+  mnyama: { wanyama: [], minHits: 1, cooldownMinutes: 10 },
+};
 interface Camera { uid: string; name: string; channel: number; stream: number; modules: Modules; snapshotAt: string | null; hasSnapshot: boolean; wantSnapshot: boolean; snapshot: string | null; people?: Person[]; videoAsked?: boolean; }
 interface Person { box: number[]; staffUid: string | null; how: string | null; }
 interface Device { uid: string; name: string; version: string; lastSeenAt: string | null; online: boolean; cameras: { id: string; ok: boolean | null; error: string; people: number | null }[]; }
@@ -22,7 +30,7 @@ interface JEvent { uid: string; type: string; cameraName: string; verdict: strin
 interface Clip { uid: string; cameraUid: string; cameraName: string; eventUid: string | null; takenAt: string | null; seconds: number | null; sound: boolean; askedBy: string | null; }
 interface Staff { uid: string; name: string; faces: number; agreed?: boolean; }
 interface Status {
-  devices: Device[]; cameras: Camera[]; staff: Staff[]; cases: JEvent[];
+  devices: Device[]; cameras: Camera[]; staff: Staff[]; cases: JEvent[]; huduma?: Huduma[];
   canVideo?: boolean; videos?: Clip[];
   today: { cases: number; busiest: { n: number; at: string } | null };
 }
@@ -294,11 +302,26 @@ export class Jicho implements OnInit, OnDestroy {
     });
   }
 
-  toggle(name: 'watu' | 'ulinzi' | 'video', on: boolean): void {
-    if (!on) { delete this.draft[name]; return; }
-    if (name === 'video') this.draft.video = { sound: true, cases: true };
-    if (name === 'watu') this.draft.watu = { everyMinutes: 5 };
-    if (name === 'ulinzi') this.draft.ulinzi = { hours: { ...CLOSED }, cooldownMinutes: 10 };
+  /** The huduma menu Jicho sent; each is a tick on every camera. */
+  get huduma(): Huduma[] {
+    return this.status?.huduma ?? [];
+  }
+
+  on(key: string): boolean {
+    return !!this.draft[key];
+  }
+
+  toggle(key: string, on: boolean): void {
+    if (!on) { delete this.draft[key]; return; }
+    this.draft[key] = JSON.parse(JSON.stringify(DEFAULTS[key] ?? {}));
+  }
+
+  /** "gari, lori" <-> ["gari","lori"] for the things/animals a huduma counts or watches. */
+  list(key: string, field: string): string {
+    return (this.draft[key]?.[field] ?? []).join(', ');
+  }
+  setList(key: string, field: string, text: string): void {
+    if (this.draft[key]) this.draft[key][field] = text.split(',').map(s => s.trim()).filter(Boolean);
   }
 
   saveCamera(): void {

@@ -201,6 +201,14 @@
     "MOD_ULINZI": "Ulinzi bar ikifungwa",
     "MOD_VIDEO": "Video fupi (sekunde 10 kabla na 10 baada)",
     "MOD_WATU": "Hesabu ya watu",
+    "PICK_HUDUMA": "Chagua huduma za kamera hii (tiki unazozitaka tu):",
+    "NEEDS": "Inahitaji",
+    "NO_HUDUMA": "Bado hakuna orodha ya huduma — pair Jicho kwanza.",
+    "COUNT_WHAT": "Vitu vya kuhesabu",
+    "ANIMALS_WHAT": "Wanyama wa kuangalia",
+    "SAUTI_UGOMVI": "Ugomvi/kelele",
+    "SAUTI_KULIA": "Kulia",
+    "SAUTI_MATUSI": "Matusi (Whisper)",
     "NEW_PICTURE": "Picha mpya",
     "NIGHT": "Mtu bar imefungwa",
     "NIGHT_FROM": "Ulinzi kuanzia",
@@ -1118,6 +1126,7 @@
     "ERR_FAILED": "Imeshindikana kubadilisha tawi. Jaribu tena."
   },
   "NODE_SETTING_PAGE": {
+    "NOT_SET": "Haijawekwa",
     "TITLE": "Mipangilio ya Tawi",
     "ADD_BRANCH_TAB": "Ongeza Tawi",
     "MANAGE_BRANCH_TAB": "Simamia Tawi",

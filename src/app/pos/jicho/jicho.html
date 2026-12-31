@@ -155,11 +155,31 @@
           <label>{{ 'JICHO.CHANNEL' | translate }} <input type="number" min="1" max="64" [(ngModel)]="editing.channel" class="num" /></label>
         </div>
 
-        <div class="mods">
-          <label><input type="checkbox" [checked]="!!draft.watu" (change)="toggle('watu', $any($event.target).checked)" /> {{ 'JICHO.MOD_WATU' | translate }}</label>
-          <label><input type="checkbox" [checked]="!!draft.ulinzi" (change)="toggle('ulinzi', $any($event.target).checked)" /> {{ 'JICHO.MOD_ULINZI' | translate }}</label>
-          <label><input type="checkbox" [checked]="!!draft.video" (change)="toggle('video', $any($event.target).checked)" /> {{ 'JICHO.MOD_VIDEO' | translate }}</label>
+        <p class="note">{{ 'JICHO.PICK_HUDUMA' | translate }}</p>
+        <div class="huduma">
+          @for (h of huduma; track h.key) {
+            <label class="hud" [class.on]="on(h.key)">
+              <input type="checkbox" [checked]="on(h.key)" (change)="toggle(h.key, $any($event.target).checked)" />
+              <span class="jina">{{ h.jina }}</span>
+              <span class="maelezo">{{ h.maelezo }}</span>
+              @if (on(h.key) && h.needs?.length) { <span class="needs">{{ 'JICHO.NEEDS' | translate }}: {{ h.needs?.join(', ') }}</span> }
+            </label>
+          }
+          @if (!huduma.length) { <p class="note bad">{{ 'JICHO.NO_HUDUMA' | translate }}</p> }
         </div>
+        @if (draft.hesabu; as g) {
+          <label class="cfg">{{ 'JICHO.COUNT_WHAT' | translate }} <input [ngModel]="list('hesabu','vitu')" (ngModelChange)="setList('hesabu','vitu', $event)" placeholder="gari, lori, chupa" /></label>
+        }
+        @if (draft.mnyama; as a) {
+          <label class="cfg">{{ 'JICHO.ANIMALS_WHAT' | translate }} <input [ngModel]="list('mnyama','wanyama')" (ngModelChange)="setList('mnyama','wanyama', $event)" placeholder="mbwa, paka" /></label>
+        }
+        @if (draft.sauti; as s) {
+          <div class="mods">
+            <label><input type="checkbox" [(ngModel)]="s.ugomvi" /> {{ 'JICHO.SAUTI_UGOMVI' | translate }}</label>
+            <label><input type="checkbox" [(ngModel)]="s.kulia" /> {{ 'JICHO.SAUTI_KULIA' | translate }}</label>
+            <label><input type="checkbox" [checked]="!!s.matusi" (change)="s.matusi = $any($event.target).checked ? {} : undefined" /> {{ 'JICHO.SAUTI_MATUSI' | translate }}</label>
+          </div>
+        }
         @if (draft.video; as v) {
           <div class="mods">
             <label><input type="checkbox" [(ngModel)]="v.sound" /> {{ 'JICHO.VIDEO_SOUND' | translate }}</label>
